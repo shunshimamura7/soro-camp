@@ -47,6 +47,17 @@ export function useFavorites(): string[] {
   return parse(raw);
 }
 
+/** 保存から外す（保存ページの「外す」で使う） */
+export function removeFavorite(slug: string) {
+  const next = parse(getSnapshot()).filter((s) => s !== slug);
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    /* ストレージが使えない環境では何もしない */
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
 /**
  * 保存ボタン（2026-11-05 に 🔥 から ☆／★ に変更）。
  * 🔥 は「焚き火OK」や「人気」に読まれ、詳細ページの「🔥 焚き火」チップとも意味が衝突していた
