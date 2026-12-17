@@ -132,10 +132,10 @@ export default function HomeClient({ backed, pending }: Props) {
 
   /** 特集タイル。件数は絞り込みと同じ判定（countMatching）で数える */
   const features = useMemo(() => ([
-    { key: "jikabiOk", img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜は、\n焚き火とひとり。", sub: "直火OK（一部含む）" },
-    { key: "firewood", img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で買う。", sub: "薪が買える" },
-    { key: "bikeOk", img: "/feature-bike.jpg", alt: "雲海を見下ろす展望台に停めた2台のバイク（運営者撮影）", title: "バイクで、\nふらっと。", sub: "公式にバイク可" },
-    { key: "shop", img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\nひとり乾杯。", sub: "売店がある" },
+    { key: "jikabiOk", img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", sub: "直火OK（一部含む）" },
+    { key: "firewood", img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", sub: "薪が買える" },
+    { key: "bikeOk", img: "/feature-bike.jpg", alt: "雲海を見下ろす展望台に停めた2台のバイク（運営者撮影）", title: "バイクで\nふらっと。", sub: "公式にバイク可" },
+    { key: "shop", img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", sub: "売店がある" },
   ] as const).map((f) => ({ ...f, n: countMatching(scopedCamps, DEFAULT_FILTERS, { [f.key]: true }) })), [scopedCamps]);
 
   /** トップの検索バー・「01〜03」から絞り込みを開く。FilterBar が受け取って、該当の段までスクロールする */
@@ -215,7 +215,7 @@ export default function HomeClient({ backed, pending }: Props) {
             件数は絞り込みと同じ countMatching で数える。人の顔・車のナンバーは写っていない範囲で切り出し
           */}
           <h2 className="font-mincho mt-8 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方から探す</h2>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8">
             {features.map((f) => (
               <button
                 key={f.key}
