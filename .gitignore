@@ -63,3 +63,4 @@ scripts/.gate-raw/kn-in-*.json
 scripts/.gate-raw/rc-in-*.json
 scripts/.gate-raw/uv-in-*.json
 scripts/.gate-raw/dc-in-*.json
+scripts/.gate-raw/pr-in-*.json
