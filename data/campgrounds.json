@@ -1555,7 +1555,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。大磯ロングビーチは大磯プリンスホテル併設の**プール施設**で、住所は大磯町国府本郷546（データは大磯町大磯546-1）。公式のテントは「プールサイドのテントエリア／フリースペース」で日中のみ、宿泊のキャンプサイトは見つからない https://www.princehotels.co.jp/pool/oiso/ 。§9 型C（実在するがキャンプ場ではない）の疑い"
+    "needsVerifyNote": "2026-08-11 調査。大磯ロングビーチは大磯プリンスホテル併設の**プール施設**で、住所は大磯町国府本郷546（データは大磯町大磯546-1）。公式のテントは「プールサイドのテントエリア／フリースペース」で日中のみ、宿泊のキャンプサイトは見つからない https://www.princehotels.co.jp/pool/oiso/ 。§9 型C（実在するがキャンプ場ではない）の疑い",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "nanasawa-camp",
@@ -1597,7 +1600,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。厚木市七沢で実在が確認できるのは TINY CAMP VILLAGE（七沢1854）と厚木市七沢弁天の森キャンプ場（七沢2891）の2件で、「七沢キャンプ場 七沢657」は予約・料金のどこにも出てこない。§6-16 で既に捏造住所として挙げられていた1件 https://www.city.atsugi.kanagawa.jp/soshiki/bunkashogaigakushuka/20/51735.html"
+    "needsVerifyNote": "2026-08-11 調査。厚木市七沢で実在が確認できるのは TINY CAMP VILLAGE（七沢1854）と厚木市七沢弁天の森キャンプ場（七沢2891）の2件で、「七沢キャンプ場 七沢657」は予約・料金のどこにも出てこない。§6-16 で既に捏造住所として挙げられていた1件 https://www.city.atsugi.kanagawa.jp/soshiki/bunkashogaigakushuka/20/51735.html",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "yamakita-camp",
@@ -1639,7 +1645,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。山北町公式のキャンプ場一覧13施設に「山北キャンプ場」は無い https://www.town.yamakita.kanagawa.jp/0000000232.html 。湯触にあるのは河内川ふれあいビレッジ（湯触322-1）で、令和元年台風19号の土砂流入により当分クローズ https://www.town.yamakita.kanagawa.jp/0000000061.html 。「湯触353」に該当する施設が見つからない"
+    "needsVerifyNote": "2026-08-11 調査。山北町公式のキャンプ場一覧13施設に「山北キャンプ場」は無い https://www.town.yamakita.kanagawa.jp/0000000232.html 。湯触にあるのは河内川ふれあいビレッジ（湯触322-1）で、令和元年台風19号の土砂流入により当分クローズ https://www.town.yamakita.kanagawa.jp/0000000061.html 。「湯触353」に該当する施設が見つからない",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "fuji-ymca",
@@ -1999,7 +2008,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。川根本町まちづくり観光協会の奥大井キャンプ場ガイドに「奥大井湖上キャンプ場」は無い http://www.okuooi.gr.jp/wordpress/camp/ 。周辺の実在施設はアプトいちしろキャンプ場・くのわき親水公園キャンプ場など。予約・料金の情報が出てこない"
+    "needsVerifyNote": "2026-08-11 調査。川根本町まちづくり観光協会の奥大井キャンプ場ガイドに「奥大井湖上キャンプ場」は無い http://www.okuooi.gr.jp/wordpress/camp/ 。周辺の実在施設はアプトいちしろキャンプ場・くのわき親水公園キャンプ場など。予約・料金の情報が出てこない",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "ryuyo-marine",
@@ -2095,7 +2107,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。伊東市池で実在が確認できるのは伊豆高原テントリゾート（池614-168）。「伊豆高原オートキャンプ場 池672」は予約・料金のどこにも出てこない。名前の近い伊豆天城高原オートキャンプ場は賀茂郡東伊豆町1458-5 の別施設 https://www.izu-camp.jp/"
+    "needsVerifyNote": "2026-08-11 調査。伊東市池で実在が確認できるのは伊豆高原テントリゾート（池614-168）。「伊豆高原オートキャンプ場 池672」は予約・料金のどこにも出てこない。名前の近い伊豆天城高原オートキャンプ場は賀茂郡東伊豆町1458-5 の別施設 https://www.izu-camp.jp/",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "amagi-kogen",
@@ -2139,7 +2154,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。実在するのは伊豆天城高原オートキャンプ場（賀茂郡東伊豆町1458-5・0557-52-3250）https://www.izu-camp.jp/ で、データの「天城高原キャンプ場 伊豆市湯ヶ島1918」とは市町村から違う。湯ヶ島1918 に該当する施設が見つからない"
+    "needsVerifyNote": "2026-08-11 調査。実在するのは伊豆天城高原オートキャンプ場（賀茂郡東伊豆町1458-5・0557-52-3250）https://www.izu-camp.jp/ で、データの「天城高原キャンプ場 伊豆市湯ヶ島1918」とは市町村から違う。湯ヶ島1918 に該当する施設が見つからない",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "shojiko-camping",
@@ -2554,7 +2572,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査。富士河口湖町大石2585 は町の**大石公園**（入園無料・駐車無料）の住所 https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=2346 。「河口湖畔キャンプ場」という名称のキャンプ場は予約・料金のどこにも出てこない"
+    "needsVerifyNote": "2026-08-11 調査。富士河口湖町大石2585 は町の**大石公園**（入園無料・駐車無料）の住所 https://www.town.fujikawaguchiko.lg.jp/ka/info.php?if_id=2346 。「河口湖畔キャンプ場」という名称のキャンプ場は予約・料金のどこにも出てこない",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "okudoshi-auto",
@@ -3081,7 +3102,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。「道志の湯」は**道志村の村営温泉**で、データの「相模原市緑区長者原40-1」とは市町村が違う。相模原市観光協会13件 https://www.e-sagamihara.com/camp/ ・津久井地域観光協会7件 https://www.tsukui.ne.jp/kankou/camp.html のどちらにも該当名なし。相模原市は L1 網羅率80%で ORPHAN を判定として読める2市町村の1つ（§6-20）。"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。「道志の湯」は**道志村の村営温泉**で、データの「相模原市緑区長者原40-1」とは市町村が違う。相模原市観光協会13件 https://www.e-sagamihara.com/camp/ ・津久井地域観光協会7件 https://www.tsukui.ne.jp/kankou/camp.html のどちらにも該当名なし。相模原市は L1 網羅率80%で ORPHAN を判定として読める2市町村の1つ（§6-20）。",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "hadano-togawa-camp",
@@ -3172,7 +3196,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。山北町公式のキャンプ場一覧13件に該当名なし https://www.town.yamakita.kanagawa.jp/0000000232.html 。中川で実在が確認できるのは大滝キャンプ場（中川879-4）・西丹沢マウントブリッジ（中川867-7）・ウェルキャンプ西丹沢（中川868）で、**中川896 はどれとも一致しない**。予約・料金の一次情報も出てこない（§6-4）。**ただし山北町の L1 網羅率は63%/38%で、ORPHAN を判定として読める7割の水準に無い**（§6-20）。"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。山北町公式のキャンプ場一覧13件に該当名なし https://www.town.yamakita.kanagawa.jp/0000000232.html 。中川で実在が確認できるのは大滝キャンプ場（中川879-4）・西丹沢マウントブリッジ（中川867-7）・ウェルキャンプ西丹沢（中川868）で、**中川896 はどれとも一致しない**。予約・料金の一次情報も出てこない（§6-4）。**ただし山北町の L1 網羅率は63%/38%で、ORPHAN を判定として読める7割の水準に無い**（§6-20）。",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "kabutomushi-mori-camp",
@@ -3218,7 +3245,10 @@
     "priceVerified": false,
     "needsVerify": true,
     "needsVerifyNote": "2026-08-07 調査。相模原市観光協会のキャンプ場一覧13件に該当名なし https://www.e-sagamihara.com/camp/ 。同名の「カブト虫の森」は和歌山県日高川町の施設で閉館済み。座標は八王子市南浅川町を指し、address（相模原市緑区牧野4015）と9.8km離れている。2026-08-07 追調査: データの住所（牧野4015）は牧野地区の実在施設（亀見橋バカンス村12822・藤野芸術の家4819）のどれとも一致せず、借用元が特定できない 2026-08-11 判断: district-sweep.js で相模原市の全 L1・L2・L3 に一致せず（ORPHAN） https://www.e-sagamihara.com/camp/ ／ https://midori.city.sagamihara.kanagawa.jp/category/play/camp/ 。相模原市は L1 網羅率80%で、ORPHAN を判定として読める2市町村の1つ（もう1つは道志村75%。scripts/sweep-l1-coverage-2026-08.md）。番地はどこの実在施設のものでもない（捏造型・§6-16）。**ただし ORPHAN の誤検出率は17%あるため、削除ではなく unverified とした。実在が確認できたら active に戻すこと。**地区の突き合わせは scripts/sweep-相模原市緑区牧野.md",
-    "needsPrice": true
+    "needsPrice": true,
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "sagamiko-pleasure-camp",
@@ -3264,7 +3294,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。住所「相模原市緑区若柳1634」は既存レコード `pica-sagamiko`（PICAさがみ湖）と**完全一致**。さがみ湖リゾート（現「さがみ湖MORI MORI」）内のキャンプ場は PICAさがみ湖で、「相模湖プレジャーフォレストキャンプ場」という別のキャンプ場は一次情報に出てこない https://www.sagamiko-resort.jp/ 。**ただし電話が一致しない。** データの **042-684-7711 はどの一次情報にも出てこず**、リゾートの代表番号は **042-685-1111**、PICAさがみ湖のフロントは 042-685-0917、`pica-sagamiko` が持つ 0555-30-4580 は PICA の予約センター（§6-12）。座標も両レコードで約3.5km離れている。**§10-4 の決め手（電話の完全一致）を満たさず、100%重複と確定できないので削除せず unverified にした。**"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。住所「相模原市緑区若柳1634」は既存レコード `pica-sagamiko`（PICAさがみ湖）と**完全一致**。さがみ湖リゾート（現「さがみ湖MORI MORI」）内のキャンプ場は PICAさがみ湖で、「相模湖プレジャーフォレストキャンプ場」という別のキャンプ場は一次情報に出てこない https://www.sagamiko-resort.jp/ 。**ただし電話が一致しない。** データの **042-684-7711 はどの一次情報にも出てこず**、リゾートの代表番号は **042-685-1111**、PICAさがみ湖のフロントは 042-685-0917、`pica-sagamiko` が持つ 0555-30-4580 は PICA の予約センター（§6-12）。座標も両レコードで約3.5km離れている。**§10-4 の決め手（電話の完全一致）を満たさず、100%重複と確定できないので削除せず unverified にした。**",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "okumakino-camp",
@@ -3310,7 +3343,10 @@
     "priceVerified": false,
     "needsVerify": true,
     "needsVerifyNote": "2026-08-07 調査。相模原市観光協会のキャンプ場一覧に該当名なし https://www.e-sagamihara.com/camp/ 。**「奥牧野キャンプ場」の名で NAVITIME・タウンページに出る「牧野12822 / 042-787-0242」は、実在する別施設「亀見橋バカンス村」のものだった** https://www.e-sagamihara.com/camp/camp-627/ 。データの住所（牧野2108）は、牧野地区の実在施設（バカンス村12822・藤野芸術の家4819）のどれとも一致しない 2026-08-11 判断: district-sweep.js で相模原市の全 L1・L2・L3 に一致せず（ORPHAN） https://www.e-sagamihara.com/camp/ ／ https://midori.city.sagamihara.kanagawa.jp/category/play/camp/ 。相模原市は L1 網羅率80%で、ORPHAN を判定として読める2市町村の1つ（もう1つは道志村75%。scripts/sweep-l1-coverage-2026-08.md）。番地はどこの実在施設のものでもない（捏造型・§6-16）。**ただし ORPHAN の誤検出率は17%あるため、削除ではなく unverified とした。実在が確認できたら active に戻すこと。**地区の突き合わせは scripts/sweep-相模原市緑区牧野.md",
-    "needsPrice": true
+    "needsPrice": true,
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "mikagi-camp",
@@ -3357,7 +3393,10 @@
     "priceVerified": false,
     "needsVerify": true,
     "needsVerifyNote": "2026-08-07 調査。相模原市観光協会のキャンプ場一覧13件に該当名なし https://www.e-sagamihara.com/camp/ 。「三ヶ木」は相模原市緑区の実在の地名だが、その名のキャンプ場の一次情報が出ない 2026-08-11 追調査: **津久井地域観光協会のキャンプ場一覧7件にも該当名なし** https://www.tsukui.ne.jp/kankou/camp.html （青野原オートキャンプ場組合/新戸/緑の休暇村青根/神之川キャンプマス釣り場/このまさわ/うらたんざわ渓流釣場/此の間沢渓流園）。検索で「三ヶ木」が出るのは新戸キャンプ場への路線バスの行き先としてだけ。相模原市は L1 網羅率80%で ORPHAN を判定として読める2市町村の1つ（§6-20）。",
-    "needsPrice": true
+    "needsPrice": true,
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "yadoriki-camp",
@@ -3448,7 +3487,10 @@
     "priceVerified": false,
     "needsVerify": true,
     "needsVerifyNote": "2026-08-07 調査。山北町公式の「キャンプ場の紹介」に該当名なし https://www.town.yamakita.kanagawa.jp/0000000232.html 。「虫沢」は山北町の実在の地名だが、その名のキャンプ場の一次情報が出ない 2026-08-11 追調査: 山北町観光協会の「自然に泊まる」一覧にも該当名なし https://www.yamakita.net/stay/natural.php 。**ただし山北町の L1 網羅率は63%（観光協会）/38%（町公式）で、ORPHAN を判定として読める7割の水準に達していない**（§6-20）。「一覧に無い」以上の根拠が取れていない。5件の中でいちばん判定の格が低い。",
-    "needsPrice": true
+    "needsPrice": true,
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "camp-baird",
@@ -3872,7 +3914,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。川根本町公式のキャンプ場一覧に「寸又峡温泉キャンプ場」は無い https://www.town.kawanehon.shizuoka.jp/shisetsu/5/1/1321.html 。町内の実在は池の谷ファミリーキャンプ場（千頭528-5）・くのわき親水公園・八木・三ツ星オート・不動の滝自然広場オート・アプトいちしろ。**千頭1225 に該当する施設が出てこない。**"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。川根本町公式のキャンプ場一覧に「寸又峡温泉キャンプ場」は無い https://www.town.kawanehon.shizuoka.jp/shisetsu/5/1/1321.html 。町内の実在は池の谷ファミリーキャンプ場（千頭528-5）・くのわき親水公園・八木・三ツ星オート・不動の滝自然広場オート・アプトいちしろ。**千頭1225 に該当する施設が出てこない。**",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "ito-marine-town-camp",
@@ -3921,7 +3966,10 @@
     "lastVerified": "2026-05-27",
     "needsVerify": true,
     "priceVerified": true,
-    "needsVerifyNote": "道の駅伊東マリンタウンは実在するが、そこにキャンプ場は無い。施設名・住所・キャンプ場紹介ページを道の駅から借りて作られた記録と見られる（引き継ぎ §6-4）。予約・料金の一次情報がどこにも出ないため status を unverified にしてある https://ito-marinetown.co.jp/"
+    "needsVerifyNote": "道の駅伊東マリンタウンは実在するが、そこにキャンプ場は無い。施設名・住所・キャンプ場紹介ページを道の駅から借りて作られた記録と見られる（引き継ぎ §6-4）。予約・料金の一次情報がどこにも出ないため status を unverified にしてある https://ito-marinetown.co.jp/",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "shuzenji-nijinokuni-camp",
@@ -3968,7 +4016,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**修善寺虹の郷は伊豆市のテーマパーク**（イギリス村・カナダ村・日本庭園）で、キャンプ場ではない https://www.city.izu.shizuoka.jp/soshiki/1004/2/1/1293.html 。テント泊・宿泊の記載が無い。"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**修善寺虹の郷は伊豆市のテーマパーク**（イギリス村・カナダ村・日本庭園）で、キャンプ場ではない https://www.city.izu.shizuoka.jp/soshiki/1004/2/1/1293.html 。テント泊・宿泊の記載が無い。",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "hamanako-garden-camp",
@@ -4012,7 +4063,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**浜名湖ガーデンパークは静岡県営の公園**（浜名湖花博の跡地）で、キャンプ場ではない。浜松市中央区村櫛町で実在が確認できるキャンプ場は**タリカーナ ムラクシビーチ（村櫛町5747-1）** https://www.nap-camp.com/shizuoka/hamamatsu_hamanako/list 。**データの「5475-1」と実在の「5747-1」は数字の入れ替えになっている。**"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**浜名湖ガーデンパークは静岡県営の公園**（浜名湖花博の跡地）で、キャンプ場ではない。浜松市中央区村櫛町で実在が確認できるキャンプ場は**タリカーナ ムラクシビーチ（村櫛町5747-1）** https://www.nap-camp.com/shizuoka/hamamatsu_hamanako/list 。**データの「5475-1」と実在の「5747-1」は数字の入れ替えになっている。**",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "osezaki-camp",
@@ -4056,7 +4110,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。沼津市西浦江梨で実在するのは**大瀬テント村（西浦江梨977 / 055-942-3177 / テントサイト800円〜 / 予約不要）** https://www.nap-camp.com/shizuoka/11805 。**データの「大瀬崎キャンプ場 西浦江梨329」は名称も番地も一致しない。**料金3,500円・予約要という記載も、実在側（800円〜・予約不要）と合わない。"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。沼津市西浦江梨で実在するのは**大瀬テント村（西浦江梨977 / 055-942-3177 / テントサイト800円〜 / 予約不要）** https://www.nap-camp.com/shizuoka/11805 。**データの「大瀬崎キャンプ場 西浦江梨329」は名称も番地も一致しない。**料金3,500円・予約要という記載も、実在側（800円〜・予約不要）と合わない。",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "nishi-amagi-kogen",
@@ -4101,7 +4158,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。データの「伊豆市上船原1519」に該当する施設が無い。名前の近い**西天城高原「牧場の家」は賀茂郡西伊豆町**の施設で、市町村から違う。**同一施設として住所を直そうとしたが、2つの理由で確定できなかった。** (1) **住所が公式間で割れている** — 西伊豆町役場公式は「西伊豆町**宇久須3609番地1**」https://www.town.nishiizu.shizuoka.jp/kakuka/sangyou/kankou/yado_shisetsu/makibanoie.html 、観光系の記載は「西伊豆町**仁科2910-2**」（§14 の「自治体公式は1枚岩ではない」型）。(2) **テント泊できるかが確認できない** — 町公式にも観光協会にもテントサイトの記載が無く、あるのはレストラン・コテージ（5人用12,500円〜／8人用16,000円〜）・大型休憩施設・バーベキュー棟だけ。予約サイトのプランもコテージのみ（§6-25 の業態確認）。なお同施設は**冬期（12月〜3月）は凍結のため利用できない**ので、`season: 通年` も誤り。"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。データの「伊豆市上船原1519」に該当する施設が無い。名前の近い**西天城高原「牧場の家」は賀茂郡西伊豆町**の施設で、市町村から違う。**同一施設として住所を直そうとしたが、2つの理由で確定できなかった。** (1) **住所が公式間で割れている** — 西伊豆町役場公式は「西伊豆町**宇久須3609番地1**」https://www.town.nishiizu.shizuoka.jp/kakuka/sangyou/kankou/yado_shisetsu/makibanoie.html 、観光系の記載は「西伊豆町**仁科2910-2**」（§14 の「自治体公式は1枚岩ではない」型）。(2) **テント泊できるかが確認できない** — 町公式にも観光協会にもテントサイトの記載が無く、あるのはレストラン・コテージ（5人用12,500円〜／8人用16,000円〜）・大型休憩施設・バーベキュー棟だけ。予約サイトのプランもコテージのみ（§6-25 の業態確認）。なお同施設は**冬期（12月〜3月）は凍結のため利用できない**ので、`season: 通年` も誤り。",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "nekokodake-camp",
@@ -4145,7 +4205,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**猫越岳は伊豆市のトレッキングコースの山**（仁科峠〜猫越岳〜猫越峠）で、その名のキャンプ場の予約・料金が出てこない。湯ヶ島で実在が確認できるのはファーマーズヒル（旧かたつむり）など https://f-hill.jp/wordpress/camp/ 。**湯ヶ島1638 に該当なし。**"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**猫越岳は伊豆市のトレッキングコースの山**（仁科峠〜猫越岳〜猫越峠）で、その名のキャンプ場の予約・料金が出てこない。湯ヶ島で実在が確認できるのはファーマーズヒル（旧かたつむり）など https://f-hill.jp/wordpress/camp/ 。**湯ヶ島1638 に該当なし。**",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "asagiri-greenpark-camp",
@@ -4189,7 +4252,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。富士宮市猪之頭で実在するのは**朝霧高原オートキャンプ場（猪之頭2071）**https://www.city.fujinomiya.lg.jp/1025110000/p001691.html 。**「朝霧高原グリーンパーク」という名称の施設は出てこず、番地（猪之頭1050）も一致しない。**"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。富士宮市猪之頭で実在するのは**朝霧高原オートキャンプ場（猪之頭2071）**https://www.city.fujinomiya.lg.jp/1025110000/p001691.html 。**「朝霧高原グリーンパーク」という名称の施設は出てこず、番地（猪之頭1050）も一致しない。**",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "horaibashi-camp",
@@ -4232,7 +4298,10 @@
     "lastVerified": "2026-08-11",
     "coordsGsiChecked": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**蓬莱橋は大井川に架かる木造歩道橋**（全長897.4m・ギネス認定・島田市の観光地）https://www.city.shimada.shizuoka.jp/kanko-docs/houraibasi.html 。**河川敷にキャンプ場がある一次情報が無い。**島田市内の実在はグリーンビレッジ川根・山村都市交流センターささまなど。"
+    "needsVerifyNote": "2026-08-11 調査（scripts/batch-2026-05-27-check.md）。**蓬莱橋は大井川に架かる木造歩道橋**（全長897.4m・ギネス認定・島田市の観光地）https://www.city.shimada.shizuoka.jp/kanko-docs/houraibasi.html 。**河川敷にキャンプ場がある一次情報が無い。**島田市内の実在はグリーンビレッジ川根・山村都市交流センターささまなど。",
+    "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する"
+    ]
   },
   {
     "id": "nakatajima-sakyuu-camp",
@@ -4277,6 +4346,7 @@
     "coordsGsiChecked": true,
     "priceVerified": false,
     "cautions": [
+      "**2026-12-17 に施設公式・自治体公式を探し直したが、この名前・住所の施設は見つからなかった。**実在しない可能性が高い。行く前に必ず確認する",
       "中田島砂丘はアカウミガメの産卵地で、保護区域を含む。実在が確認できた場合でも、火気・野営・立ち入りの可否は必ず別途確認すること（管理者が禁止しているなら yadoriki-camp と同型になる）"
     ],
     "needsVerify": true,
