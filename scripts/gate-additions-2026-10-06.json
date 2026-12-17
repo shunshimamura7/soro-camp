@@ -9202,5 +9202,102 @@
   "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
   "napUrl": null,
   "napName": "甘利山グリーンロッジ 雲の上のキャンプ場（さわら池キャンプ場）"
+ },
+ {
+  "napId": "16115",
+  "name": "キャンプ場フィール",
+  "pref": "静岡",
+  "muni": "裾野市",
+  "verdict": "追加",
+  "reason": "JS描画の公式 feelcamp.site をヘッドレスブラウザで描画して照合（2026-12-17）。住所「静岡県裾野市茶畑２００８−１」一致。/fee「テント泊　11：00～翌10：50」「大人1名　　　　2500円～」「車代　　　　　　1100円/台」「バイク・自転車　  550円/台」「※すべて税込価格です。」。トップ「ソロキャンからグルキャンまで対応！」。休業告知なし。親が描画本文で原文確認",
+  "checkedUrls": [
+   "https://www.feelcamp.site/",
+   "https://www.feelcamp.site/fee"
+  ],
+  "officialUrl": "https://www.feelcamp.site/",
+  "reservationUrl": "https://www.feelcamp.site/",
+  "address": "静岡県裾野市茶畑2008-1",
+  "priceMin": 3050,
+  "priceMax": 3600,
+  "priceNote": "人数課金＋車両代（税込）。公式「大人1名　　　　2500円～」＋「バイク・自転車　  550円/台」＝3,050円、車なら「車代　　　　　　1100円/台」で3,600円。「休前日　　　　　  500円」加算、トップシーズンは通常料金の30％増し。上限は公式に記載なし",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://www.feelcamp.site/fee",
+    "quote": "岩風呂（美肌効果）（事前予約※電話もしくはメール）"
+   },
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.feelcamp.site/fee",
+    "quote": "24時間シャワー室"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.feelcamp.site/",
+    "quote": "売店・薪販売"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "ソロキャンからグルキャンまで対応！",
+  "napUrl": "https://www.nap-camp.com/shizuoka/16115",
+  "napName": "キャンプ場フィール"
+ },
+ {
+  "napId": "16766",
+  "name": "Oregonomi Camper",
+  "pref": "山梨",
+  "muni": "北杜市",
+  "verdict": "追加",
+  "reason": "JS描画の公式をヘッドレスブラウザで描画して照合（2026-12-17）。公式に「山梨県北杜市」（番地は公式本文に無い。台帳は白州町横手3916-2）。料金ページ「M平日 ¥3,300」「人数料金 ¥1,100/ 人 / 泊（税込）」、予約画面「利用人数を1名以上に設定してください」「ソロの方同士のご利用は1サイト3名様まで」、サイト説明「テントスペース：約70㎡」。休業告知なし。親が描画本文で原文確認",
+  "checkedUrls": [
+   "https://www.oregonomicamper.com/pricing",
+   "https://www.oregonomicamper.com/camping",
+   "https://www.oregonomicamper.com/reserve"
+  ],
+  "officialUrl": "https://www.oregonomicamper.com/",
+  "reservationUrl": "https://www.oregonomicamper.com/reserve",
+  "address": "山梨県北杜市白州町横手3916-2",
+  "priceMin": 4400,
+  "priceMax": 11000,
+  "priceNote": "区画+人数（税込）。公式「M平日 ¥3,300」＋「人数料金 ¥1,100/ 人 / 泊（税込）」＝4,400円。最高は LL ハイシーズン ¥9,900＋¥1,100＝11,000円。予約画面には「1人あたり ¥1,000」の表示もあり、料金ページの額を採った。番地は公式に無く台帳（なっぷ）の値",
+  "features": {
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.oregonomicamper.com/camping",
+    "quote": "受付・売店を併設。薪や着火剤、ちょっとした食材・調味料も販売しています。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.oregonomicamper.com/camping",
+    "quote": "薪や着火剤、ちょっとした食材・調味料も販売しています。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "※ 利用人数を1名以上に設定してください／ソロの方同士のご利用は1サイト3名様まで",
+  "napUrl": "https://www.nap-camp.com/yamanashi/16766",
+  "napName": "Oregonomi Camper"
+ },
+ {
+  "napId": "14201",
+  "name": "GOODHILL いい丘キャンプ場",
+  "pref": "千葉",
+  "muni": "香取市",
+  "verdict": "追加",
+  "needsPrice": true,
+  "reason": "2026-12-17 なっぷ誘導型ルール（2026-11-05決定）で再判定。施設公式 goodhill.amebaownd.com に「場所 千葉県香取市大崎1262-7」「ご予約は「なっぷ」からお願いします」「いい丘キャンプ場 料金は「なっぷ」でご確認ください」。休業・閉鎖の告知なし（公式のお知らせは2023年が最新）。親が curl で原文確認",
+  "checkedUrls": [
+   "https://goodhill.amebaownd.com/"
+  ],
+  "officialUrl": "https://goodhill.amebaownd.com/",
+  "reservationUrl": "https://www.nap-camp.com/chiba/14201",
+  "address": "千葉県香取市大崎1262-7",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "napUrl": "https://www.nap-camp.com/chiba/14201",
+  "napName": "GOODHILL いい丘キャンプ場"
  }
 ]

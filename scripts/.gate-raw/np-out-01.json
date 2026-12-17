@@ -1,0 +1,3 @@
+[
+{"napId":"14201","name":"GOODHILL いい丘キャンプ場","pref":"千葉","muni":"香取市","verdict":"追加","needsPrice":true,"reason":"2026-12-17 なっぷ誘導型ルール（2026-11-05決定）で再判定。施設公式 goodhill.amebaownd.com に「場所 千葉県香取市大崎1262-7」「ご予約は「なっぷ」からお願いします」「いい丘キャンプ場 料金は「なっぷ」でご確認ください」。休業・閉鎖の告知なし（公式のお知らせは2023年が最新）。親が curl で原文確認","checkedUrls":["https://goodhill.amebaownd.com/"],"officialUrl":"https://goodhill.amebaownd.com/","reservationUrl":"https://www.nap-camp.com/chiba/14201","address":"千葉県香取市大崎1262-7","priceMin":0,"priceMax":0,"priceNote":"料金は公式に記載なし（予約はなっぷ）","features":{},"coordsFromOfficialMap":null,"soloNote":"1名利用の明記は公式に無い（人数下限の記載もない）"}
+]

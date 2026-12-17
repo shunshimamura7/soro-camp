@@ -24404,5 +24404,155 @@
     "source": [
       "https://amariyama.com/"
     ]
+  },
+  {
+    "id": "feel-camp-susono",
+    "slug": "feel-camp-susono",
+    "name": "キャンプ場フィール",
+    "prefecture": "静岡",
+    "area": "裾野・茶畑",
+    "status": "active",
+    "address": "静岡県裾野市茶畑2008-1",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 3050,
+    "priceMax": 3600,
+    "priceNote": "人数課金＋車両代（税込）。公式「大人1名　　　　2500円～」＋「バイク・自転車　  550円/台」＝3,050円、車なら「車代　　　　　　1100円/台」で3,600円。「休前日　　　　　  500円」加算、トップシーズンは通常料金の30％増し。上限は公式に記載なし",
+    "features": {
+      "reservation": "要",
+      "bath": true,
+      "bathNote": "岩風呂（美肌効果）（事前予約※電話もしくはメール）（https://www.feelcamp.site/fee）",
+      "shower": true,
+      "showerNote": "24時間シャワー室（https://www.feelcamp.site/fee）",
+      "shop": true,
+      "shopNote": "売店・薪販売（https://www.feelcamp.site/）",
+      "reservationNote": "公式が案内する予約先: https://www.feelcamp.site/"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "裾野市茶畑のキャンプ場。公式が「ソロキャンからグルキャンまで対応」とうたい、**大人1名2,500円〜（バイクなら＋550円）**。場内に岩風呂（予約制）と24時間シャワー、売店・薪販売がある。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "https://www.feelcamp.site/",
+    "reservationUrl": "https://www.feelcamp.site/",
+    "cautions": [
+      "**料金は「〜」表記で上限が公式に無い。**休前日は＋500円、トップシーズンは30％増し",
+      "岩風呂は事前予約（電話かメール）",
+      "公式サイトは JS で描画される（料金は描画した本文から確認）",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://www.feelcamp.site/",
+      "https://www.feelcamp.site/"
+    ]
+  },
+  {
+    "id": "oregonomi-camper",
+    "slug": "oregonomi-camper",
+    "name": "Oregonomi Camper",
+    "prefecture": "山梨",
+    "area": "北杜・白州",
+    "status": "active",
+    "address": "山梨県北杜市白州町横手3916-2",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 4400,
+    "priceMax": 11000,
+    "priceNote": "区画+人数（税込）。公式「M平日 ¥3,300」＋「人数料金 ¥1,100/ 人 / 泊（税込）」＝4,400円。最高は LL ハイシーズン ¥9,900＋¥1,100＝11,000円。予約画面には「1人あたり ¥1,000」の表示もあり、料金ページの額を採った。番地は公式に無く台帳（なっぷ）の値",
+    "features": {
+      "reservation": "要",
+      "firewood": true,
+      "firewoodNote": "薪や着火剤、ちょっとした食材・調味料も販売しています。（https://www.oregonomicamper.com/camping）",
+      "shop": true,
+      "shopNote": "受付・売店を併設。薪や着火剤、ちょっとした食材・調味料も販売しています。（https://www.oregonomicamper.com/camping）",
+      "reservationNote": "公式が案内する予約先: https://www.oregonomicamper.com/reserve"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "北杜市白州の区画サイトのキャンプ場。予約は1名から可能で、Mサイトは公式が「ソロ〜少人数向け」とする。平日なら1名4,400円（サイト3,300円＋人数1,100円）。売店で薪・着火剤・食材が買える。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "https://www.oregonomicamper.com/",
+    "reservationUrl": "https://www.oregonomicamper.com/reserve",
+    "cautions": [
+      "**週末・祝日・ハイシーズンで料金が上がる**（1名で最大11,000円）",
+      "公式の予約画面には「1人あたり ¥1,000」の表示もある。料金ページの1,100円で載せた",
+      "**番地は公式に無い**（なっぷの住所を載せている）",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://www.oregonomicamper.com/",
+      "https://www.oregonomicamper.com/reserve"
+    ]
+  },
+  {
+    "id": "goodhill-katori",
+    "slug": "goodhill-katori",
+    "name": "GOODHILL いい丘キャンプ場",
+    "prefecture": "千葉",
+    "area": "香取・大栄",
+    "status": "active",
+    "address": "千葉県香取市大崎1262-7",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 0,
+    "priceMax": 0,
+    "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+    "features": {
+      "reservation": "要",
+      "reservationNote": "公式が案内する予約先: https://www.nap-camp.com/chiba/14201"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "香取市大崎、東関東道・大栄ICから車で10分の小さなキャンプ場。予約・料金はなっぷに案内されている。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": false,
+    "needsPrice": true,
+    "officialUrl": "https://goodhill.amebaownd.com/",
+    "reservationUrl": "https://www.nap-camp.com/chiba/14201",
+    "cautions": [
+      "**料金が公式に載っていない。**公式は料金・予約をなっぷに案内している。予約時になっぷで確認する",
+      "**公式サイトのお知らせは2023年が最新。**予約前に営業を確認する",
+      "運営側のもう一つのページでは番地が1262-4になっている（施設公式は1262-7）",
+      "1名利用の明記は公式に無い（人数下限の記載もない）",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://goodhill.amebaownd.com/",
+      "https://www.nap-camp.com/chiba/14201"
+    ]
   }
 ]
