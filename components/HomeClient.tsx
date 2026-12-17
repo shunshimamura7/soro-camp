@@ -118,6 +118,18 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
     if (url !== window.location.pathname + window.location.search) history.replaceState(null, "", url);
   }, [filters, sort, typeTab]);
 
+  /**
+   * トップでは一覧ページを先に読み込んでおく（2026-12-17 しゅん「検索すると、すぐジャンプしない」）。
+   * 一覧ページのデータは圧縮後で約130KBあり、押してから取りに行くとスマホで待たされていた
+   */
+  useEffect(() => {
+    // 一覧ページでは地図の部品を先に読んでおく（押してから取りに行くと、遅い回線で数秒開かない）
+    const go = isTop ? () => router.prefetch("/search") : () => void import("@/components/MapModal");
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(go);
+    else setTimeout(go, 1500);
+  }, [isTop, router]);
+
   /** トップで「◯件を表示」を押したら、一覧ページへ移る */
   const goResults = (open = false) => {
     const qs = buildQuery(filters, sort, typeTab);

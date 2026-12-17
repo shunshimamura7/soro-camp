@@ -184,6 +184,7 @@ export default function FilterBar({
   typeTab,
   onTypeTabChange,
   typeCounts,
+  onMapOpen,
   savedCount = 0,
   onApply,
   hideBar = false,
@@ -569,6 +570,20 @@ export default function FilterBar({
               </span>
             )}
           </button>
+          {/* 地図（2026-12-17 しゅん「絞込み→検索→地図で見る追加して」）。いま絞り込んだ結果を地図に出す */}
+          {onMapOpen && (
+            <button
+              type="button"
+              data-testid="map-open"
+              onClick={onMapOpen}
+              onPointerEnter={() => void import("@/components/MapModal")}
+              onFocus={() => void import("@/components/MapModal")}
+              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-3 rounded-xl border border-[#24201b] bg-[#24201b] text-[#fffcf5] text-[14px] font-bold"
+            >
+              <span aria-hidden="true">🗺</span>
+              <span>地図で見る</span>
+            </button>
+          )}
           {savedCount > 0 && (
             <Link href="/saved" aria-label={`保存した${savedCount}件を見る`} className="shrink-0 inline-flex items-center gap-1 h-11 px-3 rounded-xl border border-[#e2d9c8] bg-[#fffcf5] text-[14px] font-bold text-[#24201b]">
               <span aria-hidden="true">★</span>{savedCount}
