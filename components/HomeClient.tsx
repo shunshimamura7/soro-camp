@@ -165,11 +165,31 @@ export default function HomeClient({ backed, pending }: Props) {
   return (
     <>
       {/* Hero（2026-11-05 2回目：短くし、違いを3点の帯で見せる。審査員5・10） */}
-      <section className="px-4 md:px-8 pt-5 pb-3 sm:pt-8 sm:pb-4 text-center max-w-4xl mx-auto">
-        <h1 className="text-[22px] sm:text-4xl font-bold leading-tight mb-2 text-[#1c1814]">
-          神奈川・静岡・山梨・千葉の<br className="sm:hidden" />
-          <span className="text-[#b5440e]">ソロキャンプ場</span>を探す
-        </h1>
+      {/*
+        トップの写真（2026-12-17 しゅん撮影の富士山。人と車のナンバーが写らないよう、富士山と森の部分だけを切り出した）。
+        空の明るい部分に見出しを重ねる（暗幕は使わない）。スマホは富士山を中心に切った別画像
+      */}
+      <section className="relative max-w-5xl mx-auto md:px-8 md:pt-4" aria-label="サイトの紹介">
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/hero-fuji-1600.jpg" />
+          <img
+            src="/hero-fuji-m.jpg"
+            alt="夕方、山頂が赤く染まった富士山と手前の森"
+            width={800}
+            height={366}
+            fetchPriority="high"
+            className="block w-full h-[220px] sm:h-[300px] md:h-[340px] object-cover object-[50%_65%] md:rounded-3xl"
+          />
+        </picture>
+        <div className="absolute inset-x-0 top-0 px-4 pt-4 sm:pt-6 md:pt-10 text-center">
+          <h1 className="text-[22px] sm:text-4xl font-bold leading-tight text-[#1c1814] [text-shadow:0_1px_8px_rgba(255,255,255,.6)]">
+            神奈川・静岡・山梨・千葉の<br className="sm:hidden" />
+            <span className="text-[#8f330a]">ソロキャンプ場</span>を探す
+          </h1>
+        </div>
+        <p className="absolute right-3 bottom-2 md:right-11 text-[10px] text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,.7)]">写真：運営者撮影</p>
+      </section>
+      <section className="px-4 md:px-8 pt-3 pb-3 sm:pt-4 sm:pb-4 text-center max-w-4xl mx-auto">
         <ul className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[13px] sm:text-[14px] text-[#4a3f35] [text-wrap:balance]">
           <li><Link href="/about#price" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">💴 <b className="text-[#1c1814]">ひとり1泊いくら</b>かで比べられる</Link></li>
           <li><Link href="/about#evidence" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">📄 料金・設備は<b className="text-[#1c1814]">公式ページで確かめた</b>ものだけ</Link></li>
