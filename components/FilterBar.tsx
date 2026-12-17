@@ -39,6 +39,8 @@ type Props = {
   onApply?: () => void;
   /** 一覧を出す前（トップ）はバーも出さない。トップの「どこでキャンプする？」から開く */
   hideBar?: boolean;
+  /** 「◯件を表示」で一覧の頭まで飛ぶか（トップは /search へ移るので飛ばない） */
+  jumpOnApply?: boolean;
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
@@ -185,6 +187,7 @@ export default function FilterBar({
   savedCount = 0,
   onApply,
   hideBar = false,
+  jumpOnApply = true,
   camps,
 }: Props) {
   const isWild = typeTab === "wild";
@@ -657,7 +660,7 @@ export default function FilterBar({
               <button
                 data-testid="filter-sheet-apply"
                 onClick={() => {
-                  jumpToListRef.current = true;
+                  jumpToListRef.current = jumpOnApply;
                   onApply?.();
                   closeSheet();
                 }}

@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef, startTransition, useTransition } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { filterAndSort, filterByType, countByType, countMatching, DEFAULT_FILTERS, FEATURE_FILTER_KEYS } from "@/lib/camp-core";
 import { PREF_SLUG, PREF_BY_SLUG } from "@/lib/prefs";
 import type { Filters, SortKey, TypeTab } from "@/lib/camp-core";
@@ -21,9 +22,30 @@ type Props = {
   backed: Campground[];
   /** 情報確認中の施設。「含めて表示」のときだけ使う */
   pending: Campground[];
+  /**
+   * top：トップ（写真と「どこでキャンプする？」だけ。一覧は出さない）
+   * results：/search の一覧ページ（バーと一覧だけ）
+   * 2026-12-17 しゅん「絞込みでやったあと、完全別枠に飛べる？」→ 「◯件を表示」で /search へ移る
+   */
+  mode?: "top" | "results";
 };
 
-export default function HomeClient({ backed, pending }: Props) {
+/** 条件を URL のクエリにする（/search で復元できる形） */
+function buildQuery(filters: Filters, sort: SortKey, typeTab: TypeTab): string {
+  const q = new URLSearchParams();
+  if (typeTab === "wild") q.set("tab", "wild");
+  const slug = PREF_SLUG[filters.prefecture as keyof typeof PREF_SLUG];
+  if (slug) q.set("pref", slug);
+  const on = FEATURE_FILTER_KEYS.filter((k) => filters[k]);
+  if (on.length) q.set("f", on.join(","));
+  if (filters.budgetMax !== null) q.set("budget", String(filters.budgetMax));
+  if (sort !== "soloScore") q.set("sort", sort);
+  return q.toString();
+}
+
+export default function HomeClient({ backed, pending, mode = "top" }: Props) {
+  const isTop = mode === "top";
+  const router = useRouter();
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [sort, setSort] = useState<SortKey>("soloScore");
   const [typeTab, setTypeTab] = useState<TypeTab>("campground");
@@ -66,7 +88,7 @@ export default function HomeClient({ backed, pending }: Props) {
    * 一覧はトップでは出さない（2026-12-17 しゅん「トップ画面のここから下削除。絞込みで選ぶから表示しなくていい」）。
    * 絞り込みで「◯件を表示」を押すか、条件を変えるか、条件つきの URL で来たときに出す
    */
-  const [showList, setShowList] = useState(false);
+  const showList = !isTop;
   const restored = useRef(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -79,23 +101,36 @@ export default function HomeClient({ backed, pending }: Props) {
     setFilters(next);
     if (q.get("sort") === "priceAsc") setSort("priceAsc");
     if (q.get("tab") === "wild") setTypeTab("wild");
-    if (q.get("pref") || q.get("f") || q.get("budget") || q.get("tab")) setShowList(true);
+    // 昔の共有リンク（/?pref=… など）はトップに来るので、一覧ページへ移す
+    if (isTop) {
+      if (q.toString()) router.replace(`/search?${q.toString()}`);
+      return;
+    }
     restored.current = true;
+    // トップ（PC）の「どこでキャンプする？」から来たら、パネルを開いておく
+    if (q.get("open")) requestAnimationFrame(() => window.dispatchEvent(new CustomEvent("soro:open-filter", { detail: "type" })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (!restored.current) return;
-    const q = new URLSearchParams();
-    if (typeTab === "wild") q.set("tab", "wild");
-    const slug = PREF_SLUG[filters.prefecture as keyof typeof PREF_SLUG];
-    if (slug) q.set("pref", slug);
-    const on = FEATURE_FILTER_KEYS.filter((k) => filters[k]);
-    if (on.length) q.set("f", on.join(","));
-    if (filters.budgetMax !== null) q.set("budget", String(filters.budgetMax));
-    if (sort !== "soloScore") q.set("sort", sort);
-    const qs = q.toString();
-    const url = qs ? `/?${qs}` : "/";
+    const qs = buildQuery(filters, sort, typeTab);
+    const url = qs ? `/search?${qs}` : "/search";
     if (url !== window.location.pathname + window.location.search) history.replaceState(null, "", url);
   }, [filters, sort, typeTab]);
+
+  /** トップで「◯件を表示」を押したら、一覧ページへ移る */
+  const goResults = (open = false) => {
+    const qs = buildQuery(filters, sort, typeTab);
+    const params = new URLSearchParams(qs);
+    if (open) params.set("open", "1");
+    const s2 = params.toString();
+    // シートが閉じて元の位置へ戻す処理が終わってから移る（先に移ると、移った先が途中までスクロールした状態になる）
+    // Next は移った先の「ページ部分」の頭へスクロールするので、サイトの見出し（ロゴ）が隠れる。自分で一番上へ戻してから移る
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      router.push(s2 ? `/search?${s2}` : "/search", { scroll: false });
+    }, 0);
+  };
 
   const [morePending, startMore] = useTransition();
 
@@ -162,6 +197,8 @@ export default function HomeClient({ backed, pending }: Props) {
 
   return (
     <>
+      {isTop ? (
+        <>
       {/* Hero（2026-11-05 2回目：短くし、違いを3点の帯で見せる。審査員5・10） */}
       {/*
         トップ（2026-12-17 デザインE・雑誌型。しゅん「E、ただ合格ではない。とりあえずこれで」）。
@@ -239,6 +276,11 @@ export default function HomeClient({ backed, pending }: Props) {
           </div>
         </section>
 
+        </>
+      ) : (
+        <h1 className="sr-only">ソロキャンプ場を探す</h1>
+      )}
+
       {/*
         野営地タブではこだわり検索と予算を出さない。
         **野営地には料金が無く（無料開放）、風呂・売店・Wi-Fi といった設備も無い。**
@@ -246,21 +288,16 @@ export default function HomeClient({ backed, pending }: Props) {
       <FilterBar
         filters={filters}
         sort={sort}
-        onFiltersChange={(f) => {
-          setShowList(true);
-          onFiltersChange(f);
-        }}
+        onFiltersChange={onFiltersChange}
         onSortChange={onSortChange}
         total={results.length}
         camps={scopedCamps}
         onMapOpen={() => setMapOpen(true)}
         typeTab={typeTab}
-        onTypeTabChange={(t) => {
-          setShowList(true);
-          startTransition(() => setTypeTab(t));
-        }}
-        onApply={() => setShowList(true)}
-        hideBar={!showList}
+        onTypeTabChange={(t) => startTransition(() => setTypeTab(t))}
+        onApply={isTop ? () => goResults(window.matchMedia("(min-width: 768px)").matches) : undefined}
+        jumpOnApply={!isTop}
+        hideBar={isTop}
         typeCounts={typeCounts}
         savedCount={favCount}
       />

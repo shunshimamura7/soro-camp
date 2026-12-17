@@ -82,11 +82,15 @@ async function run(width, height) {
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.waitForSelector('[data-testid="filter-bar"]', { state: "attached" });
   const tag = `w${width}`;
-  // 2026-12-17 からトップは一覧もバーも出さない。トップの「どこでキャンプする？」から開いて「表示」（PC は開いて閉じる）で一覧を出す
-  await page.click('button[aria-label^="種類・エリア"]');
-  await page.waitForTimeout(500);
-  if (width < 768) await page.click('[data-testid="filter-sheet-apply"]');
-  else await page.click('[data-testid="filter-open"]');
+  // 2026-12-17 からトップは一覧もバーも出さない。一覧は /search（トップの「◯件を表示」で移る）
+  if (width < 768) {
+    await page.click('button[aria-label^="種類・エリア"]');
+    await page.waitForTimeout(500);
+    await page.click('[data-testid="filter-sheet-apply"]');
+    await page.waitForURL(/\/search/);
+  } else {
+    await page.goto(base + "/search", { waitUntil: "networkidle" });
+  }
   await page.waitForTimeout(400);
   await page.waitForSelector('[aria-label$="の一覧"]');
   const barDocTop = await page.evaluate(() => document.querySelector('[data-testid="filter-bar"]').previousElementSibling.getBoundingClientRect().top + window.scrollY);
