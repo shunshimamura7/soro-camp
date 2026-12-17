@@ -27,9 +27,9 @@ const base =
   "flex-1 min-w-0 flex items-center justify-center gap-1 sm:gap-1.5 " +
   "min-h-[44px] px-2 sm:px-4 rounded-xl border transition-colors " +
   "font-bold text-[14px] sm:text-[15px] whitespace-nowrap";
-// 白文字は #b5440e の上に置く（ember #e8611f の上だと 3.41:1 で AA 未満。審査員6）
-const active = "bg-[#b5440e] text-white border-[#b5440e]";
-const inactive = "bg-white text-[#1c1814] border-[#d8d0c6] hover:border-[#b5440e]";
+// 2026-12-17 デザインE：選択中は墨地に生成りの文字（15:1）。旧：#b5440e 地に白
+const active = "bg-[#24201b] text-[#fffcf5] border-[#24201b]";
+const inactive = "bg-[#fffcf5] text-[#24201b] border-[#e2d9c8] hover:border-[#24201b]";
 
 export default function TypeTabs({ value, onChange, counts }: Props) {
   return (

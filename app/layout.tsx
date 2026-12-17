@@ -48,25 +48,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const lastVerified = latestVerifiedDate();
   return (
     <html lang="ja">
-      <body className="bg-[#f7f3ec] text-[#1c1814] min-h-screen">
+      <head>
+        {/* 2026-12-17 デザインE（雑誌型）：見出しは明朝（Shippori Mincho B1）、本文は Noto Sans JP。Inter は使わない */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" />
+      </head>
+      <body className="bg-[#f5f0e6] text-[#24201b] min-h-screen">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[#0e0d0b] focus:px-4 focus:py-3 focus:text-white"
         >
           本文へスキップ
         </a>
-        <header className="border-b border-[#e9e2d8] px-3 sm:px-4 py-2 sm:py-2.5 bg-white pt-[max(0.5rem,env(safe-area-inset-top))]">
+        <header className="border-b border-[#e2d9c8] px-3 sm:px-4 py-2 sm:py-2.5 bg-[#f5f0e6] pt-[max(0.5rem,env(safe-area-inset-top))]">
           <div className="max-w-4xl mx-auto flex items-center gap-2 sm:gap-3 min-h-[44px]">
             <Link href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1814] hover:text-[#b5440e] transition-colors">
-              <span className="text-xl sm:text-2xl leading-none" aria-hidden="true">🏕</span>
               <span className="min-w-0">
-                <span className="block font-bold text-base sm:text-lg leading-tight">ソロキャン羅針盤</span>
+                <span className="block font-mincho font-extrabold text-[19px] sm:text-[21px] leading-tight">ソロキャン羅針盤</span>
                 <span className="text-[12px] text-[#6b5d50] hidden sm:block">神奈川・静岡・山梨・千葉 ソロキャンプ場ガイド</span>
               </span>
             </Link>
             <Link
               href="/about"
-              className="shrink-0 inline-flex items-center min-h-[44px] px-3 rounded-lg border border-[#d8d0c6] text-[13px] text-[#4a3f35] hover:border-[#b5440e] hover:text-[#b5440e] transition-colors"
+              className="shrink-0 inline-flex items-center min-h-[44px] px-2 text-[13px] font-bold text-[#24201b] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#24201b] transition-colors"
             >
               このサイトについて
             </Link>
