@@ -78,7 +78,7 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
       {list.length === 0 ? (
         <p className="mt-8 text-[14px] text-[#4a3f35]">
           まだ保存した施設はありません。一覧のカードの「☆保存」で保存できます。
-          <Link href="/" className="ml-1 font-semibold text-[#b5440e] underline">一覧へ</Link>
+          <Link href="/search" className="ml-1 font-semibold text-[#b5440e] underline">一覧へ</Link>
         </p>
       ) : (
         <>

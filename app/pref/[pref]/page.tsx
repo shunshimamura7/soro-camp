@@ -95,8 +95,9 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
         場内に風呂があるのは{bath}件。料金が公式に載っていない施設は、安い順の後ろに「料金 要確認」として並べています。
       </p>
       <p className="mt-2 text-[13px]">
-        <Link href="/" className="inline-flex items-center min-h-[44px] font-semibold text-[#b5440e] underline hover:no-underline">
-          風呂・ペット可・予算などで絞り込むならトップへ
+        {/* 絞り込みは一覧ページ /search（2026-12-17 からトップには一覧が無い）。この県を選んだ状態で開く */}
+        <Link href={`/search?pref=${pref}`} className="inline-flex items-center min-h-[44px] font-semibold text-[#b5440e] underline hover:no-underline">
+          風呂・ペット可・予算などで絞り込む
         </Link>
       </p>
       {/* エリア別ページへ（5件以上のエリアだけ） */}

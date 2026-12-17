@@ -220,7 +220,7 @@ export default function AboutPage() {
           （施設ごとに付けたコスパの値そのものは残してあり、料金を確認できた時点で元に戻ります）。
           コスパを計算から丸ごと外す方法も考えましたが、それだと残り4軸の平均が
           暗黙に当てはめられる形になり、料金が分からない施設ほど順位が上がってしまうため採っていません。
-          価格の安い順に並べたときも、これらの施設は根拠のない数字で順位を付けず末尾にまとめています。
+          県別・エリア別のページ（料金の安い順）でも、これらの施設は根拠のない数字で順位を付けず末尾にまとめています。
         </p>
       </section>
 
@@ -252,7 +252,7 @@ export default function AboutPage() {
 
       <div>
         <Link href="/" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-[#b5440e] underline hover:no-underline">
-          トップの一覧に戻る
+          トップへ戻る
         </Link>
       </div>
     </div>

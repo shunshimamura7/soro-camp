@@ -21,14 +21,17 @@ export function RestrictionChip({
   list: Restriction[];
 }) {
   return (
+    // public/restrictions.js が読み込み直後（React が画面を引き継ぐ前）に data-state とラベルを書き換えるので、
+    // 食い違いを React に直させない（直すと警告が出て、ページ全体を作り直していた。2026-12-17 点検で発見）
     <span
+      suppressHydrationWarning
       data-restriction-chip=""
       data-restriction-type={type}
       data-state="unknown"
       data-restrictions={JSON.stringify(list)}
       className="restriction-chip"
     >
-      <span data-restriction-label="">{defaultLabel(type)}</span>
+      <span data-restriction-label="" suppressHydrationWarning>{defaultLabel(type)}</span>
     </span>
   );
 }

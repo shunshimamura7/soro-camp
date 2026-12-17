@@ -686,8 +686,9 @@ export default async function CampDetailPage({
         )}
 
         <div className="mt-6">
-          <Link href="/" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-[#b5440e] underline hover:no-underline">
-            トップの一覧に戻る
+          {/* トップには一覧が無くなった（2026-12-17）ので、一覧ページへ */}
+          <Link href="/search" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-[#b5440e] underline hover:no-underline">
+            ほかのキャンプ場を探す
           </Link>
         </div>
       </div>
