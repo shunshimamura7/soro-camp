@@ -4,7 +4,6 @@ import { useState, useMemo, useEffect, useRef, startTransition, useTransition } 
 import dynamic from "next/dynamic";
 import { filterAndSort, filterByType, countByType, countMatching, DEFAULT_FILTERS, FEATURE_FILTER_KEYS } from "@/lib/camp-core";
 import { PREF_SLUG, PREF_BY_SLUG } from "@/lib/prefs";
-import Link from "next/link";
 import type { Filters, SortKey, TypeTab } from "@/lib/camp-core";
 import type { Campground } from "@/lib/types";
 import FilterBar from "@/components/FilterBar";
@@ -249,6 +248,7 @@ export default function HomeClient({ backed, pending }: Props) {
         typeTab={typeTab}
         onTypeTabChange={(t) => startTransition(() => setTypeTab(t))}
         typeCounts={typeCounts}
+        savedCount={favCount}
       />
       {typeTab === "wild" && (
         <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3">
@@ -274,32 +274,11 @@ export default function HomeClient({ backed, pending }: Props) {
         </section>
       )}
 
-      {/* 結果の見出し行：件数（読み上げ対象）・保存済み・比べる・地図を1行に（スマホで2段になっていた。審査員1・5） */}
-      <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3">
-        <p className={onlyFavs ? "text-[15px] font-bold text-[#1c1814] mb-1" : "sr-only"} aria-live="polite">
-          {tabName} {results.length}件{onlyFavs ? "（保存済み）" : ""}
-        </p>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => startTransition(() => setOnlyFavs((v) => !v))}
-            aria-pressed={onlyFavs}
-            className={`shrink-0 inline-flex items-center gap-1 min-h-[44px] px-3 rounded-xl border text-[13px] font-semibold transition-colors ${
-              onlyFavs ? "bg-[#b5440e] border-[#b5440e] text-white" : "bg-white border-[#d8d0c6] text-[#4a3f35] hover:border-[#b5440e]"
-            }`}
-          >
-            <span aria-hidden="true">{onlyFavs ? "★" : "☆"}</span>保存 {favCount}
-          </button>
-          {favCount > 0 && (
-            <Link href="/saved" className="shrink-0 inline-flex items-center min-h-[44px] px-3 rounded-xl border border-[#d8d0c6] bg-white text-[13px] font-semibold text-[#4a3f35] hover:border-[#b5440e]">
-              比べる
-            </Link>
-          )}
-          {typeTab === "campground" && (
-            <Link href="/about#sort" className="ml-auto inline-flex items-center min-h-[44px] text-[12px] text-[#6b5d50] underline underline-offset-2 hover:text-[#b5440e]">並び順とは</Link>
-          )}
-        </div>
-      </section>
+      {/*
+        「☆保存 N ／ 並び順とは」の段は削除（2026-12-17 しゅん「ここから下削除」）。
+        絞り込みバーのすぐ下から一覧が始まる。保存したものはバーの右の「★ N」から /saved で見る
+      */}
+      <p className="sr-only" aria-live="polite">{tabName} {results.length}件</p>
 
       {/* 一覧 */}
       <section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`}>

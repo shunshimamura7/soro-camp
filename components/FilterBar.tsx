@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   countMatching,
@@ -32,6 +33,8 @@ type Props = {
   typeTab: "campground" | "wild";
   onTypeTabChange: (t: "campground" | "wild") => void;
   typeCounts: { campground: number; wild: number };
+  /** 保存した件数。1件以上のときだけバーの右に「★ N」を出し、/saved へ飛ぶ */
+  savedCount?: number;
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
@@ -175,6 +178,7 @@ export default function FilterBar({
   typeTab,
   onTypeTabChange,
   typeCounts,
+  savedCount = 0,
   camps,
 }: Props) {
   const isWild = typeTab === "wild";
@@ -547,6 +551,11 @@ export default function FilterBar({
               </span>
             )}
           </button>
+          {savedCount > 0 && (
+            <Link href="/saved" aria-label={`保存した${savedCount}件を見る`} className="shrink-0 inline-flex items-center gap-1 h-11 px-3 rounded-xl border border-[#e2d9c8] bg-[#fffcf5] text-[14px] font-bold text-[#24201b]">
+              <span aria-hidden="true">★</span>{savedCount}
+            </Link>
+          )}
           <span
             data-testid="result-count"
             className="ml-auto shrink-0 text-[15px] font-bold text-[#24201b] tabular-nums whitespace-nowrap"
