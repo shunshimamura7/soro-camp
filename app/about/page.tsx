@@ -143,8 +143,8 @@ export default function AboutPage() {
       <section id="sort" className="mb-10 scroll-mt-4">
         <h2 className="text-lg sm:text-xl font-bold text-[#1c1814] mb-3">並び順について</h2>
         <ul className="list-disc pl-5 space-y-1.5 text-[14px] leading-[1.9] text-[#4a3f35]">
-          <li><b>情報が確かな順</b>（既定）：5軸の評価が確認できた施設 → 料金を公式で確認できた施設 → 地図の位置が取れている施設 → 名前順。人気やおすすめの度合いではありません。</li>
-          <li><b>価格安い順</b>：ソロ1名1泊の総額の最安額で並べます。料金が未確認の施設は数字で順位を付けず、末尾にまとめます。</li>
+          <li><b>ソロ専用が先</b>（既定）：公式に「ソロ専用サイト」か「ソロ料金・プラン」が書いてある施設 → 5軸の評価が確認できた施設 → 料金を公式で確認できた施設（その中は1名1泊の総額が安い順）→ 名前順。人気やおすすめの度合いではありません。</li>
+          <li><b>安い順</b>：ソロ1名1泊の総額の最安額で並べます。料金が未確認の施設は数字で順位を付けず、末尾にまとめます。</li>
           <li>市内・町内の住民向けの割安料金がある施設は、<b>誰でも払える料金（市外料金）</b>で比べています。</li>
         </ul>
         <p className="mt-3 text-[14px] leading-[1.9] text-[#4a3f35]">
@@ -197,7 +197,7 @@ export default function AboutPage() {
           soloScore の計算式
         </h2>
         <p className="text-[14px] text-[#4a3f35] leading-[1.9] mb-3">
-          一覧の「情報が確かな順」は、評価確認済みの施設ではこの値の降順です。評価確認中の施設は、仮の点数を使わず中立扱いで後ろに表示します。
+          一覧の「ソロ専用が先」では、評価確認済みの施設ではこの値の降順です。評価確認中の施設は、仮の点数を使わず中立扱いで後ろに表示します。
         </p>
         <div className="bg-[#0e0d0b] rounded-2xl p-4 sm:p-5 mb-4">
           <code className="text-[12px] sm:text-[13px] text-[#e8c89a] break-words">

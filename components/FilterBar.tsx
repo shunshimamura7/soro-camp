@@ -30,9 +30,13 @@ type Props = {
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
 const PREFECTURES: string[] = ["全部", "神奈川", "静岡", "山梨", "千葉"];
 
+/**
+ * 並び順は2つだけなので、プルダウンではなく**押し分けるボタン**にする（2026-12-17）。
+ * 「情報が確かな順」はソロの人には意味が伝わらなかった（しゅん「変」）。中身は lib/camp-core.ts の filterAndSort
+ */
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: "soloScore", label: "情報が確かな順" },
-  { value: "priceAsc", label: "価格安い順" },
+  { value: "soloScore", label: "ソロ専用が先" },
+  { value: "priceAsc", label: "安い順" },
 ];
 
 type FeatureFilter = { key: FeatureFilterKey; label: string };
@@ -125,6 +129,9 @@ const cellBase =
   "text-[13px] sm:text-[14px] font-medium border transition-colors duration-150 text-left";
 const pillActive = "bg-[#e8611f] text-[#0e0d0b] border-[#e8611f] font-bold";
 const pillInactive = "bg-[#1c1a17] text-[#f3efe9] border-[#45403a] hover:border-[#e8611f]";
+/** バーの下の「選択中」チップ（明るい地）。押すとその条件だけ外れる */
+const chipBase =
+  "inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full bg-[#b5440e] text-white text-[13px] font-bold";
 /** 押しても0件になる条件。消さずに、押せない状態で件数だけ見せる。 */
 const pillEmpty = "bg-[#0e0d0b] text-[#8a8279] border-[#2b2824] cursor-not-allowed";
 
@@ -467,16 +474,26 @@ export default function FilterBar({
               </span>
             )}
           </button>
-          <select
-            value={sort}
-            onChange={(e) => onSortChange(e.target.value as SortKey)}
-            aria-label="並び順"
-            className="min-w-0 flex-1 md:flex-none md:w-44 h-11 bg-[#1c1a17] border border-[#45403a] text-[#f3efe9] text-[14px] rounded-xl px-3 focus:outline-none focus:border-[#e8611f]"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
+          <div role="radiogroup" aria-label="並び順" className="shrink-0 inline-flex h-11 rounded-xl border border-[#45403a] bg-[#1c1a17] p-0.5">
+            {SORT_OPTIONS.map((o) => {
+              const on = sort === o.value;
+              return (
+                <button
+                  key={o.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  data-sort={o.value}
+                  onClick={() => onSortChange(o.value)}
+                  className={`px-2.5 sm:px-3 rounded-[10px] text-[13px] sm:text-[14px] font-bold whitespace-nowrap transition-colors ${
+                    on ? "bg-[#e8611f] text-[#0e0d0b]" : "text-[#f3efe9] hover:text-[#ffb48a]"
+                  }`}
+                >
+                  {o.label}
+                </button>
+              );
+            })}
+          </div>
           <span
             data-testid="result-count"
             className="ml-auto shrink-0 text-[15px] font-bold text-[#f3efe9] tabular-nums whitespace-nowrap"
@@ -485,6 +502,35 @@ export default function FilterBar({
           </span>
         </div>
       </div>
+
+      {/*
+        選んでいる条件を**バーのすぐ下に並べ、1つずつ×で外せる**ようにする（2026-12-17）。
+        パネルやシートを開かなくても、いま何で絞っているかが分かる。折り返して横スクロールさせない
+      */}
+      {activeConditionCount > 0 && (
+        <div data-testid="active-conditions" className="bg-[#f6f1ea] border-b border-[#e9e2d8]">
+          <div className="max-w-4xl mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center gap-1.5">
+            {filters.prefecture !== DEFAULT_FILTERS.prefecture && (
+              <button type="button" onClick={() => set("prefecture", DEFAULT_FILTERS.prefecture)} aria-label={`${filters.prefecture} を外す`} className={chipBase}>
+                {filters.prefecture}<span aria-hidden="true">×</span>
+              </button>
+            )}
+            {filters.budgetMax !== null && (
+              <button type="button" onClick={() => set("budgetMax", null)} aria-label={`予算 ${filters.budgetMax.toLocaleString()}円以下 を外す`} className={chipBase}>
+                〜{filters.budgetMax.toLocaleString()}円<span aria-hidden="true">×</span>
+              </button>
+            )}
+            {selectedFeatures.map(({ key, label }) => (
+              <button key={key} type="button" onClick={() => toggleFeature(key)} aria-label={`${label.replace(/^\S+\s/, "")} を外す`} className={chipBase}>
+                {label.replace(/^\S+\s/, "")}<span aria-hidden="true">×</span>
+              </button>
+            ))}
+            <button type="button" onClick={reset} className="min-h-[44px] px-2 text-[13px] font-semibold text-[#b5440e] underline underline-offset-2">
+              すべて解除
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* PC：バーの下に展開するパネル（sticky にしない。ページと一緒に流れる） */}
       {panelOpen && (

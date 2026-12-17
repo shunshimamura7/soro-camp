@@ -18,18 +18,20 @@ const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
 const PAGE = 40;
 
 const QUICK_PREFS = ["神奈川", "静岡", "山梨", "千葉"];
+/**
+ * すぐ選べる目的は**ソロの人がまず気にする4つだけ**（2026-12-17）。
+ * 以前は8つを横スクロールで並べていて、画面の外に何があるか見えなかった（しゅん「横長」）。
+ * 残りの条件は「絞り込み」の中にある
+ */
 type QuickKey = "bath" | "warmToilet" | "yearRound" | "firewood" | "priceChecked" | "budget" | "nightSafe" | "soloSite";
 const QUICK_FEATURES: { key: QuickKey; label: string; patch?: Partial<Filters> }[] = [
-  { key: "priceChecked", label: "料金を公式で確認済み" },
-  { key: "soloSite", label: "ソロ専用サイト・ソロ料金" },
-  { key: "budget", label: "¥2,000以下" },
+  { key: "soloSite", label: "⛺ ソロプランあり" },
+  { key: "budget", label: "💴 2,000円以下" },
   { key: "bath", label: "♨️ 風呂あり" },
-  { key: "warmToilet", label: "温水洗浄トイレ" },
-  { key: "firewood", label: "薪を買える" },
-  { key: "yearRound", label: "冬も営業" },
-  { key: "nightSafe", label: "夜も安心（公式に記載）" },
+  { key: "nightSafe", label: "🌙 夜も安心" },
 ];
-const quickBase = "shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full border text-[13px] font-semibold whitespace-nowrap transition-colors";
+/** 折り返す格子に入れるので shrink-0 / whitespace-nowrap は付けない。横スクロールさせない */
+const quickBase = "w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-xl border text-[13px] font-semibold transition-colors";
 const quickOn = "bg-[#b5440e] border-[#b5440e] text-white";
 const quickOff = "bg-white border-[#d8d0c6] text-[#1c1814] hover:border-[#b5440e]";
 
@@ -77,7 +79,7 @@ export default function HomeClient({ backed, pending }: Props) {
   /** 県・目的チップの件数。描画のたびに全件を数え直さないよう、条件と母集団が変わったときだけ数える（審査員9） */
   const quickCounts = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const p of QUICK_PREFS) m[p] = countMatching(scopedCamps, filters, { prefecture: p });
+    for (const p of ["全部", ...QUICK_PREFS]) m[p] = countMatching(scopedCamps, filters, { prefecture: p });
     for (const { key } of QUICK_FEATURES)
       m[key] = countMatching(scopedCamps, filters, key === "budget" ? { budgetMax: 2000 } : { [key]: true });
     return m;
@@ -190,31 +192,33 @@ export default function HomeClient({ backed, pending }: Props) {
       */}
       {typeTab === "campground" && (
         <section className="max-w-4xl mx-auto px-4 md:px-8 pb-3" aria-label="すぐ選ぶ">
-          {/* スマホでは県の段と目的の段を分ける（1段に並べると目的チップが画面外で気づかれなかった。審査員1・5・10） */}
-          <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap [scrollbar-width:none]">
-            {QUICK_PREFS.map((p) => {
+          {/* 県：5つを1段の格子に（横スクロールしない。2026-12-17） */}
+          <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="県">
+            {["全部", ...QUICK_PREFS].map((p) => {
               const on = filters.prefecture === p;
+              const n = p === "全部" ? quickCounts["全部"] : quickCounts[p];
               return (
                 <button key={p} type="button" aria-pressed={on}
-                  onClick={() => onFiltersChange({ ...filters, prefecture: on ? "全部" : p })}
-                  className={`${quickBase} ${on ? quickOn : quickOff}`}>
-                  {on && <span aria-hidden="true">✓</span>}{p}
-                  <span className="tabular-nums font-normal">{on ? results.length : quickCounts[p]}</span>
+                  onClick={() => onFiltersChange({ ...filters, prefecture: p })}
+                  className={`${quickBase} flex-col !gap-0 leading-tight py-1 ${on ? quickOn : quickOff}`}>
+                  <span>{p}</span>
+                  <span className="tabular-nums font-normal text-[11px]">{on ? results.length : n}件</span>
                 </button>
               );
             })}
           </div>
-          <div className="mt-1.5 flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_88%,transparent)] md:[mask-image:none]">
+          {/* 目的：スマホ2列・PC4列の格子（横スクロールしない） */}
+          <div className="mt-1.5 grid grid-cols-2 md:grid-cols-4 gap-1.5" role="group" aria-label="目的">
             {QUICK_FEATURES.map(({ key, label, patch }) => {
               const on = key === "budget" ? filters.budgetMax === 2000 : filters[key];
               const next = key === "budget" ? { budgetMax: on ? null : 2000 } : { [key]: !on };
               const n = quickCounts[key];
-              if (!on && n === 0) return null;
+              const disabled = !on && n === 0;
               return (
-                <button key={key} type="button" aria-pressed={on}
+                <button key={key} type="button" aria-pressed={on} disabled={disabled}
                   onClick={() => onFiltersChange({ ...filters, ...next, ...(on ? {} : patch) })}
-                  className={`${quickBase} ${on ? quickOn : quickOff}`}>
-                  {on && <span aria-hidden="true">✓</span>}{label}
+                  className={`${quickBase} ${on ? quickOn : disabled ? "bg-[#f6f1ea] border-[#e9e2d8] text-[#8a8279] cursor-not-allowed" : quickOff}`}>
+                  {on && <span aria-hidden="true">✓</span>}<span>{label}</span>
                   <span className="tabular-nums font-normal">{n}</span>
                 </button>
               );

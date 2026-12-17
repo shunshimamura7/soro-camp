@@ -395,17 +395,22 @@ export function filterAndSort(
       case "soloScore":
       default: {
         /**
-         * おすすめ順（2026-11-05 見直し）。5軸を確認できた施設は11件だけで、残りは全部3.0の同点。
-         * 同点のまま元データの並び（追加順）に任せると、理由を説明できない順番になる
-         * （審査で「千葉が先頭に固定されて見える」と指摘）。同点は
-         * 「料金を公式で確認済み → 地図ピンあり → 名前順」で決める。画面にもこの順だと書く。
+         * **ソロ専用が先**（既定・2026-12-17 見直し。旧名「情報が確かな順」はしゅん「変」。「ソロ向け」は test-filters が禁じている語なので使わない）。
+         * ソロの人が見るサイトなので、ソロで泊まりやすいことが公式で分かる施設から並べる。
+         *   1. 公式に「ソロ専用サイト」か「ソロ料金・プラン」が書いてある（officialFacts.solo）
+         *   2. 5軸の評価を確認できた施設は点数順（確認中は中立の同点）
+         *   3. 料金を公式で確認できた施設 → その中は1名総額が安い順
+         *   4. 名前順
+         * 人気やおすすめの度合いではない。/about#sort に同じ順番を書く。
          */
+        const soloDiff = Number(FEATURE_PREDICATES.soloSite(b)) - Number(FEATURE_PREDICATES.soloSite(a));
+        if (soloDiff !== 0) return soloDiff;
         const scoreDiff = calcSoloScore(b) - calcSoloScore(a);
         if (scoreDiff !== 0) return scoreDiff;
         const priceDiff = Number(b.priceVerified === true) - Number(a.priceVerified === true);
         if (priceDiff !== 0) return priceDiff;
-        const coordDiff = Number(hasUsableCoord(b)) - Number(hasUsableCoord(a));
-        if (coordDiff !== 0) return coordDiff;
+        const cheap = priceKey(a) - priceKey(b);
+        if (Number.isFinite(cheap) && cheap !== 0) return cheap;
         return a.name.localeCompare(b.name, "ja");
       }
     }
