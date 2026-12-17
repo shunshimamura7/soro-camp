@@ -1,0 +1,236 @@
+[
+ {
+  "napId": "14682",
+  "name": "ゆめパーク牧野",
+  "pref": "千葉",
+  "muni": "芝山町",
+  "verdict": "追加",
+  "needsPrice": true,
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。運営公式 midori-sora.com/camp/ に「【1名宿泊】ソロキャンプ」「※2025年4月25日よりキャンプ料金を変更いたします。詳細は なっぷ をご覧下さい。」（掲載の2,500円〜は改定前の旧額）",
+  "checkedUrls": [
+   "https://midori-sora.com/camp/"
+  ],
+  "officialUrl": "https://midori-sora.com/camp/",
+  "reservationUrl": "https://www.nap-camp.com/chiba/14682",
+  "address": "千葉県山武郡芝山町牧野324-4",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（2025年4月の改定後はなっぷに案内）。公式に残る「【1名宿泊】ソロキャンプ 1泊 2,500円～」は改定前の額",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "【1名宿泊】ソロキャンプ"
+ },
+ {
+  "napId": "11282",
+  "name": "山伏オートキャンプ場",
+  "pref": "山梨",
+  "muni": "道志村",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。公式に住所「山梨県南都留郡道志村12753-3」、料金「・車 2,000円 ・大人 1,200円 ・ソロ： 閑散期 1,200円 繁忙期 2,200円」「料金例 ： 車1台 大人2人 ： 4,400円」（車は別加算）",
+  "checkedUrls": [
+   "https://www.navi-city.com/yamabushi/information.html"
+  ],
+  "officialUrl": "https://www.navi-city.com/yamabushi/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村12753-3",
+  "priceMin": 3200,
+  "priceMax": 4200,
+  "priceNote": "人数+車。公式「・車 2,000円」＋「・ソロ： 閑散期 1,200円 繁忙期 2,200円」＝車1台のソロで3,200〜4,200円（料金例「車1台 大人2人 ： 4,400円」から車は別加算と読める）",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://www.navi-city.com/yamabushi/information.html",
+    "quote": "釜風呂（ご利用無料）"
+   },
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.navi-city.com/yamabushi/information.html",
+    "quote": "シャワー室（5分 300円 一時停止付）"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.navi-city.com/yamabushi/information.html",
+    "quote": "販売 薪・炭・ガスカートリッジ・ホワイトガソリン・花火など"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.navi-city.com/yamabushi/information.html",
+    "quote": "販売 薪・炭・ガスカートリッジ・ホワイトガソリン・花火など"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "・ソロ： 閑散期 1,200円 繁忙期 2,200円"
+ },
+ {
+  "napId": "13780",
+  "name": "富士ミルクランド(キャンプランド)",
+  "pref": "静岡",
+  "muni": "富士宮市",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。公式 fujimilkland.com/stay/ に「静岡県富士宮市上井出3690番地」「テントを張って滞在できます」「キャンプエリア（木陰サイト・フリーサイト）：バイク・車1台 5,000円/泊～」",
+  "checkedUrls": [
+   "https://fujimilkland.com/stay/"
+  ],
+  "officialUrl": "https://fujimilkland.com/stay/",
+  "reservationUrl": "https://reserve.489ban.net/client/milkland/0/plan",
+  "address": "静岡県富士宮市上井出3690",
+  "priceMin": 5000,
+  "priceMax": 5000,
+  "priceNote": "車・バイク1台単位課金。公式「キャンプエリア（木陰サイト・フリーサイト）：バイク・車1台 5,000円/泊～」。入場無料。上限は公式に記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（バイク・車1台単位で人数下限の記載もない）"
+ },
+ {
+  "napId": "14121",
+  "name": "はままつフルーツパーク時之栖",
+  "pref": "静岡",
+  "muni": "浜松市",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。公式に住所「静岡県浜松市浜名区都田町4263-1」、/glamping/ に区画貸しテントサイト「1区画 キャンプサイト（電源なし）： 5,900円～」（入園料・区画料・施設協力費含む）",
+  "checkedUrls": [
+   "https://hamamatsu-fp.co.jp/",
+   "https://hamamatsu-fp.co.jp/glamping/"
+  ],
+  "officialUrl": "https://hamamatsu-fp.co.jp/glamping/",
+  "reservationUrl": null,
+  "address": "静岡県浜松市浜名区都田町4263-1",
+  "priceMin": 5900,
+  "priceMax": 10850,
+  "priceNote": "サイト単位課金（入園料・区画料・施設協力費込み）。公式「キャンプサイト（電源なし）： 5,900円～」〜「囲い付きサイト（電源付き）： 10,850円～」。各「～」の上限は公式に記載なし",
+  "features": {
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://hamamatsu-fp.co.jp/glamping/",
+    "quote": "テントサイト専用区画のみ、小型・中型犬のみご利用可能となっております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）"
+ },
+ {
+  "napId": "14204",
+  "name": "ぼっちの森",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。運営者公式に「所在地は 静岡県賀茂郡南伊豆町加納1232-155」「ソロキャンパー向けキャンプ場です」「平日ソロキャン新価格 ￥2,500～」、/about に「2,500円、7000円のサイトを用意しております。詳細、ご予約はこちらから→なっぷ」",
+  "checkedUrls": [
+   "https://mukku4443.wixsite.com/mysite",
+   "https://mukku4443.wixsite.com/mysite/about"
+  ],
+  "officialUrl": "https://mukku4443.wixsite.com/mysite",
+  "reservationUrl": "https://www.nap-camp.com/shizuoka/14204",
+  "address": "静岡県賀茂郡南伊豆町加納1232-155",
+  "priceMin": 2500,
+  "priceMax": 7000,
+  "priceNote": "サイト帯別（課金方式の明記なし）。公式「2,500円、7000円のサイトを用意しております」「平日ソロキャン新価格 ￥2,500～ (シーズンによっては、通常価格の場合がございます)」",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://mukku4443.wixsite.com/mysite/about",
+    "quote": "シャワー室 一カ所できています。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://mukku4443.wixsite.com/mysite/about",
+    "quote": "薪のご利用は1かご500円、木炭800円になります。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "ソロキャンパー向けキャンプ場です"
+ },
+ {
+  "napId": "15111",
+  "name": "天城スカイラインキャンプ場",
+  "pref": "静岡",
+  "muni": "伊東市",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認（JS描画）。公式に「〒413-0234 静岡県伊東市池895-81」「大島サイト（フリーサイト） 2000円〜 大人2名 車1台まで」「入場料（大人） 1,000円」「段々になった場所にテントを設置」。入場料は別加算なので3,000円",
+  "checkedUrls": [
+   "https://www.sky-camp.jp/"
+  ],
+  "officialUrl": "https://www.sky-camp.jp/",
+  "reservationUrl": null,
+  "address": "静岡県伊東市池895-81",
+  "priceMin": 3000,
+  "priceMax": 3000,
+  "priceNote": "サイト単位＋入場料。公式「大島サイト（フリーサイト） 2000円〜 大人2名 車1台まで」＋「入場料（大人） 1,000円」＝3,000円。「〜」で上限は公式に記載なし",
+  "features": {
+   "bath": {
+    "value": false,
+    "evidenceUrl": "https://www.sky-camp.jp/",
+    "quote": "※シャワーやお風呂はございません"
+   },
+   "shower": {
+    "value": false,
+    "evidenceUrl": "https://www.sky-camp.jp/",
+    "quote": "※シャワーやお風呂はございません"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.sky-camp.jp/",
+    "quote": "薪 1,100円 炭 660円"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（サイト単位で人数下限の記載もない）"
+ },
+ {
+  "napId": "16070",
+  "name": "富士山と夜景のキャンプ場　桂の森CAMPERSFIELD",
+  "pref": "静岡",
+  "muni": "富士宮市",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。公式に「〒418-0044 静岡県富士宮市大中里1884-5」「Ａ・Ｂ・Ｃサイト ※ソロプラン 5,500円～ 9,000円〜」（ワイドサイトは「※ソロ不可」）",
+  "checkedUrls": [
+   "https://katsura-no-mori.com/site/"
+  ],
+  "officialUrl": "https://katsura-no-mori.com/",
+  "reservationUrl": null,
+  "address": "静岡県富士宮市大中里1884-5",
+  "priceMin": 5500,
+  "priceMax": 5500,
+  "priceNote": "サイト単位課金。公式「Ａ・Ｂ・Ｃサイト ※ソロプラン 5,500円～」（通常は9,000円〜）。シーズンで変わり、上限は公式に記載なし",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://katsura-no-mori.com/site/",
+    "quote": "シャワールーム （ReFaシャワーヘッド完備）"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://katsura-no-mori.com/site/",
+    "quote": "ハウス売店 （24時間営業）"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "Ａ・Ｂ・Ｃサイト ※ソロプラン 5,500円～"
+ },
+ {
+  "napId": "16634",
+  "name": "MIYAKODA.BBQ.FEILD",
+  "pref": "静岡",
+  "muni": "浜松市",
+  "verdict": "追加",
+  "reason": "2026-12-17 料金幅ルール（判断待ち#3）で再判定。親が公式の原文を curl／描画で確認。公式に「静岡県浜松市浜名区都田町4302-1」「キャンプ 11時～翌10時」「1グループ(定員10名まで/車2台又はバイク4台含む) 会員:3,000円 (税込) /一般:5,000円 (税込)」",
+  "checkedUrls": [
+   "https://miyakoda-bbq-field.com/camp/"
+  ],
+  "officialUrl": "https://miyakoda-bbq-field.com/camp/",
+  "reservationUrl": "https://miyakoda-bbq-field.com/reserve/",
+  "address": "静岡県浜松市浜名区都田町4302-1",
+  "priceMin": 5000,
+  "priceMax": 5000,
+  "priceNote": "1グループ（区画）課金。公式「一般:5,000円 (税込)」（会員は3,000円だが会員登録が別途必要なので一般額で掲載）",
+  "features": {
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://miyakoda-bbq-field.com/camp/",
+    "quote": "デイキャンプやペット連れの利用もOK！"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（定員10名までで下限の記載なし）"
+ }
+]
