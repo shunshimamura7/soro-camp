@@ -62,6 +62,11 @@ export default function HomeClient({ backed, pending }: Props) {
    * 条件を URL に残す（2026-11-05 審査員10：「静岡・風呂あり・¥2,000以下」を共有・ブックマークできなかった）。
    * 読み込み時に復元し、変わったら replaceState で書き換える（履歴は増やさない）
    */
+  /**
+   * 一覧はトップでは出さない（2026-12-17 しゅん「トップ画面のここから下削除。絞込みで選ぶから表示しなくていい」）。
+   * 絞り込みで「◯件を表示」を押すか、条件を変えるか、条件つきの URL で来たときに出す
+   */
+  const [showList, setShowList] = useState(false);
   const restored = useRef(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -74,6 +79,7 @@ export default function HomeClient({ backed, pending }: Props) {
     setFilters(next);
     if (q.get("sort") === "priceAsc") setSort("priceAsc");
     if (q.get("tab") === "wild") setTypeTab("wild");
+    if (q.get("pref") || q.get("f") || q.get("budget") || q.get("tab")) setShowList(true);
     restored.current = true;
   }, []);
   useEffect(() => {
@@ -111,7 +117,7 @@ export default function HomeClient({ backed, pending }: Props) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [limit, results.length]);
+  }, [limit, results.length, showList]);
 
   /** いまの条件に合うが、根拠URLがないので隠れている件数。0件のときに切り替えを案内する */
   const hiddenHits = useMemo(() => {
@@ -240,17 +246,25 @@ export default function HomeClient({ backed, pending }: Props) {
       <FilterBar
         filters={filters}
         sort={sort}
-        onFiltersChange={onFiltersChange}
+        onFiltersChange={(f) => {
+          setShowList(true);
+          onFiltersChange(f);
+        }}
         onSortChange={onSortChange}
         total={results.length}
         camps={scopedCamps}
         onMapOpen={() => setMapOpen(true)}
         typeTab={typeTab}
-        onTypeTabChange={(t) => startTransition(() => setTypeTab(t))}
+        onTypeTabChange={(t) => {
+          setShowList(true);
+          startTransition(() => setTypeTab(t));
+        }}
+        onApply={() => setShowList(true)}
+        hideBar={!showList}
         typeCounts={typeCounts}
         savedCount={favCount}
       />
-      {typeTab === "wild" && (
+      {showList && typeTab === "wild" && (
         <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3">
           <div className="rounded-2xl border border-[#e3c6a6] bg-[#fdf3ea] p-4 sm:p-5">
             <h2 className="font-bold text-[15px] sm:text-[17px] text-[#1c1814] mb-1">この場所について</h2>
@@ -280,6 +294,8 @@ export default function HomeClient({ backed, pending }: Props) {
       */}
       <p className="sr-only" aria-live="polite">{tabName} {results.length}件</p>
 
+      {showList && (
+        <>
       {/* 一覧 */}
       <section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`}>
         {results.length === 0 ? (
@@ -344,6 +360,8 @@ export default function HomeClient({ backed, pending }: Props) {
           </button>
         </div>
       </section>
+        </>
+      )}
 
       {mapOpen && <MapModal camps={results} onClose={closeMap} />}
     </>

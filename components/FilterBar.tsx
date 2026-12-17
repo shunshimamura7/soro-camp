@@ -35,6 +35,10 @@ type Props = {
   typeCounts: { campground: number; wild: number };
   /** 保存した件数。1件以上のときだけバーの右に「★ N」を出し、/saved へ飛ぶ */
   savedCount?: number;
+  /** 「◯件を表示」を押したとき（トップは押すまで一覧を出さない） */
+  onApply?: () => void;
+  /** 一覧を出す前（トップ）はバーも出さない。トップの「どこでキャンプする？」から開く */
+  hideBar?: boolean;
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
@@ -179,6 +183,8 @@ export default function FilterBar({
   onTypeTabChange,
   typeCounts,
   savedCount = 0,
+  onApply,
+  hideBar = false,
   camps,
 }: Props) {
   const isWild = typeTab === "wild";
@@ -200,6 +206,10 @@ export default function FilterBar({
    */
   const listAnchorRef = useRef<HTMLDivElement>(null);
   const jumpToListRef = useRef(false);
+  const onApplyRef = useRef(onApply);
+  useEffect(() => {
+    onApplyRef.current = onApply;
+  });
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const set = <K extends keyof Filters>(key: K, val: Filters[K]) =>
@@ -296,8 +306,10 @@ export default function FilterBar({
     const onOpen = (e: Event) => {
       const section = (e as CustomEvent<string>).detail;
       const desktop = window.matchMedia("(min-width: 768px)").matches;
-      if (desktop) setPanelOpen(true);
-      else setSheetOpen(true);
+      if (desktop) {
+        setPanelOpen(true);
+        onApplyRef.current?.(); // PC はパネルの下に一覧がすぐ出る（「表示」ボタンが無いため）
+      } else setSheetOpen(true);
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
           const root = desktop ? panelRef.current : sheetRef.current;
@@ -317,6 +329,7 @@ export default function FilterBar({
       const visible = el ? el.getBoundingClientRect().bottom > 56 && el.getBoundingClientRect().top < window.innerHeight : false;
       if (!panelOpen) {
         setPanelOpen(true);
+        onApply?.();
         requestAnimationFrame(() => panelRef.current?.scrollIntoView({ block: "start" }));
       } else if (!visible) {
         el?.scrollIntoView({ block: "start" });
@@ -394,6 +407,7 @@ export default function FilterBar({
                 type="button"
                 aria-pressed={on}
                 data-type={t}
+                aria-label={`${t === "wild" ? "野営地" : "キャンプ場"} ${typeCounts[t]}件`}
                 onClick={() => onTypeTabChange(t)}
                 className={`${pillBase} justify-center ${on ? pillActive : pillInactive}`}
               >
@@ -532,6 +546,7 @@ export default function FilterBar({
       <div ref={listAnchorRef} aria-hidden="true" />
       <div
         data-testid="filter-bar"
+        hidden={hideBar}
         className={`sticky top-0 z-30 h-14 ${BAR_BG} border-b border-[#e2d9c8]`}
       >
         <div className="max-w-4xl mx-auto h-full px-4 md:px-8 flex items-center gap-2">
@@ -569,7 +584,7 @@ export default function FilterBar({
         選んでいる条件を**バーのすぐ下に並べ、1つずつ×で外せる**ようにする（2026-12-17）。
         パネルやシートを開かなくても、いま何で絞っているかが分かる。折り返して横スクロールさせない
       */}
-      {activeConditionCount > 0 && (
+      {!hideBar && activeConditionCount > 0 && (
         <div data-testid="active-conditions" className="bg-[#f5f0e6] border-b border-[#e2d9c8]">
           <div className="max-w-4xl mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center gap-1.5">
             {filters.prefecture !== DEFAULT_FILTERS.prefecture && (
@@ -643,6 +658,7 @@ export default function FilterBar({
                 data-testid="filter-sheet-apply"
                 onClick={() => {
                   jumpToListRef.current = true;
+                  onApply?.();
                   closeSheet();
                 }}
                 className="w-full min-h-[48px] rounded-xl bg-[#24201b] text-[#fffcf5] text-[16px] font-bold"

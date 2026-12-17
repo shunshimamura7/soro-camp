@@ -80,8 +80,16 @@ async function run(width, height) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: width < 768, hasTouch: width < 768 });
   const page = await ctx.newPage();
   await page.goto(base + "/", { waitUntil: "networkidle" });
-  await page.waitForSelector('[data-testid="filter-bar"]');
+  await page.waitForSelector('[data-testid="filter-bar"]', { state: "attached" });
   const tag = `w${width}`;
+  // 2026-12-17 からトップは一覧もバーも出さない。トップの「どこでキャンプする？」から開いて「表示」（PC は開いて閉じる）で一覧を出す
+  await page.click('button[aria-label^="種類・エリア"]');
+  await page.waitForTimeout(500);
+  if (width < 768) await page.click('[data-testid="filter-sheet-apply"]');
+  else await page.click('[data-testid="filter-open"]');
+  await page.waitForTimeout(400);
+  await page.waitForSelector('[aria-label$="の一覧"]');
+  const barDocTop = await page.evaluate(() => document.querySelector('[data-testid="filter-bar"]').previousElementSibling.getBoundingClientRect().top + window.scrollY);
 
   await page.screenshot({ path: path.join(shotDir, `${tag}-before.png`) });
   const bar0 = await page.evaluate(inPage.measure);
@@ -90,7 +98,7 @@ async function run(width, height) {
   // 3画面分、1画面ずつスクロールして各位置で測る
   const steps = [];
   for (let i = 1; i <= 3; i++) {
-    await page.evaluate((h) => window.scrollTo(0, h), height * i);
+    await page.evaluate((h) => window.scrollTo(0, h), barDocTop + height * (i - 1) + 10);
     await page.waitForTimeout(250);
     steps.push(await page.evaluate(inPage.measure));
   }
@@ -250,7 +258,9 @@ async function run(width, height) {
 
   // 野営地は絞り込みの「種類」で選ぶ（2026-12-17 タブを廃止）。選ぶと県・予算・設備が出ない
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.click('[data-testid="filter-open"]');
+  if (!(await page.$('button[data-type="wild"]'))) await page.click('[data-testid="filter-open"]');
+  await page.waitForTimeout(300);
+  if (!(await page.$('button[data-type="wild"]'))) await page.click('[data-testid="filter-open"]');
   await page.waitForTimeout(300);
   await page.click('button[data-type="wild"]');
   await page.waitForTimeout(200);
