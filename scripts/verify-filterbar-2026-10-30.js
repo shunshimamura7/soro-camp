@@ -248,13 +248,15 @@ async function run(width, height) {
     ok(`${tag} Esc で閉じる`, (await page.$('[data-testid="filter-sheet"]')) === null, {});
   }
 
-  // 野営地タブにはバーもこだわり検索も出さない
+  // 野営地は絞り込みの「種類」で選ぶ（2026-12-17 タブを廃止）。選ぶと県・予算・設備が出ない
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.click('button[aria-pressed]:has-text("野営地")');
+  await page.click('[data-testid="filter-open"]');
+  await page.waitForTimeout(300);
+  await page.click('button[data-type="wild"]');
   await page.waitForTimeout(200);
-  const wildBar = await page.$('[data-testid="filter-bar"]');
   const budget = await page.$('input[type="range"]');
-  ok(`${tag} 野営地タブにこだわり検索・予算が出ない`, !wildBar && !budget, {});
+  const featurePill = await page.$('[data-section="features"]');
+  ok(`${tag} 野営地を選ぶとこだわり検索・予算が出ない`, !budget && !featurePill, {});
   await page.screenshot({ path: path.join(shotDir, `${tag}-wild.png`) });
 
   await browser.close();

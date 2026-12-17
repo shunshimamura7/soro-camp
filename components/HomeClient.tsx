@@ -9,7 +9,6 @@ import type { Filters, SortKey, TypeTab } from "@/lib/camp-core";
 import type { Campground } from "@/lib/types";
 import FilterBar from "@/components/FilterBar";
 import CampCard from "@/components/CampCard";
-import TypeTabs from "@/components/TypeTabs";
 import { useFavorites } from "@/components/FavoriteButton";
 
 const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
@@ -147,7 +146,7 @@ export default function HomeClient({ backed, pending }: Props) {
   ];
 
   /** トップの検索バー・「01〜03」から絞り込みを開く。FilterBar が受け取って、該当の段までスクロールする */
-  const openFilter = (section: "area" | "budget" | "features") =>
+  const openFilter = (section: "type" | "area" | "budget" | "features") =>
     window.dispatchEvent(new CustomEvent("soro:open-filter", { detail: section }));
 
   const closeMap = () => {
@@ -209,18 +208,17 @@ export default function HomeClient({ backed, pending }: Props) {
           <span aria-hidden="true">🗺</span>地図で見る
         </button>
       </section>
-      {typeTab === "campground" && (
         <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3" aria-label="探し方">
           <button
             type="button"
-            onClick={() => openFilter("area")}
-            aria-label="エリア・予算・こだわりで探す"
+            onClick={() => openFilter("type")}
+            aria-label="種類・エリア・予算・こだわりで探す"
             className="w-full min-h-[60px] rounded-full border border-[#e2d9c8] bg-[#fffcf5] flex items-center gap-3 pl-5 pr-2 text-left"
           >
             <span aria-hidden="true" className="text-[18px]">📍</span>
             <span className="flex-1 flex flex-col">
               <span className="text-[15px] font-bold text-[#24201b]">どこでキャンプする？</span>
-              <span className="text-[12px] text-[#6a6156]">エリア ・ 予算 ・ こだわり</span>
+              <span className="text-[12px] text-[#6a6156]">種類 ・ エリア ・ 予算 ・ こだわり</span>
             </span>
             <span aria-hidden="true" className="w-11 h-11 rounded-full bg-[#24201b] text-[#fffcf5] flex items-center justify-center text-[18px]">🔍</span>
           </button>
@@ -235,19 +233,25 @@ export default function HomeClient({ backed, pending }: Props) {
             ))}
           </div>
         </section>
-      )}
-
-      {/* 種別タブ */}
-      <section className="max-w-4xl mx-auto px-4 md:px-8 pb-2">
-        <TypeTabs value={typeTab} onChange={(t) => startTransition(() => setTypeTab(t))} counts={typeCounts} />
-      </section>
 
       {/*
         野営地タブではこだわり検索と予算を出さない。
         **野営地には料金が無く（無料開放）、風呂・売店・Wi-Fi といった設備も無い。**
       */}
-      {typeTab === "wild" ? (
-        <section className="max-w-4xl mx-auto px-4 md:px-8 pb-3">
+      <FilterBar
+        filters={filters}
+        sort={sort}
+        onFiltersChange={onFiltersChange}
+        onSortChange={onSortChange}
+        total={results.length}
+        camps={scopedCamps}
+        onMapOpen={() => setMapOpen(true)}
+        typeTab={typeTab}
+        onTypeTabChange={(t) => startTransition(() => setTypeTab(t))}
+        typeCounts={typeCounts}
+      />
+      {typeTab === "wild" && (
+        <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3">
           <div className="rounded-2xl border border-[#e3c6a6] bg-[#fdf3ea] p-4 sm:p-5">
             <h2 className="font-bold text-[15px] sm:text-[17px] text-[#1c1814] mb-1">この場所について</h2>
             <p className="text-[13px] sm:text-sm font-semibold text-[#7a4a10] mb-2">
@@ -268,16 +272,6 @@ export default function HomeClient({ backed, pending }: Props) {
             </details>
           </div>
         </section>
-      ) : (
-        <FilterBar
-          filters={filters}
-          sort={sort}
-          onFiltersChange={onFiltersChange}
-          onSortChange={onSortChange}
-          total={results.length}
-          camps={scopedCamps}
-          onMapOpen={() => setMapOpen(true)}
-        />
       )}
 
       {/* 結果の見出し行：件数（読み上げ対象）・保存済み・比べる・地図を1行に（スマホで2段になっていた。審査員1・5） */}

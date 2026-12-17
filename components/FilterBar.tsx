@@ -25,6 +25,13 @@ type Props = {
    */
   camps: Campground[];
   onMapOpen?: () => void;
+  /**
+   * 種類（キャンプ場／野営地）。2026-12-17 にトップのタブをやめ、絞り込みの中で選ぶようにした
+   * （しゅん「タブは全部絞込みで選択可能にして」）。野営地のときは県・予算・設備を出さない
+   */
+  typeTab: "campground" | "wild";
+  onTypeTabChange: (t: "campground" | "wild") => void;
+  typeCounts: { campground: number; wild: number };
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
@@ -162,11 +169,17 @@ function useIsDesktop() {
 }
 
 export default function FilterBar({
-  filters,
+  filters: rawFilters,
   onFiltersChange,
   total,
+  typeTab,
+  onTypeTabChange,
+  typeCounts,
   camps,
 }: Props) {
+  const isWild = typeTab === "wild";
+  // 野営地では条件を使わない（一覧側も同じ）。選択中の表示・件数バッジも出さない
+  const filters = isWild ? DEFAULT_FILTERS : rawFilters;
   const isDesktop = useIsDesktop();
   /**
    * PC：バーの下のパネル。**既定は閉じる**（2026-11-05 審査2回目：開いたままだと最初のカードが
@@ -177,6 +190,12 @@ export default function FilterBar({
   const [sheetOpen, setSheetOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  /**
+   * 「◯件を表示」で閉じたら、一覧の頭（細いバーの位置）まで飛ぶ（2026-12-17 しゅん「反映押しても、その画面に行かない。イライラする」）。
+   * バーは sticky なので位置が測れない。バーの直前に置いた高さ0の印で測る
+   */
+  const listAnchorRef = useRef<HTMLDivElement>(null);
+  const jumpToListRef = useRef(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const set = <K extends keyof Filters>(key: K, val: Filters[K]) =>
@@ -255,6 +274,11 @@ export default function FilterBar({
       // globals.css の scroll-behavior: smooth で戻る様子が見えないよう、一瞬だけ切る
       html.style.scrollBehavior = "auto";
       window.scrollTo(0, y);
+      if (jumpToListRef.current) {
+        jumpToListRef.current = false;
+        const a = listAnchorRef.current;
+        if (a) window.scrollTo(0, a.getBoundingClientRect().top + window.scrollY);
+      }
       html.style.scrollBehavior = prev.htmlBehavior;
       window.removeEventListener("keydown", onKey);
     };
@@ -355,6 +379,33 @@ export default function FilterBar({
       </div>
 
       {/* 並び順の切り替えは置かない（2026-12-17 しゅん「これいらん」）。一覧は既定の「ソロ専用が先」で並ぶ */}
+      <div data-section="type">
+        <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">⛺ 種類</p>
+        <div role="group" aria-label="施設の種類" className="grid grid-cols-2 gap-2">
+          {(["campground", "wild"] as const).map((t) => {
+            const on = typeTab === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={on}
+                data-type={t}
+                onClick={() => onTypeTabChange(t)}
+                className={`${pillBase} justify-center ${on ? pillActive : pillInactive}`}
+              >
+                {on && <span aria-hidden="true" className="font-bold">✓</span>}
+                <span>{t === "wild" ? "野営地" : "キャンプ場"}</span>
+                <Count n={typeCounts[t]} selected={on} />
+              </button>
+            );
+          })}
+        </div>
+        {isWild && (
+          <p className="mt-2 text-[12px] leading-relaxed text-[#6a6156]">野営地は料金も設備も無い場所なので、県・予算・設備では絞り込めません。</p>
+        )}
+      </div>
+
+      {!isWild && (<>
       <div data-section="area">
         <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">🗾 県</p>
         <div className="flex flex-wrap items-center gap-2">
@@ -463,6 +514,7 @@ export default function FilterBar({
         {" "}
         設備は、公式情報で「あり」と確認できた施設だけが該当します（未確認は含みません）。
       </p>
+      </>)}
     </div>
   );
 
@@ -473,6 +525,7 @@ export default function FilterBar({
         以前はこだわりパネル全体が sticky で、スマホでは画面の上半分を占めて一覧に被っていた。
         バーは高さ 56px 以下・完全不透明。中身は「絞り込み」・並び順・件数の3つだけ。
       */}
+      <div ref={listAnchorRef} aria-hidden="true" />
       <div
         data-testid="filter-bar"
         className={`sticky top-0 z-30 h-14 ${BAR_BG} border-b border-[#e2d9c8]`}
@@ -498,7 +551,7 @@ export default function FilterBar({
             data-testid="result-count"
             className="ml-auto shrink-0 text-[15px] font-bold text-[#24201b] tabular-nums whitespace-nowrap"
           >
-            {total}件
+            {isWild ? "野営地 " : ""}{total}件
           </span>
         </div>
       </div>
@@ -579,7 +632,10 @@ export default function FilterBar({
             <div className="shrink-0 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-[#e2d9c8]">
               <button
                 data-testid="filter-sheet-apply"
-                onClick={closeSheet}
+                onClick={() => {
+                  jumpToListRef.current = true;
+                  closeSheet();
+                }}
                 className="w-full min-h-[48px] rounded-xl bg-[#24201b] text-[#fffcf5] text-[16px] font-bold"
               >
                 {resultCount}件を表示
