@@ -5651,12 +5651,13 @@
       "nearbyShop": "",
       "shopNote": "オートキャンプ場・本格薪サウナ・カフェ・ショップ・子供の遊び場（https://folkwood-camp.com/）",
       "pet": true,
-      "petNote": "ドッグラン付きキャンプサイトで愛犬とのびのび過ごせます（https://folkwood-camp.com/dog）"
+      "petNote": "ドッグラン付きキャンプサイトで愛犬とのびのび過ごせます（https://folkwood-camp.com/dog）",
+      "reservationNote": "公式が案内する予約先: https://folkwood-camp.booking.chillnn.com/ja/ （2026-12-18 確認。旧 folkwood.jp はドメインが引けなくなっていた）"
     },
     "season": "通年",
     "soloComment": "小淵沢の高原林間。薪焚き本格サウナ・クラフトビール・ワイン量り売りのおしゃれなキャンプ場。地元食材ミールキット付プランも人気。",
     "officialUrl": "https://folkwood-camp.com/",
-    "reservationUrl": "https://folkwood.jp/",
+    "reservationUrl": "https://folkwood-camp.booking.chillnn.com/ja/",
     "lastVerified": "2026-08-26",
     "needsPrice": true,
     "coordsGsiChecked": true,
@@ -7656,9 +7657,9 @@
       "nearbyOnsen": "当施設から徒歩10分で楽しめる村営の温泉施設があります。泉質は硫酸塩泉で、露天風呂もあり、当施設ご宿泊者向け割引券もご利用いただけます（道志の湯）（https://doshi-kanko.com/moricote/）"
     },
     "tel": "090-7265-7981",
-    "officialUrl": "https://doshi-kanko.com/moricote/moricote_ryokin/moricote_ryokin.html",
+    "officialUrl": "https://doshi-kanko.com/moricote/",
     "reservationUrl": "",
-    "season": "通年",
+    "season": "2026年度の営業は終了（公式 2026.10.26 更新 https://doshi-kanko.com/moricote/ ）。来季の営業開始日は未掲載",
     "soloComment": "道志村の森の中、時間がゆっくり流れる清流コテージ系キャンプ場。",
     "lastVerified": "2026-08-07",
     "coordsGsiChecked": true,
@@ -7669,11 +7670,12 @@
       "source": "道志村観光協会 道志森のコテージ https://doshi-kanko.com/moricote/"
     },
     "cautions": [
+      "**2026年度の営業は終了**（公式トップ 2026.10.26 更新）。来季の営業開始日と料金は公式で確認すること",
       "ソロキャンプは2,500円（2026年改定）。区分別の料金は未確認",
       "電話予約のみ（090-7265-7981）",
       "夜9時以降は飲酒制限。宴会・飲み会目的の利用は不可"
     ],
-    "priceNote": "サイト単位課金だがソロ料金あり。テントサイト使用（1張・1泊・駐車場代1台・5名まで）4,500円のところ、ソロは2,500円。よってソロ1名1泊は2,500円で、駐車1台込み。2台目からは1,000円/台（バイク500円）。6名以上はDayキャンプ料金（中学生以上800円・3歳〜小学生500円）が加算。シャワーは17〜22時が無料。生ゴミ以外は持ち帰り",
+    "priceNote": "サイト単位課金だがソロ料金あり。テントサイト使用（1張・1泊・駐車場代1台・5名まで）4,500円のところ、ソロは2,500円。よってソロ1名1泊は2,500円で、駐車1台込み。2台目からは1,000円/台（バイク500円）。6名以上はDayキャンプ料金（中学生以上800円・3歳〜小学生500円）が加算。シャワーは17〜22時が無料。生ゴミ以外は持ち帰り ／ 2026-12-18：出典の料金ページ（/moricote/moricote_ryokin/）は 404 になった。上の金額は 2026-08-07 に公式で確認したもので、来季の料金は未確認",
     "priceVerified": true,
     "address": "山梨県南都留郡道志村7895",
     "scoresVerified": false
@@ -16442,15 +16444,15 @@
     "name": "河口湖ニューブリッヂキャンプ場",
     "prefecture": "山梨",
     "area": "河口湖",
-    "status": "active",
+    "status": "unverified",
     "address": "山梨県南都留郡富士河口湖町小立島原1200",
     "type": "campground",
     "lat": 0,
     "lng": 0,
     "needsCoord": true,
-    "priceMin": 1650,
-    "priceMax": 1650,
-    "priceNote": "場内使用料＋テントスペース代の合算。公式「１．場内使用料 中学生以上 880円/1人・1泊」＋「２．持ち込みテントスペース代（区画なし林間テントサイト・無料駐車場利用）1人用 770円/1張り・1泊」＝1,650円。**駐車場は無料と明記。予約・問合せは電話のみ（080-7858-7840）。公式は地域ポータル fujigoko.tv のサブディレクトリに置かれた施設専用サイト**",
+    "priceMin": 0,
+    "priceMax": 0,
+    "priceNote": "場内使用料＋テントスペース代の合算。公式「１．場内使用料 中学生以上 880円/1人・1泊」＋「２．持ち込みテントスペース代（区画なし林間テントサイト・無料駐車場利用）1人用 770円/1張り・1泊」＝1,650円。**駐車場は無料と明記。予約・問合せは電話のみ（080-7858-7840）。公式は地域ポータル fujigoko.tv のサブディレクトリに置かれた施設専用サイト** ／ 2026-12-18：出典の公式ページが 404 になったため、この金額は確認済みとして扱わない",
     "features": {
       "reservation": "要",
       "shower": true,
@@ -16474,8 +16476,8 @@
     "tel": null,
     "telNote": null,
     "lastVerified": "2026-10-06",
-    "priceVerified": true,
-    "officialUrl": "https://www.fujigoko.tv/newbridge/",
+    "priceVerified": false,
+    "officialUrl": null,
     "reservationUrl": null,
     "cautions": [
       "**予約・問い合わせは電話のみ**（080-7858-7840）",
@@ -16485,7 +16487,10 @@
     ],
     "source": [
       "https://www.fujigoko.tv/newbridge/"
-    ]
+    ],
+    "needsVerify": true,
+    "needsPrice": true,
+    "needsVerifyNote": "2026-12-18：公式 https://www.fujigoko.tv/newbridge/ と料金ページ /newbridge/fee がともに 404。新しい公式サイトを検索したが、出てくるのは walkerplus・mapple・hinata など民間ポータルだけ（門4で不可）。掲載の門1を満たさなくなったので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "saiko-kangakuen",
@@ -21850,6 +21855,7 @@
     "officialUrl": "https://www.kobitto-asagiri.com/",
     "reservationUrl": "https://www.kobitto-asagiri.com/オンライン予約/",
     "cautions": [
+      "**2027年1月10日（日）の宿泊・11日12時のチェックアウトで営業終了**と公式が告知（2026-12-18 確認 https://www.kobitto-asagiri.com/ ）。それより後の予約はできない",
       "**場全体はファミリー向けで、大人数・グループ利用は不可**。1人で使うならソロサイトかプライベートサイトを選ぶ",
       "サイト料金はシーズンで変動する",
       "施設利用料（大人880円）は初日のみ",
