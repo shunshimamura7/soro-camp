@@ -30,14 +30,6 @@ type Props = {
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
 const PREFECTURES: string[] = ["全部", "神奈川", "静岡", "山梨", "千葉"];
 
-/**
- * 並び順は2つだけなので、プルダウンではなく**押し分けるボタン**にする（2026-12-17）。
- * 「情報が確かな順」はソロの人には意味が伝わらなかった（しゅん「変」）。中身は lib/camp-core.ts の filterAndSort
- */
-const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: "soloScore", label: "ソロ専用が先" },
-  { value: "priceAsc", label: "安い順" },
-];
 
 type FeatureFilter = { key: FeatureFilterKey; label: string };
 
@@ -171,9 +163,7 @@ function useIsDesktop() {
 
 export default function FilterBar({
   filters,
-  sort,
   onFiltersChange,
-  onSortChange,
   total,
   camps,
 }: Props) {
@@ -364,35 +354,7 @@ export default function FilterBar({
         )}
       </div>
 
-      {/*
-        並び順（2026-12-17 しゅん「ここ削除。絞込みに分かりやすくおいて」）。
-        以前はバーの中にあった。絞り込みのいちばん上に、横いっぱいの2択で置く
-      */}
-      <div data-section="sort">
-        <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">↕ 並び順</p>
-        <div role="radiogroup" aria-label="並び順" className="grid grid-cols-2 gap-1 rounded-xl border border-[#e2d9c8] bg-[#fffcf5] p-1">
-          {SORT_OPTIONS.map((o) => {
-            const on = sort === o.value;
-            return (
-              <button
-                key={o.value}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                data-sort={o.value}
-                onClick={() => onSortChange(o.value)}
-                className={`min-h-[44px] rounded-[10px] text-[14px] font-bold transition-colors ${
-                  on ? "bg-[#24201b] text-[#fffcf5]" : "text-[#24201b] hover:bg-[#efe7d8]"
-                }`}
-              >
-                {on && <span aria-hidden="true">✓ </span>}
-                {o.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
+      {/* 並び順の切り替えは置かない（2026-12-17 しゅん「これいらん」）。一覧は既定の「ソロ専用が先」で並ぶ */}
       <div data-section="area">
         <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">🗾 県</p>
         <div className="flex flex-wrap items-center gap-2">

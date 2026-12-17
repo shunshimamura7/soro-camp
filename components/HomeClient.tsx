@@ -137,9 +137,11 @@ export default function HomeClient({ backed, pending }: Props) {
   const gallery = [
     { img: "/feature-field.jpg", alt: "晴れた日、見晴らしのいい芝のサイトに停めたバイク（運営者撮影）", title: "芝の上で、\n風を待つ。", wide: false },
     { img: "/feature-yamanaka.jpg", alt: "冬の快晴、山中湖の湖畔から見た雪の富士山（運営者撮影）", title: "冬の、\n富士。", wide: false },
+    { img: "/feature-misaki.jpg", alt: "青い海に突き出た岩山と、遠くに雪をかぶった富士山（運営者撮影）", title: "海と岩と、遠くに富士。", wide: true },
     { img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", wide: false },
     { img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", wide: false },
-    { img: "/feature-onsen.jpg", alt: "キャンプ場にある温泉の入口の看板（運営者撮影）", title: "湯で、\nあったまる。", wide: false },
+    { img: "/feature-onsen-umi.jpg", alt: "岩場の上、海を見下ろす露天風呂（運営者撮影）", title: "海を見ながら、湯に浸かる。", wide: true },
+    { img: "/feature-meshi.jpg", alt: "トレーにのせた霜降りの牛肉（運営者撮影）", title: "ひとり飯は、\nいい肉で。", wide: false },
     { img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", wide: false },
     { img: "/hero-fuji-1600.jpg", alt: "夕方、山頂が赤く染まった富士山と手前の森（運営者撮影）", title: "夕方、山が染まる。", wide: true },
   ];
@@ -226,7 +228,7 @@ export default function HomeClient({ backed, pending }: Props) {
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8">
             {gallery.map((g) => (
               <figure key={g.img} className={`relative m-0 overflow-hidden bg-[#24201b] ${g.wide ? "col-span-2" : ""}`}>
-                <img src={g.img} alt={g.alt} width={600} height={660} loading="lazy" className={`block w-full object-cover ${g.wide ? "h-[200px] sm:h-[300px] object-[50%_65%]" : "h-[190px] sm:h-[260px]"}`} />
+                <img src={g.img} alt={g.alt} width={600} height={660} loading="lazy" className={`block w-full object-cover ${g.wide ? "h-[200px] sm:h-[300px]" : "h-[190px] sm:h-[260px]"}`} />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
                 <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] font-extrabold leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
               </figure>
