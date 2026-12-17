@@ -232,10 +232,11 @@ const FEATURE_PREDICATES: Record<FeatureFilterKey, (c: Campground) => boolean> =
   fishing:       (c) => c.features.fishing === true,
   /**
    * **場外**の立ち寄り湯。`bath`（場内の入浴施設）とは別の条件。
-   * 文字列が入っていることが「公式で近隣の温泉を確認できた」印なので、
-   * 他と違って boolean ではなく中身の有無で判定する。
+   * **2026-12-18 から「温泉まで車15分以内」**（しゅん決定）。公式に所要時間（車・徒歩）か
+   * 「隣接」等が書いてあって15分以内と確認できたものだけ `nearbyOnsenMinutes` に分数が入る。
+   * 文（nearbyOnsen）だけで分数の無いものは、詳細ページには出すが、この条件には入れない。
    */
-  nearbyOnsen:   (c) => String(c.features.nearbyOnsen || "").trim() !== "",
+  nearbyOnsen:   (c) => typeof c.features.nearbyOnsenMinutes === "number" && c.features.nearbyOnsenMinutes <= 15,
   /** 温水洗浄便座（2026-11-05 新設。審査員4）。`toilet` の値で判定。洋式だけのものは入れない */
   warmToilet:    (c) => c.features.toilet === "ウォシュレット" || c.features.toilet === "温水便座",
   /**

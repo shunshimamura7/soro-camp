@@ -52,6 +52,7 @@ export function toLite(c: Campground): Campground {
       firewood: f.firewood, fishing: f.fishing, shop: f.shop, pet: f.pet,
       toilet: f.toilet, reservation: f.reservation,
       nearbyOnsen: cut(f.nearbyOnsen, 30),
+      nearbyOnsenMinutes: f.nearbyOnsenMinutes,
     },
     season: c.season,
     scores: c.scores,

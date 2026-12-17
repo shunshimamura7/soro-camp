@@ -74,9 +74,19 @@ const boolPredicateLines = predicates
   // **boolean でない3つだけ除く。**
   //   toilet      … "洋式" / "ウォシュレット" / "温水便座" の値で判定する
   //   reservation … "不要" の値で判定する
-  //   nearbyOnsen … **場外の温泉の説明文**。中身があることが「確認できた」印なので
-  //                 boolean ではない（2026-10-06 新設。`bath`＝場内の入浴施設とは別条件）
+  //   nearbyOnsen … 温泉までの分数（nearbyOnsenMinutes）が15以下で判定する
+  //                 （2026-12-18 から「温泉 車15分以内」。`bath`＝場内の入浴施設とは別条件）
   .filter((line) => /c\.features\./.test(line) && !/toilet|reservation|nearbyOnsen/.test(line));
+// 温泉 車15分以内（2026-12-18）：分数は 1〜15 の整数だけ。分数があるのに説明文（根拠）が無いものは落とす
+{
+  const camps = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'campgrounds.json'), 'utf8'));
+  for (const c of camps) {
+    const m = c.features && c.features.nearbyOnsenMinutes;
+    if (m === undefined) continue;
+    if (!(Number.isInteger(m) && m >= 1 && m <= 15)) errors.push(`${c.slug}: nearbyOnsenMinutes が 1〜15 の整数でない（${m}）`);
+    if (!String(c.features.nearbyOnsen || '').trim()) errors.push(`${c.slug}: nearbyOnsenMinutes があるのに nearbyOnsen（公式の根拠の文）が無い`);
+  }
+}
 for (const line of boolPredicateLines) {
   if (!/===\s*true/.test(line)) {
     errors.push(`判定が "=== true" になっていない: ${line.trim()}`);

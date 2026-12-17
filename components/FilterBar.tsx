@@ -93,7 +93,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
        * 「近くに温泉がある」を風呂ありに混ぜると、**場内に風呂が無い施設が
        * 風呂ありで出てくる。**判定は `lib/camp.ts` の `FEATURE_PREDICATES` に1か所だけ。
        */
-      { key: "nearbyOnsen",   label: "♨️ 近くに温泉" },
+      { key: "nearbyOnsen",   label: "♨️ 温泉15分以内" },
       /** season が「通年」で始まるものだけ。営業期間が要確認の施設は入れない */
       { key: "yearRound",     label: "❄️ 通年営業（冬も）" },
       { key: "priceChecked",  label: "💴 料金を公式で確認済み" },

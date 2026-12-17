@@ -43,7 +43,7 @@
       "firewoodNote": "薪・各種あります(針葉樹500円〜 / 広葉樹600円〜)（https://norolodge.com/solocamp/）",
       "shopNote": "薪 ・炭・着火剤、氷 、調味料、紙皿・箸・コップ類、スナック菓子、カップ麺（https://norolodge.com/facility/shop/）",
       "petNote": "ペット同伴の方は寝具のレンタルはできません。お客様でご持参をお願いいたします。（https://norolodge.com/stay/bungalow/）",
-      "nearbyOnsen": "いやしの湯・緑の休暇村センター（車で20分程度）／藤野やまなみ温泉（車で20分程度）／相模 下九沢温泉 湯楽の里（車で25分程度）／さがみ湖温泉 うるり（車で25分程度）（https://norolodge.com/）"
+      "nearbyOnsen": "いやしの湯・緑の休暇村センター（車で20分程度）／藤野やまなみ温泉（車で20分程度）／相模 下九沢温泉 湯楽の里（車で25分程度）／さがみ湖温泉 うるり（車で25分程度）（https://norolodge.com/%e5%91%a8%e8%be%ba%e6%96%bd%e8%a8%ad/）"
     },
     "season": "通年",
     "soloComment": "道志川沿いのキャンプ場。直火での焚き火ができ、川遊びもできる。Wi-Fi完備。ツーリング2,000円・車ソロ2,500円とソロ向けの料金が整理されていて初心者でも入りやすい。駐車場とキャンプスペースに限りがあるので、予約しておくと優先して案内される。",
@@ -259,7 +259,8 @@
       "nearbyShop": "",
       "bath": false,
       "bathNote": "当キャンプ場には、入浴施設はありません。（https://www.bt-r.jp/aec/index.html）",
-      "nearbyOnsen": "風の湯（車で10分程）（https://www.bt-r.jp/aec/index.html）"
+      "nearbyOnsen": "風の湯（車で10分程）（https://www.bt-r.jp/aec/index.html）",
+      "nearbyOnsenMinutes": 10
     },
     "season": "通年",
     "soloComment": "「Private is luxury」がコンセプト。電子音楽再生機器禁止・サイト同士の距離確保・ソロ専用区画。値段は張るが、本気で静寂を求める人向け。広葉樹の森。",
@@ -992,7 +993,8 @@
       "firewoodNote": "薪（針葉樹400円・広葉樹700円・広葉樹ナラ900円）（https://doshinomori.jp/facility.html）",
       "shopNote": "マキ・炭などは管理棟で販売しています。（https://doshinomori.jp/camp.html）",
       "petNote": "ペットの入場は可能ですが、必ず手綱を使用してください。（https://doshinomori.jp/camp.html）",
-      "nearbyOnsen": "道志の湯（車で約15分）／石割の湯（車で約20分）／紅椿の湯（車で約20分）／紅富士の湯（車で約40分）（https://doshinomori.jp/access.html）"
+      "nearbyOnsen": "道志の湯（車で約15分）／石割の湯（車で約20分）／紅椿の湯（車で約20分）／紅富士の湯（車で約40分）（https://doshinomori.jp/access.html）",
+      "nearbyOnsenMinutes": 15
     },
     "season": "通年（不定休あり）",
     "soloComment": "道志川の支流・三ヶ瀬川沿い約2kmに広がる大型フリーサイト。予約不要・先着順で、入場料800円+駐車1,000円のソロ計1,800円。直火は2020年1月1日に全面禁止になったので焚き火台が要る。夏週末は1,000張超えの激混みになるので平日専用と割り切るべき。上流エリアの木立に囲まれた場所を早朝から押さえるのがソロ攻略の鍵。",
@@ -2055,7 +2057,8 @@
       "firewoodNote": "燃料：木炭・薪・ガス缶・着火剤など（https://ryuyo-auto.entetsuassist-dms.com/campsite/）",
       "shopNote": "食料品、日用品、キッチン用品、燃料などを幅広くお取り扱いしています。（https://ryuyo-auto.entetsuassist-dms.com/campsite/）",
       "petNote": "犬のみOKです。※大きさや犬種などは制限していません。（https://ryuyo-auto.entetsuassist-dms.com/faq/）",
-      "nearbyOnsen": "しおさい竜洋（キャンプ場の隣。大浴場、露天風呂、気泡風呂、ミストサウナ。10:00～21:00、毎週木曜定休）（https://ryuyo-auto.entetsuassist-dms.com/campsite/）"
+      "nearbyOnsen": "しおさい竜洋（キャンプ場の隣。大浴場、露天風呂、気泡風呂、ミストサウナ。10:00～21:00、毎週木曜定休）（https://ryuyo-auto.entetsuassist-dms.com/campsite/）",
+      "nearbyOnsenMinutes": 1
     },
     "season": "通年",
     "soloComment": "遠州灘に面した海辺のオートキャンプ場。シャワー無料・ウォシュレット完備と設備は充実。釣りやサーフィンとの組み合わせが人気で、夕日の美しさは格別。東海エリアからのアクセスが良く静岡西部在住者の定番。",
@@ -2199,7 +2202,8 @@
       "firewoodNote": "薪1束 時価／炭（3キロ） 時価（https://shojiko.jp/doc/bbq.html）",
       "shopNote": "炭用コンロ、薪や炭などはこちらにございますので（https://shojiko.jp/doc/bbq.html）",
       "petNote": "あまり無駄吠えをするペットはご遠慮下さい。サイト内では必ずリードをご使用下さい。（https://shojiko.jp/doc/campsite.html）",
-      "nearbyOnsen": "日帰り温泉「富士眺望の湯ゆらり」16種類のお湯と富士山を眺めながらの露天風呂が自慢。(車で10分 割引券あり)／「上九の湯」「風の湯」「いずみの湯」(車で10分)／「三珠の湯」「ふじやま温泉」(車で25分)（https://shojiko.jp/）"
+      "nearbyOnsen": "日帰り温泉「富士眺望の湯ゆらり」16種類のお湯と富士山を眺めながらの露天風呂が自慢。(車で10分 割引券あり)／「上九の湯」「風の湯」「いずみの湯」(車で10分)／「三珠の湯」「ふじやま温泉」(車で25分)（https://shojiko.jp/doc/infomation.html）",
+      "nearbyOnsenMinutes": 10
     },
     "season": "3月下旬〜12月",
     "soloComment": "5つの富士五湖で最も静かな精進湖畔の予約不要キャンプ場。テント+車で3,000円という破格のコスパ。子抱き富士（精進湖越しの富士山）の眺めが贅沢。シャワーなしの分、静けさと価格で他を圧倒する。",
@@ -2252,7 +2256,8 @@
       "firewoodNote": "薪、炭、氷、ビール、備品等は受付で販売しております。（https://doushi-tsubakiso.com/camp.php）",
       "shopNote": "場内に売店はありません。薪、炭、氷、ビール、備品等は受付で販売しております。（https://doushi-tsubakiso.com/camp.php）",
       "petNote": "ペットの入場は可能ですが、ほかのお客様の迷惑にならないようご配慮をお願いします。（https://doushi-tsubakiso.com/camp.php）",
-      "nearbyOnsen": "紅椿の湯（当施設から400メートルほど。特別料金・受付時に割引券）（https://doushi-tsubakiso.com/）"
+      "nearbyOnsen": "紅椿の湯（当施設から400メートルほど。特別料金・受付時に割引券）（https://doushi-tsubakiso.com/camp.php）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "通年",
     "soloComment": "道志川源流エリアの老舗民宿併設キャンプ場。民宿の浴室をキャンパーも500円で利用可能。ソロ2,000円〜のリーズナブルな価格で道志川の清流サイトを独占。道志温泉も近く、温泉キャンプが楽しめる。",
@@ -2455,8 +2460,7 @@
       "reservationNote": "予約サイト「なっぷ」から受付。利用月の2か月前から",
       "shopNote": "▼売店なし　物販はありません。自販機なし。車で２分の距離にセブンイレブンあり。（https://www.nap-camp.com/yamanashi/11265）",
       "pet": true,
-      "petNote": "＜施設利用料＞※1人・1泊あたり … ペット ：500円/頭（https://www.nap-camp.com/yamanashi/11265）",
-      "nearbyOnsen": "日帰り温泉「紅富士の湯」車で約１０分／日帰り温泉「石割の湯」車で約１０分（https://www.nap-camp.com/yamanashi/11265）"
+      "petNote": "＜施設利用料＞※1人・1泊あたり … ペット ：500円/頭（https://www.nap-camp.com/yamanashi/11265）"
     },
     "season": "4月〜11月",
     "soloComment": "山中湖村が運営する公営キャンプ場で1,500円〜のお値打ち価格。山中湖北岸に位置し、対岸の富士山と山中湖のコラボビューが楽しめる。村営ゆえの清潔感とリーズナブルな価格が評判。平野エリアで静かな環境。",
@@ -2623,7 +2627,7 @@
       "reservationNote": "電話予約（0554-52-2027／受付9:00〜19:00）。3か月前から受け付ける。サイトの指定は希望のみ",
       "firewoodNote": "針葉樹1束600円。場内や山の枯れ木を採って燃やすのは禁止",
       "shopNote": "売店、自動販売機、キャンプ用品（https://www.okudoshi.net/jyo/jyunai.html）",
-      "nearbyOnsen": "温泉優待券を管理棟で配布（道志の湯 入浴料３時間優待券／石割の湯（山中湖）／紅椿の湯（道志村）共通優待券）（https://www.okudoshi.net/index.html）"
+      "nearbyOnsen": "温泉優待券を管理棟で配布（道志の湯 入浴料３時間優待券／石割の湯（山中湖）／紅椿の湯（道志村）共通優待券）（https://www.okudoshi.net/ryo/ryoukin.html）"
     },
     "season": "4月中旬〜11月中旬",
     "soloComment": "道志川沿いの区画オートキャンプ場。ムササビを近くで観察できることを施設公式が売りにしていて、場内はホタルの生息地でもある。トイレは3箇所とも全てウォシュレット付きで、コインランドリーと売店があり、電源付きサイトも6区画ある。直火は不可なので焚き火台と焚き火シートを持参する（レンタルもある）。温水シャワーは5分200円。管理棟で道志の湯・紅椿の湯・石割の湯の優待券がもらえる。予約は電話で、営業は4月中旬から11月中旬まで。",
@@ -2738,7 +2742,8 @@
       "bathNote": "共同浴場がございますが、不定期での営業となります。（https://campmura.com/qa/）",
       "shopNote": "飲料・乾物・生活用品・燃料・雑貨などがあります。生鮮食品はありません。（https://campmura.com/qa/）",
       "petNote": "犬や猫などのペットご同伴でのご利用はできません。（https://campmura.com/qa/）",
-      "nearbyOnsen": "近隣の日帰り温泉を紹介（徒歩圏内は11:00〜16:00、16時以降営業は車で10分以上。施設名の記載なし）（https://campmura.com/qa/）"
+      "nearbyOnsen": "近隣の日帰り温泉を紹介（徒歩圏内は11:00〜16:00、16時以降営業は車で10分以上。施設名の記載なし）（https://campmura.com/qa/）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "4月〜11月",
     "soloComment": "芦ノ湖を望む絶景キャンプ場。対岸に富士山が見え、芦ノ湖越しの眺めが開ける。箱根温泉街へのアクセスも良く日帰り入浴施設が豊富。箱根ならではの宿泊体験をキャンプで楽しめる。",
@@ -4398,7 +4403,8 @@
       "firewoodNote": "薪や炭の販売も、こちらのCenter Houseで行っております（https://hottarakashicamp.com/facility）",
       "shopNote": "受付(Center House)にて販売をしております。※18:00以降は不在となります（https://hottarakashicamp.com/facility/option）",
       "petNote": "はい、同伴でご入場いただくことが可能です。ペットは必ずリードに繋いでいただき（https://hottarakashicamp.com/hcfaq）",
-      "nearbyOnsen": "ほったらかし温泉のすぐ奥。温泉までは徒歩3〜4分です。（https://hottarakashicamp.com/）"
+      "nearbyOnsen": "ほったらかし温泉のすぐ奥。温泉までは徒歩3〜4分です。（https://hottarakashicamp.com/）",
+      "nearbyOnsenMinutes": 4
     },
     "season": "通年",
     "soloComment": "ほったらかし温泉の隣に位置する全区画富士山ビューキャンプ場。日の出前に入れる「あっちの湯」との組み合わせは格別で、富士山と甲府盆地を見下ろしながらの温泉は唯一無二の体験。全サイトから甲府盆地の夜景と富士山が楽しめる山梨を代表するキャンプ場。",
@@ -4618,7 +4624,8 @@
       "firewoodNote": "調味料やお菓子。木炭や薪の燃料関係などがあります。（https://westriver-camp.com/qa/）",
       "shopNote": "キャンプ用品やおもちゃ、日用雑貨、調味料まで品数豊富です。（https://westriver-camp.com/facilities/）",
       "petNote": "ペット同伴宿泊が可能な施設はドッグランサイトの『A・F・G・H・K・L』、ドッグフリーサイトの『M・Nサイト』（https://westriver-camp.com/qa/）",
-      "nearbyOnsen": "車で5分程の場所に公共の温泉施設「白根桃源天笑閣」がございます。（https://westriver-camp.com/qa/）"
+      "nearbyOnsen": "車で5分程の場所に公共の温泉施設「白根桃源天笑閣」がございます。（https://westriver-camp.com/qa/）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "通年",
     "soloComment": "釜無川沿いの高規格キャンプ場。南アルプスの山々を望む景観と場内の露天風呂が魅力。ラフティング体験との組み合わせが人気で、アクティブなソロ旅に最適。設備は全部入りの高規格で安心感がある。",
@@ -4780,7 +4787,8 @@
       "shopNote": "フロント（レンタル受付）、レストラン、売店、シャワールーム、コインランドリーがあります（https://www.pica-resort.jp/fujiyama/about/map/index.html）",
       "pet": true,
       "petNote": "ペットの同伴は、『テントサイト』か『PICAトレーラー』にご宿泊される方に限ります。（https://www.pica-resort.jp/fujiyama/about/guidance.html）",
-      "nearbyOnsen": "ふじやま温泉（車で10分ほど。宿泊の領収書提示で特別割引）（https://www.pica-resort.jp/fujiyama/about/map/index.html）"
+      "nearbyOnsen": "ふじやま温泉（車で10分ほど。宿泊の領収書提示で特別割引）（https://www.pica-resort.jp/fujiyama/about/map/index.html）",
+      "nearbyOnsenMinutes": 10
     },
     "season": "通年",
     "soloComment": "富士山を正面に望む河口湖畔の高規格キャンプ場。河口湖ICから5分という圧倒的アクセスと充実設備が魅力。ソロには価格帯が高いが手ぶらレンタルが充実しており初心者入門にも最適。Wi-Fi完備で快適。",
@@ -5867,7 +5875,8 @@
       "shower": false,
       "showerNote": "シャワーなどありませんが、徒歩3分(200m)のところに日帰り利用のできる七沢荘(別料金)があります。（https://www.tiny-camp-village.com/event）",
       "petNote": "ペットもご利用いただけますが、便の処理などマナーをお守り頂けますようお願い致します（https://www.tiny-camp-village.com/event）",
-      "nearbyOnsen": "七沢荘（徒歩3分・200m、日帰り利用可・別料金。トロトロとした泉質で七沢温泉を代表する美肌の湯、木曜定休 8:00~20:00）（https://www.tiny-camp-village.com/event）"
+      "nearbyOnsen": "七沢荘（徒歩3分・200m、日帰り利用可・別料金。トロトロとした泉質で七沢温泉を代表する美肌の湯、木曜定休 8:00~20:00）（https://www.tiny-camp-village.com/event）",
+      "nearbyOnsenMinutes": 3
     },
     "tel": "070-3366-7738",
     "officialUrl": "https://www.tiny-camp-village.com/",
@@ -6071,7 +6080,8 @@
       "garbage": "分別",
       "nearbySupermarket": "",
       "nearbyShop": "",
-      "nearbyOnsen": "足柄温泉 車で７分／足柄サービスエリア（温浴施設有り）車で６分（https://challengeoutdoor.co/nelogotemba/）"
+      "nearbyOnsen": "足柄温泉 車で７分／足柄サービスエリア（温浴施設有り）車で６分（https://challengeoutdoor.co/nelogotemba/）",
+      "nearbyOnsenMinutes": 6
     },
     "tel": "",
     "officialUrl": "https://challengeoutdoor.co/nelogotemba/",
@@ -6125,7 +6135,7 @@
       "firewoodNote": "管理棟では、薪、干物など、無人販売を行っています！（https://genshijin-fujinomiya.com/about.html）",
       "shopNote": "24時間・年中無休　管理棟では、薪、干物など、無人販売を行っています！（https://genshijin-fujinomiya.com/about.html）",
       "petNote": "5名様(小学生以上)まで、犬猫ペット2匹まで、サイト内に入る車2台までが含まれます（https://genshijin-fujinomiya.com/courses.html）",
-      "nearbyOnsen": "あさぎり温泉 風の湯／富嶽温泉 花の湯 - 時之栖／富士山 天母の湯（距離・所要時間の記載なし）（https://genshijin-fujinomiya.com/sightseeing.html）"
+      "nearbyOnsen": "あさぎり温泉 風の湯／富嶽温泉 花の湯 - 時之栖／富士山 天母の湯（距離・所要時間の記載なし）（https://genshijin-fujinomiya.com/office.html）"
     },
     "tel": "080-3689-0045",
     "officialUrl": "https://genshijin-fujinomiya.com/",
@@ -6326,7 +6336,8 @@
       "nearbySupermarket": "",
       "nearbyShop": "",
       "petNote": "ペット連れは予約時にご相談ください。（https://marubi.main.jp/riyou.html）",
-      "nearbyOnsen": "御胎内温泉（露天風呂から富士山が一望。徒歩2分）（https://marubi.main.jp/kanko.html）"
+      "nearbyOnsen": "御胎内温泉（露天風呂から富士山が一望。徒歩2分）（https://marubi.main.jp/kanko.html）",
+      "nearbyOnsenMinutes": 2
     },
     "tel": "0550-88-5335",
     "officialUrl": "https://marubi.main.jp/",
@@ -6864,7 +6875,8 @@
       "firewoodNote": "売店では何が置いてありますか？　薪・炭あります（https://shinozawa-ootaki-camp.com/contact/faq/）",
       "shopNote": "売店では何が置いてありますか？　薪・炭あります（https://shinozawa-ootaki-camp.com/contact/faq/）",
       "petNote": "ワンちゃん１匹（１日）につき 500円が掛かります（https://shinozawa-ootaki-camp.com/fee/）",
-      "nearbyOnsen": "むかわの湯・おじらの湯（車で10分程度。割引券あり）（https://shinozawa-ootaki-camp.com/）"
+      "nearbyOnsen": "「車で5分ほどで温泉もあります」（公式トップ。施設名の記載なし。場内にお風呂（営業日要確認）とシャワーもあり）（https://shinozawa-ootaki-camp.com/）",
+      "nearbyOnsenMinutes": 5
     },
     "tel": "0551-35-3131",
     "officialUrl": "https://shinozawa-ootaki-camp.com/",
@@ -7023,7 +7035,8 @@
       "firewoodNote": "物販スペース（薪／炭／その他キャンプ消耗品各種）（https://hayatohakoneguesthouse.com/page/hakone-camp/）",
       "shop": true,
       "shopNote": "▼管理棟　・受付　・物販スペース（薪／炭／その他キャンプ消耗品各種）（https://hayatohakoneguesthouse.com/page/hakone-camp/）",
-      "nearbyOnsen": "自家源泉100％で泉質の良い日帰り温泉施設『箱根の湯』まで徒歩5分（割引券有）＋『湯の里おかだ』車で5分（割引券有）（https://hayatohakoneguesthouse.com/page/hakone-camp/）"
+      "nearbyOnsen": "自家源泉100％で泉質の良い日帰り温泉施設『箱根の湯』まで徒歩5分（割引券有）＋『湯の里おかだ』車で5分（割引券有）（https://hayatohakoneguesthouse.com/page/hakone-camp/）",
+      "nearbyOnsenMinutes": 5
     },
     "tel": "0460-83-8351",
     "officialUrl": "https://hayatohakoneguesthouse.com/page/hakone-camp/",
@@ -7506,7 +7519,8 @@
       "shopNote": "受付棟の営業時間は9:00～17:00となります。レンタル品、販売品その他の申し付けは17:00までにお願いいたします（https://fuji-manganvillage.com/info/）",
       "pet": true,
       "petNote": "1予約につき2頭までとなります。ワンちゃんの場合、しつけの出来た犬に限ります（https://fuji-manganvillage.com/info/pet/）",
-      "nearbyOnsen": "富士眺望の湯 ゆらり（山梨県南都留郡鳴沢村鳴沢8532-5）車で約１１分（５．６ｋｍ）（https://fuji-manganvillage.com/access/area/）"
+      "nearbyOnsen": "富士眺望の湯 ゆらり（山梨県南都留郡鳴沢村鳴沢8532-5）車で約１１分（５．６ｋｍ）（https://fuji-manganvillage.com/access/area/）",
+      "nearbyOnsenMinutes": 11
     },
     "tel": "0555-28-6005",
     "officialUrl": "https://fuji-manganvillage.com/",
@@ -7556,7 +7570,8 @@
       "nearbyShop": "",
       "pet": true,
       "petNote": "ペット同伴も可能です。（別途500円）（https://www.nagomi-camp.com/topics）",
-      "nearbyOnsen": "天然温泉「芭蕉 月待ちの湯」※徒歩4分。キャンプ場利用者は大人510円・小人310円・未就学児無料（通常大人720円）、営業10時～21時（最終入館20時30分）（https://www.nagomi-camp.com/home）"
+      "nearbyOnsen": "天然温泉「芭蕉 月待ちの湯」※徒歩4分。キャンプ場利用者は大人510円・小人310円・未就学児無料（通常大人720円）、営業10時～21時（最終入館20時30分）（https://www.nagomi-camp.com/home）",
+      "nearbyOnsenMinutes": 4
     },
     "tel": "0554-46-0753",
     "officialUrl": "https://www.nagomi-camp.com",
@@ -7655,7 +7670,8 @@
       "showerNote": "無料温水シャワー棟は男性が個室2、女性が個室3あり、午後5時から午後10時までご利用できます（https://doshi-kanko.com/moricote/）",
       "firewoodNote": "薪（3束）800円（https://doshi-kanko.com/moricote/moricote_ryokin/moricote_ryokin.html）",
       "petNote": "コテージへのペット持ち込みは禁止です（https://doshi-kanko.com/moricote/moricote_info/moricote_info.html）",
-      "nearbyOnsen": "当施設から徒歩10分で楽しめる村営の温泉施設があります。泉質は硫酸塩泉で、露天風呂もあり、当施設ご宿泊者向け割引券もご利用いただけます（道志の湯）（https://doshi-kanko.com/moricote/）"
+      "nearbyOnsen": "当施設から徒歩10分で楽しめる村営の温泉施設があります。泉質は硫酸塩泉で、露天風呂もあり、当施設ご宿泊者向け割引券もご利用いただけます（道志の湯）（https://doshi-kanko.com/moricote/）",
+      "nearbyOnsenMinutes": 10
     },
     "tel": "090-7265-7981",
     "officialUrl": "https://doshi-kanko.com/moricote/",
@@ -7768,7 +7784,8 @@
       "shopNote": "アルコール類や地元の銘菓などを取りそろえた売店、コインランドリー（有料）などもご利用いただけます（https://www.kyukamura.jp/archives/blog/blog-2505）",
       "pet": true,
       "petNote": "ワンちゃんもOKですので、愛犬とキャンプを楽しんでください！（https://www.kyukamura.jp/archives/blog/blog-2505）",
-      "nearbyOnsen": "隣接する日帰り温泉施設『富士眺望の湯ゆらり』へのアクセスも抜群です！大人入泉料特別割引券（200円割引）をフロントにてお渡しいたします（https://www.kyukamura.jp/archives/blog/blog-2505）"
+      "nearbyOnsen": "隣接する日帰り温泉施設『富士眺望の湯ゆらり』へのアクセスも抜群です！大人入泉料特別割引券（200円割引）をフロントにてお渡しいたします（https://www.kyukamura.jp/archives/blog/blog-2505）",
+      "nearbyOnsenMinutes": 1
     },
     "tel": "0555-85-2236",
     "officialUrl": "http://www.kyukamura.jp/",
@@ -8195,7 +8212,8 @@
       "shopNote": "管理棟／レンタル品・販売品　薪 660円(税込)　炭 770円(税込)（https://ooyanagawa-camp.com/%e6%96%bd%e8%a8%ad%e6%a1%88%e5%86%85-%e3%81%94%e5%88%a9%e7%94%a8%e6%96%99%e9%87%91%e6%96%b0%e6%96%99%e9%87%91/）",
       "pet": true,
       "petNote": "当キャンプ場では、ペットと一緒にキャンプをお楽しみいただけます。（https://ooyanagawa-camp.com/%e3%82%88%e3%81%8f%e3%81%82%e3%82%8b%e3%81%94%e8%b3%aa%e5%95%8f%ef%bc%88faq%ef%bc%89/）",
-      "nearbyOnsen": "キャンプ場から車で5分の「かじかの湯」をご利用ください。（甲州鰍沢温泉かじかの湯）（https://ooyanagawa-camp.com/%e3%82%88%e3%81%8f%e3%81%82%e3%82%8b%e3%81%94%e8%b3%aa%e5%95%8f%ef%bc%88faq%ef%bc%89/）"
+      "nearbyOnsen": "キャンプ場から車で5分の「かじかの湯」をご利用ください。（甲州鰍沢温泉かじかの湯）（https://ooyanagawa-camp.com/%e3%82%88%e3%81%8f%e3%81%82%e3%82%8b%e3%81%94%e8%b3%aa%e5%95%8f%ef%bc%88faq%ef%bc%89/）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "通年（降雪時は休業する場合あり）",
     "soloComment": "5つの滝と10の吊り橋が連なる渓谷の入口に建つ、予約制のキャンプ場。2023年8月に無料開放を終えて有料になり、テント泊は大人1,800円。サウナやグランピング棟もあり、渓谷歩きの拠点として使える。前日までの予約を忘れずに。",
@@ -8872,7 +8890,8 @@
       "showerNote": "設備：管理棟・炊事場・温水シャワー・水洗トイレ（https://okuooi.gr.jp/topics/page.php?id=62）",
       "pet": true,
       "petNote": "ペット可・直火可・花火可・川遊び・釣り（https://okuooi.gr.jp/topics/page.php?id=62）",
-      "nearbyOnsen": "歩いて行ける距離に日帰り温泉、吊り橋もあり様々な楽しみ方ができます。（施設名の明記なし）（https://okuooi.gr.jp/outdoor/details.php?id=79）"
+      "nearbyOnsen": "歩いて行ける距離に日帰り温泉、吊り橋もあり様々な楽しみ方ができます。（施設名の明記なし）（https://okuooi.gr.jp/outdoor/details.php?id=79）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "3月15日〜11月30日",
     "tel": "0547-59-2746",
@@ -8993,7 +9012,8 @@
       "shopNote": "併設のRNB DINERでお食事やお飲み物の販売もございます。（https://ffnpcs.com/camping/）",
       "pet": true,
       "petNote": "場内では必ずペットにリードを付け、責任をもって監理してください（https://ffnpcs.com/notes/）",
-      "nearbyOnsen": "川根温泉 ふれあいの泉／川根町／キャンプ場から約14分（10.4km）（https://ffnpcs.com/）"
+      "nearbyOnsen": "川根温泉 ふれあいの泉／川根町／キャンプ場から約14分（10.4km）（https://ffnpcs.com/nearby/）",
+      "nearbyOnsenMinutes": 14
     },
     "season": "要確認",
     "tel": "0547-56-1600",
@@ -9054,7 +9074,8 @@
       "shopNote": "販売品 釣りエサ 300円 替え釣り糸 100円 木炭 600円（https://abt-camp.shizu.website/facility_rate/）",
       "pet": true,
       "petNote": "ペットの同伴は可能です。ただし、リードでつなぎ、フンの後始末をお願いします。（https://abt-camp.shizu.website/faq/）",
-      "nearbyOnsen": "キャンプ場近隣（車で５分程度）に温泉施設がございます。（https://abt-camp.shizu.website/）"
+      "nearbyOnsen": "キャンプ場近隣（車で５分程度）に温泉施設がございます。（https://abt-camp.shizu.website/）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "通年（冬季営業あり）",
     "tel": null,
@@ -9109,7 +9130,8 @@
       "nearbySupermarket": "",
       "nearbyShop": "",
       "bathNote": "徒歩圏内に奥山温泉",
-      "nearbyOnsen": "隣接施設に奥山温泉があり、バーベキューの後に温泉で一息なんて使い方も可能です。（https://www.town.nanbu.yamanashi.jp/kankou/leisure/Camp-Okuyama.html）"
+      "nearbyOnsen": "隣接施設に奥山温泉があり、バーベキューの後に温泉で一息なんて使い方も可能です。（https://www.town.nanbu.yamanashi.jp/kankou/leisure/Camp-Okuyama.html）",
+      "nearbyOnsenMinutes": 1
     },
     "season": "要確認",
     "tel": "0556-66-3366",
@@ -9534,7 +9556,8 @@
       "shop": true,
       "shopNote": "釣り券は、キャンプ場の売店で販売しています。（https://tsuhara-camp.jp/faq）",
       "petNote": "テントサイトはペットと一緒にご利用いただけます。（https://tsuhara-camp.jp/faq）",
-      "nearbyOnsen": "車で約5分の場所に温泉施設があり、割引券もご用意しています。（https://tsuhara-camp.jp/price）"
+      "nearbyOnsen": "車で約5分の場所に温泉施設があり、割引券もご用意しています。（https://tsuhara-camp.jp/faq）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "公式営業日カレンダーで要確認",
     "soloComment": "西湖周辺で、テントサイトは予約不要・車両乗り入れ可能と案内されているキャンプ場。オートキャンプは大人1名1,500円。営業日は公式カレンダーで確認してから向かう。",
@@ -9693,7 +9716,7 @@
       "firewoodNote": "まき　◎広葉樹　700円　◎針葉樹　500円（http://yukawaya.a.la9.jp/camp/rental.html）",
       "shop": true,
       "shopNote": "【湯川屋売店】その他菓子類、調味料、アイスなども販売しています（http://yukawaya.a.la9.jp/camp/rental.html）",
-      "nearbyOnsen": "道志の湯：当店から車で約２０分。内風呂と露天風呂がありゆったりした休憩室や食事もできます。この他にいやしの湯、紅椿の湯などあります（http://yukawaya.a.la9.jp/index.html）"
+      "nearbyOnsen": "道志の湯：当店から車で約２０分。内風呂と露天風呂がありゆったりした休憩室や食事もできます。この他にいやしの湯、紅椿の湯などあります（http://yukawaya.a.la9.jp/access.html）"
     },
     "season": "通年（年末年始休）",
     "soloComment": "",
@@ -9754,7 +9777,7 @@
       "firewoodNote": "各種販売　炭　￥800／3kg　薪　￥500（https://tashiro-autocamp.com/index.php/root/info）",
       "shop": true,
       "shopNote": "各種販売　炭￥800／3kg　薪￥500　釣り餌（イクラ）￥300（https://tashiro-autocamp.com/index.php/root/info）",
-      "nearbyOnsen": "紅椿の湯（大人1,000円・子供500円／3時間、10:00〜21:00）、道志の湯（大人700円・子供450円／一日、火曜休館）。いずれも日帰り温泉施設（https://tashiro-autocamp.com/index.php/root）"
+      "nearbyOnsen": "紅椿の湯（大人1,000円・子供500円／3時間、10:00〜21:00）、道志の湯（大人700円・子供450円／一日、火曜休館）。いずれも日帰り温泉施設（https://tashiro-autocamp.com/index.php/root/around-info）"
     },
     "season": "通年（2月中旬〜3月上旬休）",
     "soloComment": "",
@@ -10164,7 +10187,7 @@
       "firewoodNote": "販売品　炊事用マキ　1束　600円　約30㎝、一般炊事1回分(約5名)（https://otakikenminnomori.jp/camp）",
       "shop": true,
       "shopNote": "販売品　炊事用マキ1束600円／単一乾電池1本300円（https://otakikenminnomori.jp/camp）",
-      "nearbyOnsen": "ごりやくの湯：養老渓谷の日帰り温泉「ごりやくの湯」は露天風呂やレストランを備えた眺望抜群の天然温泉を楽しめます。（https://otakikenminnomori.jp/）"
+      "nearbyOnsen": "ごりやくの湯：養老渓谷の日帰り温泉「ごりやくの湯」は露天風呂やレストランを備えた眺望抜群の天然温泉を楽しめます。（https://otakikenminnomori.jp/sightseeing）"
     },
     "season": "通年（12月29日〜1月3日は休館）",
     "soloComment": "杉木立の中で過ごせる県民の森の低料金キャンプ場。駅から徒歩約15分だが、車をサイト脇に付けられないため荷物量は抑えたい。",
@@ -10480,7 +10503,8 @@
       "nearbyShop": "",
       "showerNote": "シャワー室のご利用は30分単位の予約制で、シャワーは2基と別に更衣室あります（https://www.1059dai.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F/）",
       "shopNote": "ホワイトガソリン、炭、薪、カセットボンベ、乾電池、着火剤（https://www.1059dai.com/%E6%96%99%E9%87%91/）",
-      "nearbyOnsen": "キャンプ場から車で5分、房総の秘湯いろりの宿『七里川温泉』（https://www.1059dai.com/）"
+      "nearbyOnsen": "キャンプ場から車で5分、房総の秘湯いろりの宿『七里川温泉』（https://www.1059dai.com/）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "通年",
     "soloComment": "養老渓谷奥清澄自然公園の静かな環境で、川遊び・星空・冬のソロを楽しめる。温水設備と貸切風呂もあり快適性が高い。",
@@ -10787,7 +10811,8 @@
       "firewoodNote": "炭、薪につきましては受付にて販売しております。（https://www.tachibana-park.jp/faq/）",
       "shop": true,
       "shopNote": "体験学習施設内に軽食などが売っている販売コーナーがあります。（https://www.tachibana-park.jp/faq/）",
-      "nearbyOnsen": "おふろcaféかりんの湯：橘ふれあい公園キャンプ場から車で12分程度（https://www.tachibana-park.jp/facility-guide/camp/）"
+      "nearbyOnsen": "おふろcaféかりんの湯：橘ふれあい公園キャンプ場から車で12分程度（https://www.tachibana-park.jp/facility-guide/camp/）",
+      "nearbyOnsenMinutes": 12
     },
     "season": "通年（12月29日〜1月3日休）",
     "soloComment": "香取の田園風景と星空を楽しめる整備型キャンプ場。市外でも1泊2,500円から選べ、通常サイト・広々サイト・オートサイトを使い分けられる。",
@@ -10839,7 +10864,8 @@
       "garbage": "持ち帰り",
       "pet": false,
       "petNote": "ペットを連れての入場はできません。（https://www.city.shizuoka.lg.jp/shisetsu/s0000087.html）",
-      "nearbyOnsen": "車で10分ほど北上したところに梅ケ島新田温泉浴場黄金の湯があります。（https://www.city.shizuoka.lg.jp/shisetsu/s0000087.html）"
+      "nearbyOnsen": "車で10分ほど北上したところに梅ケ島新田温泉浴場黄金の湯があります。（https://www.city.shizuoka.lg.jp/shisetsu/s0000087.html）",
+      "nearbyOnsenMinutes": 10
     },
     "season": "通年（年末年始を除く）",
     "cautions": [
@@ -10941,7 +10967,8 @@
       "shopNote": "売店(薪、ＢＢＱ炭、着火剤、蚊取り線香、飲用水、お茶、紙パックジュース、ステッカー)（https://fuji-anmonomori.com/access/）",
       "pet": true,
       "petNote": "ペットOKですが適正な長さのリードをつけて下さい。（https://fuji-anmonomori.com/menu/）",
-      "nearbyOnsen": "温泉施設の富士山 天母の湯より車で約2分の立地です。（富士山 天母の湯 車で約２分）（https://fuji-anmonomori.com/access/）"
+      "nearbyOnsen": "温泉施設の富士山 天母の湯より車で約2分の立地です。（富士山 天母の湯 車で約２分）（https://fuji-anmonomori.com/access/）",
+      "nearbyOnsenMinutes": 2
     },
     "season": "要確認（公式に営業期間の記載なし）",
     "soloComment": "富士宮の全フリーサイトのキャンプ場。ソロはバイクと車で別プランがあり、どちらも定員1名。焚き火は焚き火台と焚き火シートが必須で直火は不可。21時以降は静粛。",
@@ -11304,7 +11331,8 @@
       "firewoodNote": "売店で薪・炭等を購入される方は、午後５時までにお願いします。（https://www.kazusa-autocamp.com/k-onegai.htm）",
       "shop": true,
       "shopNote": "売店で薪・炭等を購入される方は、午後５時までにお願いします。（https://www.kazusa-autocamp.com/k-onegai.htm）",
-      "nearbyOnsen": "大江戸温泉物語（君津の森） 車で８分 温泉（大人700円,子供400円）やランチバイキングなど気軽に楽しめます。（https://www.kazusa-autocamp.com/k-kannko.htm）"
+      "nearbyOnsen": "大江戸温泉物語（君津の森） 車で８分 温泉（大人700円,子供400円）やランチバイキングなど気軽に楽しめます。（https://www.kazusa-autocamp.com/k-kannko.htm）",
+      "nearbyOnsenMinutes": 8
     },
     "season": "要確認（公式に営業期間の記載なし）",
     "soloComment": "久留里の名水の里にあるオートキャンプ場。公式の料金表に「ソロキャンプについては、1,000円引き」と明記があり、ソロ1名は税込4,400円から。サイト料は5名まで同額。",
@@ -11601,7 +11629,8 @@
       "shopNote": "管理棟　簡単なキャンプ道具やお菓子・氷を用意しています。（https://oohara-ac-inn.jimdofree.com/%E6%96%BD%E8%A8%AD%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/）",
       "pet": true,
       "petNote": "当キャンプ場はペットとのキャンプを楽しんでいただけます。（https://oohara-ac-inn.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%A1%88%E5%86%85/）",
-      "nearbyOnsen": "近隣の温泉　九十九里ヴィラそとぼう（クルマで5分）（https://oohara-ac-inn.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%A1%88%E5%86%85/）"
+      "nearbyOnsen": "近隣の温泉　九十九里ヴィラそとぼう（クルマで5分）（https://oohara-ac-inn.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%A1%88%E5%86%85/）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "要確認（公式に営業期間の記載なし。通年だが繁忙期以外は週末中心との情報あり）",
     "soloComment": "いすみ市深堀のオートキャンプ場。サイトはA〜Eの5種で、電源なしのC〜Eなら4,000円。これに大人1人1,000円の利用料が加わる。チェックイン13時〜17時、チェックアウト8時〜11時。",
@@ -11654,7 +11683,8 @@
       "shopNote": "管理棟内売店にて、各種販売を行っています。（http://www.autocamphills.com/rental.html）",
       "pet": true,
       "petNote": "ペット同伴最大５匹まで、無料（6匹以上不可）大型犬可（http://www.autocamphills.com/charge.html）",
-      "nearbyOnsen": "天然日帰り温泉「海辺の湯」（漁師料理かなや隣接）まで2.3km・車で約5分（http://www.autocamphills.com/surroundings.html）"
+      "nearbyOnsen": "天然日帰り温泉「海辺の湯」（漁師料理かなや隣接）まで2.3km・車で約5分（http://www.autocamphills.com/surroundings.html）",
+      "nearbyOnsenMinutes": 5
     },
     "season": "要確認（公式に営業期間の記載なし）",
     "soloComment": "富津市金谷の高台にあるオートキャンプ場。**1人専用のEソロサイトが3区画あり**、車1台を乗り入れできる。入場料は無く、サイト料だけで泊まれる。チェックイン13時〜17時。",
@@ -12762,7 +12792,8 @@
       "shopNote": "販売品はありますか？ 炭・薪の販売を行なっております。（https://www.kurosaka.net/question）",
       "pet": true,
       "petNote": "ペットは無駄吠えがなく、リードに繋いでいただける場合、お連れいただくことができます。（https://www.kurosaka.net/user-guide）",
-      "nearbyOnsen": "寺尾の湯（車で10分・一番近くの立ち寄り温泉）、みたまの湯（車で21分）、ほったらかし温泉（車で38分）（https://www.kurosaka.net/neighborhood）"
+      "nearbyOnsen": "寺尾の湯（車で10分・一番近くの立ち寄り温泉）、みたまの湯（車で21分）、ほったらかし温泉（車で38分）（https://www.kurosaka.net/neighborhood）",
+      "nearbyOnsenMinutes": 10
     },
     "season": "要確認（公式に営業期間の記載なし。臨時休業は公式のお知らせで告知される）",
     "soloComment": "笛吹市境川町の山の地形を生かした林間のオートキャンプ場。甲府盆地の夜景を見下ろせる。公式が「東京から90分の好立地」と案内し、場内にカフェがある。",
@@ -12916,7 +12947,8 @@
       "pet": true,
       "petNote": "ペット同伴　2m以内のリードのみ可（https://www.city.kimitsu.lg.jp/site/kanko/2154.html）",
       "nearbyOnsen": "大江戸温泉物語 君津の森（車で7分）／君津の湯（車で30分）（https://holywoodscamp.jimdofree.com/%E5%91%A8%E8%BE%BA%E6%A1%88%E5%86%85/%E3%81%8A%E9%A2%A8%E5%91%82/）",
-      "reservationNote": "公式が案内する予約先: https://holywoodscamp.jimdofree.com/%E3%81%94%E4%BA%88%E7%B4%84-1/%E4%BA%88%E7%B4%84%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0/"
+      "reservationNote": "公式が案内する予約先: https://holywoodscamp.jimdofree.com/%E3%81%94%E4%BA%88%E7%B4%84-1/%E4%BA%88%E7%B4%84%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0/",
+      "nearbyOnsenMinutes": 7
     },
     "scores": {
       "quietness": 3,
@@ -13243,7 +13275,8 @@
       "pet": true,
       "petNote": "ドッグサイト／四方が木柵や網で囲われており、愛犬がノーリードでキャンプが楽しめるサイト。（https://breeze-camp.com/）",
       "nearbyOnsen": "南総城山温泉 里見の湯（車で10分）（https://breeze-camp.com/）",
-      "reservationNote": "公式が案内する予約先: https://reserve.489ban.net/client/breeze-camp/0/plan"
+      "reservationNote": "公式が案内する予約先: https://reserve.489ban.net/client/breeze-camp/0/plan",
+      "nearbyOnsenMinutes": 10
     },
     "scores": {
       "quietness": 3,
@@ -13399,7 +13432,8 @@
       "firewood": true,
       "firewoodNote": "焚き火　よく燃えて長持ちな、こだわりの薪をご用意しているよ♪（https://camp.pgf.land/?page_id=1489）",
       "nearbyOnsen": "小糸川温泉（徒歩1分）（https://camp.pgf.land/?page_id=1489）",
-      "reservationNote": "公式が案内する予約先: https://select-type.com/rsv/?id=DScaZSb1t2k&c_id=303342"
+      "reservationNote": "公式が案内する予約先: https://select-type.com/rsv/?id=DScaZSb1t2k&c_id=303342",
+      "nearbyOnsenMinutes": 1
     },
     "scores": {
       "quietness": 3,
@@ -13861,7 +13895,8 @@
       "reservation": "要",
       "shower": true,
       "showerNote": "■サニタリー棟 ・炊事場(給湯器有り) ・シャワー ・水洗トイレ (ウォシュレット)（https://www.buenavista-beachclub.com/）",
-      "nearbyOnsen": "満開のおもてなし 花しぶき（車で約5分）／南総温泉 里見の湯（車で約16分）（https://www.buenavista-beachclub.com/）"
+      "nearbyOnsen": "満開のおもてなし 花しぶき（車で約5分）／南総温泉 里見の湯（車で約16分）（https://www.buenavista-beachclub.com/）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -14266,7 +14301,8 @@
       "pet": true,
       "petNote": "同伴可能です。場内ではリードを着用し、ペットの排泄物の片付けは飼主様の責任においてお願いいたします（入場料金 ペット 220円）（https://www.herb-cool.com/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4/）",
       "nearbyOnsen": "スパ＆リゾート九十九里 太陽の里（車で20分）／蓮沼ガーデンハウス マリーノ（車で15分）（https://www.herb-cool.com/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4/）",
-      "reservationNote": "公式が案内する予約先: https://www.herb-cool.com/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4%E4%BA%88%E7%B4%84/"
+      "reservationNote": "公式が案内する予約先: https://www.herb-cool.com/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4%E4%BA%88%E7%B4%84/",
+      "nearbyOnsenMinutes": 15
     },
     "scores": {
       "quietness": 3,
@@ -14902,7 +14938,8 @@
       "pet": true,
       "petNote": "当キャンプ場はペットの入場も可能となっております（https://star-village.jp/guide-2.html）",
       "nearbyOnsen": "天然温泉 湯舞音 市原ちはら台店（車で約15分）／市原市憩の家（約10分）／市原温泉 湯楽の里（約27分）（https://star-village.jp/guide-1.html）",
-      "reservationNote": "公式が案内する予約先: https://star-village.jp/reserve/"
+      "reservationNote": "公式が案内する予約先: https://star-village.jp/reserve/",
+      "nearbyOnsenMinutes": 10
     },
     "scores": {
       "quietness": 3,
@@ -15167,7 +15204,8 @@
       "shopNote": "HONEY BEE CAFE 10：00〜16：00（夏期延長あり） 国産純粋はちみつの販売のほか…軽食やドリンクをご用意しています（https://beefarm.co.jp/bee-camp-field-facilityinfo/）",
       "pet": true,
       "petNote": "ペットは犬に限り、2頭まで同伴可能です。…犬1頭：無料（https://beefarm.co.jp/bee-camp-field-site/）",
-      "nearbyOnsen": "天然温泉湯舞音 市原ちはら台店（車で10分・100円割引券あり）／市原温泉 湯楽の里（車で20分・レンタルタオルセット無料券あり）（https://beefarm.co.jp/bee-camp-field-access/）"
+      "nearbyOnsen": "天然温泉湯舞音 市原ちはら台店（車で10分・100円割引券あり）／市原温泉 湯楽の里（車で20分・レンタルタオルセット無料券あり）（https://beefarm.co.jp/bee-camp-field-access/）",
+      "nearbyOnsenMinutes": 10
     },
     "scores": {
       "quietness": 3,
@@ -15517,7 +15555,8 @@
       "reservation": "要",
       "shop": true,
       "shopNote": "環境保護のため合成洗剤の使用は禁止です。自然せっけん・アウトドア洗剤などをご使用ください。売店でも販売しております。（https://mutsuzawa.ujack.co.jp/）",
-      "nearbyOnsen": "むつざわ温泉つどいの湯（徒歩圏内・露天風呂＋サウナ、10:00〜21:00）（https://mutsuzawa.ujack.co.jp/neighborhood/）"
+      "nearbyOnsen": "むつざわ温泉つどいの湯（徒歩圏内・露天風呂＋サウナ、10:00〜21:00）（https://mutsuzawa.ujack.co.jp/neighborhood/）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -16355,8 +16394,7 @@
       "shop": true,
       "shopNote": "充実の品揃えの売店。キャンプ用品や薪はもちろん、お酒や食料品、おもちゃまで。（https://yasokyo.vercel.app/）",
       "pet": true,
-      "petNote": "（FAQ ペットは同伴できますか？）キャンプサイトでは同伴可能です。ただし、バンガローには入室不可です。（ケージ利用でも不可）（https://yasokyo.vercel.app/）",
-      "nearbyOnsen": "村営銭湯「道志の湯」まで車で5分（https://yasokyo.vercel.app/）"
+      "petNote": "（FAQ ペットは同伴できますか？）キャンプサイトでは同伴可能です。ただし、バンガローには入室不可です。（ケージ利用でも不可）（https://yasokyo.vercel.app/）"
     },
     "scores": {
       "quietness": 3,
@@ -16559,7 +16597,8 @@
       "firewood": true,
       "firewoodNote": "マ キ ５００〜８００円（https://www.kangakuen.com/page003.html）",
       "nearbyOnsen": "西湖温泉「いずみの湯」が徒歩2分（https://www.kangakuen.com/page006.html）",
-      "reservationNote": "公式が案内する予約先: https://saiko-kangakuen.eyado.net/"
+      "reservationNote": "公式が案内する予約先: https://saiko-kangakuen.eyado.net/",
+      "nearbyOnsenMinutes": 2
     },
     "scores": {
       "quietness": 3,
@@ -16616,7 +16655,8 @@
       "pet": true,
       "petNote": "ペット1匹/1日 500円（税込）（https://www.koyodai.info/price.html）",
       "nearbyOnsen": "いずみの湯（車で5分）／富士眺望の湯ゆらり（車で10分）（https://www.koyodai.info/access.html）",
-      "reservationNote": "公式が案内する予約先: https://www.koyodai.info/contact.php"
+      "reservationNote": "公式が案内する予約先: https://www.koyodai.info/contact.php",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -17150,7 +17190,8 @@
       "shopNote": "売店 薪や木炭などのキャンプ用品を管理棟で販売しています（https://gnome.hamayouresort.com/facility/）",
       "pet": true,
       "petNote": "ペットはリードまたはゲージにて同伴可。（https://gnome.hamayouresort.com/stay/omakase/）",
-      "nearbyOnsen": "いずみの湯（キャンプ場から約150m。姉妹施設の日帰り温泉）（https://gnome.hamayouresort.com/facility/）"
+      "nearbyOnsen": "いずみの湯（キャンプ場から約150m。姉妹施設の日帰り温泉）（https://gnome.hamayouresort.com/facility/）",
+      "nearbyOnsenMinutes": 2
     },
     "scores": {
       "quietness": 3,
@@ -17200,7 +17241,8 @@
       "firewoodNote": "薪 …………………………  1束 600円（https://suzuri-camp.jimdofree.com/ご利用料金-サービス案内/）",
       "shop": true,
       "shopNote": "薪 1束600円／炭（3kg）1袋600円 ほか場内販売あり（https://suzuri-camp.jimdofree.com/ご利用料金-サービス案内/）",
-      "nearbyOnsen": "ヴィラ雨畑（車で5分）（https://suzuri-camp.jimdofree.com/）"
+      "nearbyOnsen": "ヴィラ雨畑（車で5分）（https://suzuri-camp.jimdofree.com/）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -17252,8 +17294,7 @@
       "firewood": true,
       "firewoodNote": "針葉樹400円/広葉樹600円から（https://kubo-camp.jp/facilities/）",
       "shop": true,
-      "shopNote": "販売　針葉樹400円/広葉樹600円から　木炭3㎏ 1,000円（https://kubo-camp.jp/facilities/）",
-      "nearbyOnsen": "紅椿の湯（営業10時〜21時／冬は20時。特別優待券あり）（https://kubo-camp.jp/facilities/）"
+      "shopNote": "販売　針葉樹400円/広葉樹600円から　木炭3㎏ 1,000円（https://kubo-camp.jp/facilities/）"
     },
     "scores": {
       "quietness": 3,
@@ -17652,7 +17693,6 @@
       "showerNote": "シャワー（無料・24H利用可）（https://bullscamp.com/%e3%81%94%e5%88%a9%e7%94%a8%e6%a1%88%e5%86%85/）",
       "pet": true,
       "petNote": "区画サイト[A],[B],[C] ペットOK！（https://bullscamp.com/%e3%83%97%e3%83%a9%e3%83%b3%e4%b8%80%e8%a6%a7/）",
-      "nearbyOnsen": "温泉施設が車で5分以内（複合施設・スーパー等と併せて）（https://tabichat.jp/engine/hotels/bullscamp/rooms/685）",
       "reservationNote": "公式が案内する予約先: https://tabichat.jp/engine/hotels/bullscamp"
     },
     "scores": {
@@ -17704,7 +17744,8 @@
       "bathNote": "貸切露天風呂 薪で沸かす掛け流し貸切露天風呂です。…宿泊客には入浴料無料で提供しております。（https://villars.co.jp/hakushu）",
       "shower": true,
       "showerNote": "トイレは男女各1か所、共に最新ウォシュレット付です。シャワーも完備しています。（https://villars.co.jp/hakushu）",
-      "nearbyOnsen": "甲斐駒ケ岳温泉 尾白の湯（車で約5分）（https://villars.co.jp/hakushu）"
+      "nearbyOnsen": "甲斐駒ケ岳温泉 尾白の湯（車で約5分）（https://villars.co.jp/hakushu）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -17860,7 +17901,8 @@
       "firewoodNote": "(ファイヤーピット) 1台 4,000円(薪一束付き)・追加薪（https://kiyosato-auberge.com/camp/）",
       "pet": false,
       "petNote": "【ペット】・同伴不可となります。（https://kiyosato-auberge.com/camp/）",
-      "nearbyOnsen": "アクアリゾート天女の湯（車で約3分・割引チケット有り）（https://kiyosato-auberge.com/camp/）"
+      "nearbyOnsen": "アクアリゾート天女の湯（車で約3分・割引チケット有り）（https://kiyosato-auberge.com/camp/）",
+      "nearbyOnsenMinutes": 3
     },
     "scores": {
       "quietness": 3,
@@ -18127,7 +18169,8 @@
       "pet": true,
       "petNote": "ワンちゃん 無料 小型犬〜大型犬までOK（https://new-fukujuso.com/dogrun.html）",
       "nearbyOnsen": "ニュー福寿荘の大浴場（車で3分・24時間入浴可）／山中湖平野温泉 石割の湯（https://new-fukujuso.com/dogrun.html）",
-      "reservationNote": "公式が案内する予約先: https://site.reservation.liberty-service.com/cc5f559e549f4f2fac443b9673014a37/facility-6abeec8c-5c63-4f0a-bca4-163277f67147/search"
+      "reservationNote": "公式が案内する予約先: https://site.reservation.liberty-service.com/cc5f559e549f4f2fac443b9673014a37/facility-6abeec8c-5c63-4f0a-bca4-163277f67147/search",
+      "nearbyOnsenMinutes": 3
     },
     "scores": {
       "quietness": 3,
@@ -18387,7 +18430,8 @@
       "showerNote": "シャワーお風呂はありません。（https://wildpark-camp.crayonsite.com/p/2/）",
       "pet": true,
       "petNote": "犬連れ専門のキャンプ場!! ドッグフリーサイト／※定員、人3名、犬2頭、車1台まで（https://wildpark-camp.crayonsite.com/p/3/）",
-      "nearbyOnsen": "紅富士の湯（車で5分）（https://wildpark-camp.crayonsite.com/p/2/）"
+      "nearbyOnsen": "紅富士の湯（車で5分）（https://wildpark-camp.crayonsite.com/p/2/）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -18486,7 +18530,8 @@
       "reservation": "要",
       "pet": true,
       "petNote": "Aサイト(ハンモック付き・ペット同伴サイト)／※W3サイトはペット同伴ＯＫでドッグランとファイヤーピット付きスペースがご利用いただけます！（https://liberty-camp.simdif.com/contact.html）",
-      "nearbyOnsen": "赤石温泉（キャンプ場の隣・17:00から利用可・1時間800円）（https://liberty-camp.simdif.com/contact.html）"
+      "nearbyOnsen": "赤石温泉（キャンプ場の隣・17:00から利用可・1時間800円）（https://liberty-camp.simdif.com/contact.html）",
+      "nearbyOnsenMinutes": 1
     },
     "scores": {
       "quietness": 3,
@@ -18589,7 +18634,8 @@
       "pet": true,
       "petNote": "ご自由にご同伴ください。ただし当日の混雑具合によっては周囲へのご配慮をよろしくお願いします。（https://swrc.jp/camp/）",
       "nearbyOnsen": "白龍閣（三富温泉郷・車で約5分・10:00〜21:30）（https://swrc.jp/around/）",
-      "reservationNote": "公式が案内する予約先: https://swrc.jp/book-camp/"
+      "reservationNote": "公式が案内する予約先: https://swrc.jp/book-camp/",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -18746,7 +18792,8 @@
       "pet": true,
       "petNote": "区画サイト・RVサイト：ペット可（https://www.kikyouya.co.jp/Clarakan/pg4984552.html）",
       "nearbyOnsen": "天然温泉クララの湯（徒歩2〜3分・入浴料別途）（https://www.kikyouya.co.jp/Clarakan/pg4984552.html）",
-      "reservationNote": "公式が案内する予約先: https://www.takibi-reservation.style/ca6173"
+      "reservationNote": "公式が案内する予約先: https://www.takibi-reservation.style/ca6173",
+      "nearbyOnsenMinutes": 3
     },
     "scores": {
       "quietness": 3,
@@ -19009,7 +19056,8 @@
       "reservation": "要",
       "pet": true,
       "petNote": "④ペットをお連れいただく場合は、必ずリードをつけてお過ごしください。（https://manten.yamanashi.jp/2024/10/01/own-tent/）",
-      "nearbyOnsen": "車で5分の温泉施設（公式に施設名の記載なし）／宿の家族風呂は1組＋2,000円・室内泊客が優先（https://manten.yamanashi.jp/2024/10/01/own-tent/）"
+      "nearbyOnsen": "車で5分の温泉施設（公式に施設名の記載なし）／宿の家族風呂は1組＋2,000円・室内泊客が優先（https://manten.yamanashi.jp/2024/10/01/own-tent/）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -19317,7 +19365,8 @@
       "pet": true,
       "petNote": "＊ペット(犬）は可ですが、自己管理、自己責任、及び無駄吠え等他のお客様のご迷惑にならぬようにお願いいたします。（https://www.grandporte.com/adven/index.html）",
       "nearbyOnsen": "踊り子温泉会館（車で約13分・キャンプ場に50％割引券あり）（https://www.grandporte.com/adven/index.html）",
-      "reservationNote": "公式が案内する予約先: https://www.grandporte.com/adven/mailform/"
+      "reservationNote": "公式が案内する予約先: https://www.grandporte.com/adven/mailform/",
+      "nearbyOnsenMinutes": 13
     },
     "scores": {
       "quietness": 3,
@@ -19435,7 +19484,8 @@
       "pet": false,
       "petNote": "ペットの同伴 不可（https://yuuhi-shiosai.com/riyou/riyou.htm）",
       "nearbyOnsen": "平六地蔵露天風呂（車で7分・石部港付近）（https://yuuhi-shiosai.com/syuuhen/syuuhen.htm）",
-      "reservationNote": "公式が案内する予約先: https://yuuhi-shiosai.com/yoyaku/yoyaku.htm"
+      "reservationNote": "公式が案内する予約先: https://yuuhi-shiosai.com/yoyaku/yoyaku.htm",
+      "nearbyOnsenMinutes": 7
     },
     "scores": {
       "quietness": 3,
@@ -19606,7 +19656,8 @@
       "pet": true,
       "petNote": "ペット同伴 可※犬、猫（https://koganezaki.com/hb_accommodation/a-kogage/）",
       "nearbyOnsen": "沢田公園露天風呂・クリスタルビーチ周辺の温泉（車で約5〜15分）（https://koganezaki.com/）",
-      "reservationNote": "公式が案内する予約先: https://koganezaki.com/reserve/"
+      "reservationNote": "公式が案内する予約先: https://koganezaki.com/reserve/",
+      "nearbyOnsenMinutes": 15
     },
     "scores": {
       "quietness": 3,
@@ -19820,7 +19871,8 @@
       "shopNote": "● 売店（ 営業　8：00 ～ 17：00 ）薪ステッカーアパレル（たまに）（https://www.g-news.jp/yamaboushi/）",
       "pet": true,
       "petNote": "ペット同伴可（自己管理でしっかりと鎖着用願います）（https://www.g-news.jp/yamaboushi/）",
-      "nearbyOnsen": "御殿場御胎内温泉（約2km・車で5分）（https://www.g-news.jp/yamaboushi/）"
+      "nearbyOnsen": "御殿場御胎内温泉（約2km・車で5分）（https://www.g-news.jp/yamaboushi/）",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -20792,7 +20844,8 @@
       "pet": true,
       "petNote": "ペットの入場は可能です。（https://www.ogawanosato.com/利用案内/）",
       "nearbyOnsen": "龍山入浴施設「やすらぎの湯」（車で15分程度）（https://www.ogawanosato.com/利用案内/）",
-      "reservationNote": "公式が案内する予約先: https://www.ogawanosato.com/予約/"
+      "reservationNote": "公式が案内する予約先: https://www.ogawanosato.com/予約/",
+      "nearbyOnsenMinutes": 15
     },
     "scores": {
       "quietness": 3,
@@ -21008,7 +21061,8 @@
       "showerNote": "場内には、コインシャワーがあります。（https://oyado-nisinoya.com/camp.html）",
       "firewood": true,
       "firewoodNote": "どんぐりの木のマキを１箱３００円で販売しています。（https://oyado-nisinoya.com/camp.html）",
-      "nearbyOnsen": "西の家の風呂（車2分）・天母の湯（車10分）・風の湯（車7分）・新稲子川温泉ユートリオ（車30分）（https://oyado-nisinoya.com/camp.html）"
+      "nearbyOnsen": "西の家の風呂（車2分）・天母の湯（車10分）・風の湯（車7分）・新稲子川温泉ユートリオ（車30分）（https://oyado-nisinoya.com/camp.html）",
+      "nearbyOnsenMinutes": 2
     },
     "scores": {
       "quietness": 3,
@@ -21345,7 +21399,8 @@
       "pet": true,
       "petNote": "ペット可なのでワンちゃん連れのキャンパーにもおすすめ。（https://shinfuji-auto-camp.com/）",
       "nearbyOnsen": "天母の湯（車5分）・風の湯（車10分）（https://shinfuji-auto-camp.com/access.html）",
-      "reservationNote": "公式が案内する予約先: https://shinfuji-auto-camp.com/reservation.html"
+      "reservationNote": "公式が案内する予約先: https://shinfuji-auto-camp.com/reservation.html",
+      "nearbyOnsenMinutes": 5
     },
     "scores": {
       "quietness": 3,
@@ -22074,7 +22129,8 @@
       "pet": true,
       "petNote": "※ワンちゃん同伴可（自己管理でしっかりとリードを着用ください） ※ワンちゃん１頭に付き、1,000円の料金が発生します。（https://www.tokinosumika.com/outdoor）",
       "nearbyOnsen": "天然温泉 気楽坊（時之栖の園内。フリーキャンプ利用者は1日券 大人800円）（https://www.tokinosumika.com/outdoor）",
-      "reservationNote": "公式が案内する予約先: https://www.489pro.com/asp/489/menu.asp?id=22000070&lan=JPN&ty=lim&m_menu=1&room=22&dt=4#ypro_sb"
+      "reservationNote": "公式が案内する予約先: https://www.489pro.com/asp/489/menu.asp?id=22000070&lan=JPN&ty=lim&m_menu=1&room=22&dt=4#ypro_sb",
+      "nearbyOnsenMinutes": 1
     },
     "scores": {
       "quietness": 3,
