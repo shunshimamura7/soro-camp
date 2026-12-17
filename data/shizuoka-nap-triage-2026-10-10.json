@@ -2916,13 +2916,104 @@
    "officialUrl": "https://miyakoda-bbq-field.com/",
    "verdict": "UNMEASURED",
    "reason": "Cue（Manus）調査：管理者公式に「１区画５，０００円」「１区画定員１０名まで」で宿泊可。ただし1名可の明記がなく、管理者公式（北区滝沢町626）と浜松市公式（浜名区滝沢町1208-1）で番地が食い違う。本人判断へ。"
+  },
+  {
+   "napId": "D001",
+   "name": "伊豆自然村キャンプフィールド",
+   "muni": "伊豆市",
+   "address": "静岡県伊豆市徳永1097",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "http://www.camp-stage.com/ryoukin.html",
+   "verdict": "追加",
+   "reason": "公式 camp-stage.com で住所「静岡県伊豆市徳永１０９７」一致。「ソロキャンプ バイク・車共に１区画 ２，０００円 おひとり様でのソロキャンプの方にサービス料金をご用意しました」。予約はメール・電話。親が curl で原文確認（2026-12-17）",
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D002",
+   "name": "野外活動センター（茅野っ子ひろば）",
+   "muni": "伊豆の国市",
+   "address": "静岡県伊豆の国市下畑1926-2",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://www.city.izunokuni.shizuoka.jp/syakyo/manabi/kashidashi/ichiran/019.html",
+   "verdict": "追加",
+   "reason": "伊豆の国市公式（生涯学習課の貸出施設ページ）で住所「静岡県伊豆の国市下畑1926-2」一致。「テントサイト12張程度可能（持ち込み）」「キャンプ1泊2日 大人 240円」。人数下限・団体限定の記載なし。親が curl で原文確認（2026-12-17）",
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D003",
+   "name": "伊豆松崎あそび島",
+   "muni": "松崎町",
+   "address": "静岡県賀茂郡松崎町松崎507",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://www.town.matsuzaki.shizuoka.jp/docs/2016020400629/",
+   "verdict": "UNMEASURED",
+   "reason": null,
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D004",
+   "name": "ひなつけキャンプ場",
+   "muni": "松崎町",
+   "address": "静岡県賀茂郡松崎町石部",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://www.town.matsuzaki.shizuoka.jp/docs/2016020400629/",
+   "verdict": "UNMEASURED",
+   "reason": null,
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D005",
+   "name": "マリンサイドキャンプ",
+   "muni": "下田市",
+   "address": "静岡県下田市吉佐美",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://marinsidecamp.com/",
+   "verdict": "UNMEASURED",
+   "reason": null,
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D006",
+   "name": "one FRIT CAMP FIELD HAMANAKO",
+   "muni": "浜松市",
+   "address": "静岡県浜松市中央区舘山寺町278",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://onefrit-campfield.jp/",
+   "verdict": "追加",
+   "reason": "公式 onefrit-campfield.jp で住所「静岡県浜松市中央区舘山寺町278」一致。料金ページ「施設利用料金 大人 880円」＋「FREE AREA 3組 ~3人 2,200円」（税込・駐車1台込み）。予約は公式指定の489ban。親が curl で原文確認（2026-12-17）",
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D007",
+   "name": "わしざわキャンプ場（鷲沢風穴）",
+   "muni": "浜松市",
+   "address": "静岡県浜松市浜名区鷲沢町428",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://washizawacamp.com/",
+   "verdict": "追加",
+   "reason": "公式 washizawacamp.com で所在地「静岡県浜松市浜名区鷲沢町428」一致。料金改定告知「キャンプ場利用料金：各区画3,300円（駐車場1台分を含む）」（2024年9月1日ご利用分より）。区画表に旧額2,000円が残るが改定告知を正とした。予約は公式予約ページ。親が curl で原文確認（2026-12-17）",
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
   }
  ],
  "progress": {
-  "asOf": "2026-11-05",
+  "asOf": "2026-12-17",
   "門の対象": 224,
   "内訳": {
-   "追加": 73,
+   "追加": 77,
    "閉鎖疑い": 23,
    "門落ち(公式なし)": 42,
    "宿泊系のため対象外": 32,
@@ -2930,7 +3021,7 @@
    "門落ち(単独利用不可)": 3,
    "門落ち(既存レコードと重複)": 7,
    "門落ち(宿泊不可)": 1,
-   "UNMEASURED": 45
+   "UNMEASURED": 48
   },
   "備考": "施設名によるグランピング除外はしていない（山梨ではテントサイト持ちの施設まで落ちていた）。宿泊系かどうかは門の中で公式を見て決める"
  }

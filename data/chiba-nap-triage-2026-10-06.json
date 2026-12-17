@@ -4264,10 +4264,36 @@
    "officialUrl": null,
    "verdict": "門落ち(公式なし)",
    "reason": "なっぷの hpUrl は空。検索でも公式が出ず、ヒットは個人ブログ・X・まとめサイトのみ。**同時に出た kinosakichi.jp（キノサキチ）は同じ野田市だが木野崎の別キャンプ場**で、台帳の平井211-5とは無関係"
+  },
+  {
+   "napId": "D011",
+   "name": "やちまたキャンプ場",
+   "muni": "八街市",
+   "address": "千葉県八街市用草458-1",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://www.city.yachimata.lg.jp/soshiki/36/1621.html",
+   "verdict": "UNMEASURED",
+   "reason": null,
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D012",
+   "name": "船橋市立大神保青少年キャンプ場",
+   "muni": "船橋市",
+   "address": "千葉県船橋市大神保町594",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": null,
+   "verdict": "UNMEASURED",
+   "reason": null,
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
   }
  ],
  "progress": {
-  "asOf": "2026-11-05",
+  "asOf": "2026-12-17",
   "門の対象": 300,
   "宿泊系のため対象外": 49,
   "追加": 27,
@@ -4287,7 +4313,7 @@
    "門落ち(公式なし)": 40,
    "追加": 97,
    "宿泊系のため対象外": 77,
-   "UNMEASURED": 28,
+   "UNMEASURED": 30,
    "門落ち(宿泊不可)": 8,
    "門落ち(単独利用不可)": 13,
    "門落ち(住所を照合できない)": 2

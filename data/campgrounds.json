@@ -24164,5 +24164,245 @@
       "https://reserva.be/fujimicamp"
     ],
     "coordsVerified": false
+  },
+  {
+    "id": "izu-shizenmura-camp",
+    "slug": "izu-shizenmura-camp",
+    "name": "伊豆自然村キャンプフィールド",
+    "prefecture": "静岡",
+    "area": "伊豆・修善寺",
+    "status": "active",
+    "address": "静岡県伊豆市徳永1097",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 2000,
+    "priceMax": 2000,
+    "priceNote": "サイト単位課金（ソロ料金）。公式「ソロキャンプ バイク・車共に１区画 ２，０００円」",
+    "features": {
+      "reservation": "要",
+      "firewood": true,
+      "firewoodNote": "炭・薪 600/１束 ご購入（http://www.camp-stage.com/ryoukin.html）",
+      "pet": true,
+      "petNote": "躾ができているペット持ち込みは可。無料です。（http://www.camp-stage.com/ryoukin.html）"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "伊豆市徳永の林間・芝生のキャンプ場。**ソロ専用の料金（バイク・車とも1区画2,000円）**があり、1人なら区画内のテント・タープ数の制限なし。ペット無料、薪は売店で買える。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "http://www.camp-stage.com/ryoukin.html",
+    "reservationUrl": null,
+    "cautions": [
+      "**3月〜11月の季節営業**。冬は休み",
+      "予約はメールか電話（オンライン予約は無い）",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "http://www.camp-stage.com/ryoukin.html"
+    ]
+  },
+  {
+    "id": "izunokuni-yagai-katsudo-center",
+    "slug": "izunokuni-yagai-katsudo-center",
+    "name": "野外活動センター（茅野っ子ひろば）",
+    "prefecture": "静岡",
+    "area": "伊豆の国・韮山",
+    "status": "active",
+    "address": "静岡県伊豆の国市下畑1926-2",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 240,
+    "priceMax": 240,
+    "priceNote": "人数課金。市公式「キャンプ（宿泊）料金 キャンプ1泊2日：10時から翌日10時まで 大人（小人を除く満15歳以上） 240円」",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "17時から21時30分まではキャンプ場宿泊予約者が使用できます（https://www.city.izunokuni.shizuoka.jp/syakyo/manabi/kashidashi/ichiran/019.html）"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "伊豆の国市が運営する野外活動センターの芝生のテントサイト（持ち込み12張程度）。大人1泊**240円**と破格。キャンプ宿泊者は夕方からシャワー室を使える（有料・時間貸し）。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "https://www.city.izunokuni.shizuoka.jp/syakyo/manabi/kashidashi/ichiran/019.html",
+    "reservationUrl": null,
+    "cautions": [
+      "**市の公共施設**。予約は市の生涯学習課（055-948-1461）か公共施設予約システムで。予約方法は公式ページに詳しい記載がない",
+      "1名利用の明記は公式に無い（人数下限の記載もない）",
+      "シャワー室は1時間1,400円の専有貸し",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://www.city.izunokuni.shizuoka.jp/syakyo/manabi/kashidashi/ichiran/019.html"
+    ]
+  },
+  {
+    "id": "onefrit-hamanako",
+    "slug": "onefrit-hamanako",
+    "name": "one FRIT CAMP FIELD HAMANAKO",
+    "prefecture": "静岡",
+    "area": "浜名湖・舘山寺",
+    "status": "active",
+    "address": "静岡県浜松市中央区舘山寺町278",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 3080,
+    "priceMax": 3080,
+    "priceNote": "区画+人数（税込）。公式「施設利用料金 大人 880円」＋「FREE AREA 3組 ~3人 2,200円」（全サイト車1台分の駐車料金込み）",
+    "features": {
+      "reservation": "要",
+      "pet": true,
+      "petNote": "ペット同伴可能（FREE AREA）（https://onefrit-campfield.jp/site/）",
+      "reservationNote": "公式が案内する予約先: https://reserve.489ban.net/client/one-frit/0/plan"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "浜名湖・舘山寺温泉近くの通年営業キャンプ場。**FREE AREA は公式が「少人数・ソロキャンプ向き」**とする車の乗り入れ不可のエリアで、1名3,080円（施設利用料880円＋区画2,200円・駐車1台込み）。ペット可。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "https://onefrit-campfield.jp/",
+    "reservationUrl": "https://reserve.489ban.net/client/one-frit/0/plan",
+    "cautions": [
+      "FREE AREA は車の乗り入れ不可（駐車場1台分は料金に含む）",
+      "予約は公式が案内する予約サイトから",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://onefrit-campfield.jp/",
+      "https://reserve.489ban.net/client/one-frit/0/plan"
+    ]
+  },
+  {
+    "id": "washizawa-camp",
+    "slug": "washizawa-camp",
+    "name": "わしざわキャンプ場（鷲沢風穴）",
+    "prefecture": "静岡",
+    "area": "浜松・引佐",
+    "status": "active",
+    "address": "静岡県浜松市浜名区鷲沢町428",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 3300,
+    "priceMax": 3300,
+    "priceNote": "サイト単位課金。公式の料金改定告知「キャンプ場利用料金：各区画3,300円（駐車場1台分を含む／2台目より1台につき550円）」。区画表には旧額「基本料金 2,000円」が残っている",
+    "features": {
+      "reservation": "要",
+      "firewood": true,
+      "firewoodNote": "販売品 薪、地場産品、飲料（自動販売機）、アイスクリーム（https://washizawacamp.com/）",
+      "pet": true,
+      "petNote": "ペット同伴 可（他の利用者の迷惑とならないようにご配慮ください）（https://washizawacamp.com/）",
+      "reservationNote": "公式が案内する予約先: https://washizawacamp.com/yoyaku/lp/camp-site/"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "浜松市浜名区・鷲沢風穴の隣にある区画サイトのキャンプ場。通年営業で、1区画3,300円（駐車1台込み）。ペット可、薪は売店で買える。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "https://washizawacamp.com/",
+    "reservationUrl": "https://washizawacamp.com/yoyaku/lp/camp-site/",
+    "cautions": [
+      "**公式の区画表には旧料金（2,000円）が残っている**。2024年9月からの改定告知（各区画3,300円）を正とした",
+      "**直火は禁止**（焚火台を使う）。ゴミは持ち帰り",
+      "11月〜2月は受付が午後4時まで",
+      "1名利用の明記は公式に無い（人数下限の記載もない）",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://washizawacamp.com/",
+      "https://washizawacamp.com/yoyaku/lp/camp-site/"
+    ]
+  },
+  {
+    "id": "amariyama-kumonoue-camp",
+    "slug": "amariyama-kumonoue-camp",
+    "name": "甘利山グリーンロッジ 雲の上のキャンプ場",
+    "prefecture": "山梨",
+    "area": "韮崎・甘利山",
+    "status": "active",
+    "address": "山梨県韮崎市旭町上條北割1-9",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 2500,
+    "priceMax": 2500,
+    "priceNote": "サイト単位課金と読める（公式に1名あたりの記載なし）。公式「フリーサイト 2名 ¥2,500 ～」。上限は公式に記載なし。車で入れるサイトは「スネーク 2名 ¥4,000 ～」",
+    "features": {
+      "reservation": "要",
+      "firewood": true,
+      "firewoodNote": "売店 薪、炭、着火剤、飲料 ※酒類含む、モンベル商品、土産品など（https://amariyama.com/）",
+      "shop": true,
+      "shopNote": "売店 薪、炭、着火剤、飲料 ※酒類含む、モンベル商品、土産品など（https://amariyama.com/）"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "韮崎市の甘利山（標高1,600m台）にある市の施設、甘利山グリーンロッジのキャンプ場。車を乗り入れないフリーサイトが2,500円〜。売店で薪・炭・飲料が買える。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-17",
+    "priceVerified": true,
+    "officialUrl": "https://amariyama.com/",
+    "reservationUrl": null,
+    "cautions": [
+      "**冬季休業（11月中旬〜4月下旬）**。雪の状況で変わる",
+      "料金は「〜」表記で上限が公式に無い。フリーサイトは車の乗り入れ不可",
+      "山道を上る。夜は夏でも冷え込む標高",
+      "1名利用の明記は公式に無い（人数下限の記載もない）",
+      "**座標が未取得。**地図にピンを出していない"
+    ],
+    "source": [
+      "https://amariyama.com/"
+    ]
   }
 ]

@@ -932,10 +932,23 @@
    "officialUrl": null,
    "verdict": "門落ち(公式なし)",
    "reason": "なっぷ以外に施設公式・自治体公式が出ない。"
+  },
+  {
+   "napId": "D013",
+   "name": "Twilight SAGAMIHARA",
+   "muni": "相模原市",
+   "address": "神奈川県相模原市",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": null,
+   "verdict": "UNMEASURED",
+   "reason": null,
+   "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
   }
  ],
  "progress": {
-  "asOf": "2026-11-05",
+  "asOf": "2026-12-17",
   "門の対象": 62,
   "内訳": {
    "閉鎖疑い": 16,
@@ -943,7 +956,7 @@
    "追加": 10,
    "門落ち(宿泊不可)": 2,
    "宿泊系のため対象外": 10,
-   "UNMEASURED": 9,
+   "UNMEASURED": 10,
    "門落ち(既存レコードと重複)": 4,
    "門落ち(単独利用不可)": 1
   },
