@@ -30,6 +30,7 @@ const BY_NUMBER = new Set([
   'woodpecker-camp', 'kiyosato-auberge-camp', 'dogs-garden-wildpark', 'camp-fantasea', 'solace-no-oka',
   'lake-lodge-yamanaka-camp', 'nat-park-isumi', 'moss-camp-field', 'ma-saison-otaki',
   'izunokuni-yagai-katsudo-center', 'oregonomi-camper',
+  'doshi-9ji17ji', // 2回目（神奈川・山梨の追加分）：「9じ17じ道志オートキャンプ場」道志村10242 で番地一致
 ]);
 const SKIP = new Set([
   'dogrun-camp-fukujuso', // こちら 平野140 / Google「ドッグキャンプ福寿 in 石割」平野1493-1
@@ -38,6 +39,9 @@ const SKIP = new Set([
   'garage-secret-base', // 住所 長泉町元長窪 / ピンは沼津市岡一色
   'tateyama-club', // 住所 館山市船形 / ピンは南房総市富浦町深名
   'oldbus-mori-campbase', // 海岸ぎりぎりで標高が取れず SUSPECT
+  // 2回目（神奈川・山梨の追加分）
+  'takeda-no-mori-camp', // Google は「健康の森サービスセンター」羽黒町1748 を返した（キャンプ場ではなく住所も別）
+  'doshi-riverside-myscene', // Google は「道志川キャンプ場」12344-2（別名か隣接か不明）
 ]);
 
 const raw = fs.readFileSync(DATA, 'utf8');

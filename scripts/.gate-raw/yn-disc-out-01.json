@@ -1,0 +1,89 @@
+[
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D026",
+  "name": "兜山キャンプ場",
+  "muni": "笛吹市",
+  "reason": "施設公式 kabutoyama-camp.com のアクセスに「〒406-0001 山梨県笛吹市春日居町下岩下大日向1377 電話：080-2086-6243」。料金ページ「1泊 ・大人 １人 4,000 円 ※車やバイクの駐車料 無料 薪は使い放題となっております」「１テント設営につき以下のものがセットで付きます」（持ち込みテント前提）。予約申し込みページあり。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://kabutoyama-camp.com/"
+  ],
+  "officialUrl": "https://kabutoyama-camp.com/",
+  "reservationUrl": null,
+  "address": "山梨県笛吹市春日居町下岩下大日向1377",
+  "priceMin": 4000,
+  "priceMax": 4000,
+  "priceNote": "人数課金。公式「1泊 ・大人 １人 4,000 円」「※車やバイクの駐車料 無料」。薪・炭・飲料用の水(15リットル)は1テントにセットで付く",
+  "soloNote": "大人1人4,000円の人数制（人数下限の記載なし）"
+ },
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D027",
+  "name": "山梨県立武田の杜保健休養林 キャンプ場",
+  "muni": "甲府市",
+  "reason": "山梨県公式（県有林課）pref.yamanashi.jp/kenyurin/70_003.html に「キャンプ場 利用期間 5・6月、9・10月 土曜日（日曜の前日）、祝祭日の前日 7・8月 毎日」「利用料金（1人／1泊）テントサイト使用料 大人 220円」、所在「山梨県甲府市山宮町片山3371 電話＆FAX：055-251-8551」（武田の杜サービスセンター）。親が 2026-12-18 に描画後の本文で確認",
+  "checkedUrls": [
+   "https://www.pref.yamanashi.jp/kenyurin/70_003.html"
+  ],
+  "officialUrl": "https://www.pref.yamanashi.jp/kenyurin/70_003.html",
+  "reservationUrl": null,
+  "address": "山梨県甲府市山宮町片山3371",
+  "priceMin": 220,
+  "priceMax": 220,
+  "priceNote": "人数課金。県公式「利用料金（1人／1泊）テントサイト使用料 大人 220円」。テント・毛布を借りる場合は大人440円",
+  "soloNote": "1人1泊の料金表（人数下限の記載なし）"
+ },
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://kinpusansou.com/play/camp/",
+    "quote": "シャワー代は別途1回200円(税込)"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "napId": "D028",
+  "name": "金峰山荘キャンプ場",
+  "muni": "山梨市",
+  "reason": "施設公式 kinpusansou.com/play/camp/ に「キャンプ場利用利用金 500円/一人 小学生未満 無料 お車代1台1,000円」「キャンプ場の利用は最大10組、30名まで」「営業期間 4月中旬～11月下旬」「テントやキャンプ用品のレンタルはありません。各自で準備をお願いします」「オンラインでキャンプ場の予約が可能です」、所在「山梨県山梨市柳平41」。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://kinpusansou.com/play/camp/"
+  ],
+  "officialUrl": "https://kinpusansou.com/play/camp/",
+  "reservationUrl": null,
+  "address": "山梨県山梨市柳平41",
+  "priceMin": 1500,
+  "priceMax": 1500,
+  "priceNote": "人数課金＋車。公式「キャンプ場利用利用金 500円/一人」「お車代1台1,000円」→ 車1台・大人1名で1,500円。シャワーは別途1回200円",
+  "soloNote": "1人500円の人数制（人数下限の記載なし）"
+ },
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D029",
+  "name": "奥秋テント村",
+  "muni": "丹波山村",
+  "reason": "自治体公式（丹波山村役場の観光ページ「宿泊施設・食事・お土産の紹介」）vill.tabayama.yamanashi.jp/kanko/shisetsu.html のキャンプ場の表に「奥秋テント村 20張 88-0507」（電話 0428）。料金・番地は役場ページに無い。2026-12-18 しゅん決定（役場ページにテントサイトと電話があれば載せる）により追加。親が 2026-12-18 に役場ページを取得して確認",
+  "checkedUrls": [
+   "http://www.vill.tabayama.yamanashi.jp/kanko/shisetsu.html"
+  ],
+  "officialUrl": "http://www.vill.tabayama.yamanashi.jp/kanko/shisetsu.html",
+  "reservationUrl": null,
+  "address": "山梨県北都留郡丹波山村",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（丹波山村役場の観光ページ）に記載なし。予約・問い合わせは電話 0428-88-0507",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）"
+ }
+]

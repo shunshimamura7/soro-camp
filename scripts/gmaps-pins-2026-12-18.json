@@ -1,42 +1,5 @@
 [
  {
-  "slug": "murokubo-greenpark",
-  "name": "室久保グリーンパーク（THE Do-c Camp）",
-  "address": "山梨県南都留郡道志村7329",
-  "status": "unverified",
-  "query": "室久保グリーンパーク 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "室久保グリーンパーク",
-    "address": "〒402-0200 山梨県南都留郡道志村西和出村７４９６",
-    "lat": 35.516757,
-    "lng": 139.025353,
-    "placeId": "0x60196cbec69d6a93:0x89a96a23da16fdff",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": false
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "室久保グリーンパーク",
-   "address": "〒402-0200 山梨県南都留郡道志村西和出村７４９６",
-   "lat": 35.516757,
-   "lng": 139.025353,
-   "placeId": "0x60196cbec69d6a93:0x89a96a23da16fdff",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": false
-  },
-  "retried": [
-   "室久保グリーンパーク 道志村"
-  ]
- },
- {
   "slug": "sugari-camp",
   "name": "キャンプすがり",
   "address": "静岡県浜松市天竜区横川741-2",
@@ -51,102 +14,6 @@
    "キャンプすがり",
    "キャンプすがり キャンプ 静岡県"
   ]
- },
- {
-  "slug": "fuji-anmo-camp",
-  "name": "富士山あんもの森Camp Field",
-  "address": "静岡県富士宮市山宮3690",
-  "status": "active",
-  "query": "富士山あんもの森Camp Field 富士宮市",
-  "pref": "静岡県",
-  "city": "富士宮市",
-  "candidates": [
-   {
-    "name": "富士山あんもの森 Camp Field",
-    "address": "〒418-0111 静岡県富士宮市山宮３６９０",
-    "lat": 35.2821875,
-    "lng": 138.6306875,
-    "placeId": "0x601bd1f6dac8a7b3:0x97818b1daeb14078",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富士山あんもの森 Camp Field",
-   "address": "〒418-0111 静岡県富士宮市山宮３６９０",
-   "lat": 35.2821875,
-   "lng": 138.6306875,
-   "placeId": "0x601bd1f6dac8a7b3:0x97818b1daeb14078",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "okitsugawa-auto",
-  "name": "おきつがわオートキャンプ場",
-  "address": "静岡県静岡市清水区茂野島1100",
-  "status": "active",
-  "query": "おきつがわオートキャンプ場 静岡市",
-  "pref": "静岡県",
-  "city": "静岡市",
-  "candidates": [
-   {
-    "name": "おきつがわオートキャンプ場",
-    "address": "〒424-0405 静岡県静岡市清水区茂野島１１００",
-    "lat": 35.1159222,
-    "lng": 138.461348,
-    "placeId": "0x601bcbe84e54ca3d:0xb21fadea87357492",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "おきつがわオートキャンプ場",
-   "address": "〒424-0405 静岡県静岡市清水区茂野島１１００",
-   "lat": 35.1159222,
-   "lng": 138.461348,
-   "placeId": "0x601bcbe84e54ca3d:0xb21fadea87357492",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kaaji-no-mori",
-  "name": "カージの杜",
-  "address": "千葉県君津市馬登729",
-  "status": "active",
-  "query": "カージの杜 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "カージの杜",
-    "address": "〒299-1115 千葉県君津市馬登７２９",
-    "lat": 35.262708,
-    "lng": 139.9542165,
-    "placeId": "0x601808bf7112e111:0x8d6f551fc6f1de",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "カージの杜",
-   "address": "〒299-1115 千葉県君津市馬登７２９",
-   "lat": 35.262708,
-   "lng": 139.9542165,
-   "placeId": "0x601808bf7112e111:0x8d6f551fc6f1de",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "seiwa-kenminnomori",
@@ -165,70 +32,6 @@
   ]
  },
  {
-  "slug": "fruits-village",
-  "name": "オートキャンプ・フルーツ村",
-  "address": "千葉県君津市旅名96",
-  "status": "active",
-  "query": "オートキャンプ・フルーツ村 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "フルーツ村",
-    "address": "〒292-1178 千葉県君津市旅名９６",
-    "lat": 35.2018382,
-    "lng": 140.0193045,
-    "placeId": "0x6022a9fdfb1eb5a5:0xdef337d9fa7b1e41",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "フルーツ村",
-   "address": "〒292-1178 千葉県君津市旅名９６",
-   "lat": 35.2018382,
-   "lng": 140.0193045,
-   "placeId": "0x6022a9fdfb1eb5a5:0xdef337d9fa7b1e41",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "laqlaq-garden",
-  "name": "楽々ガーデン",
-  "address": "千葉県千葉市若葉区中野町2050",
-  "status": "active",
-  "query": "楽々ガーデン 千葉市",
-  "pref": "千葉県",
-  "city": "千葉市",
-  "candidates": [
-   {
-    "name": "楽々ガーデン",
-    "address": "〒265-0051 千葉県千葉市若葉区中野町２０５０",
-    "lat": 35.5823418,
-    "lng": 140.2603171,
-    "placeId": "0x60229721bff1696d:0xdc8d33ea7d220926",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "楽々ガーデン",
-   "address": "〒265-0051 千葉県千葉市若葉区中野町２０５０",
-   "lat": 35.5823418,
-   "lng": 140.2603171,
-   "placeId": "0x60229721bff1696d:0xdc8d33ea7d220926",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "taibusamisaki-camp",
   "name": "大房岬自然公園キャンプ場",
   "address": "千葉県南房総市富浦町多田良1212-29",
@@ -243,1868 +46,6 @@
    "大房岬自然公園キャンプ場",
    "大房岬自然公園キャンプ場 キャンプ 千葉県"
   ]
- },
- {
-  "slug": "kazusa-autocamp",
-  "name": "かずさオートキャンプ場",
-  "address": "千葉県君津市向郷766-1",
-  "status": "active",
-  "query": "かずさオートキャンプ場 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "かずさオートキャンプ場",
-    "address": "〒292-0434 千葉県君津市向郷７６６−１",
-    "lat": 35.2966797,
-    "lng": 140.0709797,
-    "placeId": "0x6022a625ec26d81b:0x47d91f23da717589",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "かずさオートキャンプ場",
-   "address": "〒292-0434 千葉県君津市向郷７６６−１",
-   "lat": 35.2966797,
-   "lng": 140.0709797,
-   "placeId": "0x6022a625ec26d81b:0x47d91f23da717589",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "nanasatogawa-autocamp",
-  "name": "オートキャンプ七里川",
-  "address": "千葉県君津市黄和田畑969-1",
-  "status": "active",
-  "query": "オートキャンプ七里川 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "オートキャンプ七里川",
-    "address": "〒292-0537 千葉県君津市黄和田畑９６９−１",
-    "lat": 35.218641,
-    "lng": 140.135409,
-    "placeId": "0x6022ac4ec6f65673:0xe7cbfdb4aff3c397",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "オートキャンプ七里川",
-   "address": "〒292-0537 千葉県君津市黄和田畑９６９−１",
-   "lat": 35.218641,
-   "lng": 140.135409,
-   "placeId": "0x6022ac4ec6f65673:0xe7cbfdb4aff3c397",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "miyoshi-family-camp",
-  "name": "みよしファミリーキャンプ場",
-  "address": "千葉県南房総市千代4",
-  "status": "active",
-  "query": "みよしファミリーキャンプ場 南房総市",
-  "pref": "千葉県",
-  "city": "南房総市",
-  "candidates": [
-   {
-    "name": "みよしファミリーキャンプ場",
-    "address": "〒294-0815 千葉県南房総市千代",
-    "lat": 35.0441075,
-    "lng": 139.8966225,
-    "placeId": "0x6017f8f862079a17:0x16b7f3a5aad913b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "みよしファミリーキャンプ場",
-   "address": "〒294-0815 千葉県南房総市千代",
-   "lat": 35.0441075,
-   "lng": 139.8966225,
-   "placeId": "0x6017f8f862079a17:0x16b7f3a5aad913b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kameyamako-autocamp",
-  "name": "亀山湖オートキャンプ場",
-  "address": "千葉県君津市折木沢湯の川1306",
-  "status": "active",
-  "query": "亀山湖オートキャンプ場 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "亀山湖オートキャンプ場",
-    "address": "〒292-0533 千葉県君津市折木沢１３０６",
-    "lat": 35.215558,
-    "lng": 140.107344,
-    "placeId": "0x6022a95f64240021:0x8ff3b1a9ee717de2",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "亀山湖オートキャンプ場",
-   "address": "〒292-0533 千葉県君津市折木沢１３０６",
-   "lat": 35.215558,
-   "lng": 140.107344,
-   "placeId": "0x6022a95f64240021:0x8ff3b1a9ee717de2",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "inagasaki-camp",
-  "name": "稲ヶ崎キャンプ場",
-  "address": "千葉県君津市草川原866",
-  "status": "active",
-  "query": "稲ヶ崎キャンプ場",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "稲ヶ崎オートキャンプ場",
-    "address": "Inagasaki-866, 草川原 君津市 千葉県 292-0525",
-    "lat": 35.2253676,
-    "lng": 140.0983683,
-    "placeId": "0x6022ac0739f5f63d:0xc4466f10f6497ca7",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "稲ヶ崎オートキャンプ場",
-   "address": "Inagasaki-866, 草川原 君津市 千葉県 292-0525",
-   "lat": 35.2253676,
-   "lng": 140.0983683,
-   "placeId": "0x6022ac0739f5f63d:0xc4466f10f6497ca7",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "稲ヶ崎キャンプ場 君津市",
-   "稲ヶ崎キャンプ場"
-  ]
- },
- {
-  "slug": "lakeside-kameyama",
-  "name": "レイクサイド亀山キャンプ場",
-  "address": "千葉県君津市川俣旧押込68-3",
-  "status": "active",
-  "query": "レイクサイド亀山キャンプ場 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "レイクサイド亀山キャンプ場",
-    "address": "〒292-0524 千葉県君津市川俣旧押込６８−３",
-    "lat": 35.2248462,
-    "lng": 140.0822004,
-    "placeId": "0x6022a92fb3007c81:0x5e6d0be01789da1e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "レイクサイド亀山キャンプ場",
-   "address": "〒292-0524 千葉県君津市川俣旧押込６８−３",
-   "lat": 35.2248462,
-   "lng": 140.0822004,
-   "placeId": "0x6022a92fb3007c81:0x5e6d0be01789da1e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ohara-sotobou",
-  "name": "大原オートキャンプインそとぼう",
-  "address": "千葉県いすみ市深堀1831",
-  "status": "active",
-  "query": "大原オートキャンプインそとぼう いすみ市",
-  "pref": "千葉県",
-  "city": "いすみ市",
-  "candidates": [
-   {
-    "name": "大原オートキャンプインそとぼう",
-    "address": "〒298-0001 千葉県いすみ市深堀１８３１",
-    "lat": 35.264929,
-    "lng": 140.397672,
-    "placeId": "0x603d34d141b908d9:0x52bf28507dd4c11d",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "大原オートキャンプインそとぼう",
-   "address": "〒298-0001 千葉県いすみ市深堀１８３１",
-   "lat": 35.264929,
-   "lng": 140.397672,
-   "placeId": "0x603d34d141b908d9:0x52bf28507dd4c11d",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "futtsu-kanaya-hills",
-  "name": "富津金谷オートキャンプヒルズ",
-  "address": "千葉県富津市金谷894-1",
-  "status": "active",
-  "query": "富津金谷オートキャンプヒルズ 富津市",
-  "pref": "千葉県",
-  "city": "富津市",
-  "candidates": [
-   {
-    "name": "富津金谷オートキャンプヒルズ",
-    "address": "〒299-1861 千葉県富津市金谷８９４−１",
-    "lat": 35.1805837,
-    "lng": 139.825259,
-    "placeId": "0x60181b970e253709:0xa10f1c9b04674b4a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富津金谷オートキャンプヒルズ",
-   "address": "〒299-1861 千葉県富津市金谷８９４−１",
-   "lat": 35.1805837,
-   "lng": 139.825259,
-   "placeId": "0x60181b970e253709:0xa10f1c9b04674b4a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "futtsu-koen-camp",
-  "name": "富津公園キャンプ場",
-  "address": "千葉県富津市富津2280",
-  "status": "active",
-  "query": "富津公園キャンプ場 富津市",
-  "pref": "千葉県",
-  "city": "富津市",
-  "candidates": [
-   {
-    "name": "富津公園キャンプ場",
-    "address": "〒293-0021 千葉県富津市富津２２８０",
-    "lat": 35.3122842,
-    "lng": 139.8105449,
-    "placeId": "0x6018131ea026e2cd:0x8e37b8ebc9357993",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富津公園キャンプ場",
-   "address": "〒293-0021 千葉県富津市富津２２８０",
-   "lat": 35.3122842,
-   "lng": 139.8105449,
-   "placeId": "0x6018131ea026e2cd:0x8e37b8ebc9357993",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "recamp-tateyama",
-  "name": "RECAMP館山",
-  "address": "千葉県館山市布沼1210",
-  "status": "active",
-  "query": "RECAMP館山 キャンプ 千葉県",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "RECAMP館山（旧館山ファミリーパークキャンプ場）",
-    "address": "〒294-0221 千葉県館山市布沼１２１０",
-    "lat": 34.9464719,
-    "lng": 139.8140523,
-    "placeId": "0x6017f1b90b29a663:0x2b276dd1308e857f",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "RECAMP館山（旧館山ファミリーパークキャンプ場）",
-   "address": "〒294-0221 千葉県館山市布沼１２１０",
-   "lat": 34.9464719,
-   "lng": 139.8140523,
-   "placeId": "0x6017f1b90b29a663:0x2b276dd1308e857f",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "RECAMP館山 館山市",
-   "RECAMP館山",
-   "RECAMP館山 キャンプ 千葉県"
-  ]
- },
- {
-  "slug": "ningyonoyu-marineside",
-  "name": "人魚の湯 オートキャンプ場 マリンサイド",
-  "address": "千葉県館山市大賀85-1",
-  "status": "active",
-  "query": "人魚の湯 オートキャンプ場 マリンサイド 館山市",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "人魚の湯 オートキャンプ場",
-    "address": "〒294-0031 千葉県館山市大賀85−１",
-    "lat": 34.980342,
-    "lng": 139.8240829,
-    "placeId": "0x6017f72ff8457229:0x450a0537540f355",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "人魚の湯 オートキャンプ場",
-   "address": "〒294-0031 千葉県館山市大賀85−１",
-   "lat": 34.980342,
-   "lng": 139.8240829,
-   "placeId": "0x6017f72ff8457229:0x450a0537540f355",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "okugome-kimura-nouen",
-  "name": "奥米・木村農園キャンプ場",
-  "address": "千葉県君津市奥米143",
-  "status": "active",
-  "query": "奥米・木村農園キャンプ場 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "奥米・木村農園キャンプ場",
-    "address": "〒292-1175 千葉県君津市奥米１４３",
-    "lat": 35.2064611,
-    "lng": 140.0384492,
-    "placeId": "0x6022aa1617de9899:0x77061a3a8cf665ef",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "奥米・木村農園キャンプ場",
-   "address": "〒292-1175 千葉県君津市奥米１４３",
-   "lat": 35.2064611,
-   "lng": 140.0384492,
-   "placeId": "0x6022aa1617de9899:0x77061a3a8cf665ef",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "miyahara-autocamp",
-  "name": "宮原オートキャンプ場",
-  "address": "千葉県いすみ市大野2843",
-  "status": "active",
-  "query": "宮原オートキャンプ場 いすみ市",
-  "pref": "千葉県",
-  "city": "いすみ市",
-  "candidates": [
-   {
-    "name": "宮原オートキャンプ場",
-    "address": "〒298-0113 千葉県いすみ市大野２８４３",
-    "lat": 35.2588859,
-    "lng": 140.297425,
-    "placeId": "0x6022b4eff9afb613:0x58fe5b12913d2915",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "宮原オートキャンプ場",
-   "address": "〒298-0113 千葉県いすみ市大野２８４３",
-   "lat": 35.2588859,
-   "lng": 140.297425,
-   "placeId": "0x6022b4eff9afb613:0x58fe5b12913d2915",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "katsuura-tsuruntsurun",
-  "name": "勝浦つるんつるん温泉直営オートキャンプ場",
-  "address": "千葉県勝浦市松野1126-2",
-  "status": "active",
-  "query": "勝浦つるんつるん温泉直営オートキャンプ場 勝浦市",
-  "pref": "千葉県",
-  "city": "勝浦市",
-  "candidates": [
-   {
-    "name": "勝浦つるんつるん温泉直営オートキャンプ場",
-    "address": "〒299-5211 千葉県勝浦市松野１１２６−２",
-    "lat": 35.203768,
-    "lng": 140.280799,
-    "placeId": "0x603d4b697a8f13f3:0xf471c07986874e42",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "勝浦つるんつるん温泉直営オートキャンプ場",
-   "address": "〒299-5211 千葉県勝浦市松野１１２６−２",
-   "lat": 35.203768,
-   "lng": 140.280799,
-   "placeId": "0x603d4b697a8f13f3:0xf471c07986874e42",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "tomisakikan-camp",
-  "name": "富崎館キャンプ場",
-  "address": "千葉県館山市布良303-1",
-  "status": "active",
-  "query": "富崎館キャンプ場 館山市",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "富崎館キャンプ場",
-    "address": "〒294-0233 千葉県館山市大神宮３０５",
-    "lat": 34.9208745,
-    "lng": 139.8263449,
-    "placeId": "0x6017f10079348ca1:0xa064bbd0f25c58aa",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富崎館キャンプ場",
-   "address": "〒294-0233 千葉県館山市大神宮３０５",
-   "lat": 34.9208745,
-   "lng": 139.8263449,
-   "placeId": "0x6017f10079348ca1:0xa064bbd0f25c58aa",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "wildkids-misaki",
-  "name": "ワイルドキッズ岬オートキャンプ場",
-  "address": "千葉県いすみ市岬町和泉687",
-  "status": "active",
-  "query": "ワイルドキッズ岬オートキャンプ場 いすみ市",
-  "pref": "千葉県",
-  "city": "いすみ市",
-  "candidates": [
-   {
-    "name": "ワイルドキッズ岬オートキャンプ場",
-    "address": "〒299-4503 千葉県いすみ市岬町和泉６８７",
-    "lat": 35.3195549,
-    "lng": 140.4062856,
-    "placeId": "0x6022cba3152dadb9:0xce1783c0cc26aa88",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ワイルドキッズ岬オートキャンプ場",
-   "address": "〒299-4503 千葉県いすみ市岬町和泉６８７",
-   "lat": 35.3195549,
-   "lng": 140.4062856,
-   "placeId": "0x6022cba3152dadb9:0xce1783c0cc26aa88",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "acn-katsuura-manbow",
-  "name": "ACNオートキャンプin勝浦まんぼう",
-  "address": "千葉県勝浦市松部1910",
-  "status": "active",
-  "query": "ACNオートキャンプin勝浦まんぼう 勝浦市",
-  "pref": "千葉県",
-  "city": "勝浦市",
-  "candidates": [
-   {
-    "name": "ACNオートキャンプin勝浦まんぼう",
-    "address": "〒299-5241 千葉県勝浦市松部１９１０",
-    "lat": 35.1414358,
-    "lng": 140.2870203,
-    "placeId": "0x603d4969c542c67b:0xfa2e11ff0d1f2e2b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ACNオートキャンプin勝浦まんぼう",
-   "address": "〒299-5241 千葉県勝浦市松部１９１０",
-   "lat": 35.1414358,
-   "lng": 140.2870203,
-   "placeId": "0x603d4969c542c67b:0xfa2e11ff0d1f2e2b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "shiosai-campfield",
-  "name": "しおさいキャンプフィールド",
-  "address": "千葉県南房総市白子2792",
-  "status": "active",
-  "query": "しおさいキャンプフィールド 南房総市",
-  "pref": "千葉県",
-  "city": "南房総市",
-  "candidates": [
-   {
-    "name": "しおさいキャンプフィールド",
-    "address": "〒299-2521 千葉県南房総市白子２７９２",
-    "lat": 35.0097619,
-    "lng": 139.976399,
-    "placeId": "0x6017fc4b159e2089:0x3dc8970a5b7550df",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "しおさいキャンプフィールド",
-   "address": "〒299-2521 千葉県南房総市白子２７９２",
-   "lat": 35.0097619,
-   "lng": 139.976399,
-   "placeId": "0x6017fc4b159e2089:0x3dc8970a5b7550df",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "eleven-autocamp",
-  "name": "イレブンオートキャンプパーク",
-  "address": "千葉県君津市栗坪300",
-  "status": "active",
-  "query": "イレブンオートキャンプパーク",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "イレブンオートキャンプパーク",
-    "address": "〒292-0435 千葉県君津市栗坪３００",
-    "lat": 35.2834219,
-    "lng": 140.0594873,
-    "placeId": "0x6022a87e23e5403d:0xd9b76a10087c129d",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "イレブンオートキャンプパーク",
-   "address": "〒292-0435 千葉県君津市栗坪３００",
-   "lat": 35.2834219,
-   "lng": 140.0594873,
-   "placeId": "0x6022a87e23e5403d:0xd9b76a10087c129d",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "イレブンオートキャンプパーク 君津市",
-   "イレブンオートキャンプパーク"
-  ]
- },
- {
-  "slug": "romannomori-camp",
-  "name": "ロマンの森共和国キャンプ場",
-  "address": "千葉県君津市豊英659-1",
-  "status": "active",
-  "query": "ロマンの森共和国キャンプ場 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "ロマンの森共和国",
-    "address": "〒292-1179 千葉県君津市豊英３５１−３",
-    "lat": 35.1841771,
-    "lng": 140.0101121,
-    "placeId": "0x601800aff220df21:0x75f6ce45ecf98c2",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ロマンの森共和国",
-   "address": "〒292-1179 千葉県君津市豊英３５１−３",
-   "lat": 35.1841771,
-   "lng": 140.0101121,
-   "placeId": "0x601800aff220df21:0x75f6ce45ecf98c2",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "abiko-fureai-camp",
-  "name": "我孫子市ふれあいキャンプ場",
-  "address": "千葉県我孫子市岡発戸1395",
-  "status": "active",
-  "query": "我孫子市ふれあいキャンプ場 我孫子市",
-  "pref": "千葉県",
-  "city": "我孫子市",
-  "candidates": [
-   {
-    "name": "我孫子市 ふれあいキャンプ場",
-    "address": "〒270-1137 千葉県我孫子市岡発戸１３９５",
-    "lat": 35.8585459,
-    "lng": 140.0567964,
-    "placeId": "0x602278359e87e651:0x49023b68a177990e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "我孫子市 ふれあいキャンプ場",
-   "address": "〒270-1137 千葉県我孫子市岡発戸１３９５",
-   "lat": 35.8585459,
-   "lng": 140.0567964,
-   "placeId": "0x602278359e87e651:0x49023b68a177990e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "asahi-unakami-camp",
-  "name": "旭市海上キャンプ場",
-  "address": "千葉県旭市岩井1000",
-  "status": "active",
-  "query": "旭市海上キャンプ場 旭市",
-  "pref": "千葉県",
-  "city": "旭市",
-  "candidates": [
-   {
-    "name": "旭市 海上キャンプ場",
-    "address": "〒289-2602 千葉県旭市岩井１０００",
-    "lat": 35.7525772,
-    "lng": 140.6900365,
-    "placeId": "0x60231e08a61758fd:0x99b1633c095330d9",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "旭市 海上キャンプ場",
-   "address": "〒289-2602 千葉県旭市岩井１０００",
-   "lat": 35.7525772,
-   "lng": 140.6900365,
-   "placeId": "0x60231e08a61758fd:0x99b1633c095330d9",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "campfield-marc-west",
-  "name": "キャンプフィールド マークウエスト",
-  "address": "千葉県印西市平賀2719",
-  "status": "active",
-  "query": "キャンプフィールド マークウエスト 印西市",
-  "pref": "千葉県",
-  "city": "印西市",
-  "candidates": [
-   {
-    "name": "Camp field MARC WEST",
-    "address": "〒270-1605 千葉県印西市平賀２７１９",
-    "lat": 35.7682706,
-    "lng": 140.2469421,
-    "placeId": "0x602289e0b51467d7:0x817ad28b9ec18912",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "nightvista-camp",
-  "name": "ナイトビスタキャンプ場",
-  "address": "千葉県安房郡鋸南町下佐久間2311-5",
-  "status": "active",
-  "query": "ナイトビスタキャンプ場 鋸南町",
-  "pref": "千葉県",
-  "city": "鋸南町",
-  "candidates": [
-   {
-    "name": "ナイトビスタキャンプ場 (nightvista.camp)",
-    "address": "〒299-2115 千葉県安房郡鋸南町下佐久間２３１１−５",
-    "lat": 35.1089431,
-    "lng": 139.8459902,
-    "placeId": "0x60181df9dcc4621b:0x3257a730523ca832",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ナイトビスタキャンプ場 (nightvista.camp)",
-   "address": "〒299-2115 千葉県安房郡鋸南町下佐久間２３１１−５",
-   "lat": 35.1089431,
-   "lng": 139.8459902,
-   "placeId": "0x60181df9dcc4621b:0x3257a730523ca832",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "campgarden-inzai",
-  "name": "キャンプガーデン印西",
-  "address": "千葉県印西市",
-  "status": "active",
-  "query": "キャンプガーデン印西 印西市",
-  "pref": "千葉県",
-  "city": "印西市",
-  "candidates": [
-   {
-    "name": "キャンプガーデン印西",
-    "address": "〒270-1337 千葉県印西市草深２５６",
-    "lat": 35.788668,
-    "lng": 140.1511687,
-    "placeId": "0x60227d18841a648d:0xea2cbae1b1a2d149",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "キャンプガーデン印西",
-   "address": "〒270-1337 千葉県印西市草深２５６",
-   "lat": 35.788668,
-   "lng": 140.1511687,
-   "placeId": "0x60227d18841a648d:0xea2cbae1b1a2d149",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "inbanuma-sunset-hills",
-  "name": "印旛沼サンセットヒルズ",
-  "address": "千葉県佐倉市飯野町27",
-  "status": "active",
-  "query": "印旛沼サンセットヒルズ キャンプ 千葉県",
-  "pref": "千葉県",
-  "city": "佐倉市",
-  "candidates": [
-   {
-    "name": "印旛沼サンセットヒルズ",
-    "address": "〒285-0009 千葉県佐倉市飯野町２７",
-    "lat": 35.7475248,
-    "lng": 140.2029434,
-    "placeId": "0x6022888af29ea8b5:0x278208073fa13d4d",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "印旛沼サンセットヒルズ",
-   "address": "〒285-0009 千葉県佐倉市飯野町２７",
-   "lat": 35.7475248,
-   "lng": 140.2029434,
-   "placeId": "0x6022888af29ea8b5:0x278208073fa13d4d",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "印旛沼サンセットヒルズ 佐倉市",
-   "印旛沼サンセットヒルズ",
-   "印旛沼サンセットヒルズ キャンプ 千葉県"
-  ]
- },
- {
-  "slug": "ichinose-kogen-camp",
-  "name": "一の瀬高原キャンプ場",
-  "address": "山梨県甲州市塩山一之瀬高橋560",
-  "status": "active",
-  "query": "一の瀬高原キャンプ場 甲州市",
-  "pref": "山梨県",
-  "city": "甲州市",
-  "candidates": [
-   {
-    "name": "一の瀬高原キャンプ場",
-    "address": "〒404-0021 山梨県甲州市塩山一ノ瀬高橋５６０",
-    "lat": 35.8356439,
-    "lng": 138.8378822,
-    "placeId": "0x601eacdfc5e797e5:0x2e77a655900ef6ae",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "一の瀬高原キャンプ場",
-   "address": "〒404-0021 山梨県甲州市塩山一ノ瀬高橋５６０",
-   "lat": 35.8356439,
-   "lng": 138.8378822,
-   "placeId": "0x601eacdfc5e797e5:0x2e77a655900ef6ae",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "autocamp-suzuran",
-  "name": "オートキャンプすずらん",
-  "address": "山梨県笛吹市芦川町上芦川1808",
-  "status": "active",
-  "query": "オートキャンプすずらん 笛吹市",
-  "pref": "山梨県",
-  "city": "笛吹市",
-  "candidates": [
-   {
-    "name": "オートキャンプすずらん",
-    "address": "〒409-3701 山梨県笛吹市芦川町上芦川２６７",
-    "lat": 35.5504511,
-    "lng": 138.6971845,
-    "placeId": "0x601be222c37d7efd:0x2ac4d053137c402b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "オートキャンプすずらん",
-   "address": "〒409-3701 山梨県笛吹市芦川町上芦川２６７",
-   "lat": 35.5504511,
-   "lng": 138.6971845,
-   "placeId": "0x601be222c37d7efd:0x2ac4d053137c402b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "fuefukigoya-camp",
-  "name": "笛吹小屋キャンプ場",
-  "address": "山梨県山梨市三富川浦1820",
-  "status": "active",
-  "query": "笛吹小屋キャンプ場 山梨市",
-  "pref": "山梨県",
-  "city": "山梨市",
-  "candidates": [
-   {
-    "name": "笛吹小屋キャンプ場",
-    "address": "〒404-0201 山梨県山梨市三富川浦１８２０",
-    "lat": 35.858436,
-    "lng": 138.758425,
-    "placeId": "0x601eaa2a98dfe29b:0x7969a916e8aa0315",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "笛吹小屋キャンプ場",
-   "address": "〒404-0201 山梨県山梨市三富川浦１８２０",
-   "lat": 35.858436,
-   "lng": 138.758425,
-   "placeId": "0x601eaa2a98dfe29b:0x7969a916e8aa0315",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kurosaka-autocamp",
-  "name": "黒坂オートキャンプ場",
-  "address": "山梨県笛吹市境川町大黒坂",
-  "status": "active",
-  "query": "黒坂オートキャンプ場 笛吹市",
-  "pref": "山梨県",
-  "city": "笛吹市",
-  "candidates": [
-   {
-    "name": "黒坂オートキャンプ場",
-    "address": "〒406-0852 山梨県笛吹市境川町大黒坂１０７０",
-    "lat": 35.5832043,
-    "lng": 138.6392598,
-    "placeId": "0x601be3563a2668ff:0x486750300d55a1f",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "黒坂オートキャンプ場",
-   "address": "〒406-0852 山梨県笛吹市境川町大黒坂１０７０",
-   "lat": 35.5832043,
-   "lng": 138.6392598,
-   "placeId": "0x601be3563a2668ff:0x486750300d55a1f",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "odaiba-kaihin-teien",
-  "name": "お台場海浜庭園 オートキャンプ場",
-  "address": "千葉県館山市洲崎908-22",
-  "status": "active",
-  "query": "お台場海浜庭園 オートキャンプ場",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "お台場 海浜庭園",
-    "address": "〒294-0316 千葉県館山市洲崎９０８−２２",
-    "lat": 34.977417,
-    "lng": 139.756071,
-    "placeId": "0x6017f4343cdc4e2d:0xd08fb74edd51ed6a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "お台場 海浜庭園",
-   "address": "〒294-0316 千葉県館山市洲崎９０８−２２",
-   "lat": 34.977417,
-   "lng": 139.756071,
-   "placeId": "0x6017f4343cdc4e2d:0xd08fb74edd51ed6a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "お台場海浜庭園 オートキャンプ場 館山市",
-   "お台場海浜庭園 オートキャンプ場"
-  ]
- },
- {
-  "slug": "hanahana-no-sato",
-  "name": "花はなの里 オートキャンプ場",
-  "address": "千葉県富津市上648",
-  "status": "active",
-  "query": "花はなの里 オートキャンプ場 富津市",
-  "pref": "千葉県",
-  "city": "富津市",
-  "candidates": [
-   {
-    "name": "花はなの里オートキャンプ場",
-    "address": "〒293-0041 千葉県富津市上６４８",
-    "lat": 35.2880833,
-    "lng": 139.9059194,
-    "placeId": "0x60180e8e2bb3d903:0x707bb0acf3ab87fd",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "花はなの里オートキャンプ場",
-   "address": "〒293-0041 千葉県富津市上６４８",
-   "lat": 35.2880833,
-   "lng": 139.9059194,
-   "placeId": "0x60180e8e2bb3d903:0x707bb0acf3ab87fd",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "cima-tateyama",
-  "name": "CIMAたてやま体験センター",
-  "address": "千葉県館山市神余 旧豊房育成牧場",
-  "status": "active",
-  "query": "CIMAたてやま体験センター 館山市",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "CIMAたてやま体験センター",
-    "address": "旧豊房育成牧場, 神余 館山市 千葉県 294-0023",
-    "lat": 34.946494,
-    "lng": 139.897589,
-    "placeId": "0x6017fb1f1a866d45:0x280346bf4e48a8f3",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "CIMAたてやま体験センター",
-   "address": "旧豊房育成牧場, 神余 館山市 千葉県 294-0023",
-   "lat": 34.946494,
-   "lng": 139.897589,
-   "placeId": "0x6017fb1f1a866d45:0x280346bf4e48a8f3",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "pgf-camp",
-  "name": "PGFキャンプ",
-  "address": "千葉県君津市市宿256",
-  "status": "active",
-  "query": "PGFキャンプ 君津市",
-  "pref": "千葉県",
-  "city": "君津市",
-  "candidates": [
-   {
-    "name": "関東・千葉 キャンプ場 【PGFキャンプ】",
-    "address": "〒292-1153 千葉県君津市市宿２５７",
-    "lat": 35.2677954,
-    "lng": 139.9942922,
-    "placeId": "0x601809ff7e40449d:0xdfe8e296876e9374",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "関東・千葉 キャンプ場 【PGFキャンプ】",
-   "address": "〒292-1153 千葉県君津市市宿２５７",
-   "lat": 35.2677954,
-   "lng": 139.9942922,
-   "placeId": "0x601809ff7e40449d:0xdfe8e296876e9374",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "campsite-torami",
-  "name": "Campsite TORAMI",
-  "address": "千葉県長生郡一宮町東浪見1611",
-  "status": "active",
-  "query": "Campsite TORAMI 一宮町",
-  "pref": "千葉県",
-  "city": "一宮町",
-  "candidates": [
-   {
-    "name": "Campsite TORAMI(一宮町東浪見,「旧秋場家住宅」)",
-    "address": "〒299-4303 千葉県長生郡一宮町東浪見１６１１",
-    "lat": 35.3470099,
-    "lng": 140.3785544,
-    "placeId": "0x6022c9ecfa14357b:0xb28591f4eeb19ed7",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Campsite TORAMI(一宮町東浪見,「旧秋場家住宅」)",
-   "address": "〒299-4303 千葉県長生郡一宮町東浪見１６１１",
-   "lat": 35.3470099,
-   "lng": 140.3785544,
-   "placeId": "0x6022c9ecfa14357b:0xb28591f4eeb19ed7",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "nanso-camp",
-  "name": "NANSO CAMP",
-  "address": "千葉県いすみ市引田118",
-  "status": "active",
-  "query": "NANSO CAMP いすみ市",
-  "pref": "千葉県",
-  "city": "いすみ市",
-  "candidates": [
-   {
-    "name": "露天風呂とサウナ NANSO CAMP",
-    "address": "〒298-0133 千葉県いすみ市引田１１８",
-    "lat": 35.280841,
-    "lng": 140.2980046,
-    "placeId": "0x6022b56dce0f903b:0xcd4fb2b14706251d",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "露天風呂とサウナ NANSO CAMP",
-   "address": "〒298-0133 千葉県いすみ市引田１１８",
-   "lat": 35.280841,
-   "lng": 140.2980046,
-   "placeId": "0x6022b56dce0f903b:0xcd4fb2b14706251d",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "south-bird-inn",
-  "name": "SOUTH BIRD INN / Chitose Beach Surf Camp",
-  "address": "千葉県南房総市白子2594〜2596（受付・会計は宿泊施設1階 白子2591-1）",
-  "status": "active",
-  "query": "SOUTH BIRD INN / Chitose Beach Surf Camp キャンプ 千葉県",
-  "pref": "千葉県",
-  "city": "南房総市",
-  "candidates": [
-   {
-    "name": "SOUTH BIRD INN-LK Boyz,Chitose Beach Surf Camp",
-    "address": "〒299-2521 千葉県南房総市白子２５９４ 2595 2596-1 南房総市白子2596-2",
-    "lat": 34.9952883,
-    "lng": 139.9715496,
-    "placeId": "0x6017fd631024c075:0xc9e8bb0d3a396733",
-    "nameScore": 0.96,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "SOUTH BIRD INN-LK Boyz,Chitose Beach Surf Camp",
-   "address": "〒299-2521 千葉県南房総市白子２５９４ 2595 2596-1 南房総市白子2596-2",
-   "lat": 34.9952883,
-   "lng": 139.9715496,
-   "placeId": "0x6017fd631024c075:0xc9e8bb0d3a396733",
-   "nameScore": 0.96,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "SOUTH BIRD INN / Chitose Beach Surf Camp 南房総市",
-   "SOUTH BIRD INN / Chitose Beach Surf Camp",
-   "SOUTH BIRD INN / Chitose Beach Surf Camp キャンプ 千葉県"
-  ]
- },
- {
-  "slug": "bonfirebase-futtsu",
-  "name": "Bonfirebase 富津キャンプビレッジ",
-  "address": "千葉県富津市豊岡3890",
-  "status": "active",
-  "query": "Bonfirebase 富津キャンプビレッジ 富津市",
-  "pref": "千葉県",
-  "city": "富津市",
-  "candidates": [
-   {
-    "name": "BonfireBase 富津キャンプビレッジ",
-    "address": "〒299-1742 千葉県富津市豊岡３８９０",
-    "lat": 35.1622894,
-    "lng": 139.947524,
-    "placeId": "0x6018014ab3ff5f09:0xd5228980a9013c7b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "BonfireBase 富津キャンプビレッジ",
-   "address": "〒299-1742 千葉県富津市豊岡３８９０",
-   "lat": 35.1622894,
-   "lng": 139.947524,
-   "placeId": "0x6018014ab3ff5f09:0xd5228980a9013c7b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "buenavista-beach-club",
-  "name": "Buena Vista Beach Club",
-  "address": "千葉県館山市見物12-1",
-  "status": "active",
-  "query": "Buena Vista Beach Club 館山市",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "ブエナビスタ ビーチクラブ",
-    "address": "〒294-0305 千葉県館山市見物１２−１",
-    "lat": 34.9737462,
-    "lng": 139.7984402,
-    "placeId": "0x6017f7f7fe4312e9:0xb6c4eae490e74a2d",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "isumi-genji-botaru",
-  "name": "いすみ源氏ぼたるの里",
-  "address": "千葉県いすみ市山田4081-8",
-  "status": "active",
-  "query": "いすみ源氏ぼたるの里 キャンプ 千葉県",
-  "pref": "千葉県",
-  "city": "いすみ市",
-  "candidates": [
-   {
-    "name": "Bamboo Camp Site 『いすみ源氏ぼたるの里』",
-    "address": "〒298-0025 千葉県いすみ市山田４０８１−８",
-    "lat": 35.2632687,
-    "lng": 140.3144871,
-    "placeId": "0x6022b5830b4e7dbd:0xe65326531cc24f95",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Bamboo Camp Site 『いすみ源氏ぼたるの里』",
-   "address": "〒298-0025 千葉県いすみ市山田４０８１−８",
-   "lat": 35.2632687,
-   "lng": 140.3144871,
-   "placeId": "0x6022b5830b4e7dbd:0xe65326531cc24f95",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "いすみ源氏ぼたるの里 いすみ市",
-   "いすみ源氏ぼたるの里",
-   "いすみ源氏ぼたるの里 キャンプ 千葉県"
-  ]
- },
- {
-  "slug": "sensan-no-niwa",
-  "name": "せんさんの庭 薬膳・ガーデンキャンプ",
-  "address": "千葉県南房総市犬掛471-2",
-  "status": "active",
-  "query": "せんさんの庭 薬膳・ガーデンキャンプ 南房総市",
-  "pref": "千葉県",
-  "city": "南房総市",
-  "candidates": [
-   {
-    "name": "“せんさんの庭”薬膳ガーデンキャンプ",
-    "address": "〒299-2205 千葉県南房総市犬掛４７１",
-    "lat": 35.0735787,
-    "lng": 139.8994239,
-    "placeId": "0x6017f9003d6549f5:0xb936d44203d4a383",
-    "nameScore": 0.9,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "“せんさんの庭”薬膳ガーデンキャンプ",
-   "address": "〒299-2205 千葉県南房総市犬掛４７１",
-   "lat": 35.0735787,
-   "lng": 139.8994239,
-   "placeId": "0x6017f9003d6549f5:0xb936d44203d4a383",
-   "nameScore": 0.9,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "outland2",
-  "name": "アウトランドⅡ",
-  "address": "千葉県南房総市富浦町大津字大庭415",
-  "status": "active",
-  "query": "アウトランドⅡ 南房総市",
-  "pref": "千葉県",
-  "city": "南房総市",
-  "candidates": [
-   {
-    "name": "アウトランドⅡ",
-    "address": "〒299-2412 千葉県南房総市富浦町大津字大庭４１５",
-    "lat": 35.0605195,
-    "lng": 139.8619228,
-    "placeId": "0x601803703e015e73:0xf595cda4c1d4e09b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "アウトランドⅡ",
-   "address": "〒299-2412 千葉県南房総市富浦町大津字大庭４１５",
-   "lat": 35.0605195,
-   "lng": 139.8619228,
-   "placeId": "0x601803703e015e73:0xf595cda4c1d4e09b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hanabusa-camp",
-  "name": "オートキャンプ HANABUSA",
-  "address": "千葉県富津市竹岡2169-5",
-  "status": "active",
-  "query": "オートキャンプ HANABUSA",
-  "pref": "千葉県",
-  "city": "富津市",
-  "candidates": [
-   {
-    "name": "HANABUSACAMP（ハナブサキャンプ〕",
-    "address": "〒299-1621 千葉県富津市竹岡２１６９−５",
-    "lat": 35.1730462,
-    "lng": 139.8653015,
-    "placeId": "0x6018050011307577:0x57c10eddef0e07a0",
-    "nameScore": 0.78,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "HANABUSACAMP（ハナブサキャンプ〕",
-   "address": "〒299-1621 千葉県富津市竹岡２１６９−５",
-   "lat": 35.1730462,
-   "lng": 139.8653015,
-   "placeId": "0x6018050011307577:0x57c10eddef0e07a0",
-   "nameScore": 0.78,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "オートキャンプ HANABUSA 富津市",
-   "オートキャンプ HANABUSA"
-  ]
- },
- {
-  "slug": "mizuoka-base-grandma",
-  "name": "水岡BASE Grandma",
-  "address": "千葉県館山市水岡844",
-  "status": "active",
-  "query": "水岡BASE Grandma 館山市",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "mizuokabase〜Grandma〜",
-    "address": "〒294-0004 千葉県館山市水岡８４４",
-    "lat": 34.9963043,
-    "lng": 139.9241488,
-    "placeId": "0x6017fb54d6fdc135:0xd0a7123bfabfc940",
-    "nameScore": 0.83,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "mizuokabase〜Grandma〜",
-   "address": "〒294-0004 千葉県館山市水岡８４４",
-   "lat": 34.9963043,
-   "lng": 139.9241488,
-   "placeId": "0x6017fb54d6fdc135:0xd0a7123bfabfc940",
-   "nameScore": 0.83,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "camping-hills-kamogawa",
-  "name": "キャンピングヒルズ鴨川",
-  "address": "千葉県鴨川市宮2015-62",
-  "status": "active",
-  "query": "キャンピングヒルズ鴨川 鴨川市",
-  "pref": "千葉県",
-  "city": "鴨川市",
-  "candidates": [
-   {
-    "name": "キャンピングヒルズ鴨川",
-    "address": "〒299-2853 千葉県鴨川市宮２０１５−６２",
-    "lat": 35.0973738,
-    "lng": 140.075895,
-    "placeId": "0x603d54435d8c699b:0xa428dcd93ac35153",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "キャンピングヒルズ鴨川",
-   "address": "〒299-2853 千葉県鴨川市宮２０１５−６２",
-   "lat": 35.0973738,
-   "lng": 140.075895,
-   "placeId": "0x603d54435d8c699b:0xa428dcd93ac35153",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ichihara-quad-forest",
-  "name": "いちはらクオードの森",
-  "address": "千葉県市原市柿木台1011",
-  "status": "active",
-  "query": "いちはらクオードの森 市原市",
-  "pref": "千葉県",
-  "city": "市原市",
-  "candidates": [
-   {
-    "name": "いちはらクオードの森",
-    "address": "〒290-0548 千葉県市原市柿木台１０１１",
-    "lat": 35.305367,
-    "lng": 140.1305609,
-    "placeId": "0x6022af65bab4b0e9:0x5565af9866108987",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "いちはらクオードの森",
-   "address": "〒290-0548 千葉県市原市柿木台１０１１",
-   "lat": 35.305367,
-   "lng": 140.1305609,
-   "placeId": "0x6022af65bab4b0e9:0x5565af9866108987",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "sunnyside-auto-camp",
-  "name": "サニーサイドオートキャンプ",
-  "address": "千葉県山武市横田976-1",
-  "status": "active",
-  "query": "サニーサイドオートキャンプ 山武市",
-  "pref": "千葉県",
-  "city": "山武市",
-  "candidates": [
-   {
-    "name": "サニーサイドオートキャンプ&カフェ",
-    "address": "〒289-1226 千葉県山武市横田９７６−１",
-    "lat": 35.6795611,
-    "lng": 140.3510646,
-    "placeId": "0x6022edd8a1718543:0x653a3d706f5d9f2c",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "サニーサイドオートキャンプ&カフェ",
-   "address": "〒289-1226 千葉県山武市横田９７６−１",
-   "lat": 35.6795611,
-   "lng": 140.3510646,
-   "placeId": "0x6022edd8a1718543:0x653a3d706f5d9f2c",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "camp-sauna-uusi",
-  "name": "Camp&Sauna UUSi",
-  "address": "千葉県鴨川市内浦1480",
-  "status": "active",
-  "query": "Camp&Sauna UUSi 鴨川市",
-  "pref": "千葉県",
-  "city": "鴨川市",
-  "candidates": [
-   {
-    "name": "Camp & Sauna UUSi Kamogawa",
-    "address": "〒299-5502 千葉県鴨川市内浦１４８０",
-    "lat": 35.1431298,
-    "lng": 140.1981267,
-    "placeId": "0x603d4d9f7bfc4a53:0x8f7404e06ddf41f6",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Camp & Sauna UUSi Kamogawa",
-   "address": "〒299-5502 千葉県鴨川市内浦１４８０",
-   "lat": 35.1431298,
-   "lng": 140.1981267,
-   "placeId": "0x603d4d9f7bfc4a53:0x8f7404e06ddf41f6",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "in-to-the-wild",
-  "name": "IN TO THE WILD.",
-  "address": "千葉県山武郡九十九里町小関1983-34",
-  "status": "active",
-  "query": "IN TO THE WILD. 九十九里町",
-  "pref": "千葉県",
-  "city": "九十九里町",
-  "candidates": [
-   {
-    "name": "IN TO THE WILD.",
-    "address": "〒283-0102 千葉県山武郡九十九里町小関１９８３−３４",
-    "lat": 35.545655,
-    "lng": 140.4497317,
-    "placeId": "0x6022c3e6e981e1f5:0xc7c19df0ac927734",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "IN TO THE WILD.",
-   "address": "〒283-0102 千葉県山武郡九十九里町小関１９８３−３４",
-   "lat": 35.545655,
-   "lng": 140.4497317,
-   "placeId": "0x6022c3e6e981e1f5:0xc7c19df0ac927734",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "render-fika-sammu",
-  "name": "Render Fika Sammu",
-  "address": "千葉県山武市麻生新田112-1",
-  "status": "active",
-  "query": "Render Fika Sammu 山武市",
-  "pref": "千葉県",
-  "city": "山武市",
-  "candidates": [
-   {
-    "name": "Render Fika Sammu",
-    "address": "〒289-1203 千葉県山武市麻生新田１１２−１",
-    "lat": 35.6509849,
-    "lng": 140.4020082,
-    "placeId": "0x6022ed397181a5ef:0x956c90db070220cf",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Render Fika Sammu",
-   "address": "〒289-1203 千葉県山武市麻生新田１１２−１",
-   "lat": 35.6509849,
-   "lng": 140.4020082,
-   "placeId": "0x6022ed397181a5ef:0x956c90db070220cf",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "nine-ten-nine-notehama",
-  "name": "ナインテンナインオートキャンプ場 in 野手浜",
-  "address": "千葉県匝瑳市野手17146-1678",
-  "status": "active",
-  "query": "ナインテンナインオートキャンプ場 in 野手浜",
-  "pref": "千葉県",
-  "city": "匝瑳市",
-  "candidates": [
-   {
-    "name": "ナインテンナインオートキャンプ場",
-    "address": "〒289-3181 千葉県匝瑳市野手１７１４６−１６７５",
-    "lat": 35.6526339,
-    "lng": 140.5901829,
-    "placeId": "0x6022e74e175a6241:0x80687e71b527b838",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": false
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ナインテンナインオートキャンプ場",
-   "address": "〒289-3181 千葉県匝瑳市野手１７１４６−１６７５",
-   "lat": 35.6526339,
-   "lng": 140.5901829,
-   "placeId": "0x6022e74e175a6241:0x80687e71b527b838",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": false
-  },
-  "retried": [
-   "ナインテンナインオートキャンプ場 in 野手浜 匝瑳市",
-   "ナインテンナインオートキャンプ場 in 野手浜"
-  ]
- },
- {
-  "slug": "kujukuri-seaside-camp2",
-  "name": "九十九里浜シーサイドオートキャンプ場 第２キャンプ場",
-  "address": "千葉県匝瑳市栢田浜7952",
-  "status": "active",
-  "query": "九十九里浜シーサイドオートキャンプ場 第２キャンプ場 匝瑳市",
-  "pref": "千葉県",
-  "city": "匝瑳市",
-  "candidates": [
-   {
-    "name": "九十九里浜シーサイド 第２キャンプ場",
-    "address": "〒289-3184 千葉県匝瑳市栢田７９５２",
-    "lat": 35.6312477,
-    "lng": 140.5585522,
-    "placeId": "0x6022e77c54a834bb:0x1c5602f745e36d3",
-    "nameScore": 0.9,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "九十九里浜シーサイド 第２キャンプ場",
-   "address": "〒289-3184 千葉県匝瑳市栢田７９５２",
-   "lat": 35.6312477,
-   "lng": 140.5585522,
-   "placeId": "0x6022e77c54a834bb:0x1c5602f745e36d3",
-   "nameScore": 0.9,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "chiba-ushino-hiroba",
-  "name": "千葉ウシノヒロバ",
-  "address": "千葉県千葉市若葉区富田町983-1",
-  "status": "active",
-  "query": "千葉ウシノヒロバ 千葉市",
-  "pref": "千葉県",
-  "city": "千葉市",
-  "candidates": [
-   {
-    "name": "千葉ウシノヒロバ ｜ 牛が暮らすキャンプ場",
-    "address": "〒265-0041 千葉県千葉市若葉区富田町９８３−１",
-    "lat": 35.6036597,
-    "lng": 140.246048,
-    "placeId": "0x602291550be12f55:0x77c9047bafd22ee5",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "千葉ウシノヒロバ ｜ 牛が暮らすキャンプ場",
-   "address": "〒265-0041 千葉県千葉市若葉区富田町９８３−１",
-   "lat": 35.6036597,
-   "lng": 140.246048,
-   "placeId": "0x602291550be12f55:0x77c9047bafd22ee5",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "tako-no-hoshi",
-  "name": "多古の星キャンプ場",
-  "address": "千葉県香取郡多古町方田249-1",
-  "status": "active",
-  "query": "多古の星キャンプ場 多古町",
-  "pref": "千葉県",
-  "city": "多古町",
-  "candidates": [
-   {
-    "name": "多古の星 キャンプ場",
-    "address": "〒289-2323 千葉県香取郡多古町方田２４９−１",
-    "lat": 35.7577938,
-    "lng": 140.5259635,
-    "placeId": "0x6022e57a3f4ea471:0xef7032c4391846ac",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "多古の星 キャンプ場",
-   "address": "〒289-2323 千葉県香取郡多古町方田２４９−１",
-   "lat": 35.7577938,
-   "lng": 140.5259635,
-   "placeId": "0x6022e57a3f4ea471:0xef7032c4391846ac",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "bamboo-grove-camp",
-  "name": "バンブーグローブ オートキャンプ場",
-  "address": "千葉県千葉市若葉区下泉町943-1",
-  "status": "active",
-  "query": "バンブーグローブ オートキャンプ場 千葉市",
-  "pref": "千葉県",
-  "city": "千葉市",
-  "candidates": [
-   {
-    "name": "バンブーグローブ オートキャンプ場",
-    "address": "〒265-0044 千葉県千葉市若葉区下泉町９４３−１",
-    "lat": 35.626395,
-    "lng": 140.2291937,
-    "placeId": "0x602291a78cd5d2f1:0xd66d57dd7b7c7b87",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "バンブーグローブ オートキャンプ場",
-   "address": "〒265-0044 千葉県千葉市若葉区下泉町９４３−１",
-   "lat": 35.626395,
-   "lng": 140.2291937,
-   "placeId": "0x602291a78cd5d2f1:0xd66d57dd7b7c7b87",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "minna-no-satoyama",
-  "name": "みんなの里山キャンプ場",
-  "address": "千葉県千葉市若葉区大宮町2918-1",
-  "status": "active",
-  "query": "みんなの里山キャンプ場 千葉市",
-  "pref": "千葉県",
-  "city": "千葉市",
-  "candidates": [
-   {
-    "name": "みんなの里山キャンプ場",
-    "address": "〒264-0016 千葉県千葉市若葉区大宮町2918ｰ1",
-    "lat": 35.6035038,
-    "lng": 140.1716226,
-    "placeId": "0x60229b62b0b907ed:0xed91b173ec5c0122",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "みんなの里山キャンプ場",
-   "address": "〒264-0016 千葉県千葉市若葉区大宮町2918ｰ1",
-   "lat": 35.6035038,
-   "lng": 140.1716226,
-   "placeId": "0x60229b62b0b907ed:0xed91b173ec5c0122",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "aerbin-sports-park",
-  "name": "アルビンスポーツパーク",
-  "address": "千葉県長生郡長柄町長柄山522",
-  "status": "active",
-  "query": "アルビンスポーツパーク 長柄町",
-  "pref": "千葉県",
-  "city": "長柄町",
-  "candidates": [
-   {
-    "name": "アルビンスポーツパーク",
-    "address": "〒297-0234 千葉県長生郡長柄町長柄山５２２",
-    "lat": 35.4486481,
-    "lng": 140.1920365,
-    "placeId": "0x6022bcd7bf6bfb1f:0x9b2e2163768c0b9b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "アルビンスポーツパーク",
-   "address": "〒297-0234 千葉県長生郡長柄町長柄山５２２",
-   "lat": 35.4486481,
-   "lng": 140.1920365,
-   "placeId": "0x6022bcd7bf6bfb1f:0x9b2e2163768c0b9b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "sanuki-farm-auto-camp",
@@ -2123,114 +64,6 @@
   ]
  },
  {
-  "slug": "ready-to-flight-narita",
-  "name": "Ready to Flight!NARITA 校庭キャンプ場",
-  "address": "千葉県成田市大室680",
-  "status": "active",
-  "query": "Ready to Flight!NARITA 校庭キャンプ場 成田市",
-  "pref": "千葉県",
-  "city": "成田市",
-  "candidates": [
-   {
-    "name": "レディトゥフライトナリタ",
-    "address": "〒286-0821 千葉県成田市大室６８０",
-    "lat": 35.8340954,
-    "lng": 140.3758094,
-    "placeId": "0x6022f5fe17ae86ff:0x2e48935d3bab1432",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "arkforest-yachiyo",
-  "name": "アークの森キャンプ場",
-  "address": "千葉県八千代市上高野26",
-  "status": "active",
-  "query": "アークの森キャンプ場 八千代市",
-  "pref": "千葉県",
-  "city": "八千代市",
-  "candidates": [
-   {
-    "name": "アークの森キャンプ場",
-    "address": "〒276-0022 千葉県八千代市上高野２６",
-    "lat": 35.7459271,
-    "lng": 140.1342801,
-    "placeId": "0x602287b283cb6d95:0x1ea4ff3c04da4d9b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "アークの森キャンプ場",
-   "address": "〒276-0022 千葉県八千代市上高野２６",
-   "lat": 35.7459271,
-   "lng": 140.1342801,
-   "placeId": "0x602287b283cb6d95:0x1ea4ff3c04da4d9b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "satoyama-camp-woodcliff",
-  "name": "SATOYAMA CAMP WOOD CLIFF",
-  "address": "千葉県市原市上原261-1",
-  "status": "active",
-  "query": "SATOYAMA CAMP WOOD CLIFF 市原市",
-  "pref": "千葉県",
-  "city": "市原市",
-  "candidates": [
-   {
-    "name": "里山キャンプウッドクリフ",
-    "address": "〒290-0222 千葉県市原市上原２６１−１",
-    "lat": 35.4211855,
-    "lng": 140.1313026,
-    "placeId": "0x6022a3006a7f0e5b:0x87d9d7466f3debf4",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "kashiwa-shonan-yumefarm",
-  "name": "柏しょうなんゆめファーム",
-  "address": "千葉県柏市布瀬89-1",
-  "status": "active",
-  "query": "柏しょうなんゆめファーム 柏市",
-  "pref": "千葉県",
-  "city": "柏市",
-  "candidates": [
-   {
-    "name": "柏しょうなんゆめファーム",
-    "address": "〒270-1464 千葉県柏市布瀬８９−１",
-    "lat": 35.8353944,
-    "lng": 140.0801459,
-    "placeId": "0x602279134a0c85e9:0xb4ea5b6c0a6c2fb",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "柏しょうなんゆめファーム",
-   "address": "〒270-1464 千葉県柏市布瀬８９−１",
-   "lat": 35.8353944,
-   "lng": 140.0801459,
-   "placeId": "0x602279134a0c85e9:0xb4ea5b6c0a6c2fb",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "otaki-wanpaku-camp",
   "name": "大多喜わんぱくキャンプ場",
   "address": "千葉県夷隅郡大多喜町平沢1281-6",
@@ -2245,70 +78,6 @@
    "大多喜わんぱくキャンプ場",
    "大多喜わんぱくキャンプ場 キャンプ 千葉県"
   ]
- },
- {
-  "slug": "gold-mountain-auto-camp",
-  "name": "ゴールドマウンテンオートキャンプ場",
-  "address": "千葉県柏市金山576",
-  "status": "active",
-  "query": "ゴールドマウンテンオートキャンプ場 柏市",
-  "pref": "千葉県",
-  "city": "柏市",
-  "candidates": [
-   {
-    "name": "ゴールドマウンテンオートキャンプ場",
-    "address": "〒270-1455 千葉県柏市金山５７６",
-    "lat": 35.828283,
-    "lng": 140.0399265,
-    "placeId": "0x602279c7403515cd:0x35bccdb65844ca27",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ゴールドマウンテンオートキャンプ場",
-   "address": "〒270-1455 千葉県柏市金山５７６",
-   "lat": 35.828283,
-   "lng": 140.0399265,
-   "placeId": "0x602279c7403515cd:0x35bccdb65844ca27",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "northland-campers-village",
-  "name": "ノースランド キャンパーズ ビレッジ",
-  "address": "山梨県甲斐市上芦沢1352",
-  "status": "active",
-  "query": "ノースランド キャンパーズ ビレッジ 甲斐市",
-  "pref": "山梨県",
-  "city": "甲斐市",
-  "candidates": [
-   {
-    "name": "ノースランドキャンパーズビレッジ",
-    "address": "〒400-1121 山梨県甲斐市上芦沢１３５２",
-    "lat": 35.7946868,
-    "lng": 138.5261433,
-    "placeId": "0x601c0f06f575c6ab:0xfb5b0d832a61b5ef",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ノースランドキャンパーズビレッジ",
-   "address": "〒400-1121 山梨県甲斐市上芦沢１３５２",
-   "lat": 35.7946868,
-   "lng": 138.5261433,
-   "placeId": "0x601c0f06f575c6ab:0xfb5b0d832a61b5ef",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "shibireko-suimeiso",
@@ -2327,70 +96,6 @@
   ]
  },
  {
-  "slug": "osawa-auto-camp",
-  "name": "大沢オートキャンプ場",
-  "address": "山梨県都留市鹿留2961",
-  "status": "active",
-  "query": "大沢オートキャンプ場 都留市",
-  "pref": "山梨県",
-  "city": "都留市",
-  "candidates": [
-   {
-    "name": "大沢オートキャンプ場",
-    "address": "〒402-0032 山梨県都留市鹿留２９６１",
-    "lat": 35.5158147,
-    "lng": 138.8765561,
-    "placeId": "0x60196775c2e699c9:0x9ab726fe72019a02",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "大沢オートキャンプ場",
-   "address": "〒402-0032 山梨県都留市鹿留２９６１",
-   "lat": 35.5158147,
-   "lng": 138.8765561,
-   "placeId": "0x60196775c2e699c9:0x9ab726fe72019a02",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "motosuko-ikoinomori",
-  "name": "本栖湖いこいの森キャンプ場",
-  "address": "山梨県南巨摩郡身延町釜額2035",
-  "status": "active",
-  "query": "本栖湖いこいの森キャンプ場 身延町",
-  "pref": "山梨県",
-  "city": "身延町",
-  "candidates": [
-   {
-    "name": "本栖湖いこいの森キャンプ場",
-    "address": "〒409-3105 山梨県南巨摩郡身延町釜額２０３５",
-    "lat": 35.453604,
-    "lng": 138.568533,
-    "placeId": "0x601be62d60e181c5:0x7c46eeaecbdaeb7c",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "本栖湖いこいの森キャンプ場",
-   "address": "〒409-3105 山梨県南巨摩郡身延町釜額２０３５",
-   "lat": 35.453604,
-   "lng": 138.568533,
-   "placeId": "0x601be62d60e181c5:0x7c46eeaecbdaeb7c",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "mizunomoto-auto-camp",
   "name": "水之元オートキャンプ場",
   "address": "山梨県南都留郡道志村下善之木10220",
@@ -2407,38 +112,6 @@
   ]
  },
  {
-  "slug": "skyvalley-camp",
-  "name": "スカイバレーキャンプ場",
-  "address": "山梨県南都留郡道志村11754-1",
-  "status": "active",
-  "query": "スカイバレーキャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "スカイバレーキャンプ場",
-    "address": "〒402-0200 山梨県南都留郡道志村１１７５４−１",
-    "lat": 35.4782494,
-    "lng": 138.9608562,
-    "placeId": "0x60196e9d5e067bb1:0x843d5a804d9f6c5",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "スカイバレーキャンプ場",
-   "address": "〒402-0200 山梨県南都留郡道志村１１７５４−１",
-   "lat": 35.4782494,
-   "lng": 138.9608562,
-   "placeId": "0x60196e9d5e067bb1:0x843d5a804d9f6c5",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "natureland-om",
   "name": "ネイチャーランド オム",
   "address": "山梨県南都留郡道志村5964",
@@ -2453,658 +126,6 @@
    "ネイチャーランド オム",
    "ネイチャーランド オム キャンプ 山梨県"
   ]
- },
- {
-  "slug": "yasokyo-camp",
-  "name": "谷相郷キャンプ場",
-  "address": "山梨県南都留郡道志村谷相7910",
-  "status": "active",
-  "query": "谷相郷キャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "谷相郷キャンプ場",
-    "address": "〒402-0213 山梨県南都留郡道志村谷相７９１０",
-    "lat": 35.517349,
-    "lng": 139.0192999,
-    "placeId": "0x60196c9641c35ddd:0xbcca63ea3ab2eb6e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "谷相郷キャンプ場",
-   "address": "〒402-0213 山梨県南都留郡道志村谷相７９１０",
-   "lat": 35.517349,
-   "lng": 139.0192999,
-   "placeId": "0x60196c9641c35ddd:0xbcca63ea3ab2eb6e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "autocamp-mujina",
-  "name": "オートキャンプ in むじな",
-  "address": "山梨県南都留郡道志村道志9707",
-  "status": "active",
-  "query": "オートキャンプ in むじな 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "オートキャンプ in むじな",
-    "address": "〒402-0201 山梨県南都留郡道志村９７０７",
-    "lat": 35.5015629,
-    "lng": 138.9905331,
-    "placeId": "0x60196c6864c3a627:0xbe7fb0d9bfeb3731",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "オートキャンプ in むじな",
-   "address": "〒402-0201 山梨県南都留郡道志村９７０７",
-   "lat": 35.5015629,
-   "lng": 138.9905331,
-   "placeId": "0x60196c6864c3a627:0xbe7fb0d9bfeb3731",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "takippara-camp",
-  "name": "たきっぱらキャンプ場",
-  "address": "山梨県南都留郡道志村8483",
-  "status": "active",
-  "query": "たきっぱらキャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "たきっぱらキャンプ場（旧名：滝原オートキャンプ場）",
-    "address": "〒402-0214 山梨県南都留郡道志村川原畑８４８３",
-    "lat": 35.5123651,
-    "lng": 139.0079701,
-    "placeId": "0x60196c91c366d32f:0x32186524a0bb0e5b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "たきっぱらキャンプ場（旧名：滝原オートキャンプ場）",
-   "address": "〒402-0214 山梨県南都留郡道志村川原畑８４８３",
-   "lat": 35.5123651,
-   "lng": 139.0079701,
-   "placeId": "0x60196c91c366d32f:0x32186524a0bb0e5b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kawaguchiko-newbridge",
-  "name": "河口湖ニューブリッヂキャンプ場",
-  "address": "山梨県南都留郡富士河口湖町小立島原1200",
-  "status": "unverified",
-  "query": "河口湖ニューブリッヂキャンプ場 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "ニューブリッヂキャンプ場",
-    "address": "〒401-0302 山梨県南都留郡富士河口湖町小立 島原1200",
-    "lat": 35.5097656,
-    "lng": 138.7619084,
-    "placeId": "0x60195e33804aeaf7:0xd065c42fceefdf85",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ニューブリッヂキャンプ場",
-   "address": "〒401-0302 山梨県南都留郡富士河口湖町小立 島原1200",
-   "lat": 35.5097656,
-   "lng": 138.7619084,
-   "placeId": "0x60195e33804aeaf7:0xd065c42fceefdf85",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "saiko-kangakuen",
-  "name": "西湖 観岳園キャンプ場",
-  "address": "山梨県南都留郡富士河口湖町西湖1131",
-  "status": "active",
-  "query": "西湖 観岳園キャンプ場 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "観岳園キャンプ場",
-    "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖１１３１",
-    "lat": 35.503047,
-    "lng": 138.682055,
-    "placeId": "0x601be1abc842055f:0xe93826f8b3bc9308",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "観岳園キャンプ場",
-   "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖１１３１",
-   "lat": 35.503047,
-   "lng": 138.682055,
-   "placeId": "0x601be1abc842055f:0xe93826f8b3bc9308",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "koyodai-camp",
-  "name": "紅葉台キャンプ場",
-  "address": "山梨県南都留郡富士河口湖町西湖2202",
-  "status": "active",
-  "query": "紅葉台キャンプ場 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "紅葉台キャンプ場",
-    "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖２２０２",
-    "lat": 35.4919982,
-    "lng": 138.6854668,
-    "placeId": "0x601be0509ef82a81:0x5160dd6967e8b600",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "紅葉台キャンプ場",
-   "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖２２０２",
-   "lat": 35.4919982,
-   "lng": 138.6854668,
-   "placeId": "0x601be0509ef82a81:0x5160dd6967e8b600",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "fuji-saiko-hamanoya",
-  "name": "富士西湖 浜の家キャンプ場",
-  "address": "山梨県南都留郡富士河口湖町西湖2334",
-  "status": "active",
-  "query": "富士西湖 浜の家キャンプ場 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "浜の家キャンプ場",
-    "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖２３３４",
-    "lat": 35.4999041,
-    "lng": 138.6996058,
-    "placeId": "0x601be03632a73e4f:0xd50d9b1c0c7cdea0",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "浜の家キャンプ場",
-   "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖２３３４",
-   "lat": 35.4999041,
-   "lng": 138.6996058,
-   "placeId": "0x601be03632a73e4f:0xd50d9b1c0c7cdea0",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "pica-fujiyoshida",
-  "name": "PICA富士吉田",
-  "address": "山梨県富士吉田市上吉田4959-4",
-  "status": "active",
-  "query": "PICA富士吉田 富士吉田市",
-  "pref": "山梨県",
-  "city": "富士吉田市",
-  "candidates": [
-   {
-    "name": "PICA富士吉田",
-    "address": "〒403-0005 山梨県富士吉田市上吉田４９５９−４",
-    "lat": 35.4588772,
-    "lng": 138.7694469,
-    "placeId": "0x6019611cad615aa1:0x2de3f3e1626f5231",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "PICA富士吉田",
-   "address": "〒403-0005 山梨県富士吉田市上吉田４９５９−４",
-   "lat": 35.4588772,
-   "lng": 138.7694469,
-   "placeId": "0x6019611cad615aa1:0x2de3f3e1626f5231",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "woodpecker-camp",
-  "name": "WOODPECKER",
-  "address": "山梨県北杜市須玉町上津金2449-5",
-  "status": "active",
-  "query": "WOODPECKER 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "ウッドペッカーキャンプ場",
-    "address": "〒407-0321 山梨県北杜市須玉町上津金２４４９−５",
-    "lat": 35.867012,
-    "lng": 138.442497,
-    "placeId": "0x601c13816081ba6f:0xe9442fe42e473671",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "tamagawa-camp-mura",
-  "name": "玉川キャンプ村",
-  "address": "山梨県北都留郡小菅村2457-4",
-  "status": "active",
-  "query": "玉川キャンプ村 小菅村",
-  "pref": "山梨県",
-  "city": "小菅村",
-  "candidates": [
-   {
-    "name": "玉川キャンプ村",
-    "address": "〒409-0211 山梨県北都留郡小菅村２４５７−４",
-    "lat": 35.7596498,
-    "lng": 138.9796906,
-    "placeId": "0x601948dd521757eb:0x4ef86878939efe3",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "玉川キャンプ村",
-   "address": "〒409-0211 山梨県北都留郡小菅村２４５７−４",
-   "lat": 35.7596498,
-   "lng": 138.9796906,
-   "placeId": "0x601948dd521757eb:0x4ef86878939efe3",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "saiko-camp-village-gnome",
-  "name": "西湖キャンプビレッジ・ノーム",
-  "address": "山梨県南都留郡富士河口湖町西湖1030",
-  "status": "active",
-  "query": "西湖キャンプビレッジ・ノーム 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "西湖キャンプビレッジ・ノーム Saiko Camp Village GNOME",
-    "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖１０３０",
-    "lat": 35.5033219,
-    "lng": 138.6833607,
-    "placeId": "0x601be1ab8d8c9bbd:0x3a1367f1b176996a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "西湖キャンプビレッジ・ノーム Saiko Camp Village GNOME",
-   "address": "〒401-0332 山梨県南都留郡富士河口湖町西湖１０３０",
-   "lat": 35.5033219,
-   "lng": 138.6833607,
-   "placeId": "0x601be1ab8d8c9bbd:0x3a1367f1b176996a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "suzuri-no-sato",
-  "name": "硯の里キャンプ場",
-  "address": "山梨県南巨摩郡早川町雨畑495",
-  "status": "active",
-  "query": "硯の里キャンプ場 早川町",
-  "pref": "山梨県",
-  "city": "早川町",
-  "candidates": [
-   {
-    "name": "硯の里キャンプ場",
-    "address": "〒409-2734 山梨県南巨摩郡早川町雨畑４９５",
-    "lat": 35.4074494,
-    "lng": 138.325152,
-    "placeId": "0x601b93de9998c263:0x92e92d18a4902cdd",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "硯の里キャンプ場",
-   "address": "〒409-2734 山梨県南巨摩郡早川町雨畑４９５",
-   "lat": 35.4074494,
-   "lng": 138.325152,
-   "placeId": "0x601b93de9998c263:0x92e92d18a4902cdd",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "doshi-kubo-camp",
-  "name": "道志村久保キャンプ場",
-  "address": "山梨県南都留郡道志村久保2447",
-  "status": "active",
-  "query": "道志村久保キャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "道志村 久保キャンプ場",
-    "address": "〒402-0203 山梨県南都留郡道志村久保２４４７",
-    "lat": 35.535025,
-    "lng": 139.082609,
-    "placeId": "0x601913a063ce83d5:0x6697f99bf9c57ba2",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "道志村 久保キャンプ場",
-   "address": "〒402-0203 山梨県南都留郡道志村久保２４４７",
-   "lat": 35.535025,
-   "lng": 139.082609,
-   "placeId": "0x601913a063ce83d5:0x6697f99bf9c57ba2",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "genshi-mura-camp",
-  "name": "原始村キャンプ場",
-  "address": "山梨県北都留郡小菅村1970",
-  "status": "active",
-  "query": "原始村キャンプ場 小菅村",
-  "pref": "山梨県",
-  "city": "小菅村",
-  "candidates": [
-   {
-    "name": "原始村キャンプ場",
-    "address": "〒409-0211 山梨県北都留郡小菅村１９７０",
-    "lat": 35.754394,
-    "lng": 138.9634853,
-    "placeId": "0x601948d21941f0e1:0xf95e4221449c77bf",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "原始村キャンプ場",
-   "address": "〒409-0211 山梨県北都留郡小菅村１９７０",
-   "lat": 35.754394,
-   "lng": 138.9634853,
-   "placeId": "0x601948d21941f0e1:0xf95e4221449c77bf",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "toshokan-autocamp-yamanakako",
-  "name": "東照館 オートキャンプ山中湖",
-  "address": "山梨県南都留郡山中湖村平野1430",
-  "status": "active",
-  "query": "東照館 オートキャンプ山中湖 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "東照館 オートキャンプ山中湖",
-    "address": "〒401-0502 山梨県南都留郡山中湖村平野１４３０",
-    "lat": 35.4346093,
-    "lng": 138.9124145,
-    "placeId": "0x60196f72f973ecef:0x657399b90158bb9c",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "東照館 オートキャンプ山中湖",
-   "address": "〒401-0502 山梨県南都留郡山中湖村平野１４３０",
-   "lat": 35.4346093,
-   "lng": 138.9124145,
-   "placeId": "0x60196f72f973ecef:0x657399b90158bb9c",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "fujimiso-camp",
-  "name": "富士見荘キャンプ場",
-  "address": "山梨県南都留郡山中湖村山中339-3",
-  "status": "active",
-  "query": "富士見荘キャンプ場 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "富士見荘キャンプ場",
-    "address": "〒401-0501 山梨県南都留郡山中湖村山中３３９−３",
-    "lat": 35.4105528,
-    "lng": 138.8577033,
-    "placeId": "0x60196515147f51a5:0x4e71f46c4e195809",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富士見荘キャンプ場",
-   "address": "〒401-0501 山梨県南都留郡山中湖村山中３３９−３",
-   "lat": 35.4105528,
-   "lng": 138.8577033,
-   "placeId": "0x60196515147f51a5:0x4e71f46c4e195809",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "fuji-ecopark-village",
-  "name": "富士エコパークビレッヂ 富士エコキャンプ場",
-  "address": "山梨県南都留郡富士河口湖町富士ケ嶺633-1",
-  "status": "active",
-  "query": "富士エコパークビレッヂ 富士エコキャンプ場 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "富士エコキャンプ場 By 富士エコパークヴィレッヂ",
-    "address": "〒401-0338 山梨県南都留郡富士河口湖町富士ヶ嶺６３３−１",
-    "lat": 35.4112497,
-    "lng": 138.6166891,
-    "placeId": "0x601bddb88cd685f5:0x8171f42bc7390a08",
-    "nameScore": 0.7,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富士エコキャンプ場 By 富士エコパークヴィレッヂ",
-   "address": "〒401-0338 山梨県南都留郡富士河口湖町富士ヶ嶺６３３−１",
-   "lat": 35.4112497,
-   "lng": 138.6166891,
-   "placeId": "0x601bddb88cd685f5:0x8171f42bc7390a08",
-   "nameScore": 0.7,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "bulls-camp",
-  "name": "BULLsキャンプ",
-  "address": "山梨県南都留郡鳴沢村鳴沢4122-3",
-  "status": "active",
-  "query": "BULLsキャンプ 鳴沢村",
-  "pref": "山梨県",
-  "city": "鳴沢村",
-  "candidates": [
-   {
-    "name": "BULLsキャンプ | ペットと泊まれるキャンプ&コテージ",
-    "address": "〒401-0320 山梨県南都留郡鳴沢村鳴沢４１２２−３",
-    "lat": 35.4855782,
-    "lng": 138.7304359,
-    "placeId": "0x60195fd2cf8584df:0xd5ba8e9d0b7781f",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "BULLsキャンプ | ペットと泊まれるキャンプ&コテージ",
-   "address": "〒401-0320 山梨県南都留郡鳴沢村鳴沢４１２２−３",
-   "lat": 35.4855782,
-   "lng": 138.7304359,
-   "placeId": "0x60195fd2cf8584df:0xd5ba8e9d0b7781f",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kiyosato-auberge-camp",
-  "name": "清里オーベルジュ コート・ドゥ・ヴェール キャンプサイト",
-  "address": "山梨県北杜市高根町清里3545-943",
-  "status": "active",
-  "query": "清里オーベルジュ コート・ドゥ・ヴェール キャンプサイト 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "コート·ドゥ·ヴェール(緑の丘)キャンプサイト",
-    "address": "〒407-0301 山梨県北杜市高根町清里３５４５−９４３",
-    "lat": 35.8969631,
-    "lng": 138.4380085,
-    "placeId": "0x601c154f03434f7d:0x672ab2d17485634a",
-    "nameScore": 0.36,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "zerosite-hokuto",
-  "name": "0site",
-  "address": "山梨県北杜市須玉町比志5989-3",
-  "status": "active",
-  "query": "0site 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "0site",
-    "address": "〒408-0102 山梨県北杜市須玉町比志５９８９−３ フィトンチッド",
-    "lat": 35.8617118,
-    "lng": 138.5218297,
-    "placeId": "0x601c114d4196f209:0xf6db0a56212f06a8",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "0site",
-   "address": "〒408-0102 山梨県北杜市須玉町比志５９８９−３ フィトンチッド",
-   "lat": 35.8617118,
-   "lng": 138.5218297,
-   "placeId": "0x601c114d4196f209:0xf6db0a56212f06a8",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hirasu-camp21",
-  "name": "平須CAMP21",
-  "address": "山梨県南巨摩郡身延町平須2126",
-  "status": "active",
-  "query": "平須CAMP21 身延町",
-  "pref": "山梨県",
-  "city": "身延町",
-  "candidates": [
-   {
-    "name": "平須CAMP21",
-    "address": "〒409-3313 山梨県南巨摩郡身延町平須２１２６",
-    "lat": 35.4719094,
-    "lng": 138.4033198,
-    "placeId": "0x601bedbdc0a74f23:0x21565dba929e331a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "平須CAMP21",
-   "address": "〒409-3313 山梨県南巨摩郡身延町平須２１２６",
-   "lat": 35.4719094,
-   "lng": 138.4033198,
-   "placeId": "0x601bedbdc0a74f23:0x21565dba929e331a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "dogrun-camp-fukujuso",
@@ -3161,626 +182,6 @@
   ]
  },
  {
-  "slug": "center-village-camp",
-  "name": "センタービレッジキャンプ場",
-  "address": "山梨県南都留郡道志村12311",
-  "status": "active",
-  "query": "センタービレッジキャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "センタービレッジキャンプ場",
-    "address": "〒402-0200 山梨県南都留郡道志村白井平１２３１１",
-    "lat": 35.4810421,
-    "lng": 138.9595353,
-    "placeId": "0x60196e9d9131ec97:0xa6acaeda062309cd",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "センタービレッジキャンプ場",
-   "address": "〒402-0200 山梨県南都留郡道志村白井平１２３１１",
-   "lat": 35.4810421,
-   "lng": 138.9595353,
-   "placeId": "0x60196e9d9131ec97:0xa6acaeda062309cd",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "autocamp-fujichu",
-  "name": "オートキャンプFUJICHU",
-  "address": "山梨県富士吉田市新屋724-1",
-  "status": "active",
-  "query": "オートキャンプFUJICHU 富士吉田市",
-  "pref": "山梨県",
-  "city": "富士吉田市",
-  "candidates": [
-   {
-    "name": "オートキャンプFUJICHU",
-    "address": "〒403-0006 山梨県富士吉田市新屋７−724‐1",
-    "lat": 35.4585652,
-    "lng": 138.8014202,
-    "placeId": "0x601961a84be60d87:0xe9231c6c66795aaf",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "オートキャンプFUJICHU",
-   "address": "〒403-0006 山梨県富士吉田市新屋７−724‐1",
-   "lat": 35.4585652,
-   "lng": 138.8014202,
-   "placeId": "0x601961a84be60d87:0xe9231c6c66795aaf",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "dogs-garden-wildpark",
-  "name": "Dogs Garden WILDPARK",
-  "address": "山梨県南都留郡山中湖村山中1359",
-  "status": "active",
-  "query": "Dogs Garden WILDPARK 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "ドッグスガーデン ワイルドパーク",
-    "address": "〒401-0501 山梨県南都留郡山中湖村山中１３５９",
-    "lat": 35.4394502,
-    "lng": 138.8556031,
-    "placeId": "0x6019659f7e53f7f9:0x679a0da2e04c94f5",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "camp-and-cabins-yamanakako",
-  "name": "キャンプ・アンド・キャビンズ山中湖",
-  "address": "山梨県南都留郡山中湖村山中287-1",
-  "status": "active",
-  "query": "キャンプ・アンド・キャビンズ山中湖 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "キャンプ・アンド・キャビンズ山中湖",
-    "address": "〒401-0501 山梨県南都留郡山中湖村山中２８７−１",
-    "lat": 35.4157221,
-    "lng": 138.8459347,
-    "placeId": "0x6019652f71928b4d:0xd199e4e106ee6f5b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "キャンプ・アンド・キャビンズ山中湖",
-   "address": "〒401-0501 山梨県南都留郡山中湖村山中２８７−１",
-   "lat": 35.4157221,
-   "lng": 138.8459347,
-   "placeId": "0x6019652f71928b4d:0xd199e4e106ee6f5b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "heidi-mura-clarakan",
-  "name": "ハイジの村クララ館",
-  "address": "山梨県北杜市明野町浅尾5259-950",
-  "status": "active",
-  "query": "ハイジの村クララ館 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "ハイジの村クララ館",
-    "address": "〒408-0201 山梨県北杜市明野町浅尾５２５９−９５０",
-    "lat": 35.7784027,
-    "lng": 138.4620043,
-    "placeId": "0x601c0dc8f1de68c1:0xe7909a8156fc0860",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ハイジの村クララ館",
-   "address": "〒408-0201 山梨県北杜市明野町浅尾５２５９−９５０",
-   "lat": 35.7784027,
-   "lng": 138.4620043,
-   "placeId": "0x601c0dc8f1de68c1:0xe7909a8156fc0860",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "dotekage-camp-ground",
-  "name": "DOTEKAGE CAMP GROUND",
-  "address": "山梨県南都留郡富士河口湖町小立5321-2",
-  "status": "active",
-  "query": "DOTEKAGE CAMP GROUND 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "DOTEKAGE CAMP GROUND",
-    "address": "〒401-0302 山梨県南都留郡富士河口湖町小立５３２１−２",
-    "lat": 35.4848849,
-    "lng": 138.7531198,
-    "placeId": "0x6019611a54db69c3:0x9a1d44509dcbb682",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "DOTEKAGE CAMP GROUND",
-   "address": "〒401-0302 山梨県南都留郡富士河口湖町小立５３２１−２",
-   "lat": 35.4848849,
-   "lng": 138.7531198,
-   "placeId": "0x6019611a54db69c3:0x9a1d44509dcbb682",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "camp-satomiya",
-  "name": "CAMP SATOMIYA（キャンプさとみや）",
-  "address": "山梨県南都留郡富士河口湖町勝山3951番5",
-  "status": "active",
-  "query": "CAMP SATOMIYA（キャンプさとみや） 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "CAMP SATOMIYA",
-    "address": "〒401-0310 山梨県南都留郡富士河口湖町勝山３９５１−５",
-    "lat": 35.510339,
-    "lng": 138.7444665,
-    "placeId": "0x60195fc5fd6c6a41:0xbb8b93c8c7a1e5b5",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "CAMP SATOMIYA",
-   "address": "〒401-0310 山梨県南都留郡富士河口湖町勝山３９５１−５",
-   "lat": 35.510339,
-   "lng": 138.7444665,
-   "placeId": "0x60195fc5fd6c6a41:0xbb8b93c8c7a1e5b5",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "manten-hoshi-camp",
-  "name": "清里高原 ペンション まんてん星",
-  "address": "山梨県北杜市高根町清里3545-2231",
-  "status": "active",
-  "query": "清里高原 ペンション まんてん星 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "まんてん星",
-    "address": "〒407-0301 山梨県北杜市高根町清里３５４５−２２３１",
-    "lat": 35.9080051,
-    "lng": 138.4393068,
-    "placeId": "0x601c15aa850cabb5:0x81636a65918bfd7e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "まんてん星",
-   "address": "〒407-0301 山梨県北杜市高根町清里３５４５−２２３１",
-   "lat": 35.9080051,
-   "lng": 138.4393068,
-   "placeId": "0x601c15aa850cabb5:0x81636a65918bfd7e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "mochikoshi-rakuho",
-  "name": "もちこし来楽歩",
-  "address": "静岡県伊豆市持越692",
-  "status": "active",
-  "query": "もちこし来楽歩 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "もちこし来楽歩",
-    "address": "〒410-3207 静岡県伊豆市持越６９２",
-    "lat": 34.8930005,
-    "lng": 138.8819867,
-    "placeId": "0x6019edf8e5b4123b:0xd93660d97492bb50",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "もちこし来楽歩",
-   "address": "〒410-3207 静岡県伊豆市持越６９２",
-   "lat": 34.8930005,
-   "lng": 138.8819867,
-   "placeId": "0x6019edf8e5b4123b:0xd93660d97492bb50",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "amagi-furusato-hiroba-camp",
-  "name": "天城ふるさと広場キャンプ場",
-  "address": "静岡県伊豆市上船原1120-1",
-  "status": "active",
-  "query": "天城ふるさと広場キャンプ場 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "天城ふるさと広場 キャンプ場",
-    "address": "〒410-3216 静岡県伊豆市上船原１１２０−１",
-    "lat": 34.9153001,
-    "lng": 138.8972556,
-    "placeId": "0x6019ed95d55ac7ff:0x29e202afbde02bbf",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "天城ふるさと広場 キャンプ場",
-   "address": "〒410-3216 静岡県伊豆市上船原１１２０−１",
-   "lat": 34.9153001,
-   "lng": 138.8972556,
-   "placeId": "0x6019ed95d55ac7ff:0x29e202afbde02bbf",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "adventure-family-kawazu",
-  "name": "オートキャンピング村アドベンチャーファミリー",
-  "address": "静岡県賀茂郡河津町上佐ヶ野",
-  "status": "active",
-  "query": "オートキャンピング村アドベンチャーファミリー 河津町",
-  "pref": "静岡県",
-  "city": "河津町",
-  "candidates": [
-   {
-    "name": "オートキャンピング村アドベンチャーファミリー",
-    "address": "〒413-0502 静岡県賀茂郡河津町下佐ケ野３８３−３",
-    "lat": 34.7978944,
-    "lng": 138.9763543,
-    "placeId": "0x6019e695f24e03e7:0xa96bbc3d92a7ebcc",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "オートキャンピング村アドベンチャーファミリー",
-   "address": "〒413-0502 静岡県賀茂郡河津町下佐ケ野３８３−３",
-   "lat": 34.7978944,
-   "lng": 138.9763543,
-   "placeId": "0x6019e695f24e03e7:0xa96bbc3d92a7ebcc",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kumomi-yuhi-shiosai",
-  "name": "雲見夕陽と潮騒の岬オートキャンプ場",
-  "address": "静岡県賀茂郡松崎町雲見字塩谷83-1",
-  "status": "active",
-  "query": "雲見夕陽と潮騒の岬オートキャンプ場 松崎町",
-  "pref": "静岡県",
-  "city": "松崎町",
-  "candidates": [
-   {
-    "name": "雲見夕陽と潮騒の岬オートキャンプ場",
-    "address": "〒410-3615 静岡県賀茂郡松崎町雲見８３−１",
-    "lat": 34.7143471,
-    "lng": 138.7435134,
-    "placeId": "0x6019f85c05f63f21:0xe845fb5bf4879c23",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "雲見夕陽と潮騒の岬オートキャンプ場",
-   "address": "〒410-3615 静岡県賀茂郡松崎町雲見８３−１",
-   "lat": 34.7143471,
-   "lng": 138.7435134,
-   "placeId": "0x6019f85c05f63f21:0xe845fb5bf4879c23",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "autocamp-hanazawa",
-  "name": "オートキャンプ花沢",
-  "address": "静岡県賀茂郡松崎町雲見字花沢",
-  "status": "active",
-  "query": "オートキャンプ花沢 松崎町",
-  "pref": "静岡県",
-  "city": "松崎町",
-  "candidates": [
-   {
-    "name": "オートキャンプ場 花沢",
-    "address": "〒410-3615 静岡県賀茂郡松崎町雲見９３４ オートキャンプ花沢",
-    "lat": 34.7115026,
-    "lng": 138.7598346,
-    "placeId": "0x6019f91e227fc9f7:0x3397c2a777585a64",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "オートキャンプ場 花沢",
-   "address": "〒410-3615 静岡県賀茂郡松崎町雲見９３４ オートキャンプ花沢",
-   "lat": 34.7115026,
-   "lng": 138.7598346,
-   "placeId": "0x6019f91e227fc9f7:0x3397c2a777585a64",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "camp-koganezaki",
-  "name": "キャンプ黄金崎",
-  "address": "静岡県賀茂郡西伊豆町宇久須2182-1",
-  "status": "active",
-  "query": "キャンプ黄金崎 西伊豆町",
-  "pref": "静岡県",
-  "city": "西伊豆町",
-  "candidates": [
-   {
-    "name": "キャンプ黄金崎",
-    "address": "〒410-3501 静岡県賀茂郡西伊豆町西伊豆町宇久須２１８２−１",
-    "lat": 34.842715,
-    "lng": 138.76564,
-    "placeId": "0x6019f4293f70defb:0xaf9f883e41036632",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "キャンプ黄金崎",
-   "address": "〒410-3501 静岡県賀茂郡西伊豆町西伊豆町宇久須２１８２−１",
-   "lat": 34.842715,
-   "lng": 138.76564,
-   "placeId": "0x6019f4293f70defb:0xaf9f883e41036632",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "camp-fantasea",
-  "name": "CampFantasea（キャンプファンタジア）",
-  "address": "静岡県賀茂郡南伊豆町伊浜2733-3",
-  "status": "active",
-  "query": "CampFantasea（キャンプファンタジア） 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "CampFantasea 南伊豆オートキャンプ場",
-    "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜２７３３−３",
-    "lat": 34.6921749,
-    "lng": 138.7797478,
-    "placeId": "0x6019ff2d476ef191:0x55802fe17879274f",
-    "nameScore": 0.58,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "irouzaki-autocamp",
-  "name": "石廊崎オートキャンプ場",
-  "address": "静岡県賀茂郡南伊豆町石廊崎199-4",
-  "status": "active",
-  "query": "石廊崎オートキャンプ場 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "石廊崎オートキャンプ場",
-    "address": "〒415-0156 静岡県賀茂郡南伊豆町石廊崎１９９−４",
-    "lat": 34.6119622,
-    "lng": 138.8441597,
-    "placeId": "0x60175700d05b3091:0xad6ab06a50e4153c",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "石廊崎オートキャンプ場",
-   "address": "〒415-0156 静岡県賀茂郡南伊豆町石廊崎１９９−４",
-   "lat": 34.6119622,
-   "lng": 138.8441597,
-   "placeId": "0x60175700d05b3091:0xad6ab06a50e4153c",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hakamadaki-autocamp",
-  "name": "はかま滝オートキャンプ場",
-  "address": "静岡県沼津市戸田3908-13",
-  "status": "active",
-  "query": "はかま滝オートキャンプ場 沼津市",
-  "pref": "静岡県",
-  "city": "沼津市",
-  "candidates": [
-   {
-    "name": "はかま滝オートキャンプ場",
-    "address": "〒410-3402 静岡県沼津市戸田３９０８−１３",
-    "lat": 34.9664645,
-    "lng": 138.8191832,
-    "placeId": "0x60198c8ca90532ab:0xef01878612d91d7f",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "はかま滝オートキャンプ場",
-   "address": "〒410-3402 静岡県沼津市戸田３９０８−１３",
-   "lat": 34.9664645,
-   "lng": 138.8191832,
-   "placeId": "0x60198c8ca90532ab:0xef01878612d91d7f",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ose-tent-mura",
-  "name": "大瀬テント村",
-  "address": "静岡県沼津市西浦大瀬崎977",
-  "status": "active",
-  "query": "大瀬テント村 沼津市",
-  "pref": "静岡県",
-  "city": "沼津市",
-  "candidates": [
-   {
-    "name": "大瀬テント村",
-    "address": "〒410-0244 静岡県沼津市西浦江梨９７７",
-    "lat": 35.0223371,
-    "lng": 138.7856044,
-    "placeId": "0x60198924cf69ae6b:0x70f5b2cf71742dba",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "大瀬テント村",
-   "address": "〒410-0244 静岡県沼津市西浦江梨９７７",
-   "lat": 35.0223371,
-   "lng": 138.7856044,
-   "placeId": "0x60198924cf69ae6b:0x70f5b2cf71742dba",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "mirakuno-camp",
-  "name": "みらくのキャンプ場",
-  "address": "静岡県裾野市須山2956-7",
-  "status": "active",
-  "query": "みらくのキャンプ場 裾野市",
-  "pref": "静岡県",
-  "city": "裾野市",
-  "candidates": [
-   {
-    "name": "みらくのキャンプ場",
-    "address": "〒410-1231 静岡県裾野市須山２９５６−７",
-    "lat": 35.2608985,
-    "lng": 138.8615996,
-    "placeId": "0x601979d2ba23e973:0xcbaaeb3eed6249f0",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "みらくのキャンプ場",
-   "address": "〒410-1231 静岡県裾野市須山２９５６−７",
-   "lat": 35.2608985,
-   "lng": 138.8615996,
-   "placeId": "0x601979d2ba23e973:0xcbaaeb3eed6249f0",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "countrybear-camp",
-  "name": "カントリーベアーファミリーキャンプ場",
-  "address": "静岡県裾野市須山字大野2646",
-  "status": "active",
-  "query": "カントリーベアーファミリーキャンプ場 裾野市",
-  "pref": "静岡県",
-  "city": "裾野市",
-  "candidates": [
-   {
-    "name": "カントリーベアーファミリーキャンプ場",
-    "address": "〒410-1231 静岡県裾野市須山大野２６４６",
-    "lat": 35.2476196,
-    "lng": 138.8692663,
-    "placeId": "0x6019784127176d53:0xf3590b0f3174081c",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "カントリーベアーファミリーキャンプ場",
-   "address": "〒410-1231 静岡県裾野市須山大野２６４６",
-   "lat": 35.2476196,
-   "lng": 138.8692663,
-   "placeId": "0x6019784127176d53:0xf3590b0f3174081c",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "kenmin-no-mori-camp",
   "name": "静岡県県民の森キャンプ場",
   "address": "静岡県静岡市葵区岩崎284",
@@ -3795,803 +196,6 @@
    "静岡県県民の森キャンプ場",
    "静岡県県民の森キャンプ場 キャンプ 静岡県"
   ]
- },
- {
-  "slug": "kidachi-camp-kannami",
-  "name": "函南町立木立キャンプ場",
-  "address": "静岡県田方郡函南町",
-  "status": "active",
-  "query": "函南町立木立キャンプ場 函南町",
-  "pref": "静岡県",
-  "city": "函南町",
-  "candidates": [
-   {
-    "name": "函南町立 木立キャンプ場",
-    "address": "〒419-0101 静岡県田方郡函南町",
-    "lat": 35.149135,
-    "lng": 138.997703,
-    "placeId": "0x601997793b15bf5f:0x3b53f4796aa980",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "函南町立 木立キャンプ場",
-   "address": "〒419-0101 静岡県田方郡函南町",
-   "lat": 35.149135,
-   "lng": 138.997703,
-   "placeId": "0x601997793b15bf5f:0x3b53f4796aa980",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "shimada-yamanoie",
-  "name": "島田市野外活動センター山の家",
-  "address": "静岡県島田市身成48番地の3",
-  "status": "active",
-  "query": "島田市野外活動センター山の家 島田市",
-  "pref": "静岡県",
-  "city": "島田市",
-  "candidates": [
-   {
-    "name": "島田市野外活動センター 山の家",
-    "address": "〒427-0233 静岡県島田市身成４８−３",
-    "lat": 34.901706,
-    "lng": 138.111736,
-    "placeId": "0x601a5505c4cc4f93:0x49915e7d4af12496",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "島田市野外活動センター 山の家",
-   "address": "〒427-0233 静岡県島田市身成４８−３",
-   "lat": 34.901706,
-   "lng": 138.111736,
-   "placeId": "0x601a5505c4cc4f93:0x49915e7d4af12496",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "warabezawa-shinsui",
-  "name": "童子沢親水公園",
-  "address": "静岡県島田市大代2459",
-  "status": "active",
-  "query": "童子沢親水公園 島田市",
-  "pref": "静岡県",
-  "city": "島田市",
-  "candidates": [
-   {
-    "name": "童子沢親水公園",
-    "address": "〒428-0004 静岡県島田市大代２４５９ほか",
-    "lat": 34.8620086,
-    "lng": 138.0906726,
-    "placeId": "0x601a55efe70a9c39:0xe912cda2408a7d1",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "童子沢親水公園",
-   "address": "〒428-0004 静岡県島田市大代２４５９ほか",
-   "lat": 34.8620086,
-   "lng": 138.0906726,
-   "placeId": "0x601a55efe70a9c39:0xe912cda2408a7d1",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "okubo-camp-fujieda",
-  "name": "大久保キャンプ場",
-  "address": "静岡県藤枝市瀬戸ノ谷11029",
-  "status": "active",
-  "query": "大久保キャンプ場 藤枝市",
-  "pref": "静岡県",
-  "city": "藤枝市",
-  "candidates": [
-   {
-    "name": "大久保キャンプ場",
-    "address": "〒426-0131 静岡県藤枝市瀬戸ノ谷１１０２９",
-    "lat": 34.964294,
-    "lng": 138.179902,
-    "placeId": "0x601bacca7bde66eb:0x5965626dddc95bb8",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "大久保キャンプ場",
-   "address": "〒426-0131 静岡県藤枝市瀬戸ノ谷１１０２９",
-   "lat": 34.964294,
-   "lng": 138.179902,
-   "placeId": "0x601bacca7bde66eb:0x5965626dddc95bb8",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "nagisaen-hamamatsu",
-  "name": "浜松市渚園",
-  "address": "静岡県浜松市中央区舞阪町弁天島5005-1",
-  "status": "active",
-  "query": "浜松市渚園 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "渚園",
-    "address": "〒431-0214 静岡県浜松市中央区舞阪町弁天島５００５−１",
-    "lat": 34.6980726,
-    "lng": 137.6072581,
-    "placeId": "0x601ad78a79865f05:0xb930a5544fbf0455",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "渚園",
-   "address": "〒431-0214 静岡県浜松市中央区舞阪町弁天島５００５−１",
-   "lat": 34.6980726,
-   "lng": 137.6072581,
-   "placeId": "0x601ad78a79865f05:0xb930a5544fbf0455",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ogawanosato-autocamp",
-  "name": "小川の里オートキャンプ場",
-  "address": "静岡県浜松市天竜区小川1800",
-  "status": "active",
-  "query": "小川の里オートキャンプ場 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "小川の里オートキャンプ場",
-    "address": "〒431-3752 静岡県浜松市天竜区小川１８００",
-    "lat": 34.9362227,
-    "lng": 137.8412309,
-    "placeId": "0x601b1987c3a196f7:0xb208fc819abb0287",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "小川の里オートキャンプ場",
-   "address": "〒431-3752 静岡県浜松市天竜区小川１８００",
-   "lat": 34.9362227,
-   "lng": 137.8412309,
-   "placeId": "0x601b1987c3a196f7:0xb208fc819abb0287",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "omotefuji-camping",
-  "name": "表富士キャンピング場",
-  "address": "静岡県富士宮市上井出1253-1",
-  "status": "active",
-  "query": "表富士キャンピング場 富士宮市",
-  "pref": "静岡県",
-  "city": "富士宮市",
-  "candidates": [
-   {
-    "name": "表富士キャンピング場",
-    "address": "〒418-0103 静岡県富士宮市上井出1253−１",
-    "lat": 35.3121286,
-    "lng": 138.5978936,
-    "placeId": "0x601bdaf8895c3139:0x74fffbfa0ead1206",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "表富士キャンピング場",
-   "address": "〒418-0103 静岡県富士宮市上井出1253−１",
-   "lat": 35.3121286,
-   "lng": 138.5978936,
-   "placeId": "0x601bdaf8895c3139:0x74fffbfa0ead1206",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "volcano-shiraito-autocamp",
-  "name": "VOLCANO 白糸オートキャンプ場",
-  "address": "静岡県富士宮市内野1892-1",
-  "status": "active",
-  "query": "VOLCANO 白糸オートキャンプ場 富士宮市",
-  "pref": "静岡県",
-  "city": "富士宮市",
-  "candidates": [
-   {
-    "name": "VOLCANO 白糸オートキャンプ場",
-    "address": "〒418-0104 静岡県富士宮市内野１８９２−１",
-    "lat": 35.3271609,
-    "lng": 138.573079,
-    "placeId": "0x601bdb4744c61a69:0x3056514efffe28e6",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "VOLCANO 白糸オートキャンプ場",
-   "address": "〒418-0104 静岡県富士宮市内野１８９２−１",
-   "lat": 35.3271609,
-   "lng": 138.573079,
-   "placeId": "0x601bdb4744c61a69:0x3056514efffe28e6",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "fumotomura-autocamp",
-  "name": "富士オートキャンプ場ふもと村",
-  "address": "静岡県富士宮市麓174-1",
-  "status": "active",
-  "query": "富士オートキャンプ場ふもと村 富士宮市",
-  "pref": "静岡県",
-  "city": "富士宮市",
-  "candidates": [
-   {
-    "name": "富士オートキャンプ場 ふもと村",
-    "address": "〒418-0109 静岡県富士宮市麓１７４−１",
-    "lat": 35.4058017,
-    "lng": 138.5668156,
-    "placeId": "0x601bdd4fd74ba7f9:0x6fb39bab1cc2fc41",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "富士オートキャンプ場 ふもと村",
-   "address": "〒418-0109 静岡県富士宮市麓１７４−１",
-   "lat": 35.4058017,
-   "lng": 138.5668156,
-   "placeId": "0x601bdd4fd74ba7f9:0x6fb39bab1cc2fc41",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "suzuyama-kyuyorin-camp",
-  "name": "須津山休養林キャンプ場",
-  "address": "静岡県富士市江尾1035番地",
-  "status": "active",
-  "query": "須津山休養林キャンプ場 富士市",
-  "pref": "静岡県",
-  "city": "富士市",
-  "candidates": [
-   {
-    "name": "須津山休養林キャンプ場",
-    "address": "〒417-0847 静岡県富士市江尾1035番地",
-    "lat": 35.1952345,
-    "lng": 138.7718941,
-    "placeId": "0x601981c5b5e0c809:0x2fd2d4518561f052",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "須津山休養林キャンプ場",
-   "address": "〒417-0847 静岡県富士市江尾1035番地",
-   "lat": 35.1952345,
-   "lng": 138.7718941,
-   "placeId": "0x601981c5b5e0c809:0x2fd2d4518561f052",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "biotopia-autocamp",
-  "name": "ビオトピア オートキャンプ",
-  "address": "神奈川県足柄上郡大井町山田885",
-  "status": "active",
-  "query": "ビオトピア オートキャンプ 大井町",
-  "pref": "神奈川県",
-  "city": "大井町",
-  "candidates": [
-   {
-    "name": "ビオトピア オートキャンプ",
-    "address": "〒258-0015 神奈川県足柄上郡大井町山田３００",
-    "lat": 35.3270781,
-    "lng": 139.1642918,
-    "placeId": "0x6019a7ef7a0c5f6f:0xfb51b2ee2a8cbb0a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ビオトピア オートキャンプ",
-   "address": "〒258-0015 神奈川県足柄上郡大井町山田３００",
-   "lat": 35.3270781,
-   "lng": 139.1642918,
-   "placeId": "0x6019a7ef7a0c5f6f:0xfb51b2ee2a8cbb0a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "green-village-kawane",
-  "name": "グリーンヴィレッジ川根",
-  "address": "静岡県島田市川根町身成4856",
-  "status": "active",
-  "query": "グリーンヴィレッジ川根 島田市",
-  "pref": "静岡県",
-  "city": "島田市",
-  "candidates": [
-   {
-    "name": "グリーンビレッジ川根",
-    "address": "〒428-0103 静岡県島田市川根町身成4856",
-    "lat": 34.9363157,
-    "lng": 138.08947,
-    "placeId": "0x601baa9904634d1f:0x37d4773a950deacc",
-    "nameScore": 0.75,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "グリーンビレッジ川根",
-   "address": "〒428-0103 静岡県島田市川根町身成4856",
-   "lat": 34.9363157,
-   "lng": 138.08947,
-   "placeId": "0x601baa9904634d1f:0x37d4773a950deacc",
-   "nameScore": 0.75,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kobitto-asagiri",
-  "name": "Foresters Village Kobitto あさぎりキャンプフィールド",
-  "address": "静岡県富士宮市猪之頭2350",
-  "status": "active",
-  "query": "Foresters Village Kobitto あさぎりキャンプフィールド 富士宮市",
-  "pref": "静岡県",
-  "city": "富士宮市",
-  "candidates": [
-   {
-    "name": "Foresters Village Kobitto あさぎりキャンプフィールド",
-    "address": "〒418-0108 静岡県富士宮市猪之頭２３５０",
-    "lat": 35.3561663,
-    "lng": 138.5520656,
-    "placeId": "0x601bc3bdedda3f9d:0xa4f4e15a9f1d93fe",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Foresters Village Kobitto あさぎりキャンプフィールド",
-   "address": "〒418-0108 静岡県富士宮市猪之頭２３５０",
-   "lat": 35.3561663,
-   "lng": 138.5520656,
-   "placeId": "0x601bc3bdedda3f9d:0xa4f4e15a9f1d93fe",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "harunoyama-no-mura",
-  "name": "はるの山の村",
-  "address": "静岡県浜松市天竜区春野町杉943-1",
-  "status": "active",
-  "query": "はるの山の村 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "はるの山の村キャンプ場 スポーツ合宿・音楽合宿",
-    "address": "〒437-0602 静岡県浜松市天竜区春野町杉９４３−１",
-    "lat": 35.0340957,
-    "lng": 137.9571636,
-    "placeId": "0x601b0fa070d6db99:0x725adf05188b4e9e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "はるの山の村キャンプ場 スポーツ合宿・音楽合宿",
-   "address": "〒437-0602 静岡県浜松市天竜区春野町杉９４３−１",
-   "lat": 35.0340957,
-   "lng": 137.9571636,
-   "placeId": "0x601b0fa070d6db99:0x725adf05188b4e9e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "outdoor-hill-village",
-  "name": "OUTDOOR HILL VILLAGE",
-  "address": "静岡県御殿場市神山719",
-  "status": "active",
-  "query": "OUTDOOR HILL VILLAGE 御殿場市",
-  "pref": "静岡県",
-  "city": "御殿場市",
-  "candidates": [
-   {
-    "name": "時之栖 OUTDOOR HILL VILLAGE キャンプサイト",
-    "address": "〒412-0033 静岡県御殿場市神山",
-    "lat": 35.237898,
-    "lng": 138.9296426,
-    "placeId": "0x60199d107154bd4d:0x911ebc1e18e8fac6",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "時之栖 OUTDOOR HILL VILLAGE キャンプサイト",
-   "address": "〒412-0033 静岡県御殿場市神山",
-   "lat": 35.237898,
-   "lng": 138.9296426,
-   "placeId": "0x60199d107154bd4d:0x911ebc1e18e8fac6",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "daito-onsen-camp",
-  "name": "リバティーリゾート大東温泉",
-  "address": "静岡県掛川市国安2808-2",
-  "status": "active",
-  "query": "リバティーリゾート大東温泉 掛川市",
-  "pref": "静岡県",
-  "city": "掛川市",
-  "candidates": [
-   {
-    "name": "リバティーリゾート大東温泉",
-    "address": "〒437-1413 静岡県掛川市国安２８０８−２",
-    "lat": 34.6485467,
-    "lng": 138.0670483,
-    "placeId": "0x601af56e393cb3a3:0x882800d3f8d23127",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "リバティーリゾート大東温泉",
-   "address": "〒437-1413 静岡県掛川市国安２８０８−２",
-   "lat": 34.6485467,
-   "lng": 138.0670483,
-   "placeId": "0x601af56e393cb3a3:0x882800d3f8d23127",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "earthcolor-izu",
-  "name": "earthcolor",
-  "address": "静岡県伊豆の国市中1606-71",
-  "status": "active",
-  "query": "earthcolor 伊豆の国市",
-  "pref": "静岡県",
-  "city": "伊豆の国市",
-  "candidates": [
-   {
-    "name": "earthcolor",
-    "address": "〒410-2113 静岡県伊豆の国市中１６０６−７１",
-    "lat": 35.0452496,
-    "lng": 138.9935209,
-    "placeId": "0x6019950086e36b69:0x37fa15b9a9e52d36",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "earthcolor",
-   "address": "〒410-2113 静岡県伊豆の国市中１６０６−７１",
-   "lat": 35.0452496,
-   "lng": 138.9935209,
-   "placeId": "0x6019950086e36b69:0x37fa15b9a9e52d36",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hamanako-canal-autocamp",
-  "name": "浜名湖カナルオートキャンプ場",
-  "address": "静岡県浜松市中央区村櫛町4607-13",
-  "status": "active",
-  "query": "浜名湖カナルオートキャンプ場 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "浜名湖カナルオートキャンプ場",
-    "address": "〒431-1207 静岡県浜松市中央区村櫛町４３１ 1207",
-    "lat": 34.7238309,
-    "lng": 137.6018951,
-    "placeId": "0x601b2902dd66c7a1:0xdb16a9c349f97df5",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "浜名湖カナルオートキャンプ場",
-   "address": "〒431-1207 静岡県浜松市中央区村櫛町４３１ 1207",
-   "lat": 34.7238309,
-   "lng": 137.6018951,
-   "placeId": "0x601b2902dd66c7a1:0xdb16a9c349f97df5",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ogawa-camp-field",
-  "name": "Ogawa. Camp Field",
-  "address": "静岡県浜松市天竜区小川1170-1",
-  "status": "active",
-  "query": "Ogawa. Camp Field 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "Ogawa. Camp Field(オガワキャンプフィールド)",
-    "address": "〒431-3752 静岡県浜松市天竜区小川１１７０−１",
-    "lat": 34.9460084,
-    "lng": 137.8633124,
-    "placeId": "0x601b1beda2f28783:0xfbadb8da83dc1641",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Ogawa. Camp Field(オガワキャンプフィールド)",
-   "address": "〒431-3752 静岡県浜松市天竜区小川１１７０−１",
-   "lat": 34.9460084,
-   "lng": 137.8633124,
-   "placeId": "0x601b1beda2f28783:0xfbadb8da83dc1641",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hamanako-park-village",
-  "name": "浜名湖パークビレッジ",
-  "address": "静岡県湖西市新居町新居3288-201",
-  "status": "active",
-  "query": "浜名湖パークビレッジ キャンプ 静岡県",
-  "pref": "静岡県",
-  "city": "湖西市",
-  "candidates": [
-   {
-    "name": "浜名湖パークビレッジキャンプ場",
-    "address": "〒431-0302 静岡県湖西市新居町新居３２８８−２０１",
-    "lat": 34.6820027,
-    "lng": 137.5868035,
-    "placeId": "0x601ad72577603e2d:0x1cd523654ee2d95a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "浜名湖パークビレッジキャンプ場",
-   "address": "〒431-0302 静岡県湖西市新居町新居３２８８−２０１",
-   "lat": 34.6820027,
-   "lng": 137.5868035,
-   "placeId": "0x601ad72577603e2d:0x1cd523654ee2d95a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "浜名湖パークビレッジ 湖西市",
-   "浜名湖パークビレッジ",
-   "浜名湖パークビレッジ キャンプ 静岡県"
-  ]
- },
- {
-  "slug": "grove-camping-hill",
-  "name": "GROVE camping hill",
-  "address": "静岡県熱海市泉75-1",
-  "status": "active",
-  "query": "GROVE camping hill 熱海市",
-  "pref": "静岡県",
-  "city": "熱海市",
-  "candidates": [
-   {
-    "name": "GROVE camping hill",
-    "address": "〒413-0001 静岡県熱海市泉 元宮下分75-1",
-    "lat": 35.1357126,
-    "lng": 139.0920714,
-    "placeId": "0x6019bd290d0c7453:0xc688a0a399f1c955",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "GROVE camping hill",
-   "address": "〒413-0001 静岡県熱海市泉 元宮下分75-1",
-   "lat": 35.1357126,
-   "lng": 139.0920714,
-   "placeId": "0x6019bd290d0c7453:0xc688a0a399f1c955",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "solace-no-oka",
-  "name": "SOLACEの丘",
-  "address": "静岡県熱海市下多賀1492-1",
-  "status": "active",
-  "query": "SOLACEの丘 熱海市",
-  "pref": "静岡県",
-  "city": "熱海市",
-  "candidates": [
-   {
-    "name": "ソラスの丘",
-    "address": "〒413-0102 静岡県熱海市下多賀１４９２−１",
-    "lat": 35.0531181,
-    "lng": 139.062927,
-    "placeId": "0x6019bf3de85bd63b:0x67dadabb08a99c10",
-    "nameScore": 0.25,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "amagi-kogen-autocamp",
-  "name": "天城高原オートキャンプ場",
-  "address": "静岡県賀茂郡東伊豆町白田1458-5",
-  "status": "active",
-  "query": "天城高原オートキャンプ場 東伊豆町",
-  "pref": "静岡県",
-  "city": "東伊豆町",
-  "candidates": [
-   {
-    "name": "伊豆天城高原オートキャンプ場",
-    "address": "〒413-0304 静岡県賀茂郡東伊豆町白田１４５８−５",
-    "lat": 34.828335,
-    "lng": 139.0088608,
-    "placeId": "0x6019e79b94cc1db3:0x6a99fd627a3f67be",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "伊豆天城高原オートキャンプ場",
-   "address": "〒413-0304 静岡県賀茂郡東伊豆町白田１４５８−５",
-   "lat": 34.828335,
-   "lng": 139.0088608,
-   "placeId": "0x6019e79b94cc1db3:0x6a99fd627a3f67be",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "jurigi-fuji-dog",
-  "name": "十里木フジドッグ",
-  "address": "静岡県裾野市須山2255-1172",
-  "status": "active",
-  "query": "十里木フジドッグ 裾野市",
-  "pref": "静岡県",
-  "city": "裾野市",
-  "candidates": [
-   {
-    "name": "ドッグラン＆キャンプ 十里木フジドッグ",
-    "address": "〒410-1231 静岡県裾野市須山２２５５ 1172",
-    "lat": 35.2693246,
-    "lng": 138.7948464,
-    "placeId": "0x60197f32a3b4ba63:0xadd5eb3ebab52903",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ドッグラン＆キャンプ 十里木フジドッグ",
-   "address": "〒410-1231 静岡県裾野市須山２２５５ 1172",
-   "lat": 35.2693246,
-   "lng": 138.7948464,
-   "placeId": "0x60197f32a3b4ba63:0xadd5eb3ebab52903",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ninomaru-camp",
-  "name": "にのまるキャンプ",
-  "address": "静岡県富士市大淵4632-5",
-  "status": "active",
-  "query": "にのまるキャンプ 富士市",
-  "pref": "静岡県",
-  "city": "富士市",
-  "candidates": [
-   {
-    "name": "にのまるキャンプ場",
-    "address": "〒417-0801 静岡県富士市大淵",
-    "lat": 35.254382,
-    "lng": 138.7184368,
-    "placeId": "0x601bd5003f2a55cb:0x7665b2ffcef66117",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "にのまるキャンプ場",
-   "address": "〒417-0801 静岡県富士市大淵",
-   "lat": 35.254382,
-   "lng": 138.7184368,
-   "placeId": "0x601bd5003f2a55cb:0x7665b2ffcef66117",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "garage-secret-base",
@@ -4626,139 +230,6 @@
   }
  },
  {
-  "slug": "shinei-kiyosato-camp",
-  "name": "新栄清里キャンプ場",
-  "address": "山梨県北杜市高根町清里3545-238",
-  "status": "active",
-  "query": "新栄清里キャンプ場 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "新栄清里キャンプ場",
-    "address": "〒407-0301 山梨県北杜市高根町清里３５４５−２３８",
-    "lat": 35.911009,
-    "lng": 138.4321134,
-    "placeId": "0x601c15a9bea80783:0x859b6298525151da",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "新栄清里キャンプ場",
-   "address": "〒407-0301 山梨県北杜市高根町清里３５４５−２３８",
-   "lat": 35.911009,
-   "lng": 138.4321134,
-   "placeId": "0x601c15a9bea80783:0x859b6298525151da",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "mizugakiyama-mori-no-noen",
-  "name": "みずがき山森の農園キャンプ場",
-  "address": "山梨県北杜市須玉町小尾8862-1",
-  "status": "active",
-  "query": "みずがき山森の農園キャンプ場 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "みずがき山森の農園キャンプ場",
-    "address": "〒408-0101 山梨県北杜市須玉町小尾８８６２−１",
-    "lat": 35.8944066,
-    "lng": 138.5713721,
-    "placeId": "0x601c109942e665b1:0x525e17082e23bb99",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "みずがき山森の農園キャンプ場",
-   "address": "〒408-0101 山梨県北杜市須玉町小尾８８６２−１",
-   "lat": 35.8944066,
-   "lng": 138.5713721,
-   "placeId": "0x601c109942e665b1:0x525e17082e23bb99",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "lscamp-nakaizu",
-  "name": "LScamp中伊豆（萬城の滝キャンプ場）",
-  "address": "静岡県伊豆市地蔵堂776-1",
-  "status": "active",
-  "query": "LScamp中伊豆 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "LScamp中伊豆",
-    "address": "〒410-2515 静岡県伊豆市地蔵堂７７６−１",
-    "lat": 34.9063095,
-    "lng": 138.9941449,
-    "placeId": "0x6019e9a654260bdf:0x61612bc7522ed85a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "LScamp中伊豆",
-   "address": "〒410-2515 静岡県伊豆市地蔵堂７７６−１",
-   "lat": 34.9063095,
-   "lng": 138.9941449,
-   "placeId": "0x6019e9a654260bdf:0x61612bc7522ed85a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "LScamp中伊豆 伊豆市"
-  ]
- },
- {
-  "slug": "nishiizu-autocamp",
-  "name": "西伊豆オートキャンプ場",
-  "address": "静岡県賀茂郡西伊豆町大沢里424-1",
-  "status": "active",
-  "query": "西伊豆オートキャンプ場 西伊豆町",
-  "pref": "静岡県",
-  "city": "西伊豆町",
-  "candidates": [
-   {
-    "name": "西伊豆オートキャンプ場",
-    "address": "〒410-3511 静岡県賀茂郡西伊豆町大沢里４２４−１",
-    "lat": 34.8187938,
-    "lng": 138.8289003,
-    "placeId": "0x6019f0eff97ddded:0xda8b9b6008adbf7b",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "西伊豆オートキャンプ場",
-   "address": "〒410-3511 静岡県賀茂郡西伊豆町大沢里４２４−１",
-   "lat": 34.8187938,
-   "lng": 138.8289003,
-   "placeId": "0x6019f0eff97ddded:0xda8b9b6008adbf7b",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "stone-chair-camp",
   "name": "ストーンチェアキャンプ場",
   "address": "静岡県賀茂郡東伊豆町稲取字休石3204-1",
@@ -4775,28 +246,6 @@
   ]
  },
  {
-  "slug": "lake-lodge-yamanaka-camp",
-  "name": "Lake Lodge YAMANAKA",
-  "address": "山梨県南都留郡山中湖村平野479",
-  "status": "active",
-  "query": "Lake Lodge YAMANAKA 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "レイクロッジヤマナカ",
-    "address": "〒401-0502 山梨県南都留郡 山中湖村平野479",
-    "lat": 35.41732,
-    "lng": 138.898139,
-    "placeId": "0x60196fe8f6e8a5b5:0xf0287d1d3424f5af",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
   "slug": "recamp-shonan",
   "name": "RECAMP しょうなん",
   "address": "千葉県柏市片山275（手賀の丘公園内）",
@@ -4811,60 +260,6 @@
    "RECAMP しょうなん",
    "RECAMP しょうなん キャンプ 千葉県"
   ]
- },
- {
-  "slug": "nat-park-isumi",
-  "name": "NAT PARK",
-  "address": "千葉県いすみ市小池281",
-  "status": "active",
-  "query": "NAT PARK いすみ市",
-  "pref": "千葉県",
-  "city": "いすみ市",
-  "candidates": [
-   {
-    "name": "ナットパーク",
-    "address": "〒298-0013 千葉県いすみ市小池２８１",
-    "lat": 35.2128271,
-    "lng": 140.3765328,
-    "placeId": "0x603d35bc2deb460d:0x352d525a4561a65d",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "back-yard-camp-shoji",
-  "name": "Back Yard Camp",
-  "address": "山梨県南都留郡富士河口湖町精進301",
-  "status": "active",
-  "query": "Back Yard Camp 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "Back Yard Camp",
-    "address": "〒401-0336 山梨県南都留郡富士河口湖町精進３０１",
-    "lat": 35.4922066,
-    "lng": 138.6033655,
-    "placeId": "0x601be7220c3b7c6f:0xa7ddd0ef7074a46d",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Back Yard Camp",
-   "address": "〒401-0336 山梨県南都留郡富士河口湖町精進３０１",
-   "lat": 35.4922066,
-   "lng": 138.6033655,
-   "placeId": "0x601be7220c3b7c6f:0xa7ddd0ef7074a46d",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "tateyama-club",
@@ -4899,530 +294,6 @@
   }
  },
  {
-  "slug": "campiece-minamiashigara",
-  "name": "CAMPiece南足柄",
-  "address": "神奈川県南足柄市内山2586（旧北足柄中学校跡地）",
-  "status": "active",
-  "query": "CAMPiece南足柄 南足柄市",
-  "pref": "神奈川県",
-  "city": "南足柄市",
-  "candidates": [
-   {
-    "name": "CAMPiece南足柄 廃校キャンプ場",
-    "address": "〒250-0131 神奈川県南足柄市内山２５８６",
-    "lat": 35.3401769,
-    "lng": 139.0685443,
-    "placeId": "0x60190b84427764f1:0x8f4511aa36a51ab4",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "CAMPiece南足柄 廃校キャンプ場",
-   "address": "〒250-0131 神奈川県南足柄市内山２５８６",
-   "lat": 35.3401769,
-   "lng": 139.0685443,
-   "placeId": "0x60190b84427764f1:0x8f4511aa36a51ab4",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "lscamp-yamanakako",
-  "name": "LScamp山中湖",
-  "address": "山梨県南都留郡山中湖村平野555",
-  "status": "active",
-  "query": "LScamp山中湖 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "LScamp山中湖",
-    "address": "〒401-0502 山梨県南都留郡山中湖村平野５５５",
-    "lat": 35.4226829,
-    "lng": 138.9095006,
-    "placeId": "0x60196f002b554f43:0x5e1b12cf270e4c5d",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "LScamp山中湖",
-   "address": "〒401-0502 山梨県南都留郡山中湖村平野５５５",
-   "lat": 35.4226829,
-   "lng": 138.9095006,
-   "placeId": "0x60196f002b554f43:0x5e1b12cf270e4c5d",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "yagurasawa-camp",
-  "name": "やぐら沢キャンプ場",
-  "address": "山梨県南都留郡道志村6735",
-  "status": "active",
-  "query": "やぐら沢キャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "やぐら沢キャンプ場",
-    "address": "〒402-0211 山梨県南都留郡道志村６７３５",
-    "lat": 35.5294777,
-    "lng": 139.0251735,
-    "placeId": "0x60196daae9d5b695:0x8e0a2edcad22edb7",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "やぐら沢キャンプ場",
-   "address": "〒402-0211 山梨県南都留郡道志村６７３５",
-   "lat": 35.5294777,
-   "lng": 139.0251735,
-   "placeId": "0x60196daae9d5b695:0x8e0a2edcad22edb7",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "shoji-lakeside-camp",
-  "name": "精進レークサイドキャンプ",
-  "address": "山梨県南都留郡富士河口湖町精進255",
-  "status": "active",
-  "query": "精進レークサイドキャンプ 富士河口湖町",
-  "pref": "山梨県",
-  "city": "富士河口湖町",
-  "candidates": [
-   {
-    "name": "精進レークサイドキャンプ",
-    "address": "〒401-0336 山梨県南都留郡富士河口湖町精進２５５",
-    "lat": 35.4933631,
-    "lng": 138.6073074,
-    "placeId": "0x601be774074b2563:0xa72ad85c879d5da6",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "精進レークサイドキャンプ",
-   "address": "〒401-0336 山梨県南都留郡富士河口湖町精進２５５",
-   "lat": 35.4933631,
-   "lng": 138.6073074,
-   "placeId": "0x601be774074b2563:0xa72ad85c879d5da6",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "star-forest-hayama",
-  "name": "スターフォレストキャンプ葉山",
-  "address": "神奈川県三浦郡葉山町上山口1431-1",
-  "status": "active",
-  "query": "スターフォレストキャンプ葉山 葉山町",
-  "pref": "神奈川県",
-  "city": "葉山町",
-  "candidates": [
-   {
-    "name": "スターフォレストキャンプ葉山",
-    "address": "〒240-0115 神奈川県三浦郡葉山町上山口１４３１−１",
-    "lat": 35.2665756,
-    "lng": 139.6028357,
-    "placeId": "0x60184749335bd785:0xe185c6266b2bbace",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "スターフォレストキャンプ葉山",
-   "address": "〒240-0115 神奈川県三浦郡葉山町上山口１４３１−１",
-   "lat": 35.2665756,
-   "lng": 139.6028357,
-   "placeId": "0x60184749335bd785:0xe185c6266b2bbace",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kiwi-fruit-country-camp",
-  "name": "キウイフルーツカントリーキャンプ場",
-  "address": "静岡県掛川市上内田2040",
-  "status": "active",
-  "query": "キウイフルーツカントリーキャンプ場 掛川市",
-  "pref": "静岡県",
-  "city": "掛川市",
-  "candidates": [
-   {
-    "name": "お茶とキウイの体験農園～キウイフルーツカントリーJapan",
-    "address": "〒436-0012 静岡県掛川市上内田２０４０",
-    "lat": 34.7513008,
-    "lng": 138.0512351,
-    "placeId": "0x601af7906b56f365:0xef398a10628e3e84",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "お茶とキウイの体験農園～キウイフルーツカントリーJapan",
-   "address": "〒436-0012 静岡県掛川市上内田２０４０",
-   "lat": 34.7513008,
-   "lng": 138.0512351,
-   "placeId": "0x601af7906b56f365:0xef398a10628e3e84",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ogawa-grand-lodge-field",
-  "name": "ogawa GRAND lodge FIELD",
-  "address": "千葉県柏市手賀1618",
-  "status": "active",
-  "query": "ogawa GRAND lodge FIELD 柏市",
-  "pref": "千葉県",
-  "city": "柏市",
-  "candidates": [
-   {
-    "name": "GRAND lodge FIELD",
-    "address": "〒270-1465 千葉県柏市手賀１６１８",
-    "lat": 35.8332685,
-    "lng": 140.0780396,
-    "placeId": "0x602279cfa2d0ab0f:0x957b368db59e8fef",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "GRAND lodge FIELD",
-   "address": "〒270-1465 千葉県柏市手賀１６１８",
-   "lat": 35.8332685,
-   "lng": 140.0780396,
-   "placeId": "0x602279cfa2d0ab0f:0x957b368db59e8fef",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "moss-camp-field",
-  "name": "moss camp field",
-  "address": "山梨県南都留郡山中湖村山中1300-1",
-  "status": "active",
-  "query": "moss camp field 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "モスキャンプフィールド",
-    "address": "〒401-0501 山梨県南都留郡山中湖村山中１３００−１",
-    "lat": 35.4333955,
-    "lng": 138.8490844,
-    "placeId": "0x601965b08bbd1b1d:0x96b1cad990161c39",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "beach-camp-kujukuri",
-  "name": "Beach Camp 九十九里",
-  "address": "千葉県大網白里市四天木2761-40",
-  "status": "active",
-  "query": "Beach Camp 九十九里 大網白里市",
-  "pref": "千葉県",
-  "city": "大網白里市",
-  "candidates": [
-   {
-    "name": "Beach Camp九十九里",
-    "address": "〒299-3203 千葉県大網白里市四天木２７６１−４０",
-    "lat": 35.4800053,
-    "lng": 140.417337,
-    "placeId": "0x6022c73a1409a80f:0xe4c19133b7fdf4a5",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Beach Camp九十九里",
-   "address": "〒299-3203 千葉県大網白里市四天木２７６１−４０",
-   "lat": 35.4800053,
-   "lng": 140.417337,
-   "placeId": "0x6022c73a1409a80f:0xe4c19133b7fdf4a5",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hadano-omoteranzawa-camp",
-  "name": "秦野市表丹沢野外活動センター",
-  "address": "神奈川県秦野市菩提2046-5",
-  "status": "active",
-  "query": "秦野市表丹沢野外活動センター 秦野市",
-  "pref": "神奈川県",
-  "city": "秦野市",
-  "candidates": [
-   {
-    "name": "秦野市 表丹沢野外活動センター",
-    "address": "〒259-1302 神奈川県秦野市菩提２０４６−５",
-    "lat": 35.415519,
-    "lng": 139.189734,
-    "placeId": "0x601908626f73bbdf:0x37440b3075652e27",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "秦野市 表丹沢野外活動センター",
-   "address": "〒259-1302 神奈川県秦野市菩提２０４６−５",
-   "lat": 35.415519,
-   "lng": 139.189734,
-   "placeId": "0x601908626f73bbdf:0x37440b3075652e27",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "ma-saison-otaki",
-  "name": "MA SAISON キャンプ場 in 千葉大多喜",
-  "address": "千葉県夷隅郡大多喜町石神734",
-  "status": "active",
-  "query": "MA SAISON キャンプ場 in 千葉大多喜 大多喜町",
-  "pref": "千葉県",
-  "city": "大多喜町",
-  "candidates": [
-   {
-    "name": "マセゾン",
-    "address": "〒298-0256 千葉県夷隅郡大多喜町石神７３４",
-    "lat": 35.2523554,
-    "lng": 140.2591593,
-    "placeId": "0x6022b3a5f1e9d239:0xe6f6cb5b275243d1",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "evergreen-shiroi",
-  "name": "evergreen",
-  "address": "千葉県白井市根296-6",
-  "status": "active",
-  "query": "evergreen 白井市",
-  "pref": "千葉県",
-  "city": "白井市",
-  "candidates": [
-   {
-    "name": "evergreen camp",
-    "address": "〒270-1431 千葉県白井市根２９６−６",
-    "lat": 35.7687585,
-    "lng": 140.0378936,
-    "placeId": "0x60227f00168bd8cd:0xfdcc950111e09c9c",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "evergreen camp",
-   "address": "〒270-1431 千葉県白井市根２９６−６",
-   "lat": 35.7687585,
-   "lng": 140.0378936,
-   "placeId": "0x60227f00168bd8cd:0xfdcc950111e09c9c",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "osoto-no-terrace",
-  "name": "おそとのてらす　南アルプス",
-  "address": "山梨県南アルプス市上市之瀬1432-5",
-  "status": "active",
-  "query": "おそとのてらす　南アルプス 南アルプス市",
-  "pref": "山梨県",
-  "city": "南アルプス市",
-  "candidates": [
-   {
-    "name": "おそとのてらす 南アルプス",
-    "address": "〒400-0317 山梨県南アルプス市上市之瀬１４３２−５",
-    "lat": 35.605507,
-    "lng": 138.4281914,
-    "placeId": "0x601bf54adf0d506f:0x1c552790f996866a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "おそとのてらす 南アルプス",
-   "address": "〒400-0317 山梨県南アルプス市上市之瀬１４３２−５",
-   "lat": 35.605507,
-   "lng": 138.4281914,
-   "placeId": "0x601bf54adf0d506f:0x1c552790f996866a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "lotus-camp-village",
-  "name": "Lotus Camp Village",
-  "address": "神奈川県中郡大磯町寺坂200-1",
-  "status": "active",
-  "query": "Lotus Camp Village 大磯町",
-  "pref": "神奈川県",
-  "city": "大磯町",
-  "candidates": [
-   {
-    "name": "Lotus Camp Village",
-    "address": "〒259-0101 神奈川県中郡大磯町寺坂２００−１",
-    "lat": 35.3226141,
-    "lng": 139.2900178,
-    "placeId": "0x6019ad3b0e2241ed:0xe4bdbf533fddc290",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Lotus Camp Village",
-   "address": "〒259-0101 神奈川県中郡大磯町寺坂２００−１",
-   "lat": 35.3226141,
-   "lng": 139.2900178,
-   "placeId": "0x6019ad3b0e2241ed:0xe4bdbf533fddc290",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "sotoverse-ichihara",
-  "name": "SOTOVERSE ICHIHARA",
-  "address": "千葉県市原市栢橋869",
-  "status": "active",
-  "query": "SOTOVERSE ICHIHARA 市原市",
-  "pref": "千葉県",
-  "city": "市原市",
-  "candidates": [
-   {
-    "name": "SOTOVERSE ICHIHARA",
-    "address": "〒290-0235 千葉県市原市栢橋８６９",
-    "lat": 35.4009875,
-    "lng": 140.0915834,
-    "placeId": "0x6022a10009c5d0b5:0xd1c914fe1584decb",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "SOTOVERSE ICHIHARA",
-   "address": "〒290-0235 千葉県市原市栢橋８６９",
-   "lat": 35.4009875,
-   "lng": 140.0915834,
-   "placeId": "0x6022a10009c5d0b5:0xd1c914fe1584decb",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "wonderful-garden-autocamp",
-  "name": "Wonderful Gardenオートキャンプ場",
-  "address": "千葉県柏市布施736",
-  "status": "active",
-  "query": "Wonderful Gardenオートキャンプ場 柏市",
-  "pref": "千葉県",
-  "city": "柏市",
-  "candidates": [
-   {
-    "name": "Wonderful Gardenオートキャンプ場／RVパークワンダフルガーデン柏",
-    "address": "〒277-0825 千葉県柏市布施７３６",
-    "lat": 35.8907939,
-    "lng": 139.9922186,
-    "placeId": "0x60189d0028bbc19b:0x194abcf0df2963b7",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Wonderful Gardenオートキャンプ場／RVパークワンダフルガーデン柏",
-   "address": "〒277-0825 千葉県柏市布施７３６",
-   "lat": 35.8907939,
-   "lng": 139.9922186,
-   "placeId": "0x60189d0028bbc19b:0x194abcf0df2963b7",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "mamuro-camp-base",
-  "name": "MAMURO CAMP BASE",
-  "address": "神奈川県愛甲郡清川村煤ヶ谷2134-5",
-  "status": "active",
-  "query": "MAMURO CAMP BASE 清川村",
-  "pref": "神奈川県",
-  "city": "清川村",
-  "candidates": [
-   {
-    "name": "MAMURO Camp base",
-    "address": "〒243-0100 神奈川県愛甲郡清川村煤ヶ谷",
-    "lat": 35.4824884,
-    "lng": 139.2781859,
-    "placeId": "0x60190762a1fdaf59:0xc9c5b6d460b1f639",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "MAMURO Camp base",
-   "address": "〒243-0100 神奈川県愛甲郡清川村煤ヶ谷",
-   "lat": 35.4824884,
-   "lng": 139.2781859,
-   "placeId": "0x60190762a1fdaf59:0xc9c5b6d460b1f639",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "fumotto-de-camp",
   "name": "fumotto de Camp",
   "address": "山梨県南アルプス市十日市場1571-1",
@@ -5439,338 +310,6 @@
   ]
  },
  {
-  "slug": "hoshiumi-no-kaori",
-  "name": "星海の香AutoCampHills",
-  "address": "千葉県館山市香222-2",
-  "status": "active",
-  "query": "星海の香AutoCampHills 館山市",
-  "pref": "千葉県",
-  "city": "館山市",
-  "candidates": [
-   {
-    "name": "星海の香Auto Camp Hills",
-    "address": "〒294-0301 千葉県館山市香２２２−２",
-    "lat": 34.9760757,
-    "lng": 139.815799,
-    "placeId": "0x6017f70067cbe5f1:0xc55fd3eb0f582ac8",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "星海の香Auto Camp Hills",
-   "address": "〒294-0301 千葉県館山市香２２２−２",
-   "lat": 34.9760757,
-   "lng": 139.815799,
-   "placeId": "0x6017f70067cbe5f1:0xc55fd3eb0f582ac8",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "3set-yamanakako",
-  "name": "3set山中湖",
-  "address": "山梨県南都留郡山中湖村山中273-4",
-  "status": "active",
-  "query": "3set山中湖 山中湖村",
-  "pref": "山梨県",
-  "city": "山中湖村",
-  "candidates": [
-   {
-    "name": "3set山中湖",
-    "address": "〒401-0501 山梨県南都留郡山中湖村山中２７３−４",
-    "lat": 35.4096756,
-    "lng": 138.8462074,
-    "placeId": "0x60196597c975d1b5:0x8cd0a848396bc395",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "3set山中湖",
-   "address": "〒401-0501 山梨県南都留郡山中湖村山中２７３−４",
-   "lat": 35.4096756,
-   "lng": 138.8462074,
-   "placeId": "0x60196597c975d1b5:0x8cd0a848396bc395",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "longbeach-omaezaki-camp",
-  "name": "ロングビーチ御前崎キャンプ場",
-  "address": "静岡県御前崎市御前崎5866-2",
-  "status": "active",
-  "query": "ロングビーチ御前崎キャンプ場 御前崎市",
-  "pref": "静岡県",
-  "city": "御前崎市",
-  "candidates": [
-   {
-    "name": "ロングビーチ御前崎キャンプ場",
-    "address": "〒437-1621 静岡県御前崎市御前崎５８６６−２",
-    "lat": 34.6016476,
-    "lng": 138.205918,
-    "placeId": "0x601a65005ab60795:0x1698cd657e30646a",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ロングビーチ御前崎キャンプ場",
-   "address": "〒437-1621 静岡県御前崎市御前崎５８６６−２",
-   "lat": 34.6016476,
-   "lng": 138.205918,
-   "placeId": "0x601a65005ab60795:0x1698cd657e30646a",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "tsukiyoko-mutsuzawa",
-  "name": "月夜湖むつざわオートキャンプ場",
-  "address": "千葉県長生郡睦沢町妙楽寺2748",
-  "status": "active",
-  "query": "月夜湖むつざわオートキャンプ場 睦沢町",
-  "pref": "千葉県",
-  "city": "睦沢町",
-  "candidates": [
-   {
-    "name": "月夜湖むつざわオートキャンプ場",
-    "address": "〒299-4424 千葉県長生郡睦沢町妙楽寺２７４８",
-    "lat": 35.3239828,
-    "lng": 140.278166,
-    "placeId": "0x6022b726aa5b2905:0x89bbb5dbdcf175a4",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "月夜湖むつざわオートキャンプ場",
-   "address": "〒299-4424 千葉県長生郡睦沢町妙楽寺２７４８",
-   "lat": 35.3239828,
-   "lng": 140.278166,
-   "placeId": "0x6022b726aa5b2905:0x89bbb5dbdcf175a4",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "izu-shizenmura-camp",
-  "name": "伊豆自然村キャンプフィールド",
-  "address": "静岡県伊豆市徳永1097",
-  "status": "active",
-  "query": "伊豆自然村キャンプフィールド 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "伊豆自然村キャンプフィールド",
-    "address": "〒410-2507 静岡県伊豆市徳永１０９７",
-    "lat": 34.96721,
-    "lng": 139.04192,
-    "placeId": "0x6019c1e1dd314b17:0x6356c83c85414716",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "伊豆自然村キャンプフィールド",
-   "address": "〒410-2507 静岡県伊豆市徳永１０９７",
-   "lat": 34.96721,
-   "lng": 139.04192,
-   "placeId": "0x6019c1e1dd314b17:0x6356c83c85414716",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "izunokuni-yagai-katsudo-center",
-  "name": "野外活動センター（茅野っ子ひろば）",
-  "address": "静岡県伊豆の国市下畑1926-2",
-  "status": "active",
-  "query": "野外活動センター（茅野っ子ひろば） 伊豆の国市",
-  "pref": "静岡県",
-  "city": "伊豆の国市",
-  "candidates": [
-   {
-    "name": "伊豆の国市役所 野外活動センター",
-    "address": "〒410-2314 静岡県伊豆の国市下畑１９２６−２",
-    "lat": 35.010042,
-    "lng": 138.991084,
-    "placeId": "0x601994d1fceaa32f:0x2df2e4c0e08c5ec7",
-    "nameScore": 0.46,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
-  "slug": "onefrit-hamanako",
-  "name": "one FRIT CAMP FIELD HAMANAKO",
-  "address": "静岡県浜松市中央区舘山寺町278",
-  "status": "active",
-  "query": "one FRIT CAMP FIELD HAMANAKO 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "oneFRIT campfield HAMANAKO 浜名湖キャンプ場",
-    "address": "〒431-1209 静岡県浜松市中央区舘山寺町２７８",
-    "lat": 34.7640722,
-    "lng": 137.6256175,
-    "placeId": "0x601b27721cac89df:0x2e9bc68781380344",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "oneFRIT campfield HAMANAKO 浜名湖キャンプ場",
-   "address": "〒431-1209 静岡県浜松市中央区舘山寺町２７８",
-   "lat": 34.7640722,
-   "lng": 137.6256175,
-   "placeId": "0x601b27721cac89df:0x2e9bc68781380344",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "washizawa-camp",
-  "name": "わしざわキャンプ場（鷲沢風穴）",
-  "address": "静岡県浜松市浜名区鷲沢町428",
-  "status": "active",
-  "query": "わしざわキャンプ場（鷲沢風穴） 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "【浜松キャンプ】わしざわキャンプ場",
-    "address": "〒431-2104 静岡県浜松市浜名区鷲沢町４２８",
-    "lat": 34.8489531,
-    "lng": 137.7123619,
-    "placeId": "0x601b23e804856ac5:0x2909c2ba03dc595f",
-    "nameScore": 0.6,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "【浜松キャンプ】わしざわキャンプ場",
-   "address": "〒431-2104 静岡県浜松市浜名区鷲沢町４２８",
-   "lat": 34.8489531,
-   "lng": 137.7123619,
-   "placeId": "0x601b23e804856ac5:0x2909c2ba03dc595f",
-   "nameScore": 0.6,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "amariyama-kumonoue-camp",
-  "name": "甘利山グリーンロッジ 雲の上のキャンプ場",
-  "address": "山梨県韮崎市旭町上條北割1-9",
-  "status": "active",
-  "query": "甘利山グリーンロッジ 雲の上のキャンプ場 韮崎市",
-  "pref": "山梨県",
-  "city": "韮崎市",
-  "candidates": [
-   {
-    "name": "甘利山グリーンロッジ",
-    "address": "〒407-0044 山梨県韮崎市旭町上條北割1−９",
-    "lat": 35.6858269,
-    "lng": 138.3782054,
-    "placeId": "0x601c7496e65a3363:0xf5c90ed84fbfec22",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "甘利山グリーンロッジ",
-   "address": "〒407-0044 山梨県韮崎市旭町上條北割1−９",
-   "lat": 35.6858269,
-   "lng": 138.3782054,
-   "placeId": "0x601c7496e65a3363:0xf5c90ed84fbfec22",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "feel-camp-susono",
-  "name": "キャンプ場フィール",
-  "address": "静岡県裾野市茶畑2008-1",
-  "status": "active",
-  "query": "キャンプ場フィール 裾野市",
-  "pref": "静岡県",
-  "city": "裾野市",
-  "candidates": [
-   {
-    "name": "キャンプ場 フィール",
-    "address": "〒410-1121 静岡県裾野市茶畑２００８−１",
-    "lat": 35.1818955,
-    "lng": 138.9359941,
-    "placeId": "0x60199b568ec671ad:0xb9a86501e7fbd255",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "キャンプ場 フィール",
-   "address": "〒410-1121 静岡県裾野市茶畑２００８−１",
-   "lat": 35.1818955,
-   "lng": 138.9359941,
-   "placeId": "0x60199b568ec671ad:0xb9a86501e7fbd255",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "oregonomi-camper",
-  "name": "Oregonomi Camper",
-  "address": "山梨県北杜市白州町横手3916-2",
-  "status": "active",
-  "query": "Oregonomi Camper 北杜市",
-  "pref": "山梨県",
-  "city": "北杜市",
-  "candidates": [
-   {
-    "name": "オレゴノミ キャンパー",
-    "address": "〒408-0313 山梨県北杜市白州町横手３９１６−２",
-    "lat": 35.7809182,
-    "lng": 138.3059265,
-    "placeId": "0x601c6f4dbaaf7469:0x38ed1538489f6060",
-    "nameScore": 0.0,
-    "nameOk": false,
-    "cityOk": true
-   }
-  ],
-  "verdict": "NAME_MISMATCH"
- },
- {
   "slug": "goodhill-katori",
   "name": "GOODHILL いい丘キャンプ場",
   "address": "千葉県香取市大崎1262-7",
@@ -5785,38 +324,6 @@
    "GOODHILL いい丘キャンプ場",
    "GOODHILL いい丘キャンプ場 キャンプ 千葉県"
   ]
- },
- {
-  "slug": "yamabushi-autocamp",
-  "name": "山伏オートキャンプ場",
-  "address": "山梨県南都留郡道志村12753-3",
-  "status": "active",
-  "query": "山伏オートキャンプ場 道志村",
-  "pref": "山梨県",
-  "city": "道志村",
-  "candidates": [
-   {
-    "name": "山伏オートキャンプ場",
-    "address": "〒402-0217 山梨県南都留郡道志村１２７５３−８",
-    "lat": 35.4645716,
-    "lng": 138.9424268,
-    "placeId": "0x60196c64dd9020dd:0x5192b0662db452ce",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "山伏オートキャンプ場",
-   "address": "〒402-0217 山梨県南都留郡道志村１２７５３−８",
-   "lat": 35.4645716,
-   "lng": 138.9424268,
-   "placeId": "0x60196c64dd9020dd:0x5192b0662db452ce",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "fuji-milkland-camp",
@@ -5851,236 +358,6 @@
   }
  },
  {
-  "slug": "hamamatsu-fruitpark-camp",
-  "name": "はままつフルーツパーク時之栖",
-  "address": "静岡県浜松市浜名区都田町4263-1",
-  "status": "active",
-  "query": "はままつフルーツパーク時之栖",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "はままつ フルーツパーク時之栖",
-    "address": "〒431-2102 静岡県浜松市浜名区都田町４２６３−１",
-    "lat": 34.8398474,
-    "lng": 137.7323862,
-    "placeId": "0x601b2184a28a9e55:0x24d21f32635737e1",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true,
-    "sameNumber": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "はままつ フルーツパーク時之栖",
-   "address": "〒431-2102 静岡県浜松市浜名区都田町４２６３−１",
-   "lat": 34.8398474,
-   "lng": 137.7323862,
-   "placeId": "0x601b2184a28a9e55:0x24d21f32635737e1",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true,
-   "sameNumber": true
-  },
-  "retried": [
-   "はままつフルーツパーク時之栖 浜松市",
-   "はままつフルーツパーク時之栖"
-  ]
- },
- {
-  "slug": "bocchi-no-mori",
-  "name": "ぼっちの森",
-  "address": "静岡県賀茂郡南伊豆町加納1232-155",
-  "status": "active",
-  "query": "ぼっちの森 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "ぼっちの森 キャンプ場",
-    "address": "〒415-0304 静岡県賀茂郡南伊豆町加納１２３２−１５５",
-    "lat": 34.6315474,
-    "lng": 138.8433741,
-    "placeId": "0x6017579559a68903:0xca862f6787500aac",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ぼっちの森 キャンプ場",
-   "address": "〒415-0304 静岡県賀茂郡南伊豆町加納１２３２−１５５",
-   "lat": 34.6315474,
-   "lng": 138.8433741,
-   "placeId": "0x6017579559a68903:0xca862f6787500aac",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "yumepark-makino",
-  "name": "ゆめパーク牧野",
-  "address": "千葉県山武郡芝山町牧野324-4",
-  "status": "active",
-  "query": "ゆめパーク牧野 芝山町",
-  "pref": "千葉県",
-  "city": "芝山町",
-  "candidates": [
-   {
-    "name": "ゆめパーク牧野",
-    "address": "〒289-1621 千葉県山武郡芝山町牧野３２４−４",
-    "lat": 35.7194303,
-    "lng": 140.3842213,
-    "placeId": "0x6022f285f6807d15:0x5387d703ba1f7a54",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ゆめパーク牧野",
-   "address": "〒289-1621 千葉県山武郡芝山町牧野３２４−４",
-   "lat": 35.7194303,
-   "lng": 140.3842213,
-   "placeId": "0x6022f285f6807d15:0x5387d703ba1f7a54",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "amagi-skyline-camp",
-  "name": "天城スカイラインキャンプ場",
-  "address": "静岡県伊東市池895-81",
-  "status": "active",
-  "query": "天城スカイラインキャンプ場 伊東市",
-  "pref": "静岡県",
-  "city": "伊東市",
-  "candidates": [
-   {
-    "name": "天城スカイラインキャンプ場",
-    "address": "〒413-0234 静岡県伊東市池８９５−８１",
-    "lat": 34.8905871,
-    "lng": 139.04523,
-    "placeId": "0x6019e98e2321ec09:0x235cfb6e1d79757e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "天城スカイラインキャンプ場",
-   "address": "〒413-0234 静岡県伊東市池８９５−８１",
-   "lat": 34.8905871,
-   "lng": 139.04523,
-   "placeId": "0x6019e98e2321ec09:0x235cfb6e1d79757e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "katsura-no-mori-camp",
-  "name": "富士山と夜景のキャンプ場　桂の森CAMPERSFIELD",
-  "address": "静岡県富士宮市大中里1884-5",
-  "status": "active",
-  "query": "富士山と夜景のキャンプ場　桂の森CAMPERSFIELD 富士宮市",
-  "pref": "静岡県",
-  "city": "富士宮市",
-  "candidates": [
-   {
-    "name": "桂の森CAMPERSFIELD",
-    "address": "〒418-0044 静岡県富士宮市大中里１８８４−５",
-    "lat": 35.22548,
-    "lng": 138.5901373,
-    "placeId": "0x601bd1b1672b0145:0x3bd811063d8ad240",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "桂の森CAMPERSFIELD",
-   "address": "〒418-0044 静岡県富士宮市大中里１８８４−５",
-   "lat": 35.22548,
-   "lng": 138.5901373,
-   "placeId": "0x601bd1b1672b0145:0x3bd811063d8ad240",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "miyakoda-bbq-field",
-  "name": "MIYAKODA.BBQ.FEILD",
-  "address": "静岡県浜松市浜名区都田町4302-1",
-  "status": "active",
-  "query": "MIYAKODA.BBQ.FEILD 浜松市",
-  "pref": "静岡県",
-  "city": "浜松市",
-  "candidates": [
-   {
-    "name": "MIYAKODA BBQ FIELD",
-    "address": "〒431-2102 静岡県浜松市浜名区都田町４３０２−１",
-    "lat": 34.8397837,
-    "lng": 137.7301706,
-    "placeId": "0x601b21ec4e9f1741:0xb4cdcc23041f9b9e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "MIYAKODA BBQ FIELD",
-   "address": "〒431-2102 静岡県浜松市浜名区都田町４３０２−１",
-   "lat": 34.8397837,
-   "lng": 137.7301706,
-   "placeId": "0x601b21ec4e9f1741:0xb4cdcc23041f9b9e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "minamiizu-yuhigaoka",
-  "name": "南伊豆夕日ヶ丘キャンプ場",
-  "address": "静岡県賀茂郡南伊豆町伊浜2222",
-  "status": "active",
-  "query": "南伊豆夕日ヶ丘キャンプ場 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "南伊豆夕日ヶ丘キャンプ場",
-    "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜２２２２",
-    "lat": 34.696467,
-    "lng": 138.762493,
-    "placeId": "0x6019f9296d68a233:0x663a66f82aa5797e",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "南伊豆夕日ヶ丘キャンプ場",
-   "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜２２２２",
-   "lat": 34.696467,
-   "lng": 138.762493,
-   "placeId": "0x6019f9296d68a233:0x663a66f82aa5797e",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "izukogen-tent-resort",
   "name": "伊豆高原テントリゾート",
   "address": "静岡県伊東市池614-168",
@@ -6097,198 +374,6 @@
   ]
  },
  {
-  "slug": "vamosun-camp",
-  "name": "バモサンキャンプサイト",
-  "address": "静岡県賀茂郡南伊豆町一條693",
-  "status": "active",
-  "query": "バモサンキャンプサイト 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "バモサンキャンプサイト",
-    "address": "〒415-0301 静岡県賀茂郡南伊豆町一條６９３",
-    "lat": 34.6904372,
-    "lng": 138.8770527,
-    "placeId": "0x6019fd6bb951166d:0x154c74e8e3cbc528",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "バモサンキャンプサイト",
-   "address": "〒415-0301 静岡県賀茂郡南伊豆町一條６９３",
-   "lat": 34.6904372,
-   "lng": 138.8770527,
-   "placeId": "0x6019fd6bb951166d:0x154c74e8e3cbc528",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "forest-camp-minamiizu",
-  "name": "Forest Camp 南伊豆",
-  "address": "静岡県賀茂郡南伊豆町下賀茂899",
-  "status": "active",
-  "query": "Forest Camp 南伊豆 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "Forest CAMP 南伊豆",
-    "address": "〒415-0303 静岡県賀茂郡南伊豆町下賀茂８９９−１１３",
-    "lat": 34.6377112,
-    "lng": 138.8669622,
-    "placeId": "0x601757548156411f:0xc72486359c20dbdd",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "Forest CAMP 南伊豆",
-   "address": "〒415-0303 静岡県賀茂郡南伊豆町下賀茂８９９−１１３",
-   "lat": 34.6377112,
-   "lng": 138.8669622,
-   "placeId": "0x601757548156411f:0xc72486359c20dbdd",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "izu-camfarm",
-  "name": "伊豆キャンファーム",
-  "address": "静岡県伊豆市小下田1953",
-  "status": "active",
-  "query": "伊豆キャンファーム 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "伊豆キャンファーム",
-    "address": "〒410-3304 静岡県伊豆市小下田１９５３",
-    "lat": 34.8784936,
-    "lng": 138.769173,
-    "placeId": "0x6019f54718e8a5b3:0x873d7b4720c4115",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "伊豆キャンファーム",
-   "address": "〒410-3304 静岡県伊豆市小下田１９５３",
-   "lat": 34.8784936,
-   "lng": 138.769173,
-   "placeId": "0x6019f54718e8a5b3:0x873d7b4720c4115",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "hirizohama-seaside",
-  "name": "ヒリゾ浜シーサイドBBQ",
-  "address": "静岡県賀茂郡南伊豆町入間1675",
-  "status": "active",
-  "query": "ヒリゾ浜シーサイドBBQ 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "ヒリゾ浜シーサイドBBQ",
-    "address": "〒415-0311 静岡県賀茂郡南伊豆町中木１６７５",
-    "lat": 34.6150698,
-    "lng": 138.825675,
-    "placeId": "0x601757004b3ab187:0xf0dcf4fdcda9c535",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "ヒリゾ浜シーサイドBBQ",
-   "address": "〒415-0311 静岡県賀茂郡南伊豆町中木１６７５",
-   "lat": 34.6150698,
-   "lng": 138.825675,
-   "placeId": "0x601757004b3ab187:0xf0dcf4fdcda9c535",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "marinebase-nishiizu",
-  "name": "マリンベース西伊豆",
-  "address": "静岡県伊豆市八木沢1363-2",
-  "status": "active",
-  "query": "マリンベース西伊豆 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "マリンベース西伊豆",
-    "address": "〒410-3303 静岡県伊豆市八木沢１３６３−２",
-    "lat": 34.8949439,
-    "lng": 138.7723038,
-    "placeId": "0x6019f5e2ddbf1b0d:0xb977fd0dad6fc727",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "マリンベース西伊豆",
-   "address": "〒410-3303 静岡県伊豆市八木沢１３６３−２",
-   "lat": 34.8949439,
-   "lng": 138.7723038,
-   "placeId": "0x6019f5e2ddbf1b0d:0xb977fd0dad6fc727",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "kawazu-bluemoon-camp",
-  "name": "KAWAZU BEACH HOUSE BLUE MOON",
-  "address": "静岡県賀茂郡河津町見高2",
-  "status": "active",
-  "query": "KAWAZU BEACH HOUSE BLUE MOON 河津町",
-  "pref": "静岡県",
-  "city": "河津町",
-  "candidates": [
-   {
-    "name": "KAWAZU BEACH HOUSE BLUE MOON",
-    "address": "〒413-0503 静岡県賀茂郡河津町見高２",
-    "lat": 34.7489212,
-    "lng": 139.002082,
-    "placeId": "0x6019e1dbba76dfcd:0x9bfd520c72096ebd",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "KAWAZU BEACH HOUSE BLUE MOON",
-   "address": "〒413-0503 静岡県賀茂郡河津町見高２",
-   "lat": 34.7489212,
-   "lng": 139.002082,
-   "placeId": "0x6019e1dbba76dfcd:0x9bfd520c72096ebd",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
   "slug": "kawanoeki-izu-joyama",
   "name": "川の駅　伊豆城山",
   "address": "静岡県伊豆の国市神島141-4",
@@ -6303,166 +388,6 @@
    "川の駅　伊豆城山",
    "川の駅　伊豆城山 キャンプ 静岡県"
   ]
- },
- {
-  "slug": "megumiso-camp",
-  "name": "めぐみ荘のキャンプ場",
-  "address": "静岡県賀茂郡南伊豆町伊浜504-2",
-  "status": "active",
-  "query": "めぐみ荘のキャンプ場 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "南伊豆 めぐみ荘のキャンプ場",
-    "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜５０４−２",
-    "lat": 34.6848519,
-    "lng": 138.7683789,
-    "placeId": "0x6019ff003247fd5d:0x4089b3bb413be163",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "南伊豆 めぐみ荘のキャンプ場",
-   "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜５０４−２",
-   "lat": 34.6848519,
-   "lng": 138.7683789,
-   "placeId": "0x6019ff003247fd5d:0x4089b3bb413be163",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "sakurayama-camp-toi",
-  "name": "さくら山キャンプ場",
-  "address": "静岡県伊豆市土肥2389-2",
-  "status": "active",
-  "query": "さくら山キャンプ場 伊豆市",
-  "pref": "静岡県",
-  "city": "伊豆市",
-  "candidates": [
-   {
-    "name": "さくら山キャンプ場",
-    "address": "〒410-3302 静岡県伊豆市土肥２３８９−２",
-    "lat": 34.9155569,
-    "lng": 138.8091222,
-    "placeId": "0x6019f3712fb3da31:0xf7816fcd69bb3d30",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "さくら山キャンプ場",
-   "address": "〒410-3302 静岡県伊豆市土肥２３８９−２",
-   "lat": 34.9155569,
-   "lng": 138.8091222,
-   "placeId": "0x6019f3712fb3da31:0xf7816fcd69bb3d30",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "geo-garden-hills",
-  "name": "南伊豆Geo Garden Hills（ジオガーデンヒルズ）キャンプ場",
-  "address": "静岡県賀茂郡南伊豆町伊浜2686-17",
-  "status": "active",
-  "query": "南伊豆Geo Garden Hills（ジオガーデンヒルズ）キャンプ場 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "南伊豆Geo Garden Hillsキャンプ場",
-    "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜２６８６−１７",
-    "lat": 34.7064976,
-    "lng": 138.7626087,
-    "placeId": "0x6019f974d6b5820b:0x3e7c92755b3f0700",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "南伊豆Geo Garden Hillsキャンプ場",
-   "address": "〒415-0531 静岡県賀茂郡南伊豆町伊浜２６８６−１７",
-   "lat": 34.7064976,
-   "lng": 138.7626087,
-   "placeId": "0x6019f974d6b5820b:0x3e7c92755b3f0700",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "teishi-camp",
-  "name": "手石キャンプ場（TEISHI CAMPING GROUND）",
-  "address": "静岡県賀茂郡南伊豆町手石1212-1",
-  "status": "active",
-  "query": "手石キャンプ場（TEISHI CAMPING GROUND） 南伊豆町",
-  "pref": "静岡県",
-  "city": "南伊豆町",
-  "candidates": [
-   {
-    "name": "手石キャンプ場",
-    "address": "〒415-0153 静岡県賀茂郡南伊豆町手石１２１２−１",
-    "lat": 34.6295009,
-    "lng": 138.8856009,
-    "placeId": "0x6017590cdf080963:0x4170615ec9c70443",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "手石キャンプ場",
-   "address": "〒415-0153 静岡県賀茂郡南伊豆町手石１２１２−１",
-   "lat": 34.6295009,
-   "lng": 138.8856009,
-   "placeId": "0x6017590cdf080963:0x4170615ec9c70443",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
- },
- {
-  "slug": "negura-campground",
-  "name": "negura campground",
-  "address": "静岡県田方郡函南町平井1689-55",
-  "status": "active",
-  "query": "negura campground 函南町",
-  "pref": "静岡県",
-  "city": "函南町",
-  "candidates": [
-   {
-    "name": "negura campground",
-    "address": "〒419-0107 静岡県田方郡函南町平井１６８９−５５",
-    "lat": 35.111389,
-    "lng": 139.0045437,
-    "placeId": "0x601997ecc0c7117f:0x461bc2eabf1e6037",
-    "nameScore": 1.0,
-    "nameOk": true,
-    "cityOk": true
-   }
-  ],
-  "verdict": "OK",
-  "pick": {
-   "name": "negura campground",
-   "address": "〒419-0107 静岡県田方郡函南町平井１６８９−５５",
-   "lat": 35.111389,
-   "lng": 139.0045437,
-   "placeId": "0x601997ecc0c7117f:0x461bc2eabf1e6037",
-   "nameScore": 1.0,
-   "nameOk": true,
-   "cityOk": true
-  }
  },
  {
   "slug": "oldbus-mori-campbase",
@@ -6492,6 +417,712 @@
    "lng": 138.8268436,
    "placeId": "0x60198f89ae537885:0x772f5ffcab9201f7",
    "nameScore": 0.67,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "minami-alps-yacho-koen",
+  "name": "南アルプス邑野鳥公園",
+  "address": "山梨県南巨摩郡早川町黒桂745",
+  "status": "active",
+  "query": "南アルプス邑野鳥公園 早川町",
+  "pref": "山梨県",
+  "city": "早川町",
+  "candidates": [
+   {
+    "name": "南アルプス邑野鳥公園",
+    "address": "〒409-2711 山梨県南巨摩郡早川町黒桂７４５",
+    "lat": 35.4714683,
+    "lng": 138.3360175,
+    "placeId": "0x601b8df3aea098a1:0x255518cc3c6ee168",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "南アルプス邑野鳥公園",
+   "address": "〒409-2711 山梨県南巨摩郡早川町黒桂７４５",
+   "lat": 35.4714683,
+   "lng": 138.3360175,
+   "placeId": "0x601b8df3aea098a1:0x255518cc3c6ee168",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-rabbit-auto",
+  "name": "ラビットオートキャンプ場",
+  "address": "山梨県南都留郡道志村10176",
+  "status": "active",
+  "query": "ラビットオートキャンプ場 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "ラビットオートキャンプ場",
+    "address": "〒402-0222 山梨県南都留郡道志村",
+    "lat": 35.496455,
+    "lng": 138.9896501,
+    "placeId": "0x60196c426daba83d:0xde20a94242e7c98a",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "ラビットオートキャンプ場",
+   "address": "〒402-0222 山梨県南都留郡道志村",
+   "lat": 35.496455,
+   "lng": 138.9896501,
+   "placeId": "0x60196c426daba83d:0xde20a94242e7c98a",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-oguri",
+  "name": "大栗オートキャンプ場",
+  "address": "山梨県南都留郡道志村5334",
+  "status": "active",
+  "query": "大栗オートキャンプ場 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "大栗オートキャンプ場",
+    "address": "〒402-0207 山梨県南都留郡道志村大栗５０７８",
+    "lat": 35.5307564,
+    "lng": 139.0480408,
+    "placeId": "0x6019134e6ef53669:0xcf1c0adb920e0f3a",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "大栗オートキャンプ場",
+   "address": "〒402-0207 山梨県南都留郡道志村大栗５０７８",
+   "lat": 35.5307564,
+   "lng": 139.0480408,
+   "placeId": "0x6019134e6ef53669:0xcf1c0adb920e0f3a",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-seseragi-auto",
+  "name": "オートキャンプせせらぎ",
+  "address": "山梨県南都留郡道志村10201",
+  "status": "active",
+  "query": "オートキャンプせせらぎ 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "オートキャンプせせらぎ",
+    "address": "〒402-0222 山梨県南都留郡道志村下善之木１０２０２",
+    "lat": 35.4977397,
+    "lng": 138.9881628,
+    "placeId": "0x60196c4264998eab:0xeefb07e6784d5f6e",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "オートキャンプせせらぎ",
+   "address": "〒402-0222 山梨県南都留郡道志村下善之木１０２０２",
+   "lat": 35.4977397,
+   "lng": 138.9881628,
+   "placeId": "0x60196c4264998eab:0xeefb07e6784d5f6e",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-nagamata",
+  "name": "オートキャンプ長又",
+  "address": "山梨県南都留郡道志村12697-2",
+  "status": "active",
+  "query": "オートキャンプ長又 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "オートキャンプ長又",
+    "address": "〒402-0228 山梨県南都留郡道志村長又１２６９７−２",
+    "lat": 35.476755,
+    "lng": 138.953697,
+    "placeId": "0x60196e9b1005121b:0xcf010218c071b526",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "オートキャンプ長又",
+   "address": "〒402-0228 山梨県南都留郡道志村長又１２６９７−２",
+   "lat": 35.476755,
+   "lng": 138.953697,
+   "placeId": "0x60196e9b1005121b:0xcf010218c071b526",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-tsubaki-camp",
+  "name": "椿キャンプ場",
+  "address": "山梨県南都留郡道志村4387",
+  "status": "active",
+  "query": "椿キャンプ場",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "椿キャンプ場",
+    "address": "〒402-0205 山梨県南都留郡道志村椿４３８７",
+    "lat": 35.5324954,
+    "lng": 139.0540121,
+    "placeId": "0x6019134501b79a9d:0xbe36f071a9815967",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true,
+    "sameNumber": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "椿キャンプ場",
+   "address": "〒402-0205 山梨県南都留郡道志村椿４３８７",
+   "lat": 35.5324954,
+   "lng": 139.0540121,
+   "placeId": "0x6019134501b79a9d:0xbe36f071a9815967",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true,
+   "sameNumber": true
+  },
+  "retried": [
+   "椿キャンプ場 道志村",
+   "椿キャンプ場"
+  ]
+ },
+ {
+  "slug": "doshi-shiroidaira",
+  "name": "オートキャンプしろいだいら",
+  "address": "山梨県南都留郡道志村12272-1",
+  "status": "active",
+  "query": "オートキャンプしろいだいら 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "オートキャンプしろいだいら",
+    "address": "〒402-0226 山梨県南都留郡道志村下白井平１１６７０−１",
+    "lat": 35.484324,
+    "lng": 138.963871,
+    "placeId": "0x60196c213067c9d7:0xb14074f787654acf",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "オートキャンプしろいだいら",
+   "address": "〒402-0226 山梨県南都留郡道志村下白井平１１６７０−１",
+   "lat": 35.484324,
+   "lng": 138.963871,
+   "placeId": "0x60196c213067c9d7:0xb14074f787654acf",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "recamp-odawara-ikoi",
+  "name": "小田原市 いこいの森 RECAMP おだわら",
+  "address": "神奈川県小田原市久野4294-1",
+  "status": "active",
+  "query": "小田原市 いこいの森 RECAMP おだわら 小田原市",
+  "pref": "神奈川県",
+  "city": "小田原市",
+  "candidates": [
+   {
+    "name": "小田原市いこいの森 RECAMP おだわら",
+    "address": "〒250-0055 神奈川県小田原市久野４２９４−１",
+    "lat": 35.2600795,
+    "lng": 139.1214217,
+    "placeId": "0x6019a38aaae85ecb:0xa30e876e0e3f9155",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "小田原市いこいの森 RECAMP おだわら",
+   "address": "〒250-0055 神奈川県小田原市久野４２９４−１",
+   "lat": 35.2600795,
+   "lng": 139.1214217,
+   "placeId": "0x6019a38aaae85ecb:0xa30e876e0e3f9155",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "yamasaku-camp",
+  "name": "木こりのプライベートキャンプ場山作",
+  "address": "山梨県北杜市白州町横手3423",
+  "status": "active",
+  "query": "木こりのプライベートキャンプ場山作 北杜市",
+  "pref": "山梨県",
+  "city": "北杜市",
+  "candidates": [
+   {
+    "name": "木こりのプライベートキャンプ場山作",
+    "address": "〒408-0313 山梨県北杜市白州町横手３４２３",
+    "lat": 35.7626999,
+    "lng": 138.2493058,
+    "placeId": "0x601c6f4234ef77c7:0x67c939728eb04415",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "木こりのプライベートキャンプ場山作",
+   "address": "〒408-0313 山梨県北杜市白州町横手３４２３",
+   "lat": 35.7626999,
+   "lng": 138.2493058,
+   "placeId": "0x601c6f4234ef77c7:0x67c939728eb04415",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "komorebi-pond-camp",
+  "name": "【山梨・白州】木もれびPONDキャンプ場",
+  "address": "山梨県北杜市白州町白須8097-2",
+  "status": "active",
+  "query": "【山梨・白州】木もれびPONDキャンプ場 北杜市",
+  "pref": "山梨県",
+  "city": "北杜市",
+  "candidates": [
+   {
+    "name": "木もれびPONDキャンプ場",
+    "address": "〒408-0315 山梨県北杜市白州町白須８０９７",
+    "lat": 35.800453,
+    "lng": 138.3179616,
+    "placeId": "0x601c6fb9e3d12bd1:0xe19c45f81bb30f7f",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "木もれびPONDキャンプ場",
+   "address": "〒408-0315 山梨県北杜市白州町白須８０９７",
+   "lat": 35.800453,
+   "lng": 138.3179616,
+   "placeId": "0x601c6fb9e3d12bd1:0xe19c45f81bb30f7f",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "sansui-tokuma-no-sato",
+  "name": "山水徳間の里",
+  "address": "山梨県南巨摩郡南部町福士18080",
+  "status": "active",
+  "query": "山水徳間の里 南部町",
+  "pref": "山梨県",
+  "city": "南部町",
+  "candidates": [
+   {
+    "name": "山水徳間の里キャンプ場",
+    "address": "〒409-2102 山梨県南巨摩郡南部町福士１８０８０",
+    "lat": 35.214932,
+    "lng": 138.4431024,
+    "placeId": "0x601bc88165b0a3a3:0x5540182f57c2ac60",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "山水徳間の里キャンプ場",
+   "address": "〒409-2102 山梨県南巨摩郡南部町福士１８０８０",
+   "lat": 35.214932,
+   "lng": 138.4431024,
+   "placeId": "0x601bc88165b0a3a3:0x5540182f57c2ac60",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-9ji17ji",
+  "name": "9時17時道志オートキャンプ場",
+  "address": "山梨県南都留郡道志村10242",
+  "status": "active",
+  "query": "9時17時道志オートキャンプ場 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "9じ17じ道志オートキャンプ場",
+    "address": "〒402-0200 山梨県南都留郡道志村 下善之木10242",
+    "lat": 35.4983625,
+    "lng": 138.9877339,
+    "placeId": "0x60196db085d12cfd:0xc7b2b07c079e0fdc",
+    "nameScore": 0.5,
+    "nameOk": false,
+    "cityOk": true
+   }
+  ],
+  "verdict": "NAME_MISMATCH"
+ },
+ {
+  "slug": "peace-camp-shakushi",
+  "name": "Peace Camp",
+  "address": "山梨県富士吉田市",
+  "status": "active",
+  "query": "Peace Camp 富士吉田市",
+  "pref": "山梨県",
+  "city": "富士吉田市",
+  "candidates": [],
+  "verdict": "NONE",
+  "retried": [
+   "Peace Camp 富士吉田市",
+   "Peace Camp",
+   "Peace Camp キャンプ 山梨県"
+  ]
+ },
+ {
+  "slug": "neo-bandit-base",
+  "name": "NEO BANDIT BASE",
+  "address": "神奈川県足柄上郡大井町高尾",
+  "status": "active",
+  "query": "NEO BANDIT BASE 大井町",
+  "pref": "神奈川県",
+  "city": "大井町",
+  "candidates": [
+   {
+    "name": "NEO BANDIT BASE",
+    "address": "〒258-0013 神奈川県足柄上郡大井町",
+    "lat": 35.3490644,
+    "lng": 139.1843615,
+    "placeId": "0x6019a76c0357b6ff:0x4934ca397362fdd1",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "NEO BANDIT BASE",
+   "address": "〒258-0013 神奈川県足柄上郡大井町",
+   "lat": 35.3490644,
+   "lng": 139.1843615,
+   "placeId": "0x6019a76c0357b6ff:0x4934ca397362fdd1",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "misakaji-sakura-koen",
+  "name": "御坂路さくら公園オートキャンプ場",
+  "address": "山梨県笛吹市御坂町上黒駒5421",
+  "status": "active",
+  "query": "御坂路さくら公園オートキャンプ場 笛吹市",
+  "pref": "山梨県",
+  "city": "笛吹市",
+  "candidates": [
+   {
+    "name": "御坂路さくら公園オートキャンプ場",
+    "address": "〒406-0813 山梨県笛吹市御坂町上黒駒５４２１",
+    "lat": 35.5955646,
+    "lng": 138.7190635,
+    "placeId": "0x601be282a1ec6849:0xd7ff727f66bf9b63",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "御坂路さくら公園オートキャンプ場",
+   "address": "〒406-0813 山梨県笛吹市御坂町上黒駒５４２１",
+   "lat": 35.5955646,
+   "lng": 138.7190635,
+   "placeId": "0x601be282a1ec6849:0xd7ff727f66bf9b63",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-fairy-forest",
+  "name": "campsite fairy forest",
+  "address": "山梨県南都留郡道志村椿4080-1",
+  "status": "active",
+  "query": "campsite fairy forest 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "campsite fairy forest",
+    "address": "〒402-0205 山梨県南都留郡道志村椿４０８０−１",
+    "lat": 35.5336393,
+    "lng": 139.0575877,
+    "placeId": "0x60191309dbea4961:0x84de7293f869707c",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "campsite fairy forest",
+   "address": "〒402-0205 山梨県南都留郡道志村椿４０８０−１",
+   "lat": 35.5336393,
+   "lng": 139.0575877,
+   "placeId": "0x60191309dbea4961:0x84de7293f869707c",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "rasta-camp-hakushu",
+  "name": "ラスタキャンプ白州",
+  "address": "山梨県北杜市白州町横手3861-1",
+  "status": "active",
+  "query": "ラスタキャンプ白州 北杜市",
+  "pref": "山梨県",
+  "city": "北杜市",
+  "candidates": [
+   {
+    "name": "ラスタキャンプ白州",
+    "address": "〒408-0313 山梨県北杜市白州町横手３８６１−１",
+    "lat": 35.7869353,
+    "lng": 138.3122592,
+    "placeId": "0x601c6fdd9cb4893d:0x3493cb40deebc312",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "ラスタキャンプ白州",
+   "address": "〒408-0313 山梨県北杜市白州町横手３８６１−１",
+   "lat": 35.7869353,
+   "lng": 138.3122592,
+   "placeId": "0x601c6fdd9cb4893d:0x3493cb40deebc312",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-kawabata-auto",
+  "name": "川端オートキャンプ場",
+  "address": "山梨県南都留郡道志村3074",
+  "status": "active",
+  "query": "川端オートキャンプ場 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "川端オートキャンプ場",
+    "address": "〒402-0204 山梨県南都留郡道志村3074",
+    "lat": 35.5356247,
+    "lng": 139.0722997,
+    "placeId": "0x6019137260a95941:0xbb24489507007acb",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "川端オートキャンプ場",
+   "address": "〒402-0204 山梨県南都留郡道志村3074",
+   "lat": 35.5356247,
+   "lng": 139.0722997,
+   "placeId": "0x6019137260a95941:0xbb24489507007acb",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "doshi-riverside-myscene",
+  "name": "リバーサイド・マイシーン",
+  "address": "山梨県南都留郡道志村12344",
+  "status": "active",
+  "query": "リバーサイド・マイシーン 道志村",
+  "pref": "山梨県",
+  "city": "道志村",
+  "candidates": [
+   {
+    "name": "道志川キャンプ場",
+    "address": "〒402-0200 山梨県南都留郡道志村１２３４４−２",
+    "lat": 35.4808494,
+    "lng": 138.9583133,
+    "placeId": "0x60196f00678fd3e5:0xd273a72ac5a22bd6",
+    "nameScore": 0.0,
+    "nameOk": false,
+    "cityOk": true
+   }
+  ],
+  "verdict": "NAME_MISMATCH"
+ },
+ {
+  "slug": "kabutoyama-camp",
+  "name": "兜山キャンプ場",
+  "address": "山梨県笛吹市春日居町下岩下大日向1377",
+  "status": "active",
+  "query": "兜山キャンプ場 笛吹市",
+  "pref": "山梨県",
+  "city": "笛吹市",
+  "candidates": [
+   {
+    "name": "兜山キャンプ場",
+    "address": "〒406-0001 山梨県笛吹市春日居町下岩下大日向１３７７",
+    "lat": 35.688483,
+    "lng": 138.644679,
+    "placeId": "0x601bffbf48c3095d:0x339465bdc1a455ae",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "兜山キャンプ場",
+   "address": "〒406-0001 山梨県笛吹市春日居町下岩下大日向１３７７",
+   "lat": 35.688483,
+   "lng": 138.644679,
+   "placeId": "0x601bffbf48c3095d:0x339465bdc1a455ae",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "takeda-no-mori-camp",
+  "name": "山梨県立武田の杜保健休養林 キャンプ場",
+  "address": "山梨県甲府市山宮町片山3371",
+  "status": "active",
+  "query": "山梨県立武田の杜保健休養林 キャンプ場 甲府市",
+  "pref": "山梨県",
+  "city": "甲府市",
+  "candidates": [
+   {
+    "name": "山梨県立武田の杜保健休養林健康の森サービスセンター",
+    "address": "〒400-0075 山梨県甲府市羽黒町１７４８",
+    "lat": 35.70188,
+    "lng": 138.5423763,
+    "placeId": "0x601c081c75c42ce5:0x6c2abee689aea2fd",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "山梨県立武田の杜保健休養林健康の森サービスセンター",
+   "address": "〒400-0075 山梨県甲府市羽黒町１７４８",
+   "lat": 35.70188,
+   "lng": 138.5423763,
+   "placeId": "0x601c081c75c42ce5:0x6c2abee689aea2fd",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "kinpusanso-camp",
+  "name": "金峰山荘キャンプ場",
+  "address": "山梨県山梨市柳平41",
+  "status": "active",
+  "query": "金峰山荘キャンプ場 山梨市",
+  "pref": "山梨県",
+  "city": "山梨市",
+  "candidates": [
+   {
+    "name": "金峰山荘キャンプ場",
+    "address": "〒404-0001 山梨県山梨市牧丘町柳平４３",
+    "lat": 35.8109261,
+    "lng": 138.654662,
+    "placeId": "0x601c01a356a75e55:0x697331ff3fa6edf5",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "金峰山荘キャンプ場",
+   "address": "〒404-0001 山梨県山梨市牧丘町柳平４３",
+   "lat": 35.8109261,
+   "lng": 138.654662,
+   "placeId": "0x601c01a356a75e55:0x697331ff3fa6edf5",
+   "nameScore": 1.0,
+   "nameOk": true,
+   "cityOk": true
+  }
+ },
+ {
+  "slug": "okuaki-tent-mura",
+  "name": "奥秋テント村",
+  "address": "山梨県北都留郡丹波山村",
+  "status": "active",
+  "query": "奥秋テント村 丹波山村",
+  "pref": "山梨県",
+  "city": "丹波山村",
+  "candidates": [
+   {
+    "name": "奥秋テント村",
+    "address": "〒409-0300 山梨県北都留郡丹波山村１９００",
+    "lat": 35.7939025,
+    "lng": 138.9107203,
+    "placeId": "0x60194dc8703d83b7:0x23ff747abbfd6f41",
+    "nameScore": 1.0,
+    "nameOk": true,
+    "cityOk": true
+   }
+  ],
+  "verdict": "OK",
+  "pick": {
+   "name": "奥秋テント村",
+   "address": "〒409-0300 山梨県北都留郡丹波山村１９００",
+   "lat": 35.7939025,
+   "lng": 138.9107203,
+   "placeId": "0x60194dc8703d83b7:0x23ff747abbfd6f41",
+   "nameScore": 1.0,
    "nameOk": true,
    "cityOk": true
   }

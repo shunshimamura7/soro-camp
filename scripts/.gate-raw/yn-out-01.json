@@ -1,0 +1,317 @@
+[
+ {
+  "napId": "11257",
+  "name": "南アルプス邑野鳥公園",
+  "pref": "山梨県",
+  "muni": "早川町",
+  "verdict": "追加",
+  "reason": "公式 hayakawa-eco.com（南アルプス生態邑）に「所在地 〒409-2711 山梨県南巨摩郡早川町黒桂 745」。camp.html に「芝生広場がそのままフリーサイトとなっており、ソロキャンプにもグループでのキャンプにもご利用いただけます」「大人 1,300円／1泊」「料金には野鳥公園入園料が含まれます」「12月～3月の間は冬期閉鎖」。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.hayakawa-eco.com/tomaru/camp.html",
+   "https://www.hayakawa-eco.com/deau/index.html"
+  ],
+  "officialUrl": "https://www.hayakawa-eco.com/tomaru/camp.html",
+  "reservationUrl": "https://www.hayakawa-eco.com/yoyaku/index.shtml",
+  "address": "山梨県南巨摩郡早川町黒桂745",
+  "priceMin": 1300,
+  "priceMax": 1300,
+  "priceNote": "人数課金。「大人 1,300円／1泊」「※料金には野鳥公園入園料が含まれます」。駐車場無料。現金払いのみ",
+  "features": {
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.hayakawa-eco.com/tomaru/camp.html",
+    "quote": "6.ペット同伴でのキャンプ"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "芝生広場がそのままフリーサイトとなっており、ソロキャンプにもグループでのキャンプにもご利用いただけます。"
+ },
+ {
+  "napId": "15703",
+  "name": "御坂路さくら公園オートキャンプ場",
+  "pref": "山梨県",
+  "muni": "笛吹市",
+  "verdict": "追加",
+  "reason": "公式 misakacamp.com の所在地「〒406-0813 山梨県笛吹市御坂町上黒駒5421」で一致。公式「当キャンプ場は、家族、ソロの方などが落ち着いて楽しめるキャンプ場を目指しております」。料金は大人2名・車1台が基本で、例示「ミドルシーズン：大人1名、子ども1名、車1台で4000円」（区画）「…で3000円」（フリー）。予約は公式 /reserve。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.misakacamp.com/",
+   "https://www.misakacamp.com/user-guide",
+   "https://www.misakacamp.com/facility",
+   "https://www.misakacamp.com/access"
+  ],
+  "officialUrl": "https://www.misakacamp.com/",
+  "reservationUrl": "https://www.misakacamp.com/reserve",
+  "address": "山梨県笛吹市御坂町上黒駒5421",
+  "priceMin": 3000,
+  "priceMax": 4000,
+  "priceNote": "区画+人数（大人2名・車1台が基本料金、子どもは0.5人換算）。公式例示「ミドルシーズン：大人1名、子ども1名、車1台で4000円」（区画）、「…車1台で3000円」（フリー）。大人1名のみの金額とレギュラー・ハイの金額は公式に文字では無い（シーズンカレンダーは画像）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/facility",
+    "quote": "シャワー 無料でご利用いただけます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/facility",
+    "quote": "道具のレンタル、薪と炭などの販売をしています。"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/facility",
+    "quote": "道具のレンタル、薪と炭などの販売をしています。"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/user-guide",
+    "quote": "ペットはリードに繋いでいただき、無駄吠えがない場合、お連れいただくことができます。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "当キャンプ場は、家族、ソロの方などが落ち着いて楽しめるキャンプ場を目指しております"
+ },
+ {
+  "napId": "11241",
+  "name": "CALM MOUNTAIN AKIYAMA（旧：アオゲラの森キャンプ場）",
+  "pref": "山梨県",
+  "muni": "上野原市",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超。1日1グループ貸切 30,000円/泊（前回の公式引用）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "11305",
+  "name": "キャンプインフジ",
+  "pref": "山梨県",
+  "muni": "忍野村",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式に「トレーラー・キャンピングカー専用キャンプ場です。」「テントサイトはありません。」",
+  "checkedUrls": [
+   "http://www.sky.hi-ho.ne.jp/camp-innfuji/"
+  ],
+  "officialUrl": "http://www.sky.hi-ho.ne.jp/camp-innfuji/"
+ },
+ {
+  "napId": "13663",
+  "name": "CAMP INNFUJI",
+  "pref": "山梨県",
+  "muni": "忍野村",
+  "verdict": "宿泊系のため対象外",
+  "reason": "11305 と同じ施設。テントサイトなし",
+  "checkedUrls": [
+   "http://www.sky.hi-ho.ne.jp/camp-innfuji/"
+  ],
+  "officialUrl": "http://www.sky.hi-ho.ne.jp/camp-innfuji/"
+ },
+ {
+  "napId": "11331",
+  "name": "青木鉱泉小武川キャンプ場",
+  "pref": "山梨県",
+  "muni": "韮崎市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "唯一の根拠が宿泊予約サイト内のページ（mountaintrad.co.jp）。独立した施設公式・自治体公式なし",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "13622",
+  "name": "白根御池小屋",
+  "pref": "山梨県",
+  "muni": "南アルプス市",
+  "verdict": "UNMEASURED",
+  "reason": "山小屋のテント場（標高2236m）。掲載対象にするかは方針判断",
+  "checkedUrls": [],
+  "officialUrl": "https://shiraneoike.ashiyasu.com/"
+ },
+ {
+  "napId": "13635",
+  "name": "北岳山荘",
+  "pref": "山梨県",
+  "muni": "(不明)",
+  "verdict": "UNMEASURED",
+  "reason": "山小屋のテント場（標高2900m）。番地なし。方針判断",
+  "checkedUrls": [],
+  "officialUrl": "https://kitadake.ashiyasu.com/"
+ },
+ {
+  "napId": "13659",
+  "name": "精進湖オートキャンプ場",
+  "pref": "山梨県",
+  "muni": "上九一色村",
+  "verdict": "門落ち(既存レコードと重複)",
+  "reason": "公式 shojiko.jp は既存レコード shojiko-camping と同一運営",
+  "checkedUrls": [
+   "http://shojiko.jp/"
+  ],
+  "officialUrl": "http://shojiko.jp/"
+ },
+ {
+  "napId": "13829",
+  "name": "Foresters Village Kobitto　南アルプスキャンプフィールド",
+  "pref": "山梨県",
+  "muni": "北杜市",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "公式の定員は全サイト「世帯を同一とするファミリーのみ」「知人同士の利用の場合は、最大2名まで」。ファミリー向き",
+  "checkedUrls": [
+   "https://www.kobitto-camp.com/"
+  ],
+  "officialUrl": "https://www.kobitto-camp.com/"
+ },
+ {
+  "napId": "14108",
+  "name": "The Camp & Garden AMANAYU",
+  "pref": "山梨県",
+  "muni": "北杜市",
+  "verdict": "UNMEASURED",
+  "reason": "公式 tumblr に「スモールサイト（ソロ用）￥5,000」。住所は市まで、投稿は2023年で止まり営業継続が未確認",
+  "checkedUrls": [],
+  "officialUrl": "https://amanayu.tumblr.com/"
+ },
+ {
+  "napId": "14261",
+  "name": "PAWS GROUND",
+  "pref": "山梨県",
+  "muni": "北杜市",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超。TENT A 1泊 22,000円 税別（前回の公式引用）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "14520",
+  "name": "VIASSO（ビアッソ）",
+  "pref": "山梨県",
+  "muni": "山中湖村",
+  "verdict": "UNMEASURED",
+  "reason": "公式は予約リンク（なっぷ）だけで、住所・テントサイト・料金が公式に無い",
+  "checkedUrls": [],
+  "officialUrl": "https://viasso.jp/"
+ },
+ {
+  "napId": "14832",
+  "name": "みなもと体験館",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "UNMEASURED",
+  "reason": "廃校の体験施設。「テント泊も可能」だけで料金・テントサイトの案内なし。本人判断",
+  "checkedUrls": [],
+  "officialUrl": "https://www.minamototaikenkan.com/"
+ },
+ {
+  "napId": "14935",
+  "name": "プライベース河口湖",
+  "pref": "山梨県",
+  "muni": "富士河口湖町",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超（1日1組貸切 40,000円〜）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "15792",
+  "name": "untitled",
+  "pref": "山梨県",
+  "muni": "北杜市",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超（1日1組貸切 20,000円〜）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16397",
+  "name": "Hoshiakari Campfield",
+  "pref": "山梨県",
+  "muni": "身延町",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超（1組6人まで15000円 税別）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16427",
+  "name": "LARGO",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超（サイト貸切 40,000円〜）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16495",
+  "name": "SNUG CAMP HOUSE",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超（4名込み 44,000円〜）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16837",
+  "name": "The Little Bee WILD BASE CAMP",
+  "pref": "山梨県",
+  "muni": "甲州市",
+  "verdict": "UNMEASURED",
+  "reason": "12,000円超（1組貸切 50,000円〜）",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "D009",
+  "name": "四尾連湖龍雲荘キャンプ場",
+  "pref": "山梨県",
+  "muni": "市川三郷町",
+  "verdict": "門落ち(公式なし)",
+  "reason": "施設公式も町公式も無し。DMO のページのみ",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "D010",
+  "name": "川端オートキャンプ場",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式・村公式なし。民間ページのみ",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "11301",
+  "name": "オートキャンプ長又",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "門落ち(料金も予約も公式に無し)",
+  "reason": "道志村役場観光情報サイトに施設ページ（住所 道志村12697-2、休業11月〜4月、サイト40）。料金・予約方法の記載なし",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/nagamata/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/nagamata/"
+ },
+ {
+  "napId": "11302",
+  "name": "椿キャンプ場",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "門落ち(料金も予約も公式に無し)",
+  "reason": "道志村役場観光情報サイトに施設ページ（住所 道志村4387、休業12月〜2月、電話あり）。料金・予約方法の記載なし",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/tsubaki/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/tsubaki/"
+ },
+ {
+  "napId": "11303",
+  "name": "オートキャンプしろいだいら",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "門落ち(料金も予約も公式に無し)",
+  "reason": "道志村役場観光情報サイトに施設ページ（住所 道志村12272-1、休業12月〜3月、電話あり）。料金・予約方法の記載なし",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/shiroidaira/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/shiroidaira/"
+ }
+]

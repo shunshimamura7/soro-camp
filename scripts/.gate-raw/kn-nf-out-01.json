@@ -1,0 +1,4 @@
+[
+{"napId":"14383","name":"里楽巣","pref":"神奈川県","muni":"相模原市","verdict":"閉鎖疑い","reason":"運営会社（日比谷花壇）の公式 https://www.hibiya-stay.com/relax に「里楽巣FUJINOは、2026年9月30日をもちまして、すべての営業を終了いたしました」と告知。","checkedUrls":["https://www.hibiya-stay.com/relax"],"officialUrl":"https://www.hibiya-stay.com/relax"},
+{"napId":"16212","name":"本牧市民プール BBQPIT横浜＆CAMP","pref":"神奈川県","muni":"横浜市","verdict":"門落ち(宿泊不可)","reason":"運営会社（ステップアウト）の公式 herofield.com/bbq/honmoku/ はプールシーズンBBQと団体BBQのみで、宿泊・テントサイトの記載なし。","checkedUrls":["https://www.herofield.com/bbq/honmoku/","https://www.herofield.com/bbq/honmoku/faq.html"],"officialUrl":"https://www.herofield.com/bbq/honmoku/"}
+]

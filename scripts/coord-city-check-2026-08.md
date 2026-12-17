@@ -43,15 +43,15 @@ row.verdict = normalizePref(muni.pref) === normalizePref(camp.prefecture) ? 'OK'
 比較元は **`address` だけ**。`area` は「道志川」「朝霧高原」のような通称なので使えず、
 `prefecture` は address と同じ人が同じ推測から書くので突き合わせても意味がない（§6-15）。
 
-## 集計（全 497件）
+## 集計（全 520件）
 
 | 判定 | 件数 |
 |---|---|
-| `OK` | 468 |
+| `OK` | 488 |
 | `CITY_MISMATCH` | 2 |
 | `NO_ADDRESS` | 1 |
 | `PREF_MISMATCH` | 1 |
-| `SEA` | 25 |
+| `SEA` | 28 |
 
 うち `WARD_MISMATCH`（OK 扱い）: **1件** ／ address が無く比較できず: **1件**
 
@@ -72,7 +72,7 @@ row.verdict = normalizePref(muni.pref) === normalizePref(camp.prefecture) ? 'OK'
 
 | slug | status | address | 逆ジオ（県 / 市区町村 / 大字） | 標高 | `coordsGsiChecked` |
 |---|---|---|---|---|---|
-| `tentengo-shibukawa` | active | 静岡県浜松市北区引佐町渋川237-1 | 静岡県 / **浜松市　浜名区** / 引佐町渋川 | 231.6m | — |
+| `tentengo-shibukawa` | active | 静岡県浜松市北区引佐町渋川237-1 | 静岡県 / **浜松市　浜名区** / 引佐町渋川 | 231.6m | **true** |
 
 ## NO_ADDRESS（1件）
 

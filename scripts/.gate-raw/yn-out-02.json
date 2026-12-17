@@ -1,0 +1,174 @@
+[
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "14207",
+  "name": "木こりのプライベートキャンプ場山作",
+  "muni": "北杜市",
+  "reason": "運営会社公式 yamasaku.vision/camp/ に「営業日：通年営業中 場所：山梨県北杜市白州町横手3423」「当キャンプ場は1日3組限定（ 1組6名様まで）で受付けております。ただし、ソロキャンパーはフリーサイトで設営可能です。」。料金は公式に無く、予約は公式の問い合わせフォーム。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://yamasaku.vision/camp/"
+  ],
+  "officialUrl": "https://yamasaku.vision/camp/",
+  "reservationUrl": "https://yamasaku.vision/question/",
+  "address": "山梨県北杜市白州町横手3423",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約は公式の問い合わせフォーム）",
+  "soloNote": "ソロキャンパーはフリーサイトで設営可能です。"
+ },
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.komorebi-pondcamp.com/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97",
+    "quote": "チェックインのお手続きや、木炭・着火剤等のちょっとした売店がございます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.komorebi-pondcamp.com/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97",
+    "quote": "薪やスウェーデントーチの販売を開始いたしました。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "napId": "14591",
+  "name": "【山梨・白州】木もれびPONDキャンプ場",
+  "muni": "北杜市",
+  "reason": "施設公式 komorebi-pondcamp.com（描画後）に「〒408-0315 山梨県北杜市白州町白須8097-2」「ご家族、カップル、デュオキャンプ、ソロキャンプ限定！」「”なっぷ” よりご予約を承っております！」（なっぷ誘導型）。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.komorebi-pondcamp.com"
+  ],
+  "officialUrl": "https://www.komorebi-pondcamp.com",
+  "reservationUrl": "https://www.nap-camp.com/yamanashi/14591",
+  "address": "山梨県北杜市白州町白須8097-2",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "soloNote": "ご家族、カップル、デュオキャンプ、ソロキャンプ限定！"
+ },
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://www.sansui-tokuma.com/cont5/main.html",
+    "quote": "施設設備として、給湯炊事場、お風呂、シャワールームも無料で利用できます。"
+   },
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.sansui-tokuma.com/cont5/main.html",
+    "quote": "シャワールーム2カ所"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "napId": "14754",
+  "name": "山水徳間の里",
+  "muni": "南部町",
+  "reason": "施設公式 sansui-tokuma.com の ACCESS に「所在地 山梨県南巨摩郡南部町福士18080」。キャンプ場ページ「1サイト 6,000～ グループキャンプサイト ソロキャンプ・少人数向けのサイトもございます。オンライン予約(なっぷ） よりご予約いただけます」。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.sansui-tokuma.com/cont5/main.html",
+   "https://www.sansui-tokuma.com/map.html"
+  ],
+  "officialUrl": "https://www.sansui-tokuma.com/",
+  "reservationUrl": "https://www.nap-camp.com/yamanashi/14754",
+  "address": "山梨県南巨摩郡南部町福士18080",
+  "priceMin": 6000,
+  "priceMax": 6000,
+  "priceNote": "サイト単位課金。公式「1サイト 6,000～」の下限。上限は公式に記載なし",
+  "soloNote": "ソロキャンプ・少人数向けのサイトもございます。"
+ },
+ {
+  "pref": "山梨県",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "14839",
+  "name": "Peace Camp",
+  "muni": "富士吉田市",
+  "reason": "運営元公式 peaceandone.com（描画後）に「キャンプサイトでテント持ち込みのキャンプをお楽しみ頂けます」「キャンプ予約できます→」（リンク先はなっぷ）、所在は富士吉田市・杓子山。公式に番地・大字なし。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.peaceandone.com/"
+  ],
+  "officialUrl": "https://www.peaceandone.com/",
+  "reservationUrl": "https://www.nap-camp.com/yamanashi/14839",
+  "address": "山梨県富士吉田市",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）"
+ },
+ {
+  "napId": "11240",
+  "name": "さがざわキャンプ場",
+  "pref": "山梨県",
+  "muni": "上野原市",
+  "verdict": "門落ち(料金も予約も公式に無し)",
+  "reason": "公式 okibi-inc.com/sacco-sagazawa/ は会員制の山「SACCO SAGAZAWA」に転換済み。「一般の宿泊予約は受け付けていません」",
+  "checkedUrls": [
+   "https://okibi-inc.com/sacco-sagazawa/"
+  ],
+  "officialUrl": "https://okibi-inc.com/sacco-sagazawa/"
+ },
+ {
+  "napId": "11246",
+  "name": "芦川オートキャンプ場",
+  "pref": "山梨県",
+  "muni": "笛吹市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "前回根拠の fuefuki-kanko.jp のページが見つからない。民間法人名義で市公式ではない",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "11269",
+  "name": "the 508",
+  "pref": "山梨県",
+  "muni": "山中湖村",
+  "verdict": "UNMEASURED",
+  "reason": "公式 the-508.com が今回開けず判定できない（前回は料金表・住所なし、予約はなっぷ）",
+  "checkedUrls": [
+   "https://the-508.com/"
+  ],
+  "officialUrl": "https://the-508.com/"
+ },
+ {
+  "napId": "11299",
+  "name": "大渡キャンプ場",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "門落ち(公式なし)",
+  "reason": "村の一覧に無く、owatacamp.web.fc2.com は 403",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "11294",
+  "name": "道志川荘キャンプ場",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "門落ち(公式なし)",
+  "reason": "村の一覧に無く、公式も見つからない",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "11297",
+  "name": "下村キャンプ場",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "閉鎖疑い",
+  "reason": "村の観光サイトの施設ページ（道志村3067・電話あり）は残っているが、現在のキャンプ場一覧から外れている。営業中と確認できない",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/shimomura/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/shimomura/"
+ }
+]

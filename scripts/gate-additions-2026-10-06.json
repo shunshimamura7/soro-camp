@@ -10077,5 +10077,636 @@
   "soloNote": "公式に「1〜2名の方に ソロ・デュオプラン」「バイク1台で来るソロキャンパー向けの貸切プラン」",
   "napUrl": "https://www.nap-camp.com/shizuoka/14749",
   "napName": "バモサンキャンプサイト"
+ },
+ {
+  "napId": "13655",
+  "name": "小田原市 いこいの森 RECAMP おだわら",
+  "pref": "神奈川",
+  "muni": "小田原市",
+  "verdict": "追加",
+  "reason": "施設公式 ikoi-odawara.com/recamp（描画後）に「小田原市いこいの森 RECAMP おだわら」「神奈川県小田原市久野4294-1」「通年営業／定休日 毎週水曜・木曜／利用タイプ 宿泊、日帰り、デイキャンプ」「ご予約は原則すべてオンライン上にて事前予約」。予約リンク先はなっぷ（なっぷ誘導型）。休業告知なし。親が 2026-12-18 に描画後の本文で住所と予約文言を確認",
+  "checkedUrls": [
+   "https://www.ikoi-odawara.com/recamp"
+  ],
+  "officialUrl": "https://www.ikoi-odawara.com/recamp",
+  "reservationUrl": "https://www.nap-camp.com/kanagawa/13655",
+  "address": "神奈川県小田原市久野4294-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い。人数下限の記載も無い",
+  "napUrl": "https://www.nap-camp.com/kanagawa/13655",
+  "napName": "小田原市 いこいの森 RECAMP おだわら"
+ },
+ {
+  "napId": "15102",
+  "name": "NEO BANDIT BASE",
+  "pref": "神奈川",
+  "muni": "大井町",
+  "verdict": "追加",
+  "reason": "施設公式 neo-bandit-base.com の料金表「キャンプのご利用 (13:00-翌11:00) 大人 1名様 5,000円 駐車場送迎・荷物積み下ろし補助込み」。集合地点「神奈川県足柄上郡大井町高尾 付近」（番地なし）。予約は公式がなっぷへ誘導。FAQで焚き火台・電源は持参。人数下限なし。親が 2026-12-18 に描画後の本文で料金と集合地点を確認",
+  "checkedUrls": [
+   "https://neo-bandit-base.com/",
+   "https://neo-bandit-base.com/faq/"
+  ],
+  "officialUrl": "https://neo-bandit-base.com/",
+  "reservationUrl": "https://www.nap-camp.com/kanagawa/15102",
+  "address": "神奈川県足柄上郡大井町高尾",
+  "priceMin": 5000,
+  "priceMax": 5500,
+  "priceNote": "人数課金。公式原文「大人 1名様 5,000円 駐車場送迎・荷物積み下ろし補助込み」（税込・税別の記載なし。税別なら5,500円のため幅で）",
+  "features": {
+   "shower": {
+    "value": false,
+    "evidenceUrl": "https://neo-bandit-base.com/faq/",
+    "quote": "シャワーや入浴施設はございません。近隣に温泉施設がございます。"
+   },
+   "bath": {
+    "value": false,
+    "evidenceUrl": "https://neo-bandit-base.com/faq/",
+    "quote": "シャワーや入浴施設はございません。近隣に温泉施設がございます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://neo-bandit-base.com/faq/",
+    "quote": "炭や薪の販売はありますか？ はい、フィールド内にてご用意しております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "大人1名様5,000円の料金体系で、人数下限の記載なし",
+  "napUrl": "https://www.nap-camp.com/kanagawa/15102",
+  "napName": "NEO BANDIT BASE"
+ },
+ {
+  "napId": "11257",
+  "name": "南アルプス邑野鳥公園",
+  "pref": "山梨",
+  "muni": "早川町",
+  "verdict": "追加",
+  "reason": "公式 hayakawa-eco.com（南アルプス生態邑）に「所在地 〒409-2711 山梨県南巨摩郡早川町黒桂 745」。camp.html に「芝生広場がそのままフリーサイトとなっており、ソロキャンプにもグループでのキャンプにもご利用いただけます」「大人 1,300円／1泊」「料金には野鳥公園入園料が含まれます」「12月～3月の間は冬期閉鎖」。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.hayakawa-eco.com/tomaru/camp.html",
+   "https://www.hayakawa-eco.com/deau/index.html"
+  ],
+  "officialUrl": "https://www.hayakawa-eco.com/tomaru/camp.html",
+  "reservationUrl": "https://www.hayakawa-eco.com/yoyaku/index.shtml",
+  "address": "山梨県南巨摩郡早川町黒桂745",
+  "priceMin": 1300,
+  "priceMax": 1300,
+  "priceNote": "人数課金。「大人 1,300円／1泊」「※料金には野鳥公園入園料が含まれます」。駐車場無料。現金払いのみ",
+  "features": {
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.hayakawa-eco.com/tomaru/camp.html",
+    "quote": "6.ペット同伴でのキャンプ"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "芝生広場がそのままフリーサイトとなっており、ソロキャンプにもグループでのキャンプにもご利用いただけます。",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11257",
+  "napName": "南アルプス邑野鳥公園"
+ },
+ {
+  "napId": "15703",
+  "name": "御坂路さくら公園オートキャンプ場",
+  "pref": "山梨",
+  "muni": "笛吹市",
+  "verdict": "追加",
+  "reason": "公式 misakacamp.com の所在地「〒406-0813 山梨県笛吹市御坂町上黒駒5421」で一致。公式「当キャンプ場は、家族、ソロの方などが落ち着いて楽しめるキャンプ場を目指しております」。料金は大人2名・車1台が基本で、例示「ミドルシーズン：大人1名、子ども1名、車1台で4000円」（区画）「…で3000円」（フリー）。予約は公式 /reserve。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.misakacamp.com/",
+   "https://www.misakacamp.com/user-guide",
+   "https://www.misakacamp.com/facility",
+   "https://www.misakacamp.com/access"
+  ],
+  "officialUrl": "https://www.misakacamp.com/",
+  "reservationUrl": "https://www.misakacamp.com/reserve",
+  "address": "山梨県笛吹市御坂町上黒駒5421",
+  "priceMin": 3000,
+  "priceMax": 4000,
+  "priceNote": "区画+人数（大人2名・車1台が基本料金、子どもは0.5人換算）。公式例示「ミドルシーズン：大人1名、子ども1名、車1台で4000円」（区画）、「…車1台で3000円」（フリー）。大人1名のみの金額とレギュラー・ハイの金額は公式に文字では無い（シーズンカレンダーは画像）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/facility",
+    "quote": "シャワー 無料でご利用いただけます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/facility",
+    "quote": "道具のレンタル、薪と炭などの販売をしています。"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/facility",
+    "quote": "道具のレンタル、薪と炭などの販売をしています。"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.misakacamp.com/user-guide",
+    "quote": "ペットはリードに繋いでいただき、無駄吠えがない場合、お連れいただくことができます。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "当キャンプ場は、家族、ソロの方などが落ち着いて楽しめるキャンプ場を目指しております",
+  "napUrl": "https://www.nap-camp.com/yamanashi/15703",
+  "napName": "御坂路さくら公園オートキャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "14207",
+  "name": "木こりのプライベートキャンプ場山作",
+  "muni": "北杜市",
+  "reason": "運営会社公式 yamasaku.vision/camp/ に「営業日：通年営業中 場所：山梨県北杜市白州町横手3423」「当キャンプ場は1日3組限定（ 1組6名様まで）で受付けております。ただし、ソロキャンパーはフリーサイトで設営可能です。」。料金は公式に無く、予約は公式の問い合わせフォーム。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://yamasaku.vision/camp/"
+  ],
+  "officialUrl": "https://yamasaku.vision/camp/",
+  "reservationUrl": "https://yamasaku.vision/question/",
+  "address": "山梨県北杜市白州町横手3423",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約は公式の問い合わせフォーム）",
+  "soloNote": "ソロキャンパーはフリーサイトで設営可能です。",
+  "napUrl": "https://www.nap-camp.com/yamanashi/14207",
+  "napName": "木こりのプライベートキャンプ場山作"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.komorebi-pondcamp.com/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97",
+    "quote": "チェックインのお手続きや、木炭・着火剤等のちょっとした売店がございます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.komorebi-pondcamp.com/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97",
+    "quote": "薪やスウェーデントーチの販売を開始いたしました。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "napId": "14591",
+  "name": "【山梨・白州】木もれびPONDキャンプ場",
+  "muni": "北杜市",
+  "reason": "施設公式 komorebi-pondcamp.com（描画後）に「〒408-0315 山梨県北杜市白州町白須8097-2」「ご家族、カップル、デュオキャンプ、ソロキャンプ限定！」「”なっぷ” よりご予約を承っております！」（なっぷ誘導型）。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.komorebi-pondcamp.com"
+  ],
+  "officialUrl": "https://www.komorebi-pondcamp.com",
+  "reservationUrl": "https://www.nap-camp.com/yamanashi/14591",
+  "address": "山梨県北杜市白州町白須8097-2",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "soloNote": "ご家族、カップル、デュオキャンプ、ソロキャンプ限定！",
+  "napUrl": "https://www.nap-camp.com/yamanashi/14591",
+  "napName": "【山梨・白州】木もれびPONDキャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://www.sansui-tokuma.com/cont5/main.html",
+    "quote": "施設設備として、給湯炊事場、お風呂、シャワールームも無料で利用できます。"
+   },
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.sansui-tokuma.com/cont5/main.html",
+    "quote": "シャワールーム2カ所"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "napId": "14754",
+  "name": "山水徳間の里",
+  "muni": "南部町",
+  "reason": "施設公式 sansui-tokuma.com の ACCESS に「所在地 山梨県南巨摩郡南部町福士18080」。キャンプ場ページ「1サイト 6,000～ グループキャンプサイト ソロキャンプ・少人数向けのサイトもございます。オンライン予約(なっぷ） よりご予約いただけます」。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.sansui-tokuma.com/cont5/main.html",
+   "https://www.sansui-tokuma.com/map.html"
+  ],
+  "officialUrl": "https://www.sansui-tokuma.com/",
+  "reservationUrl": "https://www.nap-camp.com/yamanashi/14754",
+  "address": "山梨県南巨摩郡南部町福士18080",
+  "priceMin": 6000,
+  "priceMax": 6000,
+  "priceNote": "サイト単位課金。公式「1サイト 6,000～」の下限。上限は公式に記載なし",
+  "soloNote": "ソロキャンプ・少人数向けのサイトもございます。",
+  "napUrl": "https://www.nap-camp.com/yamanashi/14754",
+  "napName": "山水徳間の里"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "14839",
+  "name": "Peace Camp",
+  "muni": "富士吉田市",
+  "reason": "運営元公式 peaceandone.com（描画後）に「キャンプサイトでテント持ち込みのキャンプをお楽しみ頂けます」「キャンプ予約できます→」（リンク先はなっぷ）、所在は富士吉田市・杓子山。公式に番地・大字なし。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.peaceandone.com/"
+  ],
+  "officialUrl": "https://www.peaceandone.com/",
+  "reservationUrl": "https://www.nap-camp.com/yamanashi/14839",
+  "address": "山梨県富士吉田市",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "napUrl": "https://www.nap-camp.com/yamanashi/14839",
+  "napName": "Peace Camp"
+ },
+ {
+  "napId": "16193",
+  "name": "campsite fairy forest",
+  "pref": "山梨",
+  "muni": "道志村",
+  "verdict": "追加",
+  "reason": "公式 fairy-forest.net に「〒402-0205 山梨県南都留郡道志村椿 4080-1」。cottage.html に「オートサイト キャンピングカーや、テントを張ってオリジナルのキャンプをお楽しみください」。トップに「ソロキャンパーの方など、みなさまが快適に過ごせるキャンプ場を目指しています」。公式に金額なし、予約は公式リンクの宿さがし.net。親が 2026-12-18 に原文確認。貸切風呂はコテージ泊優先なので bath は立てない",
+  "checkedUrls": [
+   "https://fairy-forest.net/",
+   "https://fairy-forest.net/cottage.html",
+   "https://fairy-forest.net/facilities.html"
+  ],
+  "officialUrl": "https://fairy-forest.net/",
+  "reservationUrl": "https://yado-sagashi.net/yoyaku/plan/index2.jsp?beg&all&yid=25729016361314",
+  "address": "山梨県南都留郡道志村椿4080-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約は公式リンクの宿さがし.net）。電話 0554-23-6873",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://fairy-forest.net/facilities.html",
+    "quote": "翌朝はシャワーのみ 6：00～9：00"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://fairy-forest.net/facilities.html",
+    "quote": "炭・着火剤等は管理棟で販売もしております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "キャンプ初心者の方や車いすの方、お子様連れのファミリー、ワンちゃん連れ、ソロキャンパーの方など、みなさまが快適に過ごせるキャンプ場を目指しています。",
+  "napUrl": "https://www.nap-camp.com/yamanashi/16193",
+  "napName": "campsite fairy forest"
+ },
+ {
+  "napId": "16272",
+  "name": "ラスタキャンプ白州",
+  "pref": "山梨",
+  "muni": "北杜市",
+  "verdict": "追加",
+  "reason": "公式 rastacamp.jp に「〒408-0313 山梨県北杜市白州町横手3861-1」「OPEN SEASON 3月中旬 〜 年末年始（最終営業 1/2）」、キャンプ区画あり。/reserve は「キャンプ 楽天トラベルキャンピング なっぷ」「各予約サイトの空室状況・料金は外部サイトにてご確認ください」（なっぷ誘導型）。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.rastacamp.jp/",
+   "https://www.rastacamp.jp/reserve"
+  ],
+  "officialUrl": "https://www.rastacamp.jp/",
+  "reservationUrl": "https://www.rastacamp.jp/reserve",
+  "address": "山梨県北杜市白州町横手3861-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ／楽天トラベルキャンピング）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "napUrl": "https://www.nap-camp.com/yamanashi/16272",
+  "napName": "ラスタキャンプ白州"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "14794",
+  "name": "9時17時道志オートキャンプ場",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/9ji17ji/ に「住所 山梨県南都留郡道志村10242」「電話番号 0554-52-2454」「休業期間 通年営業」「サイト／バンガロー サイト 45」「チェックイン 9時／チェックアウト 17時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/9ji17ji/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/9ji17ji/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村10242",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 0554-52-2454",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "0554-52-2454",
+  "closedSeason": "通年営業",
+  "napUrl": "https://www.nap-camp.com/yamanashi/14794",
+  "napName": "9時17時道志オートキャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D010",
+  "name": "川端オートキャンプ場",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/kawabata/ に「住所 山梨県南都留郡道志村3074」「電話番号 0554-52-2416」「休業期間 12月～3月」「サイト／バンガロー サイト 20」「チェックイン 10時／チェックアウト 12時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/kawabata/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/kawabata/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村3074",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 0554-52-2416",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "0554-52-2416",
+  "closedSeason": "12月～3月",
+  "napUrl": null,
+  "napName": "川端オートキャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "11301",
+  "name": "オートキャンプ長又",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/nagamata/ に「住所 山梨県南都留郡道志村12697-2」「電話番号 090-4362-3876」「休業期間 11月～4月」「サイト／バンガロー サイト 40／バンガロー 3棟」「チェックイン 13時／チェックアウト 12時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/nagamata/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/nagamata/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村12697-2",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 090-4362-3876",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "090-4362-3876",
+  "closedSeason": "11月～4月",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11301",
+  "napName": "オートキャンプ長又"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "11284",
+  "name": "大栗オートキャンプ場",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/oguri/ に「住所 山梨県南都留郡道志村5334」「電話番号 0554-52-2145」「休業期間 通年営業」「サイト／バンガロー フリーサイト」「チェックイン 12時／チェックアウト 11時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/oguri/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/oguri/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村5334",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 0554-52-2145",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "0554-52-2145",
+  "closedSeason": "通年営業",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11284",
+  "napName": "大栗オートキャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "11275",
+  "name": "ラビットオートキャンプ場",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/rabbit/ に「住所 山梨県南都留郡道志村10176」「電話番号 080-1058-4554」「休業期間 11月～3月」「サイト／バンガロー サイト 15」「チェックイン 11時／チェックアウト 11時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/rabbit/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/rabbit/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村10176",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 080-1058-4554",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "080-1058-4554",
+  "closedSeason": "11月～3月",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11275",
+  "napName": "ラビットオートキャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "11296",
+  "name": "オートキャンプせせらぎ",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/seseragi/ に「住所 山梨県南都留郡道志村10201」「電話番号 0554-52-2603」「休業期間 通年営業」「サイト／バンガロー サイト 48」「チェックイン 12時／チェックアウト 12時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/seseragi/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/seseragi/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村10201",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 0554-52-2603",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "0554-52-2603",
+  "closedSeason": "通年営業",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11296",
+  "napName": "オートキャンプせせらぎ"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "11303",
+  "name": "オートキャンプしろいだいら",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/shiroidaira/ に「住所 山梨県南都留郡道志村12272-1」「電話番号 0554-52-2733」「休業期間 12月～3月」「サイト／バンガロー サイト 25」「チェックイン 13時／チェックアウト 12時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/shiroidaira/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/shiroidaira/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村12272-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 0554-52-2733",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "0554-52-2733",
+  "closedSeason": "12月～3月",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11303",
+  "napName": "オートキャンプしろいだいら"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "11302",
+  "name": "椿キャンプ場",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/tsubaki/ に「住所 山梨県南都留郡道志村4387」「電話番号 0554-52-2465」「休業期間 12月～2月」「サイト／バンガロー サイト 11／バンガロー 10棟」「チェックイン 13時／チェックアウト 11時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/tsubaki/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/tsubaki/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村4387",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 0554-52-2465",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "0554-52-2465",
+  "closedSeason": "12月～2月",
+  "napUrl": "https://www.nap-camp.com/yamanashi/11302",
+  "napName": "椿キャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D025",
+  "name": "リバーサイド・マイシーン",
+  "muni": "道志村",
+  "reason": "自治体公式（道志村役場観光情報サイト）https://www.doshi-kanko.jp/camp/riversidemyscene/ に「住所 山梨県南都留郡道志村12344」「電話番号 090-5729-5758」「休業期間 12月上旬～4月中旬」「サイト／バンガロー サイト 18」「チェックイン 13時／チェックアウト 11時」。料金と予約方法の記載は無い。2026-12-18 しゅん決定「村の公式ページに住所・テントサイト・電話番号があれば、料金・予約方法が無くても載せる（料金要確認・予約は電話）」により追加。親が 2026-12-18 に村のページを取得して確認",
+  "checkedUrls": [
+   "https://www.doshi-kanko.jp/camp/riversidemyscene/"
+  ],
+  "officialUrl": "https://www.doshi-kanko.jp/camp/riversidemyscene/",
+  "reservationUrl": null,
+  "address": "山梨県南都留郡道志村12344",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（道志村役場観光情報サイト）に記載なし。予約・問い合わせは電話 090-5729-5758",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "telephone": "090-5729-5758",
+  "closedSeason": "12月上旬～4月中旬",
+  "napUrl": null,
+  "napName": "リバーサイド・マイシーン"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D026",
+  "name": "兜山キャンプ場",
+  "muni": "笛吹市",
+  "reason": "施設公式 kabutoyama-camp.com のアクセスに「〒406-0001 山梨県笛吹市春日居町下岩下大日向1377 電話：080-2086-6243」。料金ページ「1泊 ・大人 １人 4,000 円 ※車やバイクの駐車料 無料 薪は使い放題となっております」「１テント設営につき以下のものがセットで付きます」（持ち込みテント前提）。予約申し込みページあり。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://kabutoyama-camp.com/"
+  ],
+  "officialUrl": "https://kabutoyama-camp.com/",
+  "reservationUrl": null,
+  "address": "山梨県笛吹市春日居町下岩下大日向1377",
+  "priceMin": 4000,
+  "priceMax": 4000,
+  "priceNote": "人数課金。公式「1泊 ・大人 １人 4,000 円」「※車やバイクの駐車料 無料」。薪・炭・飲料用の水(15リットル)は1テントにセットで付く",
+  "soloNote": "大人1人4,000円の人数制（人数下限の記載なし）",
+  "napUrl": null,
+  "napName": "兜山キャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D027",
+  "name": "山梨県立武田の杜保健休養林 キャンプ場",
+  "muni": "甲府市",
+  "reason": "山梨県公式（県有林課）pref.yamanashi.jp/kenyurin/70_003.html に「キャンプ場 利用期間 5・6月、9・10月 土曜日（日曜の前日）、祝祭日の前日 7・8月 毎日」「利用料金（1人／1泊）テントサイト使用料 大人 220円」、所在「山梨県甲府市山宮町片山3371 電話＆FAX：055-251-8551」（武田の杜サービスセンター）。親が 2026-12-18 に描画後の本文で確認",
+  "checkedUrls": [
+   "https://www.pref.yamanashi.jp/kenyurin/70_003.html"
+  ],
+  "officialUrl": "https://www.pref.yamanashi.jp/kenyurin/70_003.html",
+  "reservationUrl": null,
+  "address": "山梨県甲府市山宮町片山3371",
+  "priceMin": 220,
+  "priceMax": 220,
+  "priceNote": "人数課金。県公式「利用料金（1人／1泊）テントサイト使用料 大人 220円」。テント・毛布を借りる場合は大人440円",
+  "soloNote": "1人1泊の料金表（人数下限の記載なし）",
+  "napUrl": null,
+  "napName": "山梨県立武田の杜保健休養林 キャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://kinpusansou.com/play/camp/",
+    "quote": "シャワー代は別途1回200円(税込)"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "napId": "D028",
+  "name": "金峰山荘キャンプ場",
+  "muni": "山梨市",
+  "reason": "施設公式 kinpusansou.com/play/camp/ に「キャンプ場利用利用金 500円/一人 小学生未満 無料 お車代1台1,000円」「キャンプ場の利用は最大10組、30名まで」「営業期間 4月中旬～11月下旬」「テントやキャンプ用品のレンタルはありません。各自で準備をお願いします」「オンラインでキャンプ場の予約が可能です」、所在「山梨県山梨市柳平41」。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://kinpusansou.com/play/camp/"
+  ],
+  "officialUrl": "https://kinpusansou.com/play/camp/",
+  "reservationUrl": null,
+  "address": "山梨県山梨市柳平41",
+  "priceMin": 1500,
+  "priceMax": 1500,
+  "priceNote": "人数課金＋車。公式「キャンプ場利用利用金 500円/一人」「お車代1台1,000円」→ 車1台・大人1名で1,500円。シャワーは別途1回200円",
+  "soloNote": "1人500円の人数制（人数下限の記載なし）",
+  "napUrl": null,
+  "napName": "金峰山荘キャンプ場"
+ },
+ {
+  "pref": "山梨",
+  "verdict": "追加",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "napId": "D029",
+  "name": "奥秋テント村",
+  "muni": "丹波山村",
+  "reason": "自治体公式（丹波山村役場の観光ページ「宿泊施設・食事・お土産の紹介」）vill.tabayama.yamanashi.jp/kanko/shisetsu.html のキャンプ場の表に「奥秋テント村 20張 88-0507」（電話 0428）。料金・番地は役場ページに無い。2026-12-18 しゅん決定（役場ページにテントサイトと電話があれば載せる）により追加。親が 2026-12-18 に役場ページを取得して確認",
+  "checkedUrls": [
+   "http://www.vill.tabayama.yamanashi.jp/kanko/shisetsu.html"
+  ],
+  "officialUrl": "http://www.vill.tabayama.yamanashi.jp/kanko/shisetsu.html",
+  "reservationUrl": null,
+  "address": "山梨県北都留郡丹波山村",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式（丹波山村役場の観光ページ）に記載なし。予約・問い合わせは電話 0428-88-0507",
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）",
+  "napUrl": null,
+  "napName": "奥秋テント村"
  }
 ]

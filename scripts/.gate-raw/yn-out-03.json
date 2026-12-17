@@ -1,0 +1,110 @@
+[
+ {
+  "napId": "16193",
+  "name": "campsite fairy forest",
+  "pref": "山梨県",
+  "muni": "道志村",
+  "verdict": "追加",
+  "reason": "公式 fairy-forest.net に「〒402-0205 山梨県南都留郡道志村椿 4080-1」。cottage.html に「オートサイト キャンピングカーや、テントを張ってオリジナルのキャンプをお楽しみください」。トップに「ソロキャンパーの方など、みなさまが快適に過ごせるキャンプ場を目指しています」。公式に金額なし、予約は公式リンクの宿さがし.net。親が 2026-12-18 に原文確認。貸切風呂はコテージ泊優先なので bath は立てない",
+  "checkedUrls": [
+   "https://fairy-forest.net/",
+   "https://fairy-forest.net/cottage.html",
+   "https://fairy-forest.net/facilities.html"
+  ],
+  "officialUrl": "https://fairy-forest.net/",
+  "reservationUrl": "https://yado-sagashi.net/yoyaku/plan/index2.jsp?beg&all&yid=25729016361314",
+  "address": "山梨県南都留郡道志村椿4080-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約は公式リンクの宿さがし.net）。電話 0554-23-6873",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://fairy-forest.net/facilities.html",
+    "quote": "翌朝はシャワーのみ 6：00～9：00"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://fairy-forest.net/facilities.html",
+    "quote": "炭・着火剤等は管理棟で販売もしております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "キャンプ初心者の方や車いすの方、お子様連れのファミリー、ワンちゃん連れ、ソロキャンパーの方など、みなさまが快適に過ごせるキャンプ場を目指しています。"
+ },
+ {
+  "napId": "16272",
+  "name": "ラスタキャンプ白州",
+  "pref": "山梨県",
+  "muni": "北杜市",
+  "verdict": "追加",
+  "reason": "公式 rastacamp.jp に「〒408-0313 山梨県北杜市白州町横手3861-1」「OPEN SEASON 3月中旬 〜 年末年始（最終営業 1/2）」、キャンプ区画あり。/reserve は「キャンプ 楽天トラベルキャンピング なっぷ」「各予約サイトの空室状況・料金は外部サイトにてご確認ください」（なっぷ誘導型）。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://www.rastacamp.jp/",
+   "https://www.rastacamp.jp/reserve"
+  ],
+  "officialUrl": "https://www.rastacamp.jp/",
+  "reservationUrl": "https://www.rastacamp.jp/reserve",
+  "address": "山梨県北杜市白州町横手3861-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ／楽天トラベルキャンピング）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もない）"
+ },
+ {
+  "napId": "16245",
+  "name": "オーサム・ネイチャー・キャンプ・スタジオ",
+  "pref": "山梨県",
+  "muni": "都留市",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "公式に「当施設は、一般のお客様向けのキャンプ場ではありません。撮影・イベント利用専用の貸切施設です」",
+  "checkedUrls": [
+   "https://campandglamping.com/campstudio/"
+  ],
+  "officialUrl": "https://campandglamping.com/campstudio/"
+ },
+ {
+  "napId": "15991",
+  "name": "PINE WOOD（JOHNnY-K）",
+  "pref": "山梨県",
+  "muni": "山梨市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式は Instagram のみ",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16197",
+  "name": "BlackSmithOutdoorfield",
+  "pref": "山梨県",
+  "muni": "南部町",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式は Instagram のみ",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16728",
+  "name": "Campground HOLIDAY VALLEY",
+  "pref": "山梨県",
+  "muni": "北杜市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式は Instagram のみ",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "16731",
+  "name": "都留星と風キャンプフィールド",
+  "pref": "山梨県",
+  "muni": "都留市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式は Instagram のみ",
+  "checkedUrls": [],
+  "officialUrl": null
+ }
+]

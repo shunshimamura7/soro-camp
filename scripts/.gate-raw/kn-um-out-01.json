@@ -1,0 +1,126 @@
+[
+ {
+  "napId": "13655",
+  "name": "小田原市 いこいの森 RECAMP おだわら",
+  "pref": "神奈川県",
+  "muni": "小田原市",
+  "verdict": "追加",
+  "reason": "施設公式 ikoi-odawara.com/recamp（描画後）に「小田原市いこいの森 RECAMP おだわら」「神奈川県小田原市久野4294-1」「通年営業／定休日 毎週水曜・木曜／利用タイプ 宿泊、日帰り、デイキャンプ」「ご予約は原則すべてオンライン上にて事前予約」。予約リンク先はなっぷ（なっぷ誘導型）。休業告知なし。親が 2026-12-18 に描画後の本文で住所と予約文言を確認",
+  "checkedUrls": [
+   "https://www.ikoi-odawara.com/recamp"
+  ],
+  "officialUrl": "https://www.ikoi-odawara.com/recamp",
+  "reservationUrl": "https://www.nap-camp.com/kanagawa/13655",
+  "address": "神奈川県小田原市久野4294-1",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い。人数下限の記載も無い"
+ },
+ {
+  "napId": "15102",
+  "name": "NEO BANDIT BASE",
+  "pref": "神奈川県",
+  "muni": "大井町",
+  "verdict": "追加",
+  "reason": "施設公式 neo-bandit-base.com の料金表「キャンプのご利用 (13:00-翌11:00) 大人 1名様 5,000円 駐車場送迎・荷物積み下ろし補助込み」。集合地点「神奈川県足柄上郡大井町高尾 付近」（番地なし）。予約は公式がなっぷへ誘導。FAQで焚き火台・電源は持参。人数下限なし。親が 2026-12-18 に描画後の本文で料金と集合地点を確認",
+  "checkedUrls": [
+   "https://neo-bandit-base.com/",
+   "https://neo-bandit-base.com/faq/"
+  ],
+  "officialUrl": "https://neo-bandit-base.com/",
+  "reservationUrl": "https://www.nap-camp.com/kanagawa/15102",
+  "address": "神奈川県足柄上郡大井町高尾",
+  "priceMin": 5000,
+  "priceMax": 5500,
+  "priceNote": "人数課金。公式原文「大人 1名様 5,000円 駐車場送迎・荷物積み下ろし補助込み」（税込・税別の記載なし。税別なら5,500円のため幅で）",
+  "features": {
+   "shower": {
+    "value": false,
+    "evidenceUrl": "https://neo-bandit-base.com/faq/",
+    "quote": "シャワーや入浴施設はございません。近隣に温泉施設がございます。"
+   },
+   "bath": {
+    "value": false,
+    "evidenceUrl": "https://neo-bandit-base.com/faq/",
+    "quote": "シャワーや入浴施設はございません。近隣に温泉施設がございます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://neo-bandit-base.com/faq/",
+    "quote": "炭や薪の販売はありますか？ はい、フィールド内にてご用意しております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "大人1名様5,000円の料金体系で、人数下限の記載なし"
+ },
+ {
+  "napId": "11653",
+  "name": "北丹沢山岳センター　蛭ヶ岳山荘",
+  "pref": "神奈川県",
+  "muni": "相模原市",
+  "verdict": "UNMEASURED",
+  "reason": "山小屋のテント場の型。施設公式なし、県ページに幕営の記載なし。本人判断",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "11678",
+  "name": "バウアーハウスジャパン",
+  "pref": "神奈川県",
+  "muni": "山北町",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式 bowerhouse-japan.com は広告だけのパーク状態で施設公式として使えない。なっぷに「ファミリー、カップル限定」",
+  "checkedUrls": [
+   "http://www.bowerhouse-japan.com/"
+  ],
+  "officialUrl": null
+ },
+ {
+  "napId": "14007",
+  "name": "THE CLIFF CAMP & BBQ（長井海の手公園 ソレイユの丘内）",
+  "pref": "神奈川県",
+  "muni": "横須賀市",
+  "verdict": "UNMEASURED",
+  "reason": "公式 soleil-hill.jp がここから開けない（502）。名称・料金・持込可否を照合できず",
+  "checkedUrls": [],
+  "officialUrl": null
+ },
+ {
+  "napId": "14142",
+  "name": "蜂花苑やどろぎ荘ミロクキャンプ場",
+  "pref": "神奈川県",
+  "muni": "松田町",
+  "verdict": "UNMEASURED",
+  "reason": "公式 houkaen.jp が 403 で読めない。料金・予約・ソロ可否を公式で確認できない",
+  "checkedUrls": [],
+  "officialUrl": "https://houkaen.jp/"
+ },
+ {
+  "napId": "14608",
+  "name": "箱根小涌園ユネッサン",
+  "pref": "神奈川県",
+  "muni": "箱根町",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式 yunessun.com/yamanone/camp/ は設営済みテントの手ぶらプランのみ。持ち込みテント泊の記載なし",
+  "checkedUrls": [
+   "https://www.yunessun.com/yamanone/camp/"
+  ],
+  "officialUrl": "https://www.yunessun.com/yamanone/camp/"
+ },
+ {
+  "napId": "D013",
+  "name": "Twilight SAGAMIHARA",
+  "pref": "神奈川県",
+  "muni": "相模原市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "相模原市のキャンペーン名で独立した施設ではない。固有の住所・料金なし",
+  "checkedUrls": [
+   "https://travel.watch.impress.co.jp/docs/news/1356798.html"
+  ],
+  "officialUrl": null
+ }
+]
