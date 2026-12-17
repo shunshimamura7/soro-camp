@@ -178,8 +178,24 @@ export default function HomeClient({ backed, pending }: Props) {
           />
         </picture>
       </section>
+      {/*
+        地図ボタン（2026-12-17）。画面の下に浮かせていたが、しゅん「ずっとあるから、どこでキャンプするの上に置いて」。
+        野営地タブでも使うので、タブに関係なく出す
+      */}
+      <section className="max-w-4xl mx-auto px-4 md:px-8 pt-4">
+        <button
+          ref={mapButtonRef}
+          type="button"
+          onClick={() => setMapOpen(true)}
+          onPointerEnter={() => void import("@/components/MapModal")}
+          onFocus={() => void import("@/components/MapModal")}
+          className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-[#24201b] text-[#fffcf5] text-[15px] font-bold"
+        >
+          <span aria-hidden="true">🗺</span>地図で見る
+        </button>
+      </section>
       {typeTab === "campground" && (
-        <section className="max-w-4xl mx-auto px-4 md:px-8 pt-4" aria-label="探し方">
+        <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3" aria-label="探し方">
           <button
             type="button"
             onClick={() => openFilter("area")}
@@ -193,28 +209,11 @@ export default function HomeClient({ backed, pending }: Props) {
             </span>
             <span aria-hidden="true" className="w-11 h-11 rounded-full bg-[#24201b] text-[#fffcf5] flex items-center justify-center text-[18px]">🔍</span>
           </button>
-          <ul className="mt-4 border-b border-[#e2d9c8]">
-            {([
-              ["01", "エリアで探す", "4県から", () => openFilter("area")],
-              ["02", "予算で探す", "ひとり1泊", () => openFilter("budget")],
-              ["03", "こだわりで探す", "風呂・焚き火・バイク…", () => openFilter("features")],
-              ["04", "地図で探す", "ピンから選ぶ", () => setMapOpen(true)],
-            ] as [string, string, string, () => void][]).map(([no, label, sub, fn]) => (
-              <li key={no} className="border-t border-[#e2d9c8]">
-                <button type="button" onClick={fn} className="w-full min-h-[60px] flex items-center gap-3.5 text-left text-[#24201b]">
-                  <span className="font-mincho w-9 text-[22px] font-extrabold">{no}</span>
-                  <span className="flex-1 text-[16px] font-bold">{label}</span>
-                  <span className="text-[12px] sm:text-[13px] text-[#6a6156]">{sub}</span>
-                  <span aria-hidden="true" className="pr-1">→</span>
-                </button>
-              </li>
-            ))}
-          </ul>
           {/*
             特集（2026-12-17）：しゅん撮影の写真4枚。押すとその条件で絞り込み、一覧までスクロールする。
             件数は絞り込みと同じ countMatching で数える。人の顔・車のナンバーは写っていない範囲で切り出し
           */}
-          <h2 className="font-mincho mt-8 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方から探す</h2>
+          <h2 className="font-mincho mt-7 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方から探す</h2>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8">
             {features.map((f) => (
               <button
@@ -373,21 +372,6 @@ export default function HomeClient({ backed, pending }: Props) {
         </div>
       </section>
 
-      {/* 地図ボタンは画面の下の真ん中に浮かせる（2026-12-17 デザインE。Hipcamp と同じ置き方） */}
-      {!mapOpen && (
-        <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center pointer-events-none pb-[env(safe-area-inset-bottom)]">
-          <button
-            ref={mapButtonRef}
-            type="button"
-            onClick={() => setMapOpen(true)}
-            onPointerEnter={() => void import("@/components/MapModal")}
-            onFocus={() => void import("@/components/MapModal")}
-            className="pointer-events-auto inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-[#24201b] text-[#fffcf5] text-[15px] font-bold shadow-[0_6px_16px_rgba(0,0,0,.25)]"
-          >
-            <span aria-hidden="true">🗺</span>地図で見る
-          </button>
-        </div>
-      )}
       {mapOpen && <MapModal camps={results} onClose={closeMap} />}
     </>
   );
