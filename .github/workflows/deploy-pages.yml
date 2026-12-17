@@ -24,7 +24,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: CARTO の参照が残っていないこと
-        run: '! grep -rlE "cartocdn|carto\.com" out'
+        run: '! grep -rlE "cart[o]cdn|cart[o]\.com" out'
       - name: 件数（ログに残す）
         run: node -e 'const a=require("./data/campgrounds.json");const x=a.filter(r=>r.status==="active");console.log("active",x.length,"campground",x.filter(r=>r.type!=="wild").length)'
       - name: Cloudflare Pages へデプロイ
