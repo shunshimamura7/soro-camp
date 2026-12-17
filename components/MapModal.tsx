@@ -11,6 +11,7 @@ import type { Campground } from "@/lib/types";
 import {
   MAP_STYLE,
   addCampPinLayers,
+  toPinFeatures,
   setSelectedPin,
   setMapTheme,
   bindPinCursor,
@@ -136,12 +137,28 @@ export default function MapModal({ camps, onClose }: Props) {
     // canvas の英語ラベル 'Map' を日本語にし、ピンがキーボードで選べないことを伝える（審査員6）
     map.getCanvas().setAttribute("aria-label", "地図（ピンはキーボードでは選べません。施設は閉じた後の一覧から選べます）");
     map.once("load", () => {
+      // 東端が 140.0 で千葉（房総は東経 140.9 まで）が切れ、千葉のピンの大半に行けなかった（2026-12-17 しゅん指摘）。
+      // 4県が全部入る範囲にする。スマホの縦長画面では、南北に余裕が無いと4県全体を見られるところまで引けない
       map.setMaxBounds([
-        [136.5, 34.2],
-        [140.0, 36.2],
+        [135.5, 33.0],
+        [142.0, 37.5],
       ]);
 
       addCampPinLayers(map, campsRef.current);
+
+      // 開いたときは、いま出しているピンが全部見える範囲に合わせる（千葉で絞ったら房総が見える）
+      const pts = toPinFeatures(campsRef.current).features.map((f) => f.geometry.coordinates as [number, number]);
+      if (pts.length > 0) {
+        const lngs = pts.map((p) => p[0]);
+        const lats = pts.map((p) => p[1]);
+        map.fitBounds(
+          [
+            [Math.min(...lngs), Math.min(...lats)],
+            [Math.max(...lngs), Math.max(...lats)],
+          ],
+          { padding: { top: 70, bottom: 40, left: 30, right: 30 }, maxZoom: 11, duration: 0 }
+        );
+      }
       bindPinCursor(map);
       readyRef.current = true;
 
