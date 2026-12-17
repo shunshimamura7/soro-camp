@@ -137,11 +137,12 @@ const PANEL_BG = "bg-[#fffcf5]";
  * 選択中のピルは ember 地に**炭の文字**。白文字だと 3.9:1 で AA を割る。
  */
 const pillBase =
-  "inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full text-[14px] font-medium border transition-colors duration-150 shrink-0";
+  "inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full text-[14px] font-medium border transition-colors duration-150 shrink-0 whitespace-nowrap";
 const cellBase =
   "w-full inline-flex items-center justify-start gap-1.5 min-h-[44px] px-3 rounded-xl " +
-  "text-[13px] sm:text-[14px] font-medium border transition-colors duration-150 text-left";
-const pillActive = "bg-[#24201b] text-[#fffcf5] border-[#24201b] font-bold";
+  "text-[13px] sm:text-[14px] font-medium border transition-colors duration-150 text-left whitespace-nowrap";
+// 選んでも文字の太さは変えない（太くすると幅が変わり、折り返して段がずれる。2026-12-17）
+const pillActive = "bg-[#24201b] text-[#fffcf5] border-[#24201b]";
 const pillInactive = "bg-[#fffcf5] text-[#24201b] border-[#e2d9c8] hover:border-[#24201b]";
 /** バーの下の「選択中」チップ（明るい地）。押すとその条件だけ外れる */
 const chipBase =
@@ -157,7 +158,7 @@ function Count({ n, selected, disabled }: { n: number; selected: boolean; disabl
   return (
     <span
       data-count
-      className={`tabular-nums font-normal ${
+      className={`shrink-0 whitespace-nowrap tabular-nums font-normal ${
         selected ? "text-[#fffcf5]" : disabled ? "text-[#776d61]" : "text-[#6a6156]"
       }`}
     >
@@ -323,7 +324,8 @@ export default function FilterBar({
         requestAnimationFrame(() => {
           const root = desktop ? panelRef.current : sheetRef.current;
           if (desktop) root?.scrollIntoView({ block: "start" });
-          root?.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: "start" });
+          // 「種類」はいちばん上の段なので、シートの頭（説明と「条件をリセット」）から見せる
+          if (section !== "type") root?.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: "start" });
         })
       );
     };
@@ -382,26 +384,22 @@ export default function FilterBar({
     );
   };
 
-  /** 条件だけ解除する（県と予算は残す） */
-  const clearFeatures = () =>
-    onFiltersChange(
-      ALL_FEATURES.reduce((f, { key }) => ({ ...f, [key]: false }), filters)
-    );
-
   /** パネルの中身。PC のパネルとスマホのシートで同じものを使う */
   const panelBody = (
     <div className="flex flex-col gap-4 text-[#24201b]">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[12px] text-[#6a6156]">数字は、その条件を足したときの件数です</p>
         <p className="sr-only" aria-live="polite">{resultCount}件に絞り込みました</p>
-        {hasConditions && (
-          <button
-            onClick={reset}
-            className="shrink-0 min-h-[44px] rounded-lg px-2.5 text-[13px] font-semibold text-[#24201b] underline hover:bg-[#efe7d8] transition-colors"
-          >
-            条件をリセット
-          </button>
-        )}
+        {/* 条件が無いときも場所だけは取っておく（出たり消えたりすると、下の段がずれて押し間違える。2026-12-17 しゅん「選択するごとに画面がブレる」） */}
+        <button
+          onClick={reset}
+          disabled={!hasConditions}
+          aria-hidden={!hasConditions}
+          tabIndex={hasConditions ? 0 : -1}
+          className={`shrink-0 min-h-[44px] rounded-lg px-2.5 text-[13px] font-semibold text-[#24201b] underline hover:bg-[#efe7d8] transition-colors ${hasConditions ? "" : "invisible"}`}
+        >
+          条件をリセット
+        </button>
       </div>
 
       {/* 並び順の切り替えは置かない（2026-12-17 しゅん「これいらん」）。一覧は既定の「ソロ専用が先」で並ぶ */}
@@ -420,7 +418,6 @@ export default function FilterBar({
                 onClick={() => onTypeTabChange(t)}
                 className={`${pillBase} justify-center ${on ? pillActive : pillInactive}`}
               >
-                {on && <span aria-hidden="true" className="font-bold">✓</span>}
                 <span>{t === "wild" ? "野営地" : "キャンプ場"}</span>
                 <Count n={typeCounts[t]} selected={on} />
               </button>
@@ -435,7 +432,8 @@ export default function FilterBar({
       {!isWild && (<>
       <div data-section="area">
         <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">🗾 県</p>
-        <div className="flex flex-wrap items-center gap-2">
+        {/* 格子にして、✓や件数で幅が変わっても折り返し位置が動かないようにする */}
+        <div className="grid grid-cols-3 gap-2">
           {PREFECTURES.map((p) => {
             const selected = filters.prefecture === p;
             const n = countWith({ prefecture: p });
@@ -445,9 +443,8 @@ export default function FilterBar({
                 aria-pressed={selected}
                 aria-label={`${p} ${n}件`}
                 onClick={() => set("prefecture", p)}
-                className={`${pillBase} ${selected ? pillActive : pillInactive}`}
+                className={`${pillBase.replace("px-4", "px-1.5")} ${selected ? pillActive : pillInactive}`}
               >
-                {selected && <span aria-hidden="true" className="font-bold">✓</span>}
                 <span>{p}</span>
                 <Count n={n} selected={selected} />
               </button>
@@ -486,30 +483,10 @@ export default function FilterBar({
         </div>
       </div>
 
-      {/* 選択中の条件。**1つずつ外せる**ようにして、全解除も置く */}
-      {selectedFeatures.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[12px] font-bold text-[#6a6156] shrink-0">選択中</span>
-          {selectedFeatures.map(({ key, label }) => (
-            <button
-              key={key}
-              onClick={() => toggleFeature(key)}
-              aria-label={`${label.replace(/^\S+\s/, "")} を外す`}
-              className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full bg-[#24201b] text-[#fffcf5] text-[13px] font-bold"
-            >
-              <span>{label.replace(/^\S+\s/, "")}</span>
-              <span aria-hidden="true" className="text-[14px] leading-none">×</span>
-            </button>
-          ))}
-          <button
-            onClick={clearFeatures}
-            className="min-h-[44px] rounded-lg px-2 text-[13px] font-semibold text-[#24201b] underline hover:bg-[#efe7d8] transition-colors"
-          >
-            すべて解除
-          </button>
-        </div>
-      )}
-
+      {/*
+        パネルの中の「選択中」チップ列は削除（2026-12-17）。選ぶたびに行が増えて、下のボタンが押す直前にずれていた。
+        選んだものはピル自体が黒地＋✓になるので分かる。一覧ページではバーの下に選択中が出る
+      */}
       {/*
         こだわり条件。**幅360pxで2列**、sm 以上で3列。
         折りたたみをやめて全部出す（畳むと、そこに条件があること自体が見えない）。
