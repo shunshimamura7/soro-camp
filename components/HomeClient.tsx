@@ -134,7 +134,7 @@ export default function HomeClient({ backed, pending }: Props) {
   const features = useMemo(() => ([
     { key: "jikabiOk", img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", sub: "直火OK（一部含む）" },
     { key: "firewood", img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", sub: "薪が買える" },
-    { key: "bikeOk", img: "/feature-bike.jpg", alt: "雲海を見下ろす展望台に停めた2台のバイク（運営者撮影）", title: "バイクで\nふらっと。", sub: "公式にバイク可" },
+    { key: "bath", img: "/feature-onsen.jpg", alt: "キャンプ場にある温泉の入口の看板（運営者撮影）", title: "お風呂つきで、\nあったまる。", sub: "場内にお風呂" },
     { key: "shop", img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", sub: "売店がある" },
   ] as const).map((f) => ({ ...f, n: countMatching(scopedCamps, DEFAULT_FILTERS, { [f.key]: true }) })), [scopedCamps]);
 
