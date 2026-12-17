@@ -364,6 +364,35 @@ export default function FilterBar({
         )}
       </div>
 
+      {/*
+        並び順（2026-12-17 しゅん「ここ削除。絞込みに分かりやすくおいて」）。
+        以前はバーの中にあった。絞り込みのいちばん上に、横いっぱいの2択で置く
+      */}
+      <div data-section="sort">
+        <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">↕ 並び順</p>
+        <div role="radiogroup" aria-label="並び順" className="grid grid-cols-2 gap-1 rounded-xl border border-[#e2d9c8] bg-[#fffcf5] p-1">
+          {SORT_OPTIONS.map((o) => {
+            const on = sort === o.value;
+            return (
+              <button
+                key={o.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                data-sort={o.value}
+                onClick={() => onSortChange(o.value)}
+                className={`min-h-[44px] rounded-[10px] text-[14px] font-bold transition-colors ${
+                  on ? "bg-[#24201b] text-[#fffcf5]" : "text-[#24201b] hover:bg-[#efe7d8]"
+                }`}
+              >
+                {on && <span aria-hidden="true">✓ </span>}
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div data-section="area">
         <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">🗾 県</p>
         <div className="flex flex-wrap items-center gap-2">
@@ -503,26 +532,6 @@ export default function FilterBar({
               </span>
             )}
           </button>
-          <div role="radiogroup" aria-label="並び順" className="shrink-0 inline-flex h-11 rounded-xl border border-[#e2d9c8] bg-[#fffcf5] p-0.5">
-            {SORT_OPTIONS.map((o) => {
-              const on = sort === o.value;
-              return (
-                <button
-                  key={o.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  data-sort={o.value}
-                  onClick={() => onSortChange(o.value)}
-                  className={`px-2.5 sm:px-3 rounded-[10px] text-[13px] sm:text-[14px] font-bold whitespace-nowrap transition-colors ${
-                    on ? "bg-[#24201b] text-[#fffcf5]" : "text-[#24201b] hover:bg-[#efe7d8]"
-                  }`}
-                >
-                  {o.label}
-                </button>
-              );
-            })}
-          </div>
           <span
             data-testid="result-count"
             className="ml-auto shrink-0 text-[15px] font-bold text-[#24201b] tabular-nums whitespace-nowrap"

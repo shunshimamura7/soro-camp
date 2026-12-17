@@ -130,13 +130,19 @@ export default function HomeClient({ backed, pending }: Props) {
   const onFiltersChange = (f: Filters) => startTransition(() => setFilters(f));
   const onSortChange = (s: SortKey) => startTransition(() => setSort(s));
 
-  /** 特集タイル。件数は絞り込みと同じ判定（countMatching）で数える */
-  const features = useMemo(() => ([
-    { key: "jikabiOk", img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", sub: "直火OK（一部含む）" },
-    { key: "firewood", img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", sub: "薪が買える" },
-    { key: "bath", img: "/feature-onsen.jpg", alt: "キャンプ場にある温泉の入口の看板（運営者撮影）", title: "お風呂つきで、\nあったまる。", sub: "場内にお風呂" },
-    { key: "shop", img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", sub: "売店がある" },
-  ] as const).map((f) => ({ ...f, n: countMatching(scopedCamps, DEFAULT_FILTERS, { [f.key]: true }) })), [scopedCamps]);
+  /**
+   * 写真のギャラリー（2026-12-17 しゅん「ここは写真と文字だけでいい。クリックしても飛ばなくていい。あくまでデザイン」）。
+   * 押しても絞り込まない。写真はすべて運営者撮影（車のナンバーが写る部分は切り落とし、色はそのまま）。wide は横いっぱい
+   */
+  const gallery = [
+    { img: "/feature-field.jpg", alt: "晴れた日、見晴らしのいい芝のサイトに停めたバイク（運営者撮影）", title: "芝の上で、\n風を待つ。", wide: false },
+    { img: "/feature-yamanaka.jpg", alt: "冬の快晴、山中湖の湖畔から見た雪の富士山（運営者撮影）", title: "冬の、\n富士。", wide: false },
+    { img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", wide: false },
+    { img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", wide: false },
+    { img: "/feature-onsen.jpg", alt: "キャンプ場にある温泉の入口の看板（運営者撮影）", title: "湯で、\nあったまる。", wide: false },
+    { img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", wide: false },
+    { img: "/hero-fuji-1600.jpg", alt: "夕方、山頂が赤く染まった富士山と手前の森（運営者撮影）", title: "夕方、山が染まる。", wide: true },
+  ];
 
   /** トップの検索バー・「01〜03」から絞り込みを開く。FilterBar が受け取って、該当の段までスクロールする */
   const openFilter = (section: "area" | "budget" | "features") =>
@@ -156,27 +162,34 @@ export default function HomeClient({ backed, pending }: Props) {
         明朝の大見出し → 写真 → 検索バー → 「01〜04 探し方」の行。色は生成りと墨の2色だけ。
         写真はしゅん撮影の富士山（人と車のナンバーが写らない範囲で切り出し）
       */}
-      <section className="max-w-4xl mx-auto px-4 md:px-8 pt-5 sm:pt-8" aria-label="サイトの紹介">
-        <p className="m-0 text-[11px] sm:text-[12px] tracking-[0.2em] text-[#6a6156]">SOLO CAMP GUIDE</p>
-        <h1 className="font-mincho mt-1.5 text-[30px] sm:text-[44px] font-extrabold leading-[1.35] text-[#24201b]">
-          ひとりで行く、<br />{backedCamp}のキャンプ場。
-        </h1>
-        <p className="mt-2 text-[13px] sm:text-[14px] text-[#6a6156]">
-          神奈川・静岡・山梨・千葉。料金はひとり1泊の総額で、公式ページで確かめたことだけを載せています。
-        </p>
-      </section>
-      <section className="max-w-4xl mx-auto px-4 md:px-8 pt-4">
-        <picture>
-          <source media="(min-width: 768px)" srcSet="/hero-fuji-1600.jpg" />
-          <img
-            src="/hero-fuji-m.jpg"
-            alt="夕方、山頂が赤く染まった富士山と手前の森（運営者撮影）"
-            width={800}
-            height={366}
-            fetchPriority="high"
-            className="block w-full h-[200px] sm:h-[300px] md:h-[360px] object-cover object-[50%_65%]"
-          />
-        </picture>
+      {/*
+        ヒーロー（2026-12-17 写真見本の C 案。しゅん「C」）。
+        しゅん撮影の夕暮れの焚き火を全面に敷き、明朝の縦書きで「火を見て、ひとり。」。
+        写真は右端の車（ナンバー）を切り落とし、色はそのまま。スマホは焚き火と街の灯りが入る縦長の切り出し
+      */}
+      <section className="max-w-4xl mx-auto md:px-8 md:pt-6" aria-label="サイトの紹介">
+        <div className="relative h-[520px] sm:h-[560px] overflow-hidden bg-[#0e0d0b]">
+          <picture>
+            <source media="(min-width: 768px)" srcSet="/hero-night-1600.jpg" />
+            <img
+              src="/hero-night-m.jpg"
+              alt="夕暮れ、遠くに街の灯りが見える芝のサイトで燃える焚き火とランタン（運営者撮影）"
+              width={800}
+              height={1053}
+              fetchPriority="high"
+              className="absolute inset-0 w-full h-full object-cover object-[60%_50%]"
+            />
+          </picture>
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/60" />
+          <p className="absolute left-4 sm:left-6 top-[18px] m-0 text-[11px] sm:text-[12px] tracking-[0.2em] text-white">SOLO CAMP GUIDE</p>
+          <h1 className="font-mincho absolute right-5 sm:right-8 top-14 m-0 [writing-mode:vertical-rl] text-[34px] sm:text-[42px] font-extrabold leading-[1.5] tracking-[0.08em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">
+            火を見て、ひとり。
+            <span className="sr-only">神奈川・静岡・山梨・千葉のソロキャンプ場ガイド</span>
+          </h1>
+          <p className="absolute left-4 sm:left-6 right-[96px] bottom-[18px] m-0 text-[13px] sm:text-[14px] leading-[1.7] text-white [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">
+            神奈川・静岡・山梨・千葉の、ひとりで行けるキャンプ場{backedCamp}件。料金はひとり1泊の総額で、公式ページで確かめたものだけ。
+          </p>
+        </div>
       </section>
       {/*
         地図ボタン（2026-12-17）。画面の下に浮かせていたが、しゅん「ずっとあるから、どこでキャンプするの上に置いて」。
@@ -209,29 +222,14 @@ export default function HomeClient({ backed, pending }: Props) {
             </span>
             <span aria-hidden="true" className="w-11 h-11 rounded-full bg-[#24201b] text-[#fffcf5] flex items-center justify-center text-[18px]">🔍</span>
           </button>
-          {/*
-            特集（2026-12-17）：しゅん撮影の写真4枚。押すとその条件で絞り込み、一覧までスクロールする。
-            件数は絞り込みと同じ countMatching で数える。人の顔・車のナンバーは写っていない範囲で切り出し
-          */}
-          <h2 className="font-mincho mt-7 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方から探す</h2>
+          <h2 className="font-mincho mt-7 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方</h2>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8">
-            {features.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                onClick={() => {
-                  onFiltersChange({ ...DEFAULT_FILTERS, [f.key]: true });
-                  requestAnimationFrame(() => document.querySelector('[data-testid="filter-bar"]')?.scrollIntoView({ block: "start" }));
-                }}
-                className="relative block overflow-hidden bg-[#24201b] text-left"
-              >
-                <img src={f.img} alt={f.alt} width={600} height={660} loading="lazy" className="block w-full h-[190px] sm:h-[260px] object-cover" />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                <span className="absolute left-3 right-3 bottom-3 flex flex-col gap-1 text-white">
-                  <span className="font-mincho text-[19px] sm:text-[24px] font-extrabold leading-[1.3] whitespace-pre-line">{f.title}</span>
-                  <span className="text-[12px] sm:text-[13px] text-white/90">{f.sub}・<b>{f.n}件</b> →</span>
-                </span>
-              </button>
+            {gallery.map((g) => (
+              <figure key={g.img} className={`relative m-0 overflow-hidden bg-[#24201b] ${g.wide ? "col-span-2" : ""}`}>
+                <img src={g.img} alt={g.alt} width={600} height={660} loading="lazy" className={`block w-full object-cover ${g.wide ? "h-[200px] sm:h-[300px] object-[50%_65%]" : "h-[190px] sm:h-[260px]"}`} />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
+                <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] font-extrabold leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
+              </figure>
             ))}
           </div>
         </section>
