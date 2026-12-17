@@ -161,10 +161,15 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
 
   const [morePending, startMore] = useTransition();
 
-  // 条件が変わったら先頭から描き直す
+  /**
+   * 条件が変わったら先頭から描き直す。
+   * 以前は results（配列）が作り直されるたびに戻していたため、読み込み直後に保存リストや URL の条件を
+   * 読み直しただけ（中身は同じ）で40件に戻り、下へ進んでも続きが出なくなっていた（2026-12-17 点検で発見）
+   */
+  const resetKey = JSON.stringify([effectiveFilters, sort, typeTab, onlyFavs, showEvidencePending]);
   useEffect(() => {
     setLimit(PAGE);
-  }, [results]);
+  }, [resetKey]);
 
   // 一覧の末尾が見えたら次の40件を描く
   const sentinelRef = useRef<HTMLDivElement>(null);
