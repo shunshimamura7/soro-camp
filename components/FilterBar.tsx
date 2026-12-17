@@ -41,6 +41,8 @@ type Props = {
   hideBar?: boolean;
   /** 「◯件を表示」で一覧の頭まで飛ぶか（トップは /search へ移るので飛ばない） */
   jumpOnApply?: boolean;
+  /** 「◯件を表示」でシートを閉じるか（トップは閉じずに一覧ページへ移る。閉じると一瞬トップが見える） */
+  closeOnApply?: boolean;
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
@@ -189,6 +191,7 @@ export default function FilterBar({
   onApply,
   hideBar = false,
   jumpOnApply = true,
+  closeOnApply = true,
   camps,
 }: Props) {
   const isWild = typeTab === "wild";
@@ -210,6 +213,8 @@ export default function FilterBar({
    */
   const listAnchorRef = useRef<HTMLDivElement>(null);
   const jumpToListRef = useRef(false);
+  /** トップで押したあと、一覧ページに切り替わるまでの間（押せたことを見せる） */
+  const [applying, setApplying] = useState(false);
   const onApplyRef = useRef(onApply);
   useEffect(() => {
     onApplyRef.current = onApply;
@@ -674,14 +679,16 @@ export default function FilterBar({
             <div className="shrink-0 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-[#e2d9c8]">
               <button
                 data-testid="filter-sheet-apply"
+                disabled={applying}
                 onClick={() => {
                   jumpToListRef.current = jumpOnApply;
                   onApply?.();
-                  closeSheet();
+                  if (closeOnApply) closeSheet();
+                  else setApplying(true);
                 }}
-                className="w-full min-h-[48px] rounded-xl bg-[#24201b] text-[#fffcf5] text-[16px] font-bold"
+                className="w-full min-h-[48px] rounded-xl bg-[#24201b] text-[#fffcf5] text-[16px] font-bold disabled:opacity-80"
               >
-                {resultCount}件を表示
+                {applying ? "表示しています…" : `${resultCount}件を表示`}
               </button>
             </div>
           </div>

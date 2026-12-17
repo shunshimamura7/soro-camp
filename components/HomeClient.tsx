@@ -30,6 +30,12 @@ type Props = {
   mode?: "top" | "results";
 };
 
+/**
+ * トップの「◯件を表示」から移ってきたときの条件（ページをまたいで残る印）。
+ * 移った先はこれで最初から絞り込んだ状態で描く（URL から読み直すまでの一瞬、全件が見えていた）。一番上へ戻すのにも使う
+ */
+const arrivedFromTop: { current: null | { filters: Filters; sort: SortKey; typeTab: TypeTab } } = { current: null };
+
 /** 条件を URL のクエリにする（/search で復元できる形） */
 function buildQuery(filters: Filters, sort: SortKey, typeTab: TypeTab): string {
   const q = new URLSearchParams();
@@ -46,9 +52,10 @@ function buildQuery(filters: Filters, sort: SortKey, typeTab: TypeTab): string {
 export default function HomeClient({ backed, pending, mode = "top" }: Props) {
   const isTop = mode === "top";
   const router = useRouter();
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
-  const [sort, setSort] = useState<SortKey>("soloScore");
-  const [typeTab, setTypeTab] = useState<TypeTab>("campground");
+  const [arrived] = useState(() => (mode === "results" ? arrivedFromTop.current : null));
+  const [filters, setFilters] = useState<Filters>(arrived?.filters ?? DEFAULT_FILTERS);
+  const [sort, setSort] = useState<SortKey>(arrived?.sort ?? "soloScore");
+  const [typeTab, setTypeTab] = useState<TypeTab>(arrived?.typeTab ?? "campground");
   const [mapOpen, setMapOpen] = useState(false);
   const [showEvidencePending, setShowEvidencePending] = useState(false);
   const [onlyFavs, setOnlyFavs] = useState(false);
@@ -90,6 +97,16 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
    */
   const showList = !isTop;
   const restored = useRef(false);
+  useEffect(() => {
+    if (isTop || !arrived) return;
+    arrivedFromTop.current = null;
+    // トップのシートが閉じるときに元のスクロール位置へ戻す処理が、移った先にも効いてしまうので、ここで一番上へ
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prev;
+  }, [isTop, arrived]);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const next: Filters = { ...DEFAULT_FILTERS };
@@ -136,12 +153,10 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
     const params = new URLSearchParams(qs);
     if (open) params.set("open", "1");
     const s2 = params.toString();
-    // シートが閉じて元の位置へ戻す処理が終わってから移る（先に移ると、移った先が途中までスクロールした状態になる）
-    // Next は移った先の「ページ部分」の頭へスクロールするので、サイトの見出し（ロゴ）が隠れる。自分で一番上へ戻してから移る
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-      router.push(s2 ? `/search?${s2}` : "/search", { scroll: false });
-    }, 0);
+    // シートは閉じずに、そのまま一覧ページへ移る（2026-12-17 しゅん「押す→すぐ切り替わらない。一瞬おかしい」）。
+    // 先にシートを閉じると、トップの写真が一瞬見えてから切り替わっていた。移った先は一番上から見せる（下の arrivedFromTop）
+    arrivedFromTop.current = { filters, sort, typeTab };
+    router.push(s2 ? `/search?${s2}` : "/search", { scroll: false });
   };
 
   const [morePending, startMore] = useTransition();
@@ -309,6 +324,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
         onTypeTabChange={(t) => startTransition(() => setTypeTab(t))}
         onApply={isTop ? () => goResults(window.matchMedia("(min-width: 768px)").matches) : undefined}
         jumpOnApply={!isTop}
+        closeOnApply={!isTop}
         hideBar={isTop}
         typeCounts={typeCounts}
         savedCount={favCount}
