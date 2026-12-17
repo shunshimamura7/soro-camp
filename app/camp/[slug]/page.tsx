@@ -21,18 +21,18 @@ export async function generateStaticParams() {
 }
 
 const FACT_ITEMS: [OfficialFactKey, string][] = [
-  ["solo", "ソロ向け"],
-  ["access", "アクセス"],
-  ["checkin", "チェックイン／アウト"],
-  ["ground", "区画と地面"],
-  ["toilet", "トイレ"],
-  ["shower", "シャワー"],
-  ["jikabi", "直火（地面での焚き火）"],
-  ["bike", "バイク"],
-  ["road", "道・路面"],
-  ["manager", "管理人"],
-  ["nightGate", "夜の出入り"],
-  ["women", "女性向けの区画・設備"],
+  ["solo", "⛺ ソロ"],
+  ["access", "🚗 アクセス"],
+  ["checkin", "🕐 チェックイン／アウト"],
+  ["ground", "🌱 区画と地面"],
+  ["toilet", "🚻 トイレ"],
+  ["shower", "🚿 シャワー"],
+  ["jikabi", "🔥 直火（地面での焚き火）"],
+  ["bike", "🏍 バイク"],
+  ["road", "🛣 道・路面"],
+  ["manager", "🏠 管理人"],
+  ["nightGate", "🌙 夜の出入り"],
+  ["women", "♀ 女性向けの区画・設備"],
 ];
 
 function priceSummary(camp: Campground): string | null {
@@ -368,10 +368,13 @@ export default async function CampDetailPage({
             ) : price ? (
               <>
                 <p className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-[13px] text-[#6b5d50]">{isWild ? "料金" : "ソロ1名1泊"}</span>
+                  <span className="text-[13px] text-[#6b5d50]">{isWild ? (camp.priceMin > 0 ? "協力金（ひとり）" : "料金") : "⛺ ひとり1泊"}</span>
                   <span className="text-[26px] sm:text-[30px] font-bold text-[#1c1814] tabular-nums">{price}</span>
-                  {!isWild && <span className="text-[13px] font-semibold text-[#2a6e3f]">公式で確認済み</span>}
+                  {!isWild && <span className="inline-flex items-center rounded-full bg-[#e7f3ea] px-2 py-0.5 text-[12px] font-bold text-[#2a6e3f]">✓ 公式で確認</span>}
                 </p>
+                {isWild && camp.priceMin > 0 && camp.priceNote && (
+                  <p className="mt-1 text-[13px] text-[#4a3f35]">{camp.priceNote}</p>
+                )}
                 {!isWild && camp.priceNote && (
                   <details className="mt-1 group">
                     <summary className="cursor-pointer list-none inline-flex items-center min-h-[44px] text-[13px] font-semibold text-[#b5440e]">
@@ -434,10 +437,10 @@ export default async function CampDetailPage({
           {camp.telNote && !camp.tel && <p className="mt-2 text-[12px] text-[#6b5d50]">{camp.telNote}</p>}
 
           <p className="mt-3 text-[12px] text-[#6b5d50]">
-            {isUnverified ? "確認した日は記録していません" : `この施設の情報を確認した日：${camp.lastVerified}`}
+            {isUnverified ? "確認した日は記録していません" : `🗓 情報を確かめた日：${camp.lastVerified}`}
             {staleMonths >= 3 && (
               <span className="block mt-0.5 font-semibold text-[#7a4a10]">
-                確認から{staleMonths}か月たっています。料金・営業期間は公式で再確認してください。
+                確かめてから{staleMonths}か月たってるので、料金と営業期間は行く前に公式でもう一度見てね。
               </span>
             )}
           </p>
@@ -454,7 +457,7 @@ export default async function CampDetailPage({
             {/* 野営地の前提。cautions の前に必ず出す */}
             {isWild && (
               <section className="bg-[#fdf3ea] rounded-2xl p-4 sm:p-5 border border-[#e3c6a6]">
-                <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">この場所について</h2>
+                <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">🏕 この場所について</h2>
                 <p className="text-[13px] font-semibold text-[#7a4a10] mb-2">自己責任の場所です。初めての一人キャンプならキャンプ場をおすすめします。</p>
                 <ul className="flex flex-col gap-1.5 text-[13px] sm:text-sm text-[#4a3f35] leading-relaxed list-disc pl-5">
                   <li>キャンプ場のような予約・受付・常駐の管理人は、ないことが多い場所です。受付や管理の有無はこの場所ごとに違うので、下の注意を確認してください。</li>
@@ -483,7 +486,7 @@ export default async function CampDetailPage({
 
             {camp.soloComment && (
               <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
-                <h2 className="text-[15px] font-bold text-[#1c1814] mb-2">ソロキャンパーへのひとこと</h2>
+                <h2 className="text-[15px] font-bold text-[#1c1814] mb-2">💬 ソロキャンパーへのひとこと</h2>
                 <p className="text-[15px] text-[#1c1814] leading-[1.8]">
                   <RichText text={camp.soloComment} />
                 </p>
@@ -502,7 +505,7 @@ export default async function CampDetailPage({
             */}
             {!isWild && (
               <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
-                <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">公式ページに書いてあること</h2>
+                <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">📄 公式ページに書いてあること</h2>
                 <p className="text-[12px] text-[#6b5d50] mb-2">公式サイトの文章をそのまま引用しています（{facts?.fetchedAt ?? "2026-11-05"} に取得）。</p>
                 <dl>
                   {FACT_ITEMS.filter(([k]) => facts?.[k]).map(([k, label]) => {
@@ -541,7 +544,7 @@ export default async function CampDetailPage({
               </section>
             )}
             <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
-              <h2 className="text-[15px] font-bold text-[#1c1814] mb-2">場所</h2>
+              <h2 className="text-[15px] font-bold text-[#1c1814] mb-2">📍 場所</h2>
               <p className="text-[14px] text-[#1c1814]">{camp.address}</p>
               {!hasUsableCoord(camp) && (
                 <p className="mt-1 text-[12px] text-[#6b5d50]">公式の地図から位置を取れていないので、このサイトの地図にはピンを出していません。Googleマップは施設名と住所で開きます。</p>
@@ -575,7 +578,7 @@ export default async function CampDetailPage({
 
           <div className="flex flex-col gap-4 sm:gap-6">
             <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
-              <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">{isWild ? "調べて分かったこと" : "施設情報（公式で確認できたもの）"}</h2>
+              <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">{isWild ? "🔎 調べて分かったこと" : "🏷 施設情報（公式で確認できたもの）"}</h2>
               <dl>
                 {known.map((r) => (
                   <div key={r.label} className="flex flex-col sm:flex-row sm:gap-3 py-2.5 border-b border-[#f0eae1] last:border-b-0">
@@ -605,7 +608,7 @@ export default async function CampDetailPage({
 
             {camp.source && camp.source.length > 0 && (
               <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
-                <h2 className="text-[15px] font-bold text-[#1c1814] mb-2">確認した情報源</h2>
+                <h2 className="text-[15px] font-bold text-[#1c1814] mb-2">🔗 確認した情報源</h2>
                 <ul className="space-y-1 text-[13px] leading-relaxed text-[#4a3f35]">
                   {camp.source.map((source) => {
                     const url = source.match(/https?:\/\/\S+/)?.[0];

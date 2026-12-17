@@ -16,7 +16,7 @@ function getFeatureTags(f: Campground["features"], bathFilterActive: boolean): F
   if (f.wifi)                    tags.push({ key: "wifi",    icon: "📶", label: "Wi-Fi" });
   if (f.reservation === "不要")  tags.push({ key: "noRes",   icon: "✅", label: "予約不要" });
   if (f.fishing)                 tags.push({ key: "fishing", icon: "🎣", label: "釣り可" });
-  if (f.firewood)                tags.push({ key: "firewood",icon: "🪵", label: "薪" });
+  if (f.firewood)                tags.push({ key: "firewood",icon: "🪵", label: "薪が買える" });
   return tags;
 }
 
@@ -110,39 +110,43 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
         <div className="px-4 pb-2.5 flex flex-wrap gap-1.5">
           <RestrictionChips restrictions={camp.restrictions} />
           <EligibilityChip eligibility={camp.eligibility} />
-          {isWild && <span className={`${chip} border-[#e8611f] bg-white text-[#b5440e]`}>野営地</span>}
+          {isWild && <span className={`${chip} border-[#e8611f] bg-white text-[#b5440e]`}>🏕 野営地</span>}
           {tolerated && (
-            <span className={warnChip} title="自治体が公認した野営地ではありません。黙認されている場所です">公認なし</span>
+            <span className={warnChip} title="自治体が公認した野営地ではありません。黙認されている場所です">⚠️ 公認なし</span>
           )}
           {isWild && <span className={warnChip}>{wildToiletLabel(camp.features.toilet)}</span>}
-          {noBonfire && <span className={greyChip}>焚き火不可</span>}
-          {!evidence && <span className={warnChip}>情報確認中</span>}
-          {camp.needsVerify && <span className={warnChip}>要確認</span>}
-          {!coord && <span className={greyChip}>地図ピン未取得</span>}
-          {nightAway && <span className={warnChip}>夜は管理人不在（公式）</span>}
+          {noBonfire && <span className={greyChip}>🚫🔥 焚き火不可</span>}
+          {!evidence && <span className={warnChip}>🔎 情報確認中</span>}
+          {camp.needsVerify && <span className={warnChip}>🔎 要確認</span>}
+          {!coord && <span className={greyChip}>📍 地図の位置は準備中</span>}
+          {nightAway && <span className={warnChip}>🌙 夜は管理人がいない</span>}
         </div>
       )}
 
       {/* 4. 料金（ソロ1名1泊の総額） */}
       <div className="px-4 pb-2.5">
         {isWild ? (
-          <p className="text-[20px] font-bold text-[#1c1814]">無料</p>
+          camp.priceMin > 0 ? (
+            <p className="text-[20px] font-bold text-[#1c1814]">協力金 ¥{camp.priceMin.toLocaleString()}<span className="ml-1.5 text-[12px] font-normal text-[#6b5d50]">ひとり</span></p>
+          ) : (
+            <p className="text-[20px] font-bold text-[#1c1814]">🆓 無料</p>
+          )
         ) : priceUnverified ? (
           <p className="text-[15px] font-bold text-[#7a4a10]">
-            料金 要確認
-            <span className="ml-1.5 text-[12px] font-normal text-[#6b5d50]">公式に記載なし・未確認</span>
+            💴 料金はまだ確認中
+            <span className="ml-1.5 text-[12px] font-normal text-[#6b5d50]">公式に載っていない</span>
           </p>
         ) : priceUnknown ? (
           <p className="text-[15px] font-bold text-[#1c1814]">要問合せ</p>
         ) : (
           <>
             <p className="flex flex-wrap items-baseline gap-x-1.5">
-              <span className="text-[12px] text-[#6b5d50]">ソロ1泊</span>
+              <span className="text-[12px] text-[#6b5d50]">⛺ ひとり1泊</span>
               <span className="text-[21px] font-bold text-[#1c1814] tabular-nums">¥{camp.priceMin.toLocaleString()}〜</span>
-              <span className="text-[12px] font-semibold text-[#2a6e3f]">公式で確認</span>
+              <span className="inline-flex items-center rounded-full bg-[#e7f3ea] px-2 py-0.5 text-[11px] font-bold text-[#2a6e3f]">✓ 公式で確認</span>
             </p>
             {camp.priceNote && (
-              <p className="mt-0.5 text-[12px] text-[#6b5d50] line-clamp-2">
+              <p className="mt-0.5 text-[12px] text-[#6b5d50] line-clamp-1">
                 <RichText text={camp.priceNote} strongClassName="font-normal" />
               </p>
             )}
@@ -154,15 +158,14 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
         <p className="px-4 pb-1 text-[12px] text-[#4a3f35]">
           <span aria-hidden="true">{of.access.kind === "train" ? "🚉 " : "🚗 "}</span>
           {of.access.status}
-          <span className="ml-1 text-[#6b5d50]">（公式）</span>
         </p>
       )}
       {ci && (ci.in || ci.out) && (
         <p className="px-4 pb-2.5 text-[12px] text-[#4a3f35]">
+          <span aria-hidden="true">🕐 </span>
           {ci.in && <>IN <b className="font-semibold text-[#1c1814]">{ci.in}</b></>}
           {ci.in && ci.out && <span aria-hidden="true"> ／ </span>}
           {ci.out && <>OUT <b className="font-semibold text-[#1c1814]">{ci.out}</b></>}
-          <span className="ml-1 text-[#6b5d50]">（公式）</span>
         </p>
       )}
 

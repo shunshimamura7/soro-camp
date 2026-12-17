@@ -55,7 +55,7 @@ type FeatureGroup = { title: string; items: FeatureFilter[] };
 
 const FEATURE_GROUPS: FeatureGroup[] = [
   {
-    title: "設備",
+    title: "🛁 設備",
     items: [
       { key: "bath",          label: "♨️ 風呂あり" },
       { key: "shower",        label: "🚿 シャワー" },
@@ -64,14 +64,14 @@ const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    title: "買える",
+    title: "🛒 買える",
     items: [
       { key: "firewood", label: "🪵 薪を買える" },
       { key: "shop",     label: "🏪 売店あり" },
     ],
   },
   {
-    title: "その他",
+    title: "✨ その他",
     items: [
       { key: "pet",           label: "🐕 ペット可" },
       { key: "carIn",         label: "🚗 車横付け" },
@@ -90,7 +90,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    title: "公式ページに書いてある",
+    title: "📄 公式ページに書いてある",
     items: [
       { key: "soloSite",     label: "⛺ ソロ専用サイト・ソロ料金" },
       { key: "bikeOk",       label: "🏍 バイクで利用可" },
@@ -339,7 +339,7 @@ export default function FilterBar({
       </div>
 
       <div>
-        <p className="text-[12px] font-bold text-[#d6cfc5] mb-1.5">県</p>
+        <p className="text-[12px] font-bold text-[#d6cfc5] mb-1.5">🗾 県</p>
         <div className="flex flex-wrap items-center gap-2">
           {PREFECTURES.map((p) => {
             const selected = filters.prefecture === p;
@@ -363,7 +363,7 @@ export default function FilterBar({
 
       <div>
         <div className="flex items-baseline gap-2">
-          <span className="text-[12px] font-bold text-[#d6cfc5]">予算（ソロ1名1泊の総額）</span>
+          <span className="text-[12px] font-bold text-[#d6cfc5]">💴 予算（ひとり1泊の総額）</span>
           <span className="text-[14px] font-semibold text-[#f3efe9]">
             {budgetLabel}
             <span data-count className="ml-1.5 tabular-nums font-normal text-[#e2dbd1]">{budgetCount}件</span>
@@ -423,8 +423,8 @@ export default function FilterBar({
         <div key={group.title}>
           <p className="text-[12px] font-bold text-[#d6cfc5] mb-1.5">
             {group.title}
-            {group.title === "設備" && <span className="ml-2 font-normal">※件数は公式で「あり」と確認できた施設だけ</span>}
-            {group.title === "公式ページに書いてある" && <span className="ml-2 font-normal">※公式の文章にはっきり書いてある施設だけ。書いていない施設は「不可」ではありません</span>}
+            {group.title === "🛁 設備" && <span className="ml-2 font-normal">※件数は公式で「あり」と確認できた施設だけ</span>}
+            {group.title === "📄 公式ページに書いてある" && <span className="ml-2 font-normal">※公式の文章にはっきり書いてある施設だけ。書いていない施設は「不可」ではありません</span>}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
             {group.items.map(renderFeature)}
@@ -466,7 +466,7 @@ export default function FilterBar({
             aria-controls={isDesktop ? "filter-panel" : "filter-sheet"}
             className="shrink-0 inline-flex items-center gap-1.5 h-11 px-3 rounded-xl border border-[#e8611f] text-[#f3efe9] text-[14px] font-bold hover:bg-[#1c1a17] transition-colors"
           >
-            <span aria-hidden="true">⚙</span>
+            <span aria-hidden="true">🔍</span>
             <span>絞り込み</span>
             {activeConditionCount > 0 && (
               <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-[#e8611f] text-[#0e0d0b] text-[12px] font-bold tabular-nums">

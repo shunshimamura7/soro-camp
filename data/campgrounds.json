@@ -25011,5 +25011,57 @@
       "https://miyakoda-bbq-field.com/camp/",
       "https://miyakoda-bbq-field.com/reserve/"
     ]
+  },
+  {
+    "id": "okura-kogen-tentsite",
+    "slug": "okura-kogen-tentsite",
+    "name": "大倉高原テントサイト",
+    "prefecture": "神奈川",
+    "area": "秦野・表丹沢",
+    "address": "神奈川県秦野市（表丹沢・大倉尾根の標高約600m。番地は公式に記載なし）",
+    "type": "wild",
+    "status": "active",
+    "wildStatus": "公認",
+    "cautions": [
+      "**火を燃やすのは全部禁止。**公式は、炭や薪に火をつけることを禁じている（台を使う場合も含む）。調理はバーナー・カセットコンロで必要最低限（自己責任）",
+      "**車では行けない。**県立秦野戸川公園から登山道を徒歩約50分。荷物は全部背負って上がる",
+      "**飲み水は必ず持って行く。**水場は沢水で要煮沸、天候で断水することがある。12〜2月は水量が減る・凍結で断水していることがある（公式）",
+      "**敷地は私有地。**秦野市が管理しているが、土地所有者への配慮をと公式が呼びかけている。ゴミは全部持ち帰り",
+      "トイレは環境配慮型の山岳トイレ。紙は無いので持参し、流さない。協力金1回100円",
+      "予約は不要で、空いている場所に張る（約20張）。受付・管理人はいない",
+      "**座標が未取得。**公式に地図の座標が無いので、地図にピンを出していない"
+    ],
+    "lat": 0,
+    "lng": 0,
+    "coordsVerified": false,
+    "needsCoord": true,
+    "priceMin": 500,
+    "priceMax": 500,
+    "priceVerified": true,
+    "priceNote": "テントサイト利用者協力金。公式「1人あたり500円」（令和6年12月1日から）。テント泊・ハンモック泊が対象。トイレは別に1回100円の協力金",
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "features": {
+      "bonfire": false,
+      "bonfireNote": "禁止（公式：焚き火台の使用を含む焚火、炭や薪に火をつける行為などは禁止）",
+      "toilet": "あり（山岳トイレ・紙なし・協力金100円）",
+      "carIn": false,
+      "reservation": "不要",
+      "garbage": "全て持ち帰り"
+    },
+    "season": "通年（12〜2月は水場の水量減少・断水の可能性あり）",
+    "soloComment": "秦野市が管理する、表丹沢の登山道に接するテントサイト。標高約600m、公式が「ソロキャンプや塔ノ岳登山の際に利用されています」と書く場所で、予約なし・協力金500円で張れる。車は入れず歩いて上がる、火はバーナーだけの山のテント場。",
+    "tel": "0463-82-9648",
+    "officialUrl": "https://www.city.hadano.kanagawa.jp/kanko/tozan-hiking/3717.html",
+    "lastVerified": "2026-12-17",
+    "source": [
+      "秦野市公式「大倉高原テントサイト」（観光振興課、2026-01-30更新） https://www.city.hadano.kanagawa.jp/kanko/tozan-hiking/3717.html"
+    ]
   }
 ]

@@ -171,9 +171,9 @@ export default function HomeClient({ backed, pending }: Props) {
           <span className="text-[#b5440e]">ソロキャンプ場</span>を探す
         </h1>
         <ul className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[13px] sm:text-[14px] text-[#4a3f35] [text-wrap:balance]">
-          <li><Link href="/about#price" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]"><b className="text-[#1c1814]">ソロ1名1泊の総額</b>で比べる</Link></li>
-          <li><Link href="/about#evidence" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">料金・設備は<b className="text-[#1c1814]">公式の原文つき</b></Link></li>
-          <li><Link href="/about#unknown" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">分からないことは<b className="text-[#1c1814]">「未確認」</b>と書く</Link></li>
+          <li><Link href="/about#price" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">💴 <b className="text-[#1c1814]">ひとり1泊いくら</b>かで比べられる</Link></li>
+          <li><Link href="/about#evidence" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">📄 料金・設備は<b className="text-[#1c1814]">公式ページで確かめた</b>ものだけ</Link></li>
+          <li><Link href="/about#unknown" className="underline decoration-[#d8c3ad] underline-offset-2 hover:text-[#b5440e]">🤔 分からないことは<b className="text-[#1c1814]">正直に「未確認」</b></Link></li>
         </ul>
         <p className="mt-2 text-[12px] sm:text-[13px] text-[#6b5d50]">
           キャンプ場 <b className="text-[#1c1814]">{backedCamp}件</b>（料金を公式で確認 {priceChecked}件）・
