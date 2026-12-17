@@ -132,11 +132,12 @@ export default function HomeClient({ backed, pending }: Props) {
 
   /** 特集タイル。件数は絞り込みと同じ判定（countMatching）で数える */
   const features = useMemo(() => ([
+    { key: "soloSite", img: "/feature-lantern.jpg", alt: "夜のテーブルにランタンとグラス（運営者撮影）", title: "ひとりの夜を、\nゆっくり。", sub: "ソロ専用サイト・ソロ料金", wide: true },
     { key: "jikabiOk", img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", sub: "直火OK（一部含む）" },
     { key: "firewood", img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", sub: "薪が買える" },
     { key: "bath", img: "/feature-onsen.jpg", alt: "キャンプ場にある温泉の入口の看板（運営者撮影）", title: "お風呂つきで、\nあったまる。", sub: "場内にお風呂" },
     { key: "shop", img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", sub: "売店がある" },
-  ] as const).map((f) => ({ ...f, n: countMatching(scopedCamps, DEFAULT_FILTERS, { [f.key]: true }) })), [scopedCamps]);
+  ] as const).map((f) => ({ ...f, wide: "wide" in f && f.wide, n: countMatching(scopedCamps, DEFAULT_FILTERS, { [f.key]: true }) })), [scopedCamps]);
 
   /** トップの検索バー・「01〜03」から絞り込みを開く。FilterBar が受け取って、該当の段までスクロールする */
   const openFilter = (section: "area" | "budget" | "features") =>
@@ -223,9 +224,9 @@ export default function HomeClient({ backed, pending }: Props) {
                   onFiltersChange({ ...DEFAULT_FILTERS, [f.key]: true });
                   requestAnimationFrame(() => document.querySelector('[data-testid="filter-bar"]')?.scrollIntoView({ block: "start" }));
                 }}
-                className="relative block overflow-hidden bg-[#24201b] text-left"
+                className={`relative block overflow-hidden bg-[#24201b] text-left ${f.wide ? "col-span-2" : ""}`}
               >
-                <img src={f.img} alt={f.alt} width={600} height={660} loading="lazy" className="block w-full h-[190px] sm:h-[260px] object-cover" />
+                <img src={f.img} alt={f.alt} width={f.wide ? 1200 : 600} height={f.wide ? 675 : 660} loading="lazy" className={`block w-full object-cover ${f.wide ? "h-[200px] sm:h-[320px]" : "h-[190px] sm:h-[260px]"}`} />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <span className="absolute left-3 right-3 bottom-3 flex flex-col gap-1 text-white">
                   <span className="font-mincho text-[19px] sm:text-[24px] font-extrabold leading-[1.3] whitespace-pre-line">{f.title}</span>
