@@ -286,8 +286,8 @@
    "latCandidate": "34.8298956",
    "lngCandidate": "138.8397917",
    "officialUrl": "https://www.instagram.com/kazahana_camp/",
-   "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "独自ドメインの公式サイトは複数の検索手段でも見つからず、確認できた公式チャネルは運営者本人の Instagram（@kazahana_camp。ページタイトルが施設名と一致し、プロフィールに「西伊豆にある【ネイチャービレッジおおたき】のオーナーをしていた嫁祖父からやってみないかとのお言葉を頂き、2025年5月にオープン」と関係者本人の記載）だけ。**そこに住所・電話・料金のいずれも無く**、リンクもXアカウントのみ。西伊豆町公式の宿泊施設一覧にも掲載が無い"
+   "verdict": "門落ち(公式なし)",
+   "reason": "公式は Instagram（https://www.instagram.com/kazahana_camp/）のみ。SNS だけなので通さない。"
   },
   {
    "napId": "11780",
@@ -334,8 +334,8 @@
    "latCandidate": "34.696751",
    "lngCandidate": "138.7624847",
    "officialUrl": "https://www.yu-higaoka-camp.com/",
-   "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "公式（yu-higaoka-camp.com）で住所（静岡県賀茂郡南伊豆町伊浜2222）の一致を確認。各サイト紹介ページ・利用規約ページを見たが**料金の記載が一切ない。**予約は公式ドメイン内の予約システムで行うが、**価格はJSで動的描画されていて静的HTMLに「円」が1件も出てこない**ため、1名1泊の総額を文字情報として確認できない"
+   "verdict": "追加",
+   "reason": "公式 yu-higaoka-camp.com（描画後を確認）で住所『静岡県賀茂郡南伊豆町伊浜2222』一致。予約は公式 /reservation。定員は『5人（20歳以上3人）を超える…利用できません』のみで下限なし。キャンプサイト5エリア、『ソロの方…限定』の狭いサイトあり。料金表は描画後の本文に金額が出ない（料金は画像）。親が 2026-12-18 に住所確認"
   },
   {
    "napId": "11784",
@@ -1341,9 +1341,9 @@
    "napUrl": "https://www.nap-camp.com/shizuoka/13678",
    "latCandidate": "34.8633602",
    "lngCandidate": "139.0880726",
-   "officialUrl": null,
-   "verdict": "門落ち(公式なし)",
-   "reason": "検索で施設公式・自治体公式が出ず（なっぷ・iko-yo・旅行会社のみ）。なっぷの施設タイプはロッジ・ログハウス・コテージのみで、テントサイトの根拠もない。※調査役は『宿泊系』としたが公式で確認していないので親が公式なしに直した"
+   "officialUrl": "https://www.city.minato.tokyo.jp/chiikishinkou/kurashi/hoyoshisetsu/runessa.html",
+   "verdict": "宿泊系のため対象外",
+   "reason": "運営元の港区公式（区民保養施設）に「愛犬と一緒に泊まるコテージタイプのお宿です。愛犬同伴でない場合は宿泊（予約）できません。」、所在地 静岡県伊東市赤沢190-5 で台帳と一致。持ち込みテントのサイトの記載は無い。"
   },
   {
    "napId": "13693",
@@ -1523,7 +1523,7 @@
    "lngCandidate": "138.921070",
    "officialUrl": "https://by-the-sea.jp/",
    "verdict": "UNMEASURED",
-   "reason": "施設公式 by-the-sea.jp はドッグリゾート。グランピングは1名18,000円〜（12,000円超）。「プレミアムキャンプサイト」の料金・条件が公式で読めず、住所の公式掲載も未確認。本人判断へ。"
+   "reason": "公式 by-the-sea.jp が今回も取得不能（curl はプロキシで空応答、WebFetch は ROBOTS_UNREACHABLE）。検索でも公式ページは出ず。前回のグランピング1名18,000円〜（12,000円超）とプレミアムキャンプサイトの料金・住所が未確認のまま。"
   },
   {
    "napId": "13998",
@@ -1582,8 +1582,8 @@
    "latCandidate": "35.0161447",
    "lngCandidate": "139.0668093",
    "officialUrl": "https://www.facebook.com/GrandCereusVillage/",
-   "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "Cue（Manus）調査：公式Facebook・Instagramで住所（宇佐美3506-2）は確認できるが、持ち込みテント泊・料金・公式予約方法の記載なし。"
+   "verdict": "門落ち(公式なし)",
+   "reason": "公式は Facebook のみ。SNS だけなので通さない。"
   },
   {
    "napId": "14102",
@@ -1678,8 +1678,8 @@
    "latCandidate": "34.8217739",
    "lngCandidate": "139.0532437",
    "officialUrl": "https://www.facebook.com/marutetuen/about",
-   "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "Cue（Manus）調査：公式Facebookで「伊豆熱川 丸鉄園」と住所（奈良本1401）を確認。キャンプの料金・予約方法・1名利用の根拠が公式に無い。"
+   "verdict": "門落ち(公式なし)",
+   "reason": "公式は Facebook のみ。SNS だけなので通さない。"
   },
   {
    "napId": "14271",
@@ -1859,7 +1859,7 @@
    "lngCandidate": "139.01617085933685",
    "officialUrl": "https://www.fujihakoneland.or.jp/",
    "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "公式 fujihakoneland.or.jp（函南町桑原笛場1354）にキャンプ場の料金・予約の記載なし。多目的広場の時間貸し（1時間3,000円税別）のみ。"
+   "reason": "公式 fujihakoneland.or.jp トップにキャンプ場オープンとなっぷの予約ウィジェットのみ。テントサイト・料金の記載なし。/camp/ は404。"
   },
   {
    "napId": "14659",
@@ -1883,7 +1883,7 @@
    "lngCandidate": "139.07413660289802",
    "officialUrl": "https://acao.jp/beach",
    "verdict": "UNMEASURED",
-   "reason": "公式 acao.jp/beach/camping は JS 描画で料金が読めない。プレスリリース（公式ではない）では1日1組限定・14,300円/泊＋施設利用料1,500円/名で、1名でも12,000円超の見込み。本人判断へ。"
+   "reason": "12,000円超。公式 acao.jp/beach/camping は JS描画。公式ではないプレスリリース（resemom.jp／PR TIMES 転載）に「料金：14,300円/泊」「1,500円/名の施設利用料」「1日1組限定」。1名でも 15,800円。"
   },
   {
    "napId": "14723",
@@ -1894,8 +1894,8 @@
    "latCandidate": "34.8970333",
    "lngCandidate": "139.0904551",
    "officialUrl": "https://tentresort-izu.com/",
-   "verdict": "UNMEASURED",
-   "reason": "公式LPはSサイト 8,800円〜、公式予約（489ban）は同じテントサイトが6,500円・直前割ソロ限定3,500円と食い違い、1名総額が確定しない。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式 tentresort-izu.com で施設名・住所（〒413-0234 静岡県伊東市池614-168。台帳は池614-171）を確認。stay.php に「テントサイト」S/M/Lサイトあり、人数下限の記載なし。料金は公式の静的ページに無く、予約は公式リンク先の 489ban（メンテナンス中で料金読めず）。休業告知なし。テントの持ち込み可は明記が見当たらない（テントレンタルあり）点は親が要確認。"
   },
   {
    "napId": "14749",
@@ -1906,8 +1906,8 @@
    "latCandidate": "34.69043829272905",
    "lngCandidate": "138.8770556230316",
    "officialUrl": "https://www.vamosuncamp-site.com/",
-   "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "公式 vamosuncamp-site.com で住所（南伊豆町一條693）一致。1日1組の貸切だが公式に料金なし、予約はなっぷのウィジェットのみ。"
+   "verdict": "追加",
+   "reason": "公式 vamosuncamp-site.com の住所「静岡県賀茂郡南伊豆町一條693」が台帳と一致。公式が「キャンプ場予約サイト『なっぷ』からのご予約になります」と案内（なっぷ誘導型）。「バイクソロプラン」「ソロ・デュオプラン」あり。テントサイトあり、休業告知なし。親が 2026-12-18 に住所となっぷ誘導を確認"
   },
   {
    "napId": "14791",
@@ -1966,8 +1966,8 @@
    "latCandidate": "34.637827711707295",
    "lngCandidate": "138.8668582376427",
    "officialUrl": "https://www.izucamp.info/camp",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式 izucamp.info にテントサイトと「ソロキャンパーの方にも好評です」があるが、1泊料金がなく住所も899-113と一致するか確定しない。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式 izucamp.info（森林道楽）。/office に「415-0303 静岡県賀茂郡南伊豆町下賀茂８９９」と旅館業・営業許可番号。/camp に「テントサイトは３０箇所以上」「ソロキャンパーの方にも好評です」。予約リンク先はなっぷのみで公式に料金なし＝なっぷ誘導型。休業告知なし。"
   },
   {
    "napId": "14886",
@@ -1978,8 +1978,8 @@
    "latCandidate": "34.785267686969746",
    "lngCandidate": "139.04123454086155",
    "officialUrl": "https://www.so-an.co.jp/",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式 so-an.co.jp で住所（稲取3348-17）一致。コテージ・フリーサイトの案内はあるが「¥44,000~ / 1名」等で持ち込みテント可・1名総額が確定しない。本人判断へ。"
+   "verdict": "門落ち(公式なし)",
+   "reason": "so-an.co.jp は稲取の町宿「湊庵」の公式で、「so-an morie」「稲取3348-17」「キャンプ」の記載が一切なし。検索も予約サイト・OTAのみ。"
   },
   {
    "napId": "14890",
@@ -2002,8 +2002,8 @@
    "latCandidate": "34.87852227298367",
    "lngCandidate": "138.76922318482514",
    "officialUrl": "https://r.goope.jp/izucamfarm/",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式 r.goope.jp/izucamfarm で住所（伊豆市小下田1953）と料金（オートサイト 平日6,000円～・大人4名まで）を確認。ソロサイトの記述はあるがソロサイト自体の料金が公式で取れず、1名総額が確定しない。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式 r.goope.jp/izucamfarm の /about に「住所 静岡県 伊豆市小下田1953」「直火禁止・ペット可（無料）」。/menu「オートサイト 平日 6,000円～」「金土・祝前日 8,000円」「お盆ハイシーズン 8月12日～16日 9,000円」「オートサイトは車1台分と、大人4名までの料金」。人数下限なし。持ち込みテント可の明記は無い点は親が要確認。"
   },
   {
    "napId": "14914",
@@ -2062,8 +2062,8 @@
    "latCandidate": null,
    "lngCandidate": null,
    "officialUrl": "https://www.hirizohama-seaside-bbq.com/about",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式で住所（南伊豆町入間1675）一致。「Cサイト 6,500円」「宿泊の方は何日止めても2000円」だが、持ち込みテント・1名利用可の記載なし。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式で「静岡県賀茂郡南伊豆町入間1675」一致。「Cサイト 6,500円 （1サイト約70平米）」。宿泊の方は駐車場「2000円」（何日止めても2000円）。人数下限なし。テントの持ち込み可は明記が無く親が要確認。"
   },
   {
    "napId": "14983",
@@ -2242,8 +2242,8 @@
    "latCandidate": "34.8949439",
    "lngCandidate": "138.7723038",
    "officialUrl": "https://www.marinebase-nishiizu.com/",
-   "verdict": "UNMEASURED",
-   "reason": "2026-12-17 描画本文：住所一致・設備は読めるが料金が公式の静的ページに無く、予約は自前のJS予約画面（なっぷ誘導型ではない）。載せるなら needsPrice 扱い（本人判断）"
+   "verdict": "追加",
+   "reason": "公式で「静岡県伊豆市八木沢1363-2」一致。「オートサイトは全サイト約100㎡の広さで、全面芝サイト」計23サイト。料金は公式の静的ページに無く、予約は公式の自前予約画面（JS）。人数下限なし。休業告知なし。持ち込み可の明記は無い点は親が要確認。"
   },
   {
    "napId": "15760",
@@ -2266,8 +2266,8 @@
    "latCandidate": "34.74893670094234",
    "lngCandidate": "139.00208121538162",
    "officialUrl": "https://www.bluemoonterrace.jp/autocamp/",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式 bluemoonterrace.jp/autocamp で住所（河津町見高2）一致。「施設利用料：500円/1人」「区画利用料：3,000円/1区画」だが、泊数単位か・持ち込みテント可・1名可が確定しない。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式 /access に「〒413-0503静岡県賀茂郡河津町見高2」一致。/autocamp に「キャンプができるスペース」「1〜5区画」「施設利用料：500円/1人 区画利用料：3,000円/1区画」。泊数単位の明記が無い（親が要確認）。人数下限なし。持ち込み可の明記は無い点も要確認。"
   },
   {
    "napId": "15767",
@@ -2290,8 +2290,8 @@
    "latCandidate": "34.923462559619836",
    "lngCandidate": "138.98580288887018",
    "officialUrl": "https://himenoyumother.com/",
-   "verdict": "門落ち(料金も予約も公式に無し)",
-   "reason": "Cue（Manus）調査：公式 himenoyumother.com に「ソロキャンプを主体とした…キャンプのできるサービス」とあるが、宿泊の料金・条件・予約案内が公式に無い。"
+   "verdict": "UNMEASURED",
+   "reason": "公式 himenoyumother.com に『一日１組限定で貸切のキャンプ』、予約はなっぷ。住所は『伊豆市姫之湯』のみで番地なし、持ち込みテント泊の明記が公式に無いため確定できず。"
   },
   {
    "napId": "15816",
@@ -2433,9 +2433,9 @@
    "napUrl": "https://www.nap-camp.com/shizuoka/16144",
    "latCandidate": "35.0108196069886",
    "lngCandidate": "138.93948494007265",
-   "officialUrl": "https://kanogawakamishima.com/",
-   "verdict": "UNMEASURED",
-   "reason": "公式で住所（伊豆の国市神島141-4）一致、キャンププラン（1区画6名まで）あり。料金はHTMLコメント混在で読みが確定せず、1名可の記載もない。本人判断へ。"
+   "officialUrl": "https://kanogawakamishima.com/bbq-camp/",
+   "verdict": "追加",
+   "reason": "公式 kanogawakamishima.com のトップとBBQ・キャンプページに住所『静岡県伊豆の国市神島141-4』（台帳と一致）。キャンププラン『機材・食材持ち込みプラン』『1区画（7m×8m）6名様まで』『13：00～翌10：00』。人数下限の記載なし。予約は公式ページ内に埋め込まれたなっぷ予約ウィジェット（nap-camp.com/widget/search/16144/）。休業告知なし（2026/11/24付の新着あり）。検索不要（前回URLから直接取得）。"
   },
   {
    "napId": "16145",
@@ -2471,7 +2471,7 @@
    "lngCandidate": "138.80829093313523",
    "officialUrl": "https://izuglam385.com/",
    "verdict": "UNMEASURED",
-   "reason": "公式で住所（西伊豆町一色385）一致。キャンプサイト4区画はあるが、持ち込みテント可否・1名可・料金が静的ページから取れない（空室カレンダーはJS）。本人判断へ。"
+   "reason": "公式で住所『静岡県賀茂郡西伊豆町一色385番地』一致、キャンプサイト4区画（1サイト平均100m2、共有トイレ・コインシャワー）あり。ただし公式に料金の記載なし（予約は自前JS画面 rsv.temanasi.jp/80/room/search、静的HTMLに金額なし）、かつ『持ち込みテントで設営できる』旨の明記も公式に無い（『自由なレイアウトができ』『キャンプの場合は汚物を持ち帰り』『ペット同伴 500円/1匹』のみ）。グランピング主体の施設で、持ち込み可が確認できないため追加にせず本人判断へ。"
   },
   {
    "napId": "16178",
@@ -2806,8 +2806,8 @@
    "latCandidate": "34.68489223679195",
    "lngCandidate": "138.7683863356125",
    "officialUrl": "https://megumi-camp.eyado.net/",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式で住所（南伊豆町伊浜504-2）とサイト料金（6,600円〜、ドライバー1名含む／大人1人600円）を確認したが、1名利用可と総額の数え方が確定しない。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式 megumi-camp.eyado.net の各ページに住所『静岡県賀茂郡南伊豆町伊浜504-2』（台帳と一致）、オートキャンプサイト6区画、料金表あり。FAQに『風状況を判断し設営をお願い致します』『タープは張れますか』とあり持ち込み設営前提。1名総額は12,000円以下。2025年2月オープン、休業告知なし。"
   },
   {
    "napId": "16741",
@@ -2866,8 +2866,8 @@
    "latCandidate": "34.91557956608621",
    "lngCandidate": "138.8091155997013",
    "officialUrl": "https://www.sakurayama-izu.com/",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式で住所（伊豆市土肥2389-2）とオートサイトを確認したが、持ち込みサイトの基本料金と単独利用可否が公式で確定しない（「2名様～」は手ぶらキャンプの条件）。本人判断へ。"
+   "verdict": "追加",
+   "reason": "公式 sakurayama-izu.com に住所『静岡県伊豆市土肥2389-2』（台帳と一致）。オートサイト全13区画（約100㎡、全面芝）。『2名様～』は『手ぶらキャンプ』（レンタルプラン）の条件で、オートサイトに人数下限の記載なし。公式サイトの『ご予約はこちら』は nap-camp.com/shizuoka/16803 へ誘導（なっぷ誘導型）。公式に料金記載なし。休業告知なし。"
   },
   {
    "napId": "16807",
@@ -2878,8 +2878,8 @@
    "latCandidate": "34.86630899063513",
    "lngCandidate": "138.91874335456163",
    "officialUrl": "https://www.instagram.com/koniwa_camp/",
-   "verdict": "UNMEASURED",
-   "reason": "Cue（Manus）調査：公式Instagramは「2025年8月…伊豆・天城に新しくオープンした手ぶらキャンプ場」。公式サイト niwa-camp.jp は開けず、持ち込みテント可・料金・番地を確認できない。本人判断へ。"
+   "verdict": "門落ち(公式なし)",
+   "reason": "公式はInstagram（https://www.instagram.com/koniwa_camp/）のみ。niwa-camp.jp / koniwa-camp.jp は接続不可（プロキシ502）。WebSearch『koniwa CAMP 天城湯ヶ島 公式サイト 手ぶらキャンプ』もなっぷ・予約サイトのみ。SNSのみのため門落ち。"
   },
   {
    "napId": "16810",
@@ -2952,8 +2952,8 @@
    "latCandidate": null,
    "lngCandidate": null,
    "officialUrl": "https://www.town.matsuzaki.shizuoka.jp/docs/2016020400629/",
-   "verdict": "UNMEASURED",
-   "reason": null,
+   "verdict": "門落ち(料金も予約も公式に無し)",
+   "reason": "松崎町公式『キャンプ場』ページ（town.matsuzaki.shizuoka.jp/docs/2016020400629/）に名称・住所（賀茂郡松崎町松崎507）・電話0558-42-0898のみで、料金・予約・テントサイトの記載なし。施設独自の公式サイトはWebSearchでも見つからず（なっぷ・民間ポータルのみ）。",
    "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
   },
   {
@@ -2965,8 +2965,8 @@
    "latCandidate": null,
    "lngCandidate": null,
    "officialUrl": "https://www.town.matsuzaki.shizuoka.jp/docs/2016020400629/",
-   "verdict": "UNMEASURED",
-   "reason": null,
+   "verdict": "門落ち(料金も予約も公式に無し)",
+   "reason": "松崎町公式『キャンプ場』ページに名称・住所（賀茂郡松崎町石部）・電話080-2633-2388のみ。番地・料金・予約・テントサイトの記載なし。施設独自の公式サイトはWebSearchでも見つからず。",
    "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
   },
   {
@@ -2978,8 +2978,8 @@
    "latCandidate": null,
    "lngCandidate": null,
    "officialUrl": "https://marinsidecamp.com/",
-   "verdict": "UNMEASURED",
-   "reason": null,
+   "verdict": "門落ち(公式なし)",
+   "reason": "入力の officialUrl https://marinsidecamp.com/ は http/https・www有無とも接続不可（DNS解決せず）。WebSearchでも公式・自治体公式は見つからず（なっぷ・hinata・観光ポータルのみ）。",
    "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
   },
   {
@@ -3007,21 +3007,112 @@
    "verdict": "追加",
    "reason": "公式 washizawacamp.com で所在地「静岡県浜松市浜名区鷲沢町428」一致。料金改定告知「キャンプ場利用料金：各区画3,300円（駐車場1台分を含む）」（2024年9月1日ご利用分より）。区画表に旧額2,000円が残るが改定告知を正とした。予約は公式予約ページ。親が curl で原文確認（2026-12-17）",
    "source": "discovery-2026-12-17（なっぷ以外：自治体公式・県の一覧・施設公式から）"
+  },
+  {
+   "napId": "D014",
+   "name": "南伊豆Geo Garden Hills（ジオガーデンヒルズ）キャンプ場",
+   "muni": "南伊豆町",
+   "address": "静岡県賀茂郡南伊豆町伊浜2686-17",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://geo-garden.com/",
+   "verdict": "追加",
+   "reason": "公式 geo-garden.com で住所『〒415-0531 静岡県賀茂郡南伊豆町伊浜 2686-17』が一致。オートキャンプ場・ソロサイト(E-1)あり。ソロサイト1泊 平日¥3,000/週末¥4,000/ハイシーズン¥5,500＋施設利用料 大人1人1泊¥1,000（税込）。2026.11.01プレオープン、予約受付中。親が 2026-12-18 に公式を取り直して原文を確認",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
+  },
+  {
+   "napId": "D015",
+   "name": "手石キャンプ場（TEISHI CAMPING GROUND）",
+   "muni": "南伊豆町",
+   "address": "静岡県賀茂郡南伊豆町手石1212-1",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://teishicamping.github.io/",
+   "verdict": "追加",
+   "reason": "公式 teishicamping.github.io で住所『〒415-0153 静岡県賀茂郡南伊豆町手石1212-1』が一致。『宿泊｜ソロキャンプ 3,500円 1泊・1名利用』（税込）。予約は電話のみ（090-6156-7424）。親が 2026-12-18 に原文確認",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
+  },
+  {
+   "napId": "D016",
+   "name": "はまぼうキャンプ場",
+   "muni": "下田市",
+   "address": "静岡県下田市吉佐美1751-3",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://ya62626.wixsite.com/hamabou-camp",
+   "verdict": "門落ち(公式なし)",
+   "reason": "wixsite は『キャンプ場のオーナーに許可をいただき、開設致しました』とあり第三者が作ったサイト。料金・予約方法・テントサイトの記載なし。施設自身の公式は見つからず。",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
+  },
+  {
+   "napId": "D017",
+   "name": "ガーデンヴィラ白浜キャンプ場",
+   "muni": "下田市",
+   "address": "静岡県下田市白浜2644-1",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://gardenvilla.jp/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式 gardenvilla.jp はリゾートホテル（客室・コテージ・BBQ）で、トップにキャンプ場・テントサイトの記載なし。予約は489ban のホテルプランのみ。",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
+  },
+  {
+   "napId": "D018",
+   "name": "negura campground",
+   "muni": "函南町",
+   "address": "静岡県田方郡函南町平井1689-55",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://negura.website/",
+   "verdict": "追加",
+   "reason": "公式 negura.website のアクセスで『〒419-0107 静岡県田方郡函南町平井 1689-55』が一致。全面フリーサイトのオートキャンプ場、予約は公式予約サイトのみ（FAQ）。料金ページは表が画像で本文に金額なし。人数下限の記載なし。親が 2026-12-18 に住所の原文確認",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
+  },
+  {
+   "napId": "D019",
+   "name": "森のキャンプベース（The Old Bus）",
+   "muni": "沼津市",
+   "address": "静岡県沼津市西浦久料",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://theoldbus.net/campbase/",
+   "verdict": "追加",
+   "reason": "公式 theoldbus.net/campbase/ で沼津市西浦久料・若松海水浴場バス停前（アクセスに『番地がありません』）。1日1組限定のキャンプサイト、予約は公式フォーム。料金は『サイト基本使用料＋人数分の時間利用料』だが金額は本文に無し。人数下限なし（大人1〜6人）。親が 2026-12-18 に原文確認",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
+  },
+  {
+   "napId": "D020",
+   "name": "赤沢ベイ -AkazawaBay- 海のキャンプ場",
+   "muni": "伊東市",
+   "address": "静岡県伊東市赤沢",
+   "napUrl": null,
+   "latCandidate": null,
+   "lngCandidate": null,
+   "officialUrl": "https://www.holly-izu.com/akazawabay",
+   "verdict": "UNMEASURED",
+   "reason": "12,000円超。公式（運営ホリー）で宿泊は『貸切プラン 22,000円 4サイト一括/1泊』のみで、1区画の宿泊料金は無い（1区画は日帰り3,300円のみ）。番地なし。予約はアソビュー。",
+   "source": "discovery-2026-12-18（伊豆：なっぷ以外。施設公式・自治体公式から）"
   }
  ],
  "progress": {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "門の対象": 224,
   "内訳": {
-   "追加": 84,
+   "追加": 99,
    "閉鎖疑い": 23,
-   "門落ち(公式なし)": 42,
-   "宿泊系のため対象外": 32,
-   "門落ち(料金も予約も公式に無し)": 16,
+   "門落ち(公式なし)": 48,
+   "宿泊系のため対象外": 34,
    "門落ち(単独利用不可)": 3,
+   "門落ち(料金も予約も公式に無し)": 12,
    "門落ち(既存レコードと重複)": 7,
    "門落ち(宿泊不可)": 1,
-   "UNMEASURED": 41
+   "UNMEASURED": 29
   },
   "備考": "施設名によるグランピング除外はしていない（山梨ではテントサイト持ちの施設まで落ちていた）。宿泊系かどうかは門の中で公式を見て決める"
  }

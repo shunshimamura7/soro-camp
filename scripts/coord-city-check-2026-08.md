@@ -43,17 +43,17 @@ row.verdict = normalizePref(muni.pref) === normalizePref(camp.prefecture) ? 'OK'
 比較元は **`address` だけ**。`area` は「道志川」「朝霧高原」のような通称なので使えず、
 `prefecture` は address と同じ人が同じ推測から書くので突き合わせても意味がない（§6-15）。
 
-## 集計（全 265件）
+## 集計（全 497件）
 
 | 判定 | 件数 |
 |---|---|
-| `OK` | 205 |
+| `OK` | 468 |
 | `CITY_MISMATCH` | 2 |
 | `NO_ADDRESS` | 1 |
 | `PREF_MISMATCH` | 1 |
-| `SEA` | 56 |
+| `SEA` | 25 |
 
-うち `WARD_MISMATCH`（OK 扱い）: **0件** ／ address が無く比較できず: **1件**
+うち `WARD_MISMATCH`（OK 扱い）: **1件** ／ address が無く比較できず: **1件**
 
 ## CITY_MISMATCH（2件）
 
@@ -66,15 +66,13 @@ row.verdict = normalizePref(muni.pref) === normalizePref(camp.prefecture) ? 'OK'
 | `yadoriki-camp` | closed | 神奈川県足柄上郡松田町寄3048 | 神奈川県 / **山北町** / 山北 | 402.4m | — |
 | `makioka-fruits-camp` | unverified | 山梨県山梨市牧丘町牧平3041 | 山梨県 / **甲州市** / 塩山中萩原 | 1176.4m | — |
 
-## WARD_MISMATCH（0件・verdict は OK のまま）
+## WARD_MISMATCH（1件・verdict は OK のまま）
 
-**0件。**区を持つレコードは address 側も区まで正しく書けている。
-
-**この節は0件でも必ず出す。**節ごと消えると「区を検査していない」と区別が付かなくなる。
+**市までは一致していて区だけが違うもの。**`coordsGsiChecked` は外れない。
 
 | slug | status | address | 逆ジオ（県 / 市区町村 / 大字） | 標高 | `coordsGsiChecked` |
 |---|---|---|---|---|---|
-| （なし） | | | | | |
+| `tentengo-shibukawa` | active | 静岡県浜松市北区引佐町渋川237-1 | 静岡県 / **浜松市　浜名区** / 引佐町渋川 | 231.6m | — |
 
 ## NO_ADDRESS（1件）
 

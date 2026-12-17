@@ -9549,5 +9549,533 @@
   "soloNote": "1名利用の明記は公式に無い（定員10名までで下限の記載なし）",
   "napUrl": "https://www.nap-camp.com/shizuoka/16634",
   "napName": "MIYAKODA.BBQ.FEILD"
+ },
+ {
+  "napId": "14723",
+  "name": "伊豆高原テントリゾート",
+  "pref": "静岡",
+  "muni": "伊東市",
+  "verdict": "追加",
+  "reason": "公式 tentresort-izu.com で施設名・住所（〒413-0234 静岡県伊東市池614-168。台帳は池614-171）を確認。stay.php に「テントサイト」S/M/Lサイトあり、人数下限の記載なし。料金は公式の静的ページに無く、予約は公式リンク先の 489ban（メンテナンス中で料金読めず）。休業告知なし。テントの持ち込み可は明記が見当たらない（テントレンタルあり）点は親が要確認。",
+  "checkedUrls": [
+   "https://tentresort-izu.com/",
+   "https://tentresort-izu.com/stay.php",
+   "https://tentresort-izu.com/facilities.php",
+   "https://tentresort-izu.com/guide.php",
+   "https://reserve.489ban.net/client/tentresort-izu/0/plan"
+  ],
+  "officialUrl": "https://tentresort-izu.com/",
+  "reservationUrl": "https://reserve.489ban.net/client/tentresort-izu/0/plan",
+  "address": "静岡県伊東市池614-168",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に静的記載なし（予約は公式指定の489ban画面）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://tentresort-izu.com/facilities.php",
+    "quote": "施設内中央にシャワールーム、トイレが２つずつございます。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://tentresort-izu.com/facilities.php",
+    "quote": "施設販売品 薪 炭 チャッカマン ガス缶"
+   }
+  },
+  "nearbyOnsen": "伊豆高原立ち寄りの湯（公式に「当施設から 車で5分」）",
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もなし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/14723",
+  "napName": "伊豆高原テントリゾート"
+ },
+ {
+  "napId": "14869",
+  "name": "Forest Camp 南伊豆",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式 izucamp.info（森林道楽）。/office に「415-0303 静岡県賀茂郡南伊豆町下賀茂８９９」と旅館業・営業許可番号。/camp に「テントサイトは３０箇所以上」「ソロキャンパーの方にも好評です」。予約リンク先はなっぷのみで公式に料金なし＝なっぷ誘導型。休業告知なし。",
+  "checkedUrls": [
+   "https://www.izucamp.info/camp",
+   "https://www.izucamp.info/office",
+   "https://www.izucamp.info/voice",
+   "https://www.izucamp.info/welcome"
+  ],
+  "officialUrl": "https://www.izucamp.info/camp",
+  "reservationUrl": "https://www.nap-camp.com/shizuoka/14869",
+  "address": "静岡県賀茂郡南伊豆町下賀茂899",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "features": {
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.izucamp.info/camp",
+    "quote": "オプションでWi-Fi や電源、焚き火用薪の販売などもあります。"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.izucamp.info/camp",
+    "quote": "高台のペット可エリアもOPENしました。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "ソロキャンパーの方にも好評です（人数下限の記載なし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/14869",
+  "napName": "Forest Camp 南伊豆"
+ },
+ {
+  "napId": "14898",
+  "name": "伊豆キャンファーム",
+  "pref": "静岡",
+  "muni": "伊豆市",
+  "verdict": "追加",
+  "reason": "公式 r.goope.jp/izucamfarm の /about に「住所 静岡県 伊豆市小下田1953」「直火禁止・ペット可（無料）」。/menu「オートサイト 平日 6,000円～」「金土・祝前日 8,000円」「お盆ハイシーズン 8月12日～16日 9,000円」「オートサイトは車1台分と、大人4名までの料金」。人数下限なし。持ち込みテント可の明記は無い点は親が要確認。",
+  "checkedUrls": [
+   "https://r.goope.jp/izucamfarm/",
+   "https://r.goope.jp/izucamfarm/menu",
+   "https://r.goope.jp/izucamfarm/about",
+   "https://r.goope.jp/izucamfarm/free/map"
+  ],
+  "officialUrl": "https://r.goope.jp/izucamfarm/",
+  "reservationUrl": "https://r.goope.jp/izucamfarm/reservation/event/",
+  "address": "静岡県伊豆市小下田1953",
+  "priceMin": 6000,
+  "priceMax": 9000,
+  "priceNote": "サイト単位課金。オートサイト1区画（車1台・大人4名まで）。原文「平日 6,000円～」「金土・祝前日 8,000円」「お盆ハイシーズン 8月12日～16日 9,000円」。大人1名なら追加料金なし",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://r.goope.jp/izucamfarm/",
+    "quote": "シャワー棟もありますが、周辺に天然温泉や源泉温泉公衆浴場もあります。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://r.goope.jp/izucamfarm/about",
+    "quote": "販売用品 ： 薪、炭、ガス缶、虫除けスプレー、着火剤、水等"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://r.goope.jp/izucamfarm/about",
+    "quote": "販売用品 ： 薪、炭、ガス缶、虫除けスプレー、着火剤、水等"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://r.goope.jp/izucamfarm/about",
+    "quote": "直火禁止・ペット可（無料）"
+   }
+  },
+  "nearbyOnsen": "周辺に天然温泉や源泉温泉公衆浴場（公式トップ）",
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もなし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/14898",
+  "napName": "伊豆キャンファーム"
+ },
+ {
+  "napId": "14982",
+  "name": "ヒリゾ浜シーサイドBBQ",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式で「静岡県賀茂郡南伊豆町入間1675」一致。「Cサイト 6,500円 （1サイト約70平米）」。宿泊の方は駐車場「2000円」（何日止めても2000円）。人数下限なし。テントの持ち込み可は明記が無く親が要確認。",
+  "checkedUrls": [
+   "https://www.hirizohama-seaside-bbq.com/about",
+   "https://www.hirizohama-seaside-bbq.com/company",
+   "https://www.hirizohama-seaside-bbq.com/question"
+  ],
+  "officialUrl": "https://www.hirizohama-seaside-bbq.com/about",
+  "reservationUrl": null,
+  "address": "静岡県賀茂郡南伊豆町入間1675",
+  "priceMin": 6500,
+  "priceMax": 8500,
+  "priceNote": "サイト単位課金。原文「Cサイト 6,500円 （1サイト約70平米）」。車は別に駐車場2000円",
+  "features": {
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.hirizohama-seaside-bbq.com/about",
+    "quote": "Cサイトは、高さ800cmのフェンス囲い付で、小型犬等フリーに出来ます。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もなし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/14982",
+  "napName": "ヒリゾ浜シーサイドBBQ"
+ },
+ {
+  "napId": "15727",
+  "name": "マリンベース西伊豆",
+  "pref": "静岡",
+  "muni": "伊豆市",
+  "verdict": "追加",
+  "reason": "公式で「静岡県伊豆市八木沢1363-2」一致。「オートサイトは全サイト約100㎡の広さで、全面芝サイト」計23サイト。料金は公式の静的ページに無く、予約は公式の自前予約画面（JS）。人数下限なし。休業告知なし。持ち込み可の明記は無い点は親が要確認。",
+  "checkedUrls": [
+   "https://www.marinebase-nishiizu.com/",
+   "https://www.marinebase-nishiizu.com/facility",
+   "https://www.marinebase-nishiizu.com/access",
+   "https://www.marinebase-nishiizu.com/qa"
+  ],
+  "officialUrl": "https://www.marinebase-nishiizu.com/",
+  "reservationUrl": null,
+  "address": "静岡県伊豆市八木沢1363-2",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式の静的ページに記載なし（予約は公式の自前JS予約画面）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.marinebase-nishiizu.com/facility",
+    "quote": "無料シャワー室が4箇所あります。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.marinebase-nishiizu.com/facility",
+    "quote": "管理棟/売店 営業時間：9時～17時(土曜、繁忙期は9時～18時) 販売物：薪・炭・飲料等"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.marinebase-nishiizu.com/facility",
+    "quote": "管理棟/売店 営業時間：9時～17時(土曜、繁忙期は9時～18時) 販売物：薪・炭・飲料等"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もなし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/15727",
+  "napName": "マリンベース西伊豆"
+ },
+ {
+  "napId": "15761",
+  "name": "KAWAZU BEACH HOUSE BLUE MOON",
+  "pref": "静岡",
+  "muni": "河津町",
+  "verdict": "追加",
+  "reason": "公式 /access に「〒413-0503静岡県賀茂郡河津町見高2」一致。/autocamp に「キャンプができるスペース」「1〜5区画」「施設利用料：500円/1人 区画利用料：3,000円/1区画」。泊数単位の明記が無い（親が要確認）。人数下限なし。持ち込み可の明記は無い点も要確認。",
+  "checkedUrls": [
+   "https://www.bluemoonterrace.jp/autocamp/",
+   "https://www.bluemoonterrace.jp/access/",
+   "https://www.bluemoonterrace.jp/facilities/",
+   "https://reserve.489ban.net/client/blue-moon-terrace/0/plan"
+  ],
+  "officialUrl": "https://www.bluemoonterrace.jp/autocamp/",
+  "reservationUrl": "https://reserve.489ban.net/client/blue-moon-terrace/0/plan",
+  "address": "静岡県賀茂郡河津町見高2",
+  "priceMin": 3500,
+  "priceMax": 3500,
+  "priceNote": "区画+人数課金。原文「施設利用料：500円/1人」「区画利用料：3,000円/1区画」。1名＝3,000+500。泊数単位の記載なし",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.bluemoonterrace.jp/autocamp/",
+    "quote": "トイレや水場、シャワー室を完備。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載もなし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/15761",
+  "napName": "KAWAZU BEACH HOUSE BLUE MOON"
+ },
+ {
+  "napId": "16144",
+  "name": "川の駅　伊豆城山",
+  "pref": "静岡",
+  "muni": "伊豆の国市",
+  "verdict": "追加",
+  "reason": "公式 kanogawakamishima.com のトップとBBQ・キャンプページに住所『静岡県伊豆の国市神島141-4』（台帳と一致）。キャンププラン『機材・食材持ち込みプラン』『1区画（7m×8m）6名様まで』『13：00～翌10：00』。人数下限の記載なし。予約は公式ページ内に埋め込まれたなっぷ予約ウィジェット（nap-camp.com/widget/search/16144/）。休業告知なし（2026/11/24付の新着あり）。検索不要（前回URLから直接取得）。",
+  "checkedUrls": [
+   "https://kanogawakamishima.com/",
+   "https://kanogawakamishima.com/bbq-camp/"
+  ],
+  "officialUrl": "https://kanogawakamishima.com/bbq-camp/",
+  "reservationUrl": "https://www.nap-camp.com/widget/search/16144/",
+  "address": "静岡県伊豆の国市神島141-4",
+  "priceMin": 2500,
+  "priceMax": 5000,
+  "priceNote": "サイト単位課金（1区画6名まで・人数加算なし）。公式原文：キャンププラン【平日】※繁忙期を除く 通常価格￥3,500／期間限定価格￥2,500、【土日】通常価格￥5,000／期間限定価格￥3,500。通常/期間限定の適用期間は公式に記載なし（読み方が2通りのため両方入る幅2,500〜5,000円）。繁忙期の料金は公式に記載なし。税表記なし。",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（『1区画（7m×8m）6名様まで』のみ、人数下限なし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/16144",
+  "napName": "川の駅　伊豆城山"
+ },
+ {
+  "napId": "16695",
+  "name": "めぐみ荘のキャンプ場",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式 megumi-camp.eyado.net の各ページに住所『静岡県賀茂郡南伊豆町伊浜504-2』（台帳と一致）、オートキャンプサイト6区画、料金表あり。FAQに『風状況を判断し設営をお願い致します』『タープは張れますか』とあり持ち込み設営前提。1名総額は12,000円以下。2025年2月オープン、休業告知なし。",
+  "checkedUrls": [
+   "https://megumi-camp.eyado.net/",
+   "https://megumi-camp.eyado.net/price.html",
+   "https://megumi-camp.eyado.net/campsite.html",
+   "https://megumi-camp.eyado.net/facility.html",
+   "https://megumi-camp.eyado.net/faq.html",
+   "https://megumi-camp.eyado.net/map.html",
+   "https://megumi-camp.eyado.net/contactus.html"
+  ],
+  "officialUrl": "https://megumi-camp.eyado.net/",
+  "reservationUrl": null,
+  "address": "静岡県賀茂郡南伊豆町伊浜504-2",
+  "priceMin": 6600,
+  "priceMax": 9500,
+  "priceNote": "サイト単位課金（サイト料金にドライバー1名・駐車場1台分を含む。追加の大人は1人600円）。公式原文：サイトNo.1～3 レギュラー（日～木）￥6,600／週末（金/土/祝/祝前日）￥7,200、サイトNo.4 ￥7,200／￥7,800、サイトNo.5～6 ￥7,800／￥8,400、ハイシーズン（7/25～8/30、9/12～15、9/19～23、12/26～1/4）は各+￥1,100。最安=No.1-3平日6,600、最高=No.5-6ハイシーズン週末8,400+1,100=9,500。税表記なし。",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://megumi-camp.eyado.net/price.html",
+    "quote": "シャワー ５分 300円"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://megumi-camp.eyado.net/price.html",
+    "quote": "薪・炭　　　　　　有料"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://megumi-camp.eyado.net/facility.html",
+    "quote": "ペット同伴可（ペット １頭 500円）"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "『ドライバー1名 駐車場1台分を含む』（1名利用でそのまま利用可、人数下限の記載なし）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/16695",
+  "napName": "めぐみ荘のキャンプ場"
+ },
+ {
+  "napId": "16803",
+  "name": "さくら山キャンプ場",
+  "pref": "静岡",
+  "muni": "伊豆市",
+  "verdict": "追加",
+  "reason": "公式 sakurayama-izu.com に住所『静岡県伊豆市土肥2389-2』（台帳と一致）。オートサイト全13区画（約100㎡、全面芝）。『2名様～』は『手ぶらキャンプ』（レンタルプラン）の条件で、オートサイトに人数下限の記載なし。公式サイトの『ご予約はこちら』は nap-camp.com/shizuoka/16803 へ誘導（なっぷ誘導型）。公式に料金記載なし。休業告知なし。",
+  "checkedUrls": [
+   "https://www.sakurayama-izu.com/",
+   "https://www.sakurayama-izu.com/facility",
+   "https://www.sakurayama-izu.com/qa"
+  ],
+  "officialUrl": "https://www.sakurayama-izu.com/",
+  "reservationUrl": "https://www.nap-camp.com/shizuoka/16803",
+  "address": "静岡県伊豆市土肥2389-2",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）。公式の加算料金のみ：電源付(A1-A6)＋1,100円、ペット(2頭まで)＋1,100円、車追加＋1,100円/台",
+  "features": {
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.sakurayama-izu.com/facility",
+    "quote": "管理棟/売店 営業時間：9時～17時 販売物：薪・炭・その他必需品"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.sakurayama-izu.com/facility",
+    "quote": "販売物：薪・炭・その他必需品"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.sakurayama-izu.com/facility",
+    "quote": "ペット(2頭まで)＋1,100円"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（オートサイトに人数下限の記載なし。『2名様～』は手ぶらキャンプのみ）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/16803",
+  "napName": "さくら山キャンプ場"
+ },
+ {
+  "napId": "D014",
+  "name": "南伊豆Geo Garden Hills（ジオガーデンヒルズ）キャンプ場",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式 geo-garden.com で住所『〒415-0531 静岡県賀茂郡南伊豆町伊浜 2686-17』が一致。オートキャンプ場・ソロサイト(E-1)あり。ソロサイト1泊 平日¥3,000/週末¥4,000/ハイシーズン¥5,500＋施設利用料 大人1人1泊¥1,000（税込）。2026.11.01プレオープン、予約受付中。親が 2026-12-18 に公式を取り直して原文を確認",
+  "checkedUrls": [
+   "https://geo-garden.com/"
+  ],
+  "officialUrl": "https://geo-garden.com/",
+  "reservationUrl": "https://geo-garden.com/",
+  "address": "静岡県賀茂郡南伊豆町伊浜2686-17",
+  "priceMin": 4000,
+  "priceMax": 6500,
+  "priceNote": "区画+人数課金。ソロサイト 平日¥3,000／週末・祝日¥4,000／ハイシーズン¥5,500（1サイト1泊・税込）に、施設利用料 大人1人1泊¥1,000が加わる。1名総額は平日4,000〜ハイシーズン6,500",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://geo-garden.com/",
+    "quote": "温水シャワー 管理棟前・3室・7:00〜22:00"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://geo-garden.com/",
+    "quote": "管理棟 受付・売店。チェックインはこちらで"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://geo-garden.com/",
+    "quote": "受付と売店。チェックイン・チェックアウトはこちらで。薪販売してます。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "ソロサイト 入り口近くにある1サイトだけのエリア。まわりにサイトがなく、ソロキャンプにおすすめです！",
+  "napUrl": null,
+  "napName": "南伊豆Geo Garden Hills（ジオガーデンヒルズ）キャンプ場"
+ },
+ {
+  "napId": "D015",
+  "name": "手石キャンプ場（TEISHI CAMPING GROUND）",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式 teishicamping.github.io で住所『〒415-0153 静岡県賀茂郡南伊豆町手石1212-1』が一致。『宿泊｜ソロキャンプ 3,500円 1泊・1名利用』（税込）。予約は電話のみ（090-6156-7424）。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://teishicamping.github.io/"
+  ],
+  "officialUrl": "https://teishicamping.github.io/",
+  "reservationUrl": null,
+  "address": "静岡県賀茂郡南伊豆町手石1212-1",
+  "priceMin": 3500,
+  "priceMax": 3500,
+  "priceNote": "サイト単位課金（1サイト大人最大3名まで）。宿泊 ソロキャンプ 3,500円（1泊・1名利用・税込）。駐車場無料（3台まで）",
+  "features": {
+   "shower": {
+    "value": false,
+    "evidenceUrl": "https://teishicamping.github.io/",
+    "quote": "シャワー設備はありません。"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://teishicamping.github.io/",
+    "quote": "ペット同伴OK ペット無料で大切な家族と一緒に"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "宿泊｜ソロキャンプ 3,500円 1泊・1名利用",
+  "napUrl": null,
+  "napName": "手石キャンプ場（TEISHI CAMPING GROUND）"
+ },
+ {
+  "napId": "D018",
+  "name": "negura campground",
+  "pref": "静岡",
+  "muni": "函南町",
+  "verdict": "追加",
+  "reason": "公式 negura.website のアクセスで『〒419-0107 静岡県田方郡函南町平井 1689-55』が一致。全面フリーサイトのオートキャンプ場、予約は公式予約サイトのみ（FAQ）。料金ページは表が画像で本文に金額なし。人数下限の記載なし。親が 2026-12-18 に住所の原文確認",
+  "checkedUrls": [
+   "https://negura.website/",
+   "https://negura.website/price/",
+   "https://negura.website/access/",
+   "https://negura.website/faq/"
+  ],
+  "officialUrl": "https://negura.website/",
+  "reservationUrl": "https://negura.website/reservation/",
+  "address": "静岡県田方郡函南町平井1689-55",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に画像のみ（人数と乗物の数で課金）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（人数下限の記載なし）。FAQ『テントの張り数に制限はございません』",
+  "napUrl": null,
+  "napName": "negura campground"
+ },
+ {
+  "napId": "D019",
+  "name": "森のキャンプベース（The Old Bus）",
+  "pref": "静岡",
+  "muni": "沼津市",
+  "verdict": "追加",
+  "reason": "公式 theoldbus.net/campbase/ で沼津市西浦久料・若松海水浴場バス停前（アクセスに『番地がありません』）。1日1組限定のキャンプサイト、予約は公式フォーム。料金は『サイト基本使用料＋人数分の時間利用料』だが金額は本文に無し。人数下限なし（大人1〜6人）。親が 2026-12-18 に原文確認",
+  "checkedUrls": [
+   "https://theoldbus.net/campbase/",
+   "https://theoldbus.net/campbooking/",
+   "https://theoldbus.net/access/"
+  ],
+  "officialUrl": "https://theoldbus.net/campbase/",
+  "reservationUrl": "https://theoldbus.net/campbooking/",
+  "address": "静岡県沼津市西浦久料",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "サイト単位課金+人数。料金は公式本文に金額なし（サイト基本使用料＋1人あたり時間利用料）",
+  "features": {
+   "shower": {
+    "value": false,
+    "evidenceUrl": "https://theoldbus.net/campbase/",
+    "quote": "※シャワー室・お風呂はありません。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://theoldbus.net/campbase/",
+    "quote": "薪はご持参いただくか、現地で購入可能です。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "1名利用の明記は公式に無い（予約フォームの大人は1〜6人から選択）",
+  "napUrl": null,
+  "napName": "森のキャンプベース（The Old Bus）"
+ },
+ {
+  "napId": "11783",
+  "name": "南伊豆夕日ヶ丘キャンプ場",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式 yu-higaoka-camp.com（描画後を確認）で住所『静岡県賀茂郡南伊豆町伊浜2222』一致。予約は公式 /reservation。定員は『5人（20歳以上3人）を超える…利用できません』のみで下限なし。キャンプサイト5エリア、『ソロの方…限定』の狭いサイトあり。料金表は描画後の本文に金額が出ない（料金は画像）。親が 2026-12-18 に住所確認",
+  "checkedUrls": [
+   "https://www.yu-higaoka-camp.com/",
+   "https://www.yu-higaoka-camp.com/camplife",
+   "https://www.yu-higaoka-camp.com/campsite5",
+   "https://www.yu-higaoka-camp.com/reservation",
+   "https://www.yu-higaoka-camp.com/access"
+  ],
+  "officialUrl": "https://www.yu-higaoka-camp.com/",
+  "reservationUrl": "https://www.yu-higaoka-camp.com/reservation",
+  "address": "静岡県賀茂郡南伊豆町伊浜2222",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は画像（公式本文に金額なし）。車1台・バイク2台はサイト料金に含む",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "soloNote": "狭いサイトなのでソロの方やトレッキング、バイクの方コンパクトキャンプの方限定！（campsite5）",
+  "napUrl": "https://www.nap-camp.com/shizuoka/11783",
+  "napName": "南伊豆夕日ヶ丘キャンプ場"
+ },
+ {
+  "napId": "14749",
+  "name": "バモサンキャンプサイト",
+  "pref": "静岡",
+  "muni": "南伊豆町",
+  "verdict": "追加",
+  "reason": "公式 vamosuncamp-site.com の住所「静岡県賀茂郡南伊豆町一條693」が台帳と一致。公式が「キャンプ場予約サイト『なっぷ』からのご予約になります」と案内（なっぷ誘導型）。「バイクソロプラン」「ソロ・デュオプラン」あり。テントサイトあり、休業告知なし。親が 2026-12-18 に住所となっぷ誘導を確認",
+  "checkedUrls": [
+   "https://www.vamosuncamp-site.com/"
+  ],
+  "officialUrl": "https://www.vamosuncamp-site.com/",
+  "reservationUrl": "https://www.nap-camp.com/shizuoka/14749/plans/",
+  "address": "静岡県賀茂郡南伊豆町一條693",
+  "needsPrice": true,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式に記載なし（予約はなっぷ）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.vamosuncamp-site.com/",
+    "quote": "温水シャワー 管理棟内。川遊びのあとも温かいシャワーでさっぱり。"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.vamosuncamp-site.com/",
+    "quote": "同伴可（サイズ制限なし・ケージフリー）"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "soloNote": "公式に「1〜2名の方に ソロ・デュオプラン」「バイク1台で来るソロキャンパー向けの貸切プラン」",
+  "napUrl": "https://www.nap-camp.com/shizuoka/14749",
+  "napName": "バモサンキャンプサイト"
  }
 ]
