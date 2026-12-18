@@ -15,6 +15,8 @@ const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
 
 /** 最初に描くカードの数と、スクロールで足す数（審査員9：404件一括描画で絞り込みが約1秒固まっていた） */
 const PAGE = 40;
+/** 詳細から戻ったときの一覧の位置（sessionStorage のキー） */
+const LIST_POS_KEY = "soro:list-pos";
 
 
 type Props = {
@@ -167,9 +169,75 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
    * 読み直しただけ（中身は同じ）で40件に戻り、下へ進んでも続きが出なくなっていた（2026-12-17 点検で発見）
    */
   const resetKey = JSON.stringify([effectiveFilters, sort, typeTab, onlyFavs, showEvidencePending]);
+
+  /**
+   * 詳細ページから「戻る」で一覧に戻ったとき、見ていた位置と読み込んだ件数を戻す（2026-12-18 総点検）。
+   * 以前は毎回40件・ほぼ先頭に戻され、41件目より下を見ていた人は押し直しになっていた。
+   * 一覧のカードを押した瞬間に「条件（resetKey）・読み込んだ件数・スクロール位置」を sessionStorage に置き、
+   * **条件が同じに揃ったときだけ**復元する。読み込み直後は URL の条件を読む前の既定値で一度描かれるので、
+   * 最初の描画で戻すと、条件が揃った瞬間の「40件に戻す」で上書きされていた。
+   */
+  const restoreRef = useRef<{ key: string; limit: number; href: string; top: number } | null | undefined>(undefined);
+  const scrollToRef = useRef<{ href: string; top: number; limit: number } | null>(null);
+  /**
+   * スクロール量の数字ではなく「押したカード」と「そのカードが画面の上から何pxにあったか」を覚える。
+   * カードは画面外の描画を省く（CampCard の content-visibility）ので、戻った直後は上のカードが仮の高さで並び、
+   * 数字だけ戻すと別の場所に着いていた（2026-12-18 総点検で発見。1280px で約3,800pxずれた）
+   */
+  const saveListPos = (a: HTMLElement) => {
+    if (isTop) return;
+    try {
+      const href = a.getAttribute("href") || "";
+      const card = a.closest("article") || a;
+      sessionStorage.setItem(LIST_POS_KEY, JSON.stringify({ key: resetKey, limit, href, top: card.getBoundingClientRect().top }));
+    } catch { /* ストレージが使えない環境では何もしない */ }
+  };
   useEffect(() => {
+    if (!isTop && restoreRef.current === undefined) {
+      try {
+        restoreRef.current = JSON.parse(sessionStorage.getItem(LIST_POS_KEY) || "null");
+        sessionStorage.removeItem(LIST_POS_KEY);
+      } catch { restoreRef.current = null; }
+      // 条件が揃わないまま残らないように、少ししたら捨てる
+      setTimeout(() => { restoreRef.current = null; }, 4000);
+    }
+    const r = restoreRef.current;
+    if (r && r.key === resetKey) {
+      restoreRef.current = null;
+      const want = Math.max(PAGE, r.limit);
+      scrollToRef.current = { href: r.href, top: r.top, limit: want };
+      setLimit(want);
+      return;
+    }
     setLimit(PAGE);
-  }, [resetKey]);
+  }, [resetKey, isTop]);
+  useEffect(() => {
+    const t = scrollToRef.current;
+    // 件数が戻ってから（件数が変わらないときは resetKey の変化で）位置を戻す
+    if (!t || limit < t.limit) return;
+    scrollToRef.current = null;
+    // カードが描かれてから、押したカードが同じ高さに来るように戻す。近くのカードが描かれると高さが変わるので合わせ直す
+    const align = () => {
+      const a = document.querySelector(`article a[href="${CSS.escape(t.href)}"]`);
+      const card = a?.closest("article");
+      if (card) window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - t.top);
+    };
+    // 位置がずれなくなるまで（最大40フレーム、3フレーム続けて動かなければ終わり）合わせ続ける
+    let frames = 0, still = 0, last = NaN;
+    const loop = () => {
+      align();
+      const a = document.querySelector(`article a[href="${CSS.escape(t.href)}"]`);
+      const now = a?.closest("article")?.getBoundingClientRect().top ?? NaN;
+      still = Math.abs(now - last) < 1 ? still + 1 : 0;
+      last = now;
+      if (++frames < 40 && still < 3) requestAnimationFrame(loop);
+      else delete document.documentElement.dataset.listRestore;
+    };
+    // 合わせている間はカードの描画の省略を止める（globals.css の html[data-list-restore]）。
+    // 省略したままだと、上のカードが後から描かれて高さが変わり、3列表示では1行ぶんずれていた
+    document.documentElement.dataset.listRestore = "1";
+    requestAnimationFrame(() => requestAnimationFrame(loop));
+  }, [limit, resetKey]);
 
   // 一覧の末尾が見えたら次の40件を描く
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -367,7 +435,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
       {showList && (
         <>
       {/* 一覧 */}
-      <section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`}>
+      <section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`} onClickCapture={(e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[href^="/camp/"]'); if (a) saveListPos(a); }}>
         {results.length === 0 ? (
           <div className="text-center py-16 text-[#4a3f35]">
             <p className="text-4xl mb-3" aria-hidden="true">🏕</p>

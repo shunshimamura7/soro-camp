@@ -1,0 +1,75 @@
+[
+ {
+  "slug": "komeidoso-auto",
+  "verdict": "公式なし",
+  "checkedUrls": [
+   "https://yamanakako.info/sisetsu.php?id=220",
+   "https://www.instagram.com/komeisou/"
+  ]
+ },
+ {
+  "slug": "hadano-togawa-camp",
+  "verdict": "存在しない・別施設",
+  "checkedUrls": [
+   "https://www.pref.kanagawa.jp/docs/tu5/cnt/f6599/p19718.html",
+   "http://www.kanagawa-park.or.jp/hadanotokawa/about.html",
+   "http://www.kanagawa-park.or.jp/hadanotokawa/kawa.html"
+  ],
+  "evidence": "「園内で利用できるテントや日よけは、ポップアップテント等の簡易なものに限ります。杭やペグを打つテントやタープはご利用できません」"
+ },
+ {
+  "slug": "hamaoka-sakyuu-camp",
+  "verdict": "公式あり",
+  "officialUrl": "https://nagomi-hamaokasakyu.com/camp/",
+  "evidence": "「静岡県御前崎市池新田9122-1」「ゆるキャン1泊 ¥2000/大人一人」"
+ },
+ {
+  "slug": "magic-hour-camp",
+  "verdict": "公式なし",
+  "checkedUrls": [
+   "https://www.nap-camp.com/shizuoka/15036/",
+   "https://reserva.be/magichourcamp/about"
+  ]
+ },
+ {
+  "slug": "kokono-shizuoka",
+  "verdict": "公式なし"
+ },
+ {
+  "slug": "sessokyo-camp",
+  "verdict": "公式なし",
+  "checkedUrls": [
+   "https://www.nap-camp.com/shizuoka/16796",
+   "https://www.nap-camp.com/shizuoka/15713"
+  ]
+ },
+ {
+  "slug": "shizunami-beach-camp",
+  "verdict": "存在しない・別施設",
+  "checkedUrls": [
+   "https://www.nap-camp.com/shizuoka/15655",
+   "https://www.nap-camp.com/shizuoka/13834"
+  ]
+ },
+ {
+  "slug": "ikenoya-family",
+  "verdict": "公式なし",
+  "checkedUrls": [
+   "https://www.nap-camp.com/shizuoka/11810"
+  ]
+ },
+ {
+  "slug": "fukushigawa-auto",
+  "verdict": "公式なし",
+  "checkedUrls": [
+   "https://www.nap-camp.com/yamanashi/11260"
+  ]
+ },
+ {
+  "slug": "nishitanzawa-nakagawa-lodge",
+  "verdict": "公式なし",
+  "checkedUrls": [
+   "https://www.yamakita.net/stay/detail.php?id=11&type=2"
+  ]
+ }
+]

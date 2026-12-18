@@ -280,7 +280,7 @@ export default async function CampDetailPage({
       <div className="max-w-4xl mx-auto px-3 sm:px-4 pt-4 sm:pt-8 pb-[120px] md:pb-8">
         {/* 掲載状態の警告。施設名より前に出す */}
         {camp.status === "closed" && (
-          <div role="alert" className="mb-4 rounded-xl border-2 border-red-700 bg-red-50 px-4 py-3.5">
+          <div role="alert" className="mb-4 rounded-xl border-2 border-red-700 bg-red-50 px-4 py-3.5 [overflow-wrap:anywhere]">
             <p className="text-[14px] sm:text-[15px] font-bold leading-relaxed text-red-800">
               {camp.closedReason === "abolished" || camp.closedReason === "closed_business"
                 ? "この施設は営業を終了しています。現地に施設はありません。"
@@ -292,7 +292,7 @@ export default async function CampDetailPage({
                 <p className="mt-2 text-[13px] leading-relaxed text-red-900">
                   {src.label}
                   {src.url && (
-                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="ml-1 underline hover:no-underline">
+                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="ml-1 underline hover:no-underline [overflow-wrap:anywhere]">
                       出典<span aria-hidden="true"> ↗</span>
                     </a>
                   )}
@@ -302,14 +302,14 @@ export default async function CampDetailPage({
           </div>
         )}
         {camp.status === "unverified" && (
-          <div role="alert" className="mb-4 rounded-xl border-2 border-[#b07a1c] bg-[#fdf3e3] px-4 py-3.5">
+          <div role="alert" className="mb-4 rounded-xl border-2 border-[#b07a1c] bg-[#fdf3e3] px-4 py-3.5 [overflow-wrap:anywhere]">
             <p className="text-[14px] sm:text-[15px] font-bold leading-relaxed text-[#6b3f0a]">
               営業状況が確認できていません。訪問前に必ず最新情報を確認してください。
             </p>
           </div>
         )}
         {camp.status === "suspended" && (
-          <div role="alert" className="mb-4 rounded-xl border-2 border-sky-700 bg-sky-50 px-4 py-3.5">
+          <div role="alert" className="mb-4 rounded-xl border-2 border-sky-700 bg-sky-50 px-4 py-3.5 [overflow-wrap:anywhere]">
             <p className="text-[14px] sm:text-[15px] font-bold leading-relaxed text-sky-900">
               現在は休業中です。今は利用できませんが、再開の予定があります。
             </p>
@@ -319,7 +319,7 @@ export default async function CampDetailPage({
                 <p className="mt-2 text-[13px] leading-relaxed text-sky-900">
                   {src.label}
                   {src.url && (
-                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="ml-1 underline hover:no-underline">
+                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="ml-1 underline hover:no-underline [overflow-wrap:anywhere]">
                       出典<span aria-hidden="true"> ↗</span>
                     </a>
                   )}
@@ -452,8 +452,12 @@ export default async function CampDetailPage({
           </p>
         )}
 
-        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-          <div className="flex flex-col gap-4 sm:gap-6">
+        {/*
+          長いURL（出典）が折り返されずに横へはみ出していた（2026-12-18 総点検：360px で8ページ）。
+          グリッドの列は既定で中身の最小幅まで広がるので min-w-0 を付け、全体を [overflow-wrap:anywhere] にする。
+        */}
+        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 [overflow-wrap:anywhere]">
+          <div className="flex flex-col gap-4 sm:gap-6 min-w-0">
             {/* 野営地の前提。cautions の前に必ず出す */}
             {isWild && (
               <section className="bg-[#fdf3ea] rounded-2xl p-4 sm:p-5 border border-[#e3c6a6]">
@@ -576,7 +580,7 @@ export default async function CampDetailPage({
 
           </div>
 
-          <div className="flex flex-col gap-4 sm:gap-6">
+          <div className="flex flex-col gap-4 sm:gap-6 min-w-0">
             <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
               <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">{isWild ? "🔎 調べて分かったこと" : "🏷 施設情報（公式で確認できたもの）"}</h2>
               <dl>

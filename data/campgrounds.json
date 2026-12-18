@@ -2274,7 +2274,7 @@
     "name": "湖明荘オートキャンプ場",
     "prefecture": "山梨",
     "area": "山中湖",
-    "status": "active",
+    "status": "unverified",
     "address": "山梨県南都留郡山中湖村山中285-15",
     "lat": 35.4175,
     "lng": 138.8655,
@@ -2313,7 +2313,9 @@
     "coordsGsiChecked": true,
     "priceVerified": true,
     "telNote": "ショートメッセージでの予約も受け付けている",
-    "scoresVerified": false
+    "scoresVerified": false,
+    "needsVerify": true,
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も自治体公式も見つからない（料金は民間の山中湖観光情報サイトの転載だけ。Instagram はログイン壁で運営者を確認できない）（調べたページの一つ https://yamanakako.info/sisetsu.php?id=220 ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "kiyosato-oka",
@@ -3118,7 +3120,7 @@
     "name": "秦野戸川公園キャンプ場",
     "prefecture": "神奈川",
     "area": "秦野",
-    "status": "active",
+    "status": "unverified",
     "address": "神奈川県秦野市堀山下1513",
     "lat": 35.404724,
     "lng": 139.169517,
@@ -3157,7 +3159,9 @@
     "lastVerified": "2026-08-07",
     "priceVerified": true,
     "coordsGsiChecked": true,
-    "scoresVerified": false
+    "scoresVerified": false,
+    "needsVerify": true,
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。県公式（秦野戸川公園）と指定管理者のサイトに宿泊キャンプ場の記載が無い。「杭やペグを打つテントやタープはご利用できません」（kanagawa-park.or.jp/hadanotokawa/about.html）。データの「入場500円＋サイト1,000円〜」に当たる記載も見つからない（調べたページの一つ http://www.kanagawa-park.or.jp/hadanotokawa/about.html ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "mitsumata-camp",
@@ -3817,7 +3821,8 @@
     "cautions": [
       "住所は御前崎市池新田9122-1。旧データの「白羽3870-1」は誤り https://www.omaezaki.gr.jp/contents/detail.html?s=1090"
     ],
-    "scoresVerified": false
+    "scoresVerified": false,
+    "officialUrl": "https://nagomi-hamaokasakyu.com/camp/"
   },
   {
     "id": "fujikawa-camp",
@@ -5738,7 +5743,7 @@
     "lng": 138.35,
     "coordsVerified": true,
     "priceMin": 4400,
-    "priceMax": 4000,
+    "priceMax": 4400,
     "scores": {
       "quietness": 4,
       "scenery": 4,
@@ -6155,7 +6160,7 @@
     "name": "magic hour",
     "prefecture": "静岡",
     "area": "静岡市清水区",
-    "status": "active",
+    "status": "unverified",
     "lat": 35.134882,
     "lng": 138.5445271,
     "coordsVerified": true,
@@ -6194,7 +6199,9 @@
     "address": "静岡県静岡市清水区由比入山3497",
     "priceNote": "サイト単位課金。オートキャンプサイト7,000円〜で1サイト10人まで込みのため、ソロ1名でも7,000円〜（人数割にならない）。ティピー1棟＋オートサイト10,000円〜",
     "priceVerified": true,
-    "scoresVerified": false
+    "scoresVerified": false,
+    "needsVerify": true,
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も自治体公式も見つからない（予約ページ reserva.be/magichourcamp は読めず、なっぷ・いこーよだけ）（調べたページの一つ https://www.nap-camp.com/shizuoka/15036/ ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "kokono-shizuoka",
@@ -6202,7 +6209,7 @@
     "name": "キャンプ場此処野静岡",
     "prefecture": "静岡",
     "area": "静岡市葵区",
-    "status": "active",
+    "status": "unverified",
     "lat": 35.0036552,
     "lng": 138.3120145,
     "coordsVerified": true,
@@ -6245,7 +6252,9 @@
     "needsPrice": true,
     "priceVerified": false,
     "priceNote": "2026-08-26 再確認。固定のソロ料金を一次情報で確定できないため、公式サイト・予約ページまたは電話で要確認。",
-    "scoresVerified": false
+    "scoresVerified": false,
+    "needsVerify": true,
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も自治体公式も見つからない。名称・住所が一致する一次情報が無い（調べたページの一つ https://www.city.shizuoka.lg.jp/shisetsu/s0000087.html ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "granpapa-solo-bocchi",
@@ -6408,7 +6417,7 @@
     "name": "接岨YANBY OUTDOOR FIELD",
     "prefecture": "静岡",
     "area": "川根本町",
-    "status": "active",
+    "status": "unverified",
     "lat": 35.17,
     "lng": 138.11,
     "priceMin": 0,
@@ -6446,7 +6455,7 @@
     "coordsGsiChecked": true,
     "address": "静岡県榛原郡川根本町犬間 長嶋公園敷地内",
     "needsPrice": true,
-    "needsVerifyNote": "実在と2026年の営業（9/19〜12/5の期間限定）は確認済み https://www.nap-camp.com/shizuoka/16796 。残る未確定は**同名2拠点の切り分け**で、「接岨」と「崎平」の YANBY OUTDOOR FIELD が別に登録されており、料金・電話がどちらに属するか決められていない（scripts/price24-check.md バッチ2）。実在を疑うフラグではなく、同定を詰める必要があるという意味",
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も川根本町役場の掲載も見つからない（なっぷに「接岨」「崎平」の2件が別登録）（調べたページの一つ https://www.nap-camp.com/shizuoka/16796 ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す",
     "priceVerified": false,
     "priceNote": "2026-08-26 再確認。固定のソロ料金を一次情報で確定できないため、公式サイト・予約ページまたは電話で要確認。",
     "scoresVerified": false
@@ -7382,7 +7391,7 @@
     "name": "静波海岸キャンプサイト",
     "prefecture": "静岡",
     "area": "牧之原",
-    "status": "active",
+    "status": "unverified",
     "lat": 34.715,
     "lng": 138.215,
     "priceMin": 0,
@@ -7421,7 +7430,7 @@
     ],
     "needsPrice": true,
     "needsVerify": true,
-    "needsVerifyNote": "2026-08-07 調査。「静波海岸キャンプサイト」という名称の施設は存在しない。静波海岸には静波リゾートキャンプサイト（牧之原市静波2228-43 https://www.nap-camp.com/shizuoka/15655 ）／静波キャンプ（静波2220-515）／オートキャンプ静波 の3施設が実在し、静波キャンプグランドは2020年1月31日に閉業している。soloComment の「リゾート内・全面芝生」は静波リゾートキャンプサイトと一致するが、名称・住所が確定するまで address は埋めていない",
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。「静波海岸キャンプサイト」という名称の施設は見つからない。近い名前の「静波リゾートキャンプサイト」（牧之原市）も公式が見つからず、別施設の可能性が高い（調べたページの一つ https://www.nap-camp.com/shizuoka/15655 ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す",
     "priceVerified": false,
     "priceNote": "2026-08-26 再確認。固定のソロ料金を一次情報で確定できないため、公式サイト・予約ページまたは電話で要確認。",
     "scoresVerified": false
@@ -8745,7 +8754,7 @@
     "area": "川根本町",
     "address": "静岡県榛原郡川根本町千頭528-5地先",
     "type": "campground",
-    "status": "active",
+    "status": "unverified",
     "lat": 35.1404131,
     "lng": 138.127922,
     "priceMin": 0,
@@ -8784,7 +8793,9 @@
     "coordsGsiChecked": true,
     "priceVerified": false,
     "scoresVerified": false,
-    "needsPrice": true
+    "needsPrice": true,
+    "needsVerify": true,
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も川根本町役場の掲載も見つからない（なっぷ・hinata・静岡新聞系ポータルだけ）（調べたページの一つ https://www.nap-camp.com/shizuoka/11810 ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "kunowaki-shinsui",
@@ -9155,7 +9166,7 @@
     "area": "南部町",
     "address": "山梨県南巨摩郡南部町福士19867",
     "type": "campground",
-    "status": "active",
+    "status": "unverified",
     "lat": 35.2211908,
     "lng": 138.4768309,
     "priceMin": 0,
@@ -9193,7 +9204,9 @@
     "coordsGsiChecked": true,
     "priceVerified": false,
     "scoresVerified": false,
-    "needsPrice": true
+    "needsPrice": true,
+    "needsVerify": true,
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も南部町・山梨県の掲載も見つからない（なっぷだけ。近くの別施設と住所は別）（調べたページの一つ https://www.nap-camp.com/yamanashi/11260 ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す"
   },
   {
     "id": "turkeys-house",
@@ -9624,7 +9637,7 @@
     "name": "西丹沢中川ロッヂ",
     "prefecture": "神奈川",
     "area": "西丹沢",
-    "status": "active",
+    "status": "unverified",
     "address": "神奈川県足柄上郡山北町中川字小塚897-111",
     "type": "campground",
     "lat": 35.435518,
@@ -9665,7 +9678,7 @@
     "lastVerified": "2026-08-10",
     "priceVerified": true,
     "needsVerify": true,
-    "needsVerifyNote": "営業根拠が町観光協会（山北町観光協会）の更新のみで、施設公式・予約枠が未確認。施設公式サイトが見つからず、なっぷ・じゃらんの掲載も確認できていない。掲載ページ自体の更新日も不明。出典: https://www.yamakita.net/stay/detail.php?id=11&type=2 （同サイトは 2026/07/07 のお知らせを掲載しており、サイト全体は更新されている）。次にやること: 予約専用携帯 090-7715-8522 で営業とソロ利用の可否を確認する。",
+    "needsVerifyNote": "2026-12-18 総点検：公式URLが無いまま掲載していたので再調査。施設公式も山北町役場の掲載も見つからない（山北町観光協会のページだけで、協会は公式扱いにしない）（調べたページの一つ https://www.yamakita.net/stay/detail.php?id=11&type=2 ）。掲載の門1を満たさないので unverified に移した。公式が見つかれば active に戻す",
     "coordsVerified": true,
     "coordsGsiChecked": true,
     "scoresVerified": false
@@ -20485,7 +20498,7 @@
     },
     "scoresVerified": false,
     "season": "要確認（公式に営業期間の記載を確認できていない）",
-    "soloComment": "島田市身成の野外活動センター「山の家」。キャンプサイト1区画1,600円＋環境整備費100円で市内1,700円。**公式の規定に「浴室を利用することができる者は、和室を宿泊で利用する者及びキャンプ場を宿泊で利用する者とする。」とあり、キャンプ泊でも風呂に入れる**。薪（3kg）の販売あり。",
+    "soloComment": "島田市身成の野外活動センター「山の家」。キャンプサイト1区画＋環境整備費で、市外2,500円（島田市内に住む人は1,700円）。**公式の規定に「浴室を利用することができる者は、和室を宿泊で利用する者及びキャンプ場を宿泊で利用する者とする。」とあり、キャンプ泊でも風呂に入れる**。薪（3kg）の販売あり。",
     "tel": null,
     "telNote": null,
     "lastVerified": "2026-10-06",

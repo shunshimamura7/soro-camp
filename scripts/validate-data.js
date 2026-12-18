@@ -408,6 +408,13 @@ for (const c of camps) {
     }
   }
 
+  // ── 料金の上下（2026-12-18 総点検で追加）──
+  // yatsugatake-oizumi が priceMin 4,400 / priceMax 4,000 のまま通っていた（税抜を税込に直したとき max を直し忘れ）。
+  // 一覧の「¥4,400〜¥4,000」のような逆さの幅になる。
+  if (Number(c.priceMin) > Number(c.priceMax)) {
+    errors.push(`${id}: priceMin（${c.priceMin}）が priceMax（${c.priceMax}）より大きい`);
+  }
+
   // ── needsPrice（探したが料金が公開されていなかった） ──
   // 根拠のない数字を残したままにすると、priceVerified を立て直した瞬間にその数字が表に出る。
   // 「調べたが出なかった」という結論と、値を持っている状態は両立しない。

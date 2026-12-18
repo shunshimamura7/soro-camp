@@ -459,3 +459,9 @@ h1, h2, p { word-break: auto-phrase; }
 .font-mincho {
   font-family: "Shippori Mincho B1", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "游明朝", serif;
 }
+
+/* 詳細ページから一覧へ戻って位置を合わせている間だけ、カードの描画の省略（CampCard の content-visibility）を止める。
+   HomeClient の「戻ったときの位置の復元」が付け外しする（2026-12-18 総点検） */
+html[data-list-restore] article {
+  content-visibility: visible !important;
+}

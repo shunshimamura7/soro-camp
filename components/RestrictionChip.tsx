@@ -57,7 +57,7 @@ export function RestrictionChips({ restrictions }: { restrictions?: Restriction[
 export function RestrictionDetails({ restrictions }: { restrictions?: Restriction[] }) {
   if (!restrictions || restrictions.length === 0) return null;
   return (
-    <section className="mb-4 rounded-xl border-2 border-amber-500 bg-amber-50 px-4 py-3">
+    <section className="mb-4 rounded-xl border-2 border-amber-500 bg-amber-50 px-4 py-3 [overflow-wrap:anywhere]">
       <h2 className="text-xs sm:text-sm font-bold text-amber-800 mb-1.5">
         期間限定の制限
       </h2>
@@ -137,7 +137,7 @@ export function EligibilityNote({ eligibility }: { eligibility?: Eligibility }) 
   const strong = eligibility.type === "exclusive" || eligibility.type === "membership";
   return (
     <div
-      className={`mb-4 rounded-xl border-2 px-4 py-3 ${
+      className={`mb-4 rounded-xl border-2 px-4 py-3 [overflow-wrap:anywhere] ${
         strong ? "border-rose-500 bg-rose-50" : "border-amber-500 bg-amber-50"
       }`}
     >
