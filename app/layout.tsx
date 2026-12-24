@@ -7,7 +7,7 @@ import { latestVerifiedDate } from "@/lib/camp";
 
 const SITE_NAME = "ソロキャン羅針盤";
 const SITE_DESCRIPTION =
-  "神奈川・静岡・山梨・千葉のソロキャンプ場ガイド。料金と設備は各施設の公式サイトで裏取りしたものだけを掲載し、料金はソロ1名1泊の総額で表示。予算・風呂・ペット可・売店などで絞り込めます。";
+  "神奈川・静岡・山梨・千葉・東京のソロキャンプ場ガイド。料金と設備は各施設の公式サイトで裏取りしたものだけを掲載し、料金はソロ1名1泊の総額で表示。予算・風呂・ペット可・売店などで絞り込めます。";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | ソロキャンプ場ガイド 神奈川・静岡・山梨・千葉`,
+    default: `${SITE_NAME} | ソロキャンプ場ガイド 神奈川・静岡・山梨・千葉・東京`,
     template: `%s | ${SITE_NAME}`,
   },
     description: SITE_DESCRIPTION,
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1814] hover:text-[#b5440e] transition-colors">
               <span className="min-w-0">
                 <span className="block font-mincho font-extrabold text-[19px] sm:text-[21px] leading-tight">ソロキャン羅針盤</span>
-                <span className="text-[12px] text-[#6b5d50] hidden sm:block">神奈川・静岡・山梨・千葉 ソロキャンプ場ガイド</span>
+                <span className="text-[12px] text-[#6b5d50] hidden sm:block">神奈川・静岡・山梨・千葉・東京 ソロキャンプ場ガイド</span>
               </span>
             </Link>
             <Link
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-[#e9e2d8] mt-12 py-8 px-4 text-center text-[12px] text-[#6b5d50]">
           {/* 県別ページへの静的リンク（JS なしでもクローラが辿れる入口。審査員8） */}
           <nav aria-label="県別のキャンプ場" className="mb-4 flex flex-wrap justify-center gap-x-1 text-[14px]">
-            {[["kanagawa", "神奈川"], ["shizuoka", "静岡"], ["yamanashi", "山梨"], ["chiba", "千葉"]].map(([slug, name]) => (
+            {[["kanagawa", "神奈川"], ["shizuoka", "静岡"], ["yamanashi", "山梨"], ["chiba", "千葉"], ["tokyo", "東京"]].map(([slug, name]) => (
               <Link key={slug} href={`/pref/${slug}`} className="inline-flex items-center min-h-[44px] px-2.5 font-semibold text-[#b5440e] underline underline-offset-2 hover:no-underline">
                 {name}のソロキャンプ場
               </Link>

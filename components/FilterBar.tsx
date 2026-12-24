@@ -48,7 +48,7 @@ type Props = {
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
-const PREFECTURES: string[] = ["全部", "神奈川", "静岡", "山梨", "千葉"];
+const PREFECTURES: string[] = ["全部", "神奈川", "静岡", "山梨", "千葉", "東京"];
 
 
 type FeatureFilter = { key: FeatureFilterKey; label: string };

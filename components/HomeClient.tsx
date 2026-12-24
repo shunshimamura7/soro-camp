@@ -373,10 +373,10 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
           <p className="absolute left-4 sm:left-6 top-[18px] m-0 text-[11px] sm:text-[12px] tracking-[0.2em] text-white">SOLO CAMP GUIDE</p>
           <h1 className="font-mincho absolute right-5 sm:right-8 top-14 m-0 [writing-mode:vertical-rl] text-[34px] sm:text-[42px] font-extrabold leading-[1.5] tracking-[0.08em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">
             火を見て、ひとり。
-            <span className="sr-only">神奈川・静岡・山梨・千葉のソロキャンプ場ガイド</span>
+            <span className="sr-only">神奈川・静岡・山梨・千葉・東京のソロキャンプ場ガイド</span>
           </h1>
           <p className="absolute left-4 sm:left-6 right-[96px] bottom-[18px] m-0 text-[13px] sm:text-[14px] leading-[1.7] text-white [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">
-            神奈川・静岡・山梨・千葉の、ひとりで行けるキャンプ場{backedCamp}件。料金はひとり1泊の総額で、公式ページで確かめたものだけ。
+            神奈川・静岡・山梨・千葉・東京の、ひとりで行けるキャンプ場{backedCamp}件。料金はひとり1泊の総額で、公式ページで確かめたものだけ。
           </p>
         </div>
       </section>

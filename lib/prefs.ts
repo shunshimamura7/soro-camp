@@ -4,6 +4,7 @@ export const PREF_SLUG: Record<string, string> = {
   静岡: "shizuoka",
   山梨: "yamanashi",
   千葉: "chiba",
+  東京: "tokyo",
 };
 export const PREF_BY_SLUG: Record<string, string> = Object.fromEntries(
   Object.entries(PREF_SLUG).map(([name, slug]) => [slug, name])

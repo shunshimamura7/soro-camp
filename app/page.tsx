@@ -20,7 +20,7 @@ export default function HomePage() {
     "@type": "WebSite",
     name: "ソロキャン羅針盤",
     url: SITE_URL,
-    description: "神奈川・静岡・山梨・千葉のソロキャンプ場ガイド。料金と設備は公式サイトで裏取りしたものだけを掲載。",
+    description: "神奈川・静岡・山梨・千葉・東京のソロキャンプ場ガイド。料金と設備は公式サイトで裏取りしたものだけを掲載。",
     inLanguage: "ja",
   };
   return (

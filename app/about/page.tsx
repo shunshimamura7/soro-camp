@@ -114,7 +114,7 @@ export default function AboutPage() {
         このサイトについて
       </h1>
       <p className="text-[15px] text-[#4a3f35] leading-[1.9] mb-8">
-        神奈川・静岡・山梨・千葉のキャンプ場と野営地を、ソロキャンプの視点で比較するためのサイトです。
+        神奈川・静岡・山梨・千葉・東京のキャンプ場と野営地を、ソロキャンプの視点で比較するためのサイトです。
         掲載 {total} 件 ＝ 公開 {backed} 件（キャンプ場 {backedCamp}・野営地 {backedWild}）＋ 情報確認中 {pending} 件。
       </p>
 
