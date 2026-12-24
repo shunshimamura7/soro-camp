@@ -446,6 +446,30 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   }
 }
 
+// ── 調査の経緯・作業語・データと合わない順位の言葉を出さない（2026-12-24 再審査 5・8・9）──────
+// 「priceMax は」「静的HTMLから取得できず」「JS描画で未取得」「親が…照合」「台帳（なっぷ）」「今回調べた」
+// 「山梨でいちばん安い（実際は220円がある）」が詳細ページ・カードに出ていた。
+// priceNote は料金確認済み（priceVerified === true）の施設だけ画面に出るので、それだけを見る。
+{
+  const WORK = /priceM(ax|in)|静的HTML|JS描画|(?<!座標が)未取得|照合|親が|調査役|今回|Wix|(?<!施設)台帳|旧データ|precheck|捏造|逆引き|ラベルで|同じ番号を出して|いちばん安|一番安|最安値|数少ない|当サイトの中では|他を圧倒/;
+  for (const c of campgrounds) {
+    const texts = [
+      ["soloComment", c.soloComment], ["telNote", c.telNote], ["season", c.season], ["closedDays", c.closedDays],
+      ["suspendedNote", c.suspendedNote], ["closedNote", c.closedNote],
+      ...(c.priceVerified === true ? [["priceNote", c.priceNote]] : []),
+      ...(c.cautions ?? []).map((t, i) => [`cautions[${i}]`, t]),
+    ];
+    for (const [field, t] of texts) {
+      if (typeof t !== "string") continue;
+      const m = t.replace(/https?:\/\/[^\s）)」』、。，]+/g, "").match(WORK);
+      if (m) errors.push(`${c.slug} ${field}: 利用者に見える文に作業メモか順位の言葉（${m[0]}）がある。scripts/apply-copy-cleanup-2026-12-24.js の要領でデータから外すこと`);
+    }
+  }
+  // 電話の補足は ** をそのまま出さない（RichText か記号外しを通す）
+  const detailSrc = fs.readFileSync(path.join(root, "app", "camp", "[slug]", "page.tsx"), "utf8");
+  if (/>\s*\{camp\.telNote\}\s*</.test(detailSrc)) errors.push("詳細ページが telNote を記号を外さずにそのまま出している（** が画面に出る）");
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");

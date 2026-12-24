@@ -127,7 +127,7 @@ function Note({ text, what }: { text?: string; what?: string }) {
   const src = parseSource(text.replace(/[（(]\s*(https?:\/\/[^\s）)]+)\s*[)）]/, " $1"));
   return (
     <span className="block text-[14px] leading-[1.7] text-[#3d342b]">
-      <RichText text={src.label} strongClassName="font-bold" />
+      <RichText text={src.label} strongClassName="font-normal" />
       {src.url && (
         <span className="block">
           <SourceLink url={src.url} what={what} />
@@ -179,6 +179,46 @@ function splitSentences(text: string): string[] {
   return out;
 }
 
+/*
+  料金の内訳と「行く前に知っておくこと」の重複を、表示の段階でまとめる（2026-12-24 再審査 2・5）。
+  データは「料金の説明（priceNote）」と同じ内容を注意（cautions）にも書いていることが多く、
+  道志久保では「トップシーズンはソロ割引の対象外…6,300円」が内訳と注意で2回続いていた。
+  文字の2文字組（bigram）の重なりで「ほぼ同じ文」を見つけ、片方に寄せる：
+  - 料金の話（円・料金・税込…）の注意は、内訳にあるので注意から外す。
+    ただし休止・禁止・予約・支払いなど行く前に必要な話を含む注意は残す。
+  - 料金の話でない内訳の行（予約は電話のみ・現金のみ など）が注意にもあれば、内訳から外して注意に寄せる。
+  データは書き換えない（文を消すのではなく、同じページに2回出さないだけ）。
+*/
+function bigrams(s: string): Set<string> {
+  const n = s
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/\*\*/g, "")
+    .replace(/[\s、。，,・「」『』（）()：:＝=＋+／/〜~\-※]/g, "");
+  const set = new Set<string>();
+  for (let i = 0; i < n.length - 1; i++) set.add(n.slice(i, i + 2));
+  return set;
+}
+/** a の2文字組のうち b にもあるものの割合（a が短すぎるときは 0） */
+function coverage(a: string, b: string): number {
+  const A = bigrams(a);
+  const B = bigrams(b);
+  if (A.size < 4) return 0;
+  let k = 0;
+  for (const x of A) if (B.has(x)) k++;
+  return k / A.size;
+}
+const PRICE_TALK = /円|税込|税別|税抜|料金|割増|割引|課金|負担/;
+const MUST_SEE = /閉鎖|休止|休業|閉園|中止|禁止|予約|支払|現金|決済/;
+const SAME = 0.7;
+
+function dedupePriceAndCautions(priceNote: string | undefined, cautions: string[]): { priceLines: string[]; cautions: string[] } {
+  const lines = priceNote ? splitSentences(priceNote) : [];
+  if (!priceNote) return { priceLines: lines, cautions };
+  const kept = cautions.filter((c) => !(PRICE_TALK.test(c) && !MUST_SEE.test(c) && coverage(c, priceNote) >= SAME));
+  const priceLines = lines.filter((p) => PRICE_TALK.test(p) || !kept.some((c) => coverage(p, c) >= SAME));
+  return { priceLines, cautions: kept };
+}
+
 type Tone = "yes" | "no" | "info" | "unknown";
 type Tile = {
   label: string;
@@ -226,7 +266,7 @@ function TileView({ t }: { t: Tile }) {
   const body = (
     <>
       <span className="block text-[12px] text-[#5e5246]">{t.label}</span>
-      <span className={`block text-[15px] font-bold leading-[1.5] ${TONE_CLASS[t.tone]}`}>
+      <span className={`block text-[16px] font-bold leading-[1.5] ${TONE_CLASS[t.tone]}`}>
         {t.value}
         {t.sub && <span className="ml-1 inline-block text-[12px] font-normal text-[#5e5246]">{t.sub}</span>}
       </span>
@@ -250,9 +290,9 @@ function TileView({ t }: { t: Tile }) {
 }
 
 /** 要点4マスの1マス */
-function KeyCell({ label, value, unknown = false, num = false, long = false }: { label: string; value: ReactNode; unknown?: boolean; num?: boolean; long?: boolean }) {
+function KeyCell({ label, value, unknown = false, num = false, long = false, className = "" }: { label: string; value: ReactNode; unknown?: boolean; num?: boolean; long?: boolean; className?: string }) {
   return (
-    <div className="bg-[#fffdf8] px-3.5 py-3 min-w-0">
+    <div className={`bg-[#fffdf8] px-3.5 py-3 min-w-0 ${className}`}>
       <div className="text-[12px] text-[#5e5246]">{label}</div>
       <div
         className={`font-bold leading-[1.5] ${unknown ? "text-[16px] text-[#5e5246]" : long ? "text-[14px] text-[#1c1915] line-clamp-3" : "text-[16px] text-[#1c1915]"} ${num ? "tabular-nums" : ""}`}
@@ -397,7 +437,12 @@ export default async function CampDetailPage({
   const noBonfire = f.bonfire === false && /禁止|不可|できない|NG/.test(f.bonfireNote ?? "");
   const mapsUrl = campMapUrl(camp);
   const hasCoord = hasUsableCoord(camp);
-  const facilityCautions = (camp.cautions ?? []).filter((c) => !isSiteStatusCaution(c));
+  // 料金の内訳を出すとき（料金確認済み）だけ、内訳と同じ内容の注意をまとめる
+  const deduped = dedupePriceAndCautions(
+    price && !isClosed && (!isWild || camp.priceMin > 0) ? camp.priceNote : undefined,
+    (camp.cautions ?? []).filter((c) => !isSiteStatusCaution(c)),
+  );
+  const facilityCautions = deduped.cautions;
   const siteStatus = (camp.cautions ?? []).filter((c) => isSiteStatusCaution(c));
   const officialHost = camp.officialUrl ? hostOf(camp.officialUrl) : undefined;
 
@@ -412,7 +457,18 @@ export default async function CampDetailPage({
         : f.reservation === "要"
           ? "必要"
           : null;
-  const resvSub = f.reservation === "要" ? (camp.reservationUrl ? "予約ページあり" : resvByPhone ? "電話で受付" : undefined) : undefined;
+  // 予約が電話だけなのに電話番号（tel）がデータに無い施設（道志久保ほか）。番号は作らず、公式サイトへ案内する（再審査5）
+  const phoneText = [resvNote, camp.priceNote ?? "", ...(camp.cautions ?? [])].join("\n");
+  const phoneOnlyNoTel =
+    !camp.tel &&
+    !camp.reservationUrl &&
+    Boolean(camp.officialUrl) &&
+    /電話(予約(?!不可)|で予約|のみ)|予約は電話|お電話のみ|予約電話番号/.test(phoneText) &&
+    !/ネット予約|WEB予約|Web予約|オンライン予約/.test(phoneText);
+  const resvSub = phoneOnlyNoTel
+    ? "番号は公式サイトで"
+    : f.reservation === "要" ? (camp.reservationUrl ? "予約ページあり" : resvByPhone ? "電話で受付" : undefined) : undefined;
+  const resvShown = phoneOnlyNoTel ? "電話で受付" : resvValue;
 
   // ── 設備の早見マス。公式の原文（officialFacts）と施設情報（features）を項目ごとに1つの結論にする ──
   const bonfireRestrictions = (camp.restrictions ?? []).filter((x) => x.type === "bonfire");
@@ -470,7 +526,7 @@ export default async function CampDetailPage({
     (x) => (x.out ? `OUT ${x.out}` : undefined),
   );
 
-  // 早見マスに必ず出す項目（未確認でも灰色の「未確認」で残す）
+  // 早見マスの主な項目（この順に並べる）
   const coreTiles: Tile[] = isWild
     ? [bonfire, toiletTile, boolTile("車横付け", f.carIn, f.carInNote, "可", "不可")]
     : [
@@ -500,9 +556,9 @@ export default async function CampDetailPage({
           factTile("女性向け", facts?.women, () => "info"),
         ]),
   ];
-  const tiles = [...coreTiles, ...optionalTiles.filter((t) => t.tone !== "unknown")];
-  const unknownLabels = optionalTiles.filter((t) => t.tone === "unknown").map((t) => t.label);
-  const coreUnknown = coreTiles.filter((t) => t.tone === "unknown").length;
+  // マスは確認できた項目だけ。未確認は下の1行（開くと説明）に畳む（城南島は10マス中8マスが「未確認」だった。再審査5）
+  const tiles = [...coreTiles, ...optionalTiles].filter((t) => t.tone !== "unknown");
+  const unknownLabels = [...coreTiles, ...optionalTiles].filter((t) => t.tone === "unknown").map((t) => t.label);
 
   // 要点4マスの4つめ：チェックイン → ソロ → 定休日 の順で、確認できているものを出す
   // 野営地はチェックインが無いので、焚き火の結論を出す
@@ -522,7 +578,7 @@ export default async function CampDetailPage({
   const primary = camp.reservationUrl
     ? { href: camp.reservationUrl, label: "予約ページへ", external: true }
     : camp.officialUrl
-      ? { href: camp.officialUrl, label: "公式サイトへ", external: true }
+      ? { href: camp.officialUrl, label: phoneOnlyNoTel ? "公式で電話番号を見る" : "公式サイトへ", external: true }
       : camp.tel
         ? { href: `tel:${camp.tel}`, label: "電話する", external: false }
         : { href: mapsUrl, label: "Googleマップで開く", external: true };
@@ -669,16 +725,18 @@ export default async function CampDetailPage({
 
               {camp.soloComment && (
                 <p className="mt-3 text-[16px] leading-[1.9] text-[#1c1915]">
-                  <RichText text={camp.soloComment} />
+                  <RichText text={camp.soloComment} strongClassName="font-normal" />
                 </p>
               )}
 
-              <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] border border-[#e2d9c8] bg-[#e2d9c8]">
+              {/* 1280px は右の欄に料金を大きく出すので、ここは料金を外して3マス（料金がページに3回出ていた。再審査2） */}
+              <div className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-[4px] border border-[#e2d9c8] bg-[#e2d9c8]">
                 <KeyCell
                   label={isWild ? (camp.priceMin > 0 ? "協力金（ひとり）" : "料金") : "ひとり1泊"}
                   value={isClosed ? "利用不可" : price ?? "未確認"}
                   unknown={!isClosed && !price}
                   num
+                  className="lg:hidden"
                 />
                 <KeyCell
                   label="営業期間"
@@ -689,19 +747,38 @@ export default async function CampDetailPage({
                 <KeyCell
                   label="予約"
                   value={
-                    resvValue ? (
+                    resvShown ? (
                       <>
-                        {resvValue}
+                        {resvShown}
                         {resvSub && <span className="block text-[12px] font-normal text-[#5e5246]">{resvSub}</span>}
                       </>
                     ) : (
                       "未確認"
                     )
                   }
-                  unknown={!resvValue}
+                  unknown={!resvShown}
                 />
                 <KeyCell label={fourth.label} value={fourth.value} unknown={fourth.unknown} long={fourth.value.length > 12} num={fourth.label === "チェックイン"} />
               </div>
+
+              {/* スマホの第一画面に裏取りの印（PC は右の欄にある）。押すと「確認した情報源」へ（再審査9） */}
+              {!isWild && !isClosed && (
+                <div className="mt-2 lg:hidden">
+                  {price ? (
+                    <a href={camp.source?.length ? "#sources" : "#price"} className="flex items-center gap-1.5 min-h-[44px] border-l-[3px] border-[#24613a] pl-2.5 text-[12px] text-[#24613a]">
+                      <Icon name="check" size={16} className="shrink-0" />
+                      <span className="min-w-0 truncate">
+                        <b>料金を公式で確認</b>
+                        {!isUnverified && <span className="tabular-nums"> {camp.lastVerified}</span>}
+                        {officialHost && <span>・{officialHost}</span>}
+                      </span>
+                      <span className="ml-auto shrink-0 underline underline-offset-2">出典</span>
+                    </a>
+                  ) : (
+                    <p className="flex items-center min-h-[44px] border-l-[3px] border-[#e2d9c8] pl-2.5 text-[12px] text-[#5e5246]">料金は公式で確認できていません</p>
+                  )}
+                </div>
+              )}
 
               {/* スマホ・タブレットのボタン。1280px（lg）以上は右の欄に出すので隠す */}
               <div className="mt-4 flex flex-wrap gap-2 lg:hidden">
@@ -717,7 +794,7 @@ export default async function CampDetailPage({
                   </a>
                 )}
               </div>
-              {camp.telNote && !camp.tel && <p className="mt-2 text-[12px] text-[#5e5246]">{camp.telNote}</p>}
+              {camp.telNote && !camp.tel && <p className="mt-2 text-[12px] text-[#5e5246]"><RichText text={camp.telNote} strongClassName="font-normal" /></p>}
             </header>
 
             {/* 料金 */}
@@ -737,18 +814,18 @@ export default async function CampDetailPage({
                 {isClosed ? (
                   priceBlock
                 ) : price ? (
-                  <>
-                    {priceBlock}
-                    {camp.priceNote && (
-                      <ul className="mt-3 rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] px-4 py-1 text-[14px] leading-[1.7] text-[#3d342b]">
-                        {splitSentences(camp.priceNote).map((s, i) => (
-                          <li key={i} className="py-2.5 border-b border-[#efe7d9] last:border-b-0 tabular-nums">
-                            <RichText text={s} strongClassName="font-bold text-[#1c1915]" />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
+                  deduped.priceLines.length > 0 ? (
+                    // 総額は冒頭の要点（スマホ）と右の欄（PC）に出ているので、ここは内訳だけ（料金がページに3回出ていた。再審査2・5）
+                    <ul className="border-t border-[#e2d9c8] text-[14px] leading-[1.7] text-[#3d342b]">
+                      {deduped.priceLines.map((s, i) => (
+                        <li key={i} className="py-2.5 border-b border-[#efe7d9] tabular-nums">
+                          <RichText text={s} strongClassName="font-normal" />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className="lg:hidden">{priceBlock}</div>
+                  )
                 ) : (
                   <div className="rounded-[4px] bg-[#f6ead6] px-4 py-3">
                     <p className="text-[16px] font-bold text-[#7a4a10]">料金 未確認</p>
@@ -803,19 +880,39 @@ export default async function CampDetailPage({
               title={isWild ? "調べて分かったこと" : "設備（公式で確認したもの）"}
               meta={factsFetchedAt ? `公式の文章を写した日 ${factsFetchedAt}` : undefined}
             >
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                {tiles.map((t) => (
-                  <TileView key={t.label} t={t} />
-                ))}
-              </div>
-              <p className="mt-2 text-[12px] text-[#5e5246]">右に矢印がある項目は、押すと公式の原文と出典が開きます。</p>
-              {(unknownLabels.length > 0 || coreUnknown > 0) && (
-                <p className="mt-4 text-[14px] leading-[1.7] text-[#3d342b]">
-                  <b>{isWild ? "分かっていない項目" : "公式で確認できていない項目"}：</b>
-                  {[...coreTiles.filter((t) => t.tone === "unknown").map((t) => t.label), ...unknownLabels].join("・")}。
-                  書いていないだけで「不可」や「なし」ではありません。
-                  {!isWild && !facts?.manager && !facts?.nightGate && "夜の管理（管理人がいるか・出入口を閉めるか）が気になるときは予約時に確認してください。"}
+              {tiles.length > 0 ? (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    {tiles.map((t) => (
+                      <TileView key={t.label} t={t} />
+                    ))}
+                  </div>
+                  {tiles.some((t) => t.detail) && <p className="mt-2 text-[12px] text-[#5e5246]">右に矢印がある項目は、押すと公式の原文と出典が開きます。</p>}
+                </>
+              ) : (
+                <p className="text-[14px] leading-[1.7] text-[#3d342b]">
+                  {isWild ? "設備はまだ確認できていません。" : "設備はまだ公式で確認できていません。"}
+                  {camp.officialUrl && (
+                    <a href={camp.officialUrl} target="_blank" rel="noopener noreferrer" className={`ml-1 inline-flex items-center gap-1 min-h-[44px] font-bold ${LINK}`}>
+                      公式サイトで見る<Icon name="external" size={16} /><span className="sr-only">（新しいタブ）</span>
+                    </a>
+                  )}
                 </p>
+              )}
+              {/* 未確認の項目はマスにせず1行に畳む（開くと「不可・なしではない」の説明） */}
+              {unknownLabels.length > 0 && (
+                <details className="group mt-3 border-t border-[#efe7d9]">
+                  <summary className="flex cursor-pointer list-none items-center gap-2 min-h-[44px] text-[12px] text-[#5e5246] [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0 truncate">
+                      {isWild ? "分かっていない" : "公式で確認できていない"}：{unknownLabels.join("・")}
+                    </span>
+                    <Icon name="chevronDown" size={16} className="ml-auto shrink-0 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-2 text-[14px] leading-[1.7] text-[#3d342b]">
+                    {unknownLabels.join("・")}は、公式に書いていないか、まだ確かめられていない項目です。書いていないだけで「不可」や「なし」ではありません。予約するときに確認してください。
+                    {!isWild && !facts?.manager && !facts?.nightGate && "夜の管理（管理人がいるか・出入口を閉めるか）が気になるときも、予約時に聞くと確実です。"}
+                  </p>
+                </details>
               )}
             </Section>
 
@@ -824,18 +921,26 @@ export default async function CampDetailPage({
               <dl className="text-[14px] leading-[1.7]">
                 <div className="py-2.5 border-b border-[#efe7d9]">
                   <dt className="text-[12px] text-[#5e5246]">営業期間</dt>
-                  <dd className="text-[#1c1915]">{seasonUnknown ? <span className="text-[#5e5246]">公式で確認できていません</span> : <RichText text={camp.season} />}</dd>
+                  <dd className="text-[#1c1915]">{seasonUnknown ? <span className="text-[#5e5246]">公式で確認できていません</span> : <RichText text={camp.season} strongClassName="font-normal" />}</dd>
                 </div>
                 {camp.closedDays && (
                   <div className="py-2.5 border-b border-[#efe7d9]">
                     <dt className="text-[12px] text-[#5e5246]">定休日</dt>
-                    <dd><RichText text={camp.closedDays} /></dd>
+                    <dd><RichText text={camp.closedDays} strongClassName="font-normal" /></dd>
                   </div>
                 )}
                 <div className="py-2.5 border-b border-[#efe7d9] last:border-b-0">
                   <dt className="text-[12px] text-[#5e5246]">予約</dt>
                   <dd>
-                    {resvValue ? <span className="font-bold">{resvValue}</span> : <span className="text-[#5e5246]">公式で確認できていません</span>}
+                    {resvValue ? <span className="font-bold">{resvValue}</span> : !phoneOnlyNoTel && <span className="text-[#5e5246]">公式で確認できていません</span>}
+                    {phoneOnlyNoTel && camp.officialUrl && (
+                      <span className="block">
+                        <span className="font-bold">予約は電話（番号は公式サイトで）</span>
+                        <a href={camp.officialUrl} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-1 min-h-[44px] text-[14px] font-bold ${LINK}`}>
+                          公式サイトで電話番号を見る（{hostOf(camp.officialUrl)}）<Icon name="external" size={16} /><span className="sr-only">（新しいタブ）</span>
+                        </a>
+                      </span>
+                    )}
                     {reservationDetail(f.reservationNote, camp.reservationUrl)}
                   </dd>
                 </div>
@@ -844,7 +949,7 @@ export default async function CampDetailPage({
                     <dt className="text-[12px] text-[#5e5246]">電話</dt>
                     <dd>
                       <a href={`tel:${camp.tel}`} className={`inline-flex items-center min-h-[44px] font-bold tabular-nums ${LINK}`}>{camp.tel}</a>
-                      {camp.telNote && <span className="block text-[12px] text-[#5e5246]">{camp.telNote}</span>}
+                      {camp.telNote && <span className="block text-[12px] text-[#5e5246]"><RichText text={camp.telNote} strongClassName="font-normal" /></span>}
                     </dd>
                   </div>
                 )}
@@ -910,7 +1015,7 @@ export default async function CampDetailPage({
             </Section>
 
             {camp.source && camp.source.length > 0 && (
-              <Section title="確認した情報源" meta={verifiedLine}>
+              <Section id="sources" title="確認した情報源" meta={verifiedLine}>
                 <ul className="text-[14px] leading-[1.7]">
                   {camp.source.map((source) => {
                     const url = source.match(/https?:\/\/\S+/)?.[0];
