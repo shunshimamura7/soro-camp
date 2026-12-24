@@ -1,98 +1,144 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, useState, useCallback } from "react";
-import { useFocusTrap } from "@/lib/useFocusTrap";
-import { useOverlayHistory, overlayState } from "@/lib/useOverlayHistory";
-import { hasEvidence, hasUsableCoord, hasVerifiedScores, isToleratedWildSite } from "@/lib/camp-core";
-import { nearbyBathUrl, nearbyShoppingUrl } from "@/lib/maps";
+import "./map-modal.css";
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import maplibregl from "maplibre-gl";
-import type { Campground } from "@/lib/types";
+import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useOverlayHistory, overlayState } from "@/lib/useOverlayHistory";
 import {
-  MAP_STYLE,
-  addCampPinLayers,
-  toPinFeatures,
-  setSelectedPin,
-  setMapTheme,
-  bindPinCursor,
-  pinAt,
-} from "@/lib/map-style";
+  hasEvidence,
+  hasUsableCoord,
+  isConfirmedFree,
+  isPriceInquiry,
+  isToleratedWildSite,
+  FEATURE_FILTER_KEYS,
+  DEFAULT_FILTERS,
+} from "@/lib/camp-core";
+import type { Filters, FeatureFilterKey, TypeTab } from "@/lib/camp-core";
+import type { Campground } from "@/lib/types";
+import { MAP_STYLE, TILE_SOURCE_ID, setMapTheme } from "@/lib/map-style";
+import { addClusterSource, createPinMarkers } from "@/lib/map-cluster";
+import { useFavorites } from "@/components/FavoriteButton";
+import Icon from "@/components/Icon";
 
-function buildTags(camp: Campground): string[] {
-  const t: string[] = [];
-  if (camp.features.bonfire) t.push("🔥 焚き火OK");
-  if (camp.features.reservation === "不要") t.push("📋 予約不要");
-  if (camp.features.soloPlan) t.push("🏕 ソロ向けプランあり");
-  if (camp.features.bath) t.push("♨ 風呂あり");
-  if (camp.features.shower) t.push("🚿 シャワーあり");
-  if (camp.features.wifi) t.push("📶 Wi-Fi");
-  return t;
-}
+/**
+ * 地図（2026-12-24 リニューアル D3。見本 Map.dc.html・審査6〜9）。
+ *
+ * - 上に不透明のバー：[戻る（閉じる）][県・件数・条件の要約][絞り込み]
+ * - 初めの表示で、出しているピンが全部入る（fitBounds。maxBounds は十分広く）
+ * - 密集地はまとめる（lib/map-cluster.ts）。ピンには公式で確かめた料金の札
+ * - ピンを押すと下（PC は右）にカード。透明の幕は敷かないので、開いたまま地図を動かせる。
+ *   別のピンを押すと中身だけ替わる。選んだピンがカードに隠れる時だけ、見える所へ寄せる
+ * - 戻る1回目でカード、2回目で地図が閉じる（lib/useOverlayHistory.ts）。詳細から戻るとカードごと開き直す
+ * - 地図タイルが読めない時は、黒い画面のまま黙らず、再読み込みと「一覧で見る」を出す
+ */
 
-// ── Types ─────────────────────────────────────────────────────────────────────
-type Props = { camps: Campground[]; onClose: () => void };
+/** 条件の要約に使う短い名前（文字だけ。絵文字は使わない） */
+const FILTER_LABEL: Record<FeatureFilterKey, string> = {
+  bath: "風呂",
+  pet: "ペット可",
+  shop: "売店",
+  shower: "シャワー",
+  carIn: "車横付け",
+  firewood: "薪",
+  westernToilet: "洋式トイレ",
+  wifi: "Wi-Fi",
+  noReservation: "予約不要",
+  fishing: "釣り",
+  nearbyOnsen: "温泉15分以内",
+  warmToilet: "温水洗浄トイレ",
+  yearRound: "通年営業",
+  priceChecked: "料金確認済み",
+  bikeOk: "バイク可",
+  jikabiOk: "直火OK",
+  womenOnly: "女性専用あり",
+  managerNight: "管理人 夜も常駐",
+  nightSafe: "夜も安心",
+  soloSite: "ソロ専用・ソロ料金",
+};
 
-// ── Main component ────────────────────────────────────────────────────────────
-export default function MapModal({ camps, onClose }: Props) {
+type Props = {
+  camps: Campground[];
+  onClose: () => void;
+  /** 今の条件（バーの要約に使う）。無ければ「条件なし」 */
+  filters?: Filters;
+  typeTab?: TypeTab;
+  /** バーの左に出す名前（保存ページなど、県で絞らない地図） */
+  label?: string;
+  /** 「絞り込み」を押した時。地図を閉じてから呼ぶ。無ければボタンを出さない */
+  onOpenFilters?: () => void;
+};
+
+type Status = "loading" | "ready" | "error";
+
+export default function MapModal({ camps, onClose, filters, typeTab = "campground", label, onOpenFilters }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const readyRef = useRef(false);
+  const markersRef = useRef<ReturnType<typeof createPinMarkers> | null>(null);
+  const geoRef = useRef<maplibregl.GeolocateControl | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const [selected, setSelected] = useState<Campground | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [status, setStatus] = useState<Status>("loading");
+  /** 「もう一度読み込む」で地図を作り直す */
+  const [reloadKey, setReloadKey] = useState(0);
 
-  /**
-   * クリックハンドラは初期化時に1度だけ登録するので ref 経由で最新を参照する。
-   * 代入はレンダー中ではなくエフェクトで行う（react-hooks/refs）。
-   * このエフェクトを先に宣言し、マウント時に地図初期化より先に走らせる。
-   */
+  /** クリックハンドラは地図を作る時に1度だけ登録するので ref 経由で最新を参照する */
   const campsRef = useRef(camps);
   useEffect(() => {
     campsRef.current = camps;
+    markersRef.current?.setData(camps);
   }, [camps]);
 
-  // 昼夜切り替え
-  const toggleTheme = useCallback(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    const next = !isDark;
-    setIsDark(next);
-    setMapTheme(map, next);
-  }, [isDark]);
+  const pinned = camps.filter(hasUsableCoord).length;
+  const unpinned = camps.length - pinned;
 
+  // ── 戻る（端末・ブラウザ）。地図で1つ、カードでもう1つ積む ──────────────
   const openPanel = useCallback((camp: Campground) => {
     setSelected(camp);
     setPanelOpen(true);
   }, []);
-
   /** 戻るで閉じたとき（履歴はもう戻っている） */
   const closePanelByBack = useCallback(() => {
     setPanelOpen(false);
-    setTimeout(() => setSelected(null), 260);
+    setSelected(null);
   }, []);
-
-  /**
-   * 端末・ブラウザの「戻る」（2026-12-24 審査6・7）。地図を開いたら1つ、ピンのシートを開いたらもう1つ積む。
-   * 1回目の戻るでピンのシート、2回目で地図が閉じる。以前は地図ごとページを離れていた
-   */
   const mapHistory = useOverlayHistory("map", true, onClose);
   const pinHistory = useOverlayHistory("pin", panelOpen, closePanelByBack);
   const releasePin = pinHistory.release;
   const releaseMap = mapHistory.release;
-  /** ×・地図の空いた所・Esc でピンのシートを閉じる。積んだ履歴も消す */
+  /** ×・地図の空いた所・Esc でカードを閉じる。積んだ履歴も消す */
   const closePanel = useCallback(() => {
     releasePin();
     closePanelByBack();
   }, [releasePin, closePanelByBack]);
-  /** ×・Esc で地図を閉じる。ピンの分もまとめて履歴を消す */
+  /** 戻るボタン・Esc で地図を閉じる。カードの分もまとめて履歴を消す */
   const closeMap = useCallback(() => {
     releaseMap();
     onClose();
   }, [releaseMap, onClose]);
 
-  // 選んだピンを履歴に覚えておく（詳細を見て戻ったら、同じピンのシートを開き直す）
+  /** 「絞り込み」：地図を閉じ、履歴が戻りきってから絞り込みを開く（先に開くと、戻る処理に消される） */
+  const openFilters = useCallback(() => {
+    if (!onOpenFilters) return;
+    let fired = false;
+    const fire = () => {
+      if (fired) return;
+      fired = true;
+      window.removeEventListener("popstate", fire);
+      onOpenFilters();
+    };
+    window.addEventListener("popstate", fire);
+    closeMap();
+    setTimeout(fire, 500);
+  }, [onOpenFilters, closeMap]);
+
+  // 選んだピンを履歴に覚えておく（詳細を見て戻ったら、同じピンのカードを開き直す）
   useEffect(() => {
     if (!panelOpen || !selected) return;
     const st = overlayState();
@@ -101,7 +147,7 @@ export default function MapModal({ camps, onClose }: Props) {
     }
   }, [panelOpen, selected]);
 
-  // ESC: パネル→閉、モーダル→閉
+  // Esc：カード→閉、地図→閉
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -112,72 +158,125 @@ export default function MapModal({ camps, onClose }: Props) {
     return () => window.removeEventListener("keydown", handler);
   }, [panelOpen, closePanel, closeMap]);
 
-  // 開いたらダイアログへフォーカスを入れ、中で Tab を循環させる（審査員6）
+  // 開いたらダイアログへフォーカスを入れ、中で Tab を循環させる
   const dialogRef = useRef<HTMLDivElement>(null);
   useFocusTrap(dialogRef, true);
   useEffect(() => {
-    dialogRef.current?.querySelector<HTMLElement>(".map-modal-close-btn")?.focus();
+    dialogRef.current?.querySelector<HTMLElement>(".mm-back")?.focus();
   }, []);
 
-  // Body scroll lock
+  // 後ろのページを動かさない
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
+    return () => {
+      document.body.style.overflow = prev;
+    };
   }, []);
 
-  /**
-   * 選択中のピンをハイライト。
-   * 旧実装は保持していた div の style を直接書き換えていたが、
-   * circle レイヤでは専用レイヤのフィルタを差し替えるだけで済む。
-   */
+  // 選んだピンを大きく
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !readyRef.current) return;
-    setSelectedPin(map, selected?.slug ?? null);
+    markersRef.current?.setSelected(selected?.slug ?? null);
   }, [selected]);
 
-  // Map init (once on mount)
+  /**
+   * 選んだピンがカード（スマホは下、PC は右）やバーに隠れる時だけ、見える所の真ん中へ寄せる。
+   * easeTo の padding は地図に残り続けて、後の「まとまりを押して寄る」の中心までずれるので、
+   * 同じ効果を offset（中心からのずらし）で出す
+   */
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    const card = cardRef.current;
+    if (!map || !card || !selected || !panelOpen || !hasUsableCoord(selected)) return;
+    const w = map.getContainer().clientWidth;
+    const h = map.getContainer().clientHeight;
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
+    const cardH = card.offsetHeight;
+    const p = map.project([selected.lng, selected.lat]);
+    const margin = 40;
+    const freeRight = desktop ? w - 360 - 32 : w;
+    const freeBottom = desktop ? h : h - cardH - 16;
+    const hidden = p.x < margin || p.x > freeRight - margin || p.y < margin || p.y > freeBottom - margin;
+    if (!hidden) return;
+    map.easeTo({
+      center: [selected.lng, selected.lat],
+      offset: desktop ? [-(360 + 32) / 2, 0] : [0, -(cardH + 16) / 2],
+      duration: 300,
+    });
+  }, [selected, panelOpen]);
+
+  // ── 地図を作る（「もう一度読み込む」で作り直す）────────────────────────
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    if (!containerRef.current) return;
 
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: MAP_STYLE,
-      center: [138.8, 35.45],
-      zoom: 8.0,
-      attributionControl: { compact: true },
+      center: [139.3, 35.4],
+      zoom: 7,
+      // 4県＋東京がどの画面の縦横比でも全部入るところまで引けるよう、十分広くとる（390px で千葉東部・静岡西部が切れていた）
+      maxBounds: [
+        [128, 26],
+        [150, 46],
+      ],
+      attributionControl: false,
       cooperativeGestures: false,
-      touchZoomRotate: true,
       touchPitch: false,
-      dragPan: true,
       dragRotate: false,
-      scrollZoom: true,
       boxZoom: false,
-      doubleClickZoom: true,
     });
-
     mapRef.current = map;
+    map.touchZoomRotate.disableRotation();
+    // 出典（地理院タイル）は左上。下のカードにも右のカードにも隠れない
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "top-left");
+    // 現在地。ボタンは自前（右下の丸）で、押した時だけ位置の許可を求める
+    try {
+      const geo = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false }, trackUserLocation: false });
+      map.addControl(geo, "bottom-right");
+      geoRef.current = geo;
+    } catch {
+      geoRef.current = null;
+    }
+    map.getCanvas().setAttribute("aria-label", "地図。ピンとまとまりはボタンとして選べます");
 
-    map.dragPan.enable({ deceleration: 1200, maxSpeed: 2000 });
+    // 地図タイルが読めたか。8秒たっても1枚も読めない、または失敗が続いたら知らせる
+    let tilesOk = 0;
+    let tileErrors = 0;
+    let failed = false;
+    const fail = () => {
+      if (failed || tilesOk > 0) return;
+      failed = true;
+      setStatus("error");
+    };
+    map.on("data", (e) => {
+      const ev = e as unknown as { dataType?: string; sourceId?: string; tile?: unknown };
+      if (ev.dataType === "source" && ev.sourceId === TILE_SOURCE_ID && ev.tile) {
+        tilesOk++;
+        if (!failed) setStatus("ready");
+      }
+    });
+    map.on("error", (e) => {
+      const ev = e as unknown as { sourceId?: string };
+      if (ev.sourceId === TILE_SOURCE_ID || ev.sourceId === undefined) {
+        tileErrors++;
+        if (tileErrors >= 4) fail();
+      }
+    });
+    const timer = window.setTimeout(fail, 8000);
 
-    // コンテナサイズ確定後にリサイズして位置ズレを解消
-    setTimeout(() => mapRef.current?.resize(), 100);
+    // 押したピン → カード。開いていれば中身だけ替わる
+    const pick = (slug: string) => {
+      const camp = campsRef.current.find((c) => c.slug === slug);
+      if (camp) openPanel(camp);
+    };
 
-    // canvas の英語ラベル 'Map' を日本語にし、ピンがキーボードで選べないことを伝える（審査員6）
-    map.getCanvas().setAttribute("aria-label", "地図（ピンはキーボードでは選べません。施設は閉じた後の一覧から選べます）");
     map.once("load", () => {
-      // 東端が 140.0 で千葉（房総は東経 140.9 まで）が切れ、千葉のピンの大半に行けなかった（2026-12-17 しゅん指摘）。
-      // 4県が全部入る範囲にする。スマホの縦長画面では、南北に余裕が無いと4県全体を見られるところまで引けない
-      map.setMaxBounds([
-        [135.5, 33.0],
-        [142.0, 37.5],
-      ]);
+      addClusterSource(map, campsRef.current);
+      const markers = createPinMarkers(map, pick);
+      markersRef.current = markers;
 
-      addCampPinLayers(map, campsRef.current);
-
-      // 開いたときは、いま出しているピンが全部見える範囲に合わせる（千葉で絞ったら房総が見える）
-      const pts = toPinFeatures(campsRef.current).features.map((f) => f.geometry.coordinates as [number, number]);
+      // 開いた時は、いま出しているピンが全部入る範囲に合わせる。上はバー、左右は札の幅ぶん空ける
+      const pts = campsRef.current.filter(hasUsableCoord).map((c) => [c.lng, c.lat] as [number, number]);
       if (pts.length > 0) {
         const lngs = pts.map((p) => p[0]);
         const lats = pts.map((p) => p[1]);
@@ -186,62 +285,84 @@ export default function MapModal({ camps, onClose }: Props) {
             [Math.min(...lngs), Math.min(...lats)],
             [Math.max(...lngs), Math.max(...lats)],
           ],
-          { padding: { top: 70, bottom: 40, left: 30, right: 30 }, maxZoom: 11, duration: 0 }
+          { padding: { top: 40, bottom: 40, left: 40, right: 40 }, maxZoom: 11, duration: 0 }
         );
       }
-      bindPinCursor(map);
-      readyRef.current = true;
 
-      // 詳細から戻ってきたら、見ていたピンのシートを開き直す（履歴に印が残っている）
+      // 詳細から戻ってきたら、見ていたピンのカードを開き直す（履歴に印が残っている）
       const st = overlayState();
       if (st.overlays?.includes("pin") && st.pin) {
         const camp = campsRef.current.find((c) => c.slug === st.pin);
-        if (camp) {
-          openPanel(camp);
-          setSelectedPin(map, camp.slug);
-        }
-      }
-
-      /**
-       * 旧実装はマーカーの div に touchstart/touchmove/touchend を自前で張り、
-       * MapLibre のパン処理と競合していた。circle レイヤなら MapLibre 自身が
-       * ドラッグとタップを判別してから click を発火するので、その競合が無くなる。
-       */
-      map.on("click", (e) => {
-        const slug = pinAt(map, e.point);
-        if (!slug) return;
-        const camp = campsRef.current.find((c) => c.slug === slug);
         if (camp) openPanel(camp);
-      });
+      }
+      markers.update();
+    });
+
+    // 地図の空いた所を押したらカードを閉じる（札の上の click は札が受ける）
+    map.on("click", (e) => {
+      const t = e.originalEvent.target as HTMLElement | null;
+      if (t?.closest(".mm-pin, .mm-cluster")) return;
+      window.dispatchEvent(new Event("soro:map-blank-click"));
     });
 
     return () => {
-      readyRef.current = false;
+      window.clearTimeout(timer);
+      markersRef.current?.destroy();
+      markersRef.current = null;
+      geoRef.current = null;
       map.remove();
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [reloadKey]);
 
-  // ── 昼夜ボタンスタイル ────────────────────────────────────────────────────
-  const themeBtnStyle: React.CSSProperties = {
-    position: "absolute",
-    top: 10,
-    left: 10,
-    zIndex: 9,
-    background: isDark ? "rgba(14,13,11,0.9)" : "rgba(255,255,255,0.9)",
-    color: isDark ? "#e8c89a" : "#333",
-    border: "1px solid rgba(0,0,0,0.2)",
-    // タップ領域の下限 44px。絵文字＋短い語だと 30px 台になって指で押しにくい
-    minHeight: 44,
-    padding: "6px 12px",
-    borderRadius: "4px",
-    fontSize: "12px",
-    cursor: "pointer",
-    fontFamily: "inherit",
-    lineHeight: 1.4,
-    userSelect: "none",
+  // 空いた所のタップ（地図を作り直しても同じ処理を使えるよう、イベントでつなぐ）
+  useEffect(() => {
+    const onBlank = () => {
+      if (panelOpen) closePanel();
+    };
+    window.addEventListener("soro:map-blank-click", onBlank);
+    return () => window.removeEventListener("soro:map-blank-click", onBlank);
+  }, [panelOpen, closePanel]);
+
+  // 選んだピンを、作り直した地図にも映す
+  useEffect(() => {
+    if (status === "ready") markersRef.current?.setSelected(selected?.slug ?? null);
+  }, [status, selected]);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    if (mapRef.current) setMapTheme(mapRef.current, next);
   };
+  const locate = () => {
+    try {
+      geoRef.current?.trigger();
+    } catch {
+      /* 位置が使えない環境では何もしない */
+    }
+  };
+  const retry = () => {
+    setStatus("loading");
+    setReloadKey((k) => k + 1);
+  };
+
+  // ── バーの文言 ──────────────────────────────────────────────────────────
+  const isWild = typeTab === "wild";
+  const f = filters ?? DEFAULT_FILTERS;
+  const place = label ?? (isWild ? "野営地" : f.prefecture === "全部" ? "全エリア" : f.prefecture);
+  const conds = isWild
+    ? []
+    : [
+        ...FEATURE_FILTER_KEYS.filter((k) => f[k]).map((k) => FILTER_LABEL[k]),
+        ...(f.budgetMax !== null ? [`${f.budgetMax.toLocaleString("ja-JP")}円以下`] : []),
+      ];
+  const sub = [
+    conds.length > 0 ? conds.join("・") : label ? "" : "条件なし",
+    unpinned > 0 ? `位置未確認の${unpinned}件を除く` : "",
+  ]
+    .filter(Boolean)
+    .join(" ／ ");
 
   const content = (
     <div
@@ -250,119 +371,194 @@ export default function MapModal({ camps, onClose }: Props) {
       aria-modal="true"
       aria-label="キャンプ場の地図"
       tabIndex={-1}
-      // パネルが開いている間は、地図の×をパネルの外へずらす（globals.css .map-modal-root.panel-is-open。2026-12-24 審査6）
-      className={`map-modal-root${panelOpen ? " panel-is-open" : ""}`}
-      style={{ position: "fixed", inset: 0, zIndex: 100, background: "#0e0d0b" }}
+      className={`mm-root${isDark ? " is-dark" : ""}${panelOpen ? " card-open" : ""}`}
     >
-      {/* Map canvas */}
-      <div
-        ref={containerRef}
-        style={{ position: "absolute", inset: 0, minWidth: 0, display: "block", touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}
-      />
+      <div ref={containerRef} className="mm-canvas" />
 
-      {/* 昼夜切り替えボタン（左上） */}
-      <button style={themeBtnStyle} onClick={toggleTheme}>
-        {isDark ? "☀️ 昼モード" : "🌙 夜モード"}
-      </button>
+      <header className="mm-bar">
+        <button type="button" onClick={closeMap} className="mm-icon-btn mm-back" aria-label="地図を閉じて一覧に戻る">
+          <Icon name="back" size={20} />
+        </button>
+        <div className="mm-bar-text">
+          <p className="mm-bar-title">
+            {place}・<span style={{ fontVariantNumeric: "tabular-nums" }}>{pinned}</span>件
+          </p>
+          {sub && <p className="mm-bar-sub">{sub}</p>}
+        </div>
+        {onOpenFilters && (
+          <button type="button" onClick={openFilters} className="mm-filter-btn">
+            <Icon name="filter" size={16} />
+            絞り込み
+          </button>
+        )}
+      </header>
 
-      {/* × モーダル閉じるボタン（右上） */}
-      <button
-        onClick={closeMap}
-        className="map-modal-close-btn"
-        aria-label="地図を閉じる"
-      >
-        ✕
-      </button>
+      {/* 右下（親指の届く所）：現在地・夜モード */}
+      <div className="mm-fabs">
+        <button type="button" className="mm-fab" onClick={locate} aria-label="現在地を表示">
+          <Icon name="locate" size={20} />
+        </button>
+        <button
+          type="button"
+          className="mm-fab"
+          onClick={toggleTheme}
+          aria-pressed={isDark}
+          aria-label={isDark ? "昼の地図に戻す" : "夜の地図にする"}
+        >
+          <Icon name={isDark ? "sun" : "moon"} size={20} />
+        </button>
+      </div>
 
-      {/* パネル外クリックでパネルを閉じる透明backdrop */}
-      {panelOpen && (
-        <div
-          style={{ position: "absolute", inset: 0, zIndex: 6 }}
-          onClick={closePanel}
-          aria-hidden="true"
-        />
+      {status === "loading" && (
+        <div className="mm-status is-loading" role="status">
+          <p>地図を読み込み中…</p>
+        </div>
+      )}
+      {status === "error" && (
+        <div className="mm-status is-error" role="alert">
+          <p>地図を読み込めませんでした。通信状況を確認してください。</p>
+          <button type="button" className="mm-status-btn is-primary" onClick={retry}>
+            もう一度読み込む
+          </button>
+          <button type="button" className="mm-status-btn is-secondary" onClick={closeMap}>
+            一覧で見る
+          </button>
+        </div>
       )}
 
-      {/* 詳細パネル */}
-      <div
-        className={`map-modal-panel${panelOpen ? " panel-open" : ""}`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {selected && <CampDetailPanel camp={selected} onClose={closePanel} />}
-      </div>
+      {panelOpen && selected && (
+        <div ref={cardRef} className="mm-card" role="region" aria-label={`${selected.name}の概要`}>
+          <CampCardBody camp={selected} onClose={closePanel} />
+        </div>
+      )}
     </div>
   );
 
   return createPortal(content, document.body);
 }
 
-// ── 詳細パネルコンテンツ ──────────────────────────────────────────────────────
-function CampDetailPanel({
-  camp,
-  onClose,
-}: {
-  camp: Campground;
-  onClose: () => void;
-}) {
-  const tags = buildTags(camp);
+// ── カードの中身 ──────────────────────────────────────────────────────────
 
+/** ひとり1泊の料金。公式で確かめた値だけ。金額を作らない */
+function PriceLine({ camp }: { camp: Campground }) {
+  if (isConfirmedFree(camp)) {
+    return (
+      <p className="mm-card-price">
+        <span className="mm-card-price-num">無料</span>
+      </p>
+    );
+  }
+  if (camp.priceVerified === true && !isPriceInquiry(camp) && camp.priceMin > 0) {
+    const min = camp.priceMin.toLocaleString("ja-JP");
+    const range = camp.priceMax > camp.priceMin ? `¥${min}〜${camp.priceMax.toLocaleString("ja-JP")}` : `¥${min}`;
+    return (
+      <p className="mm-card-price">
+        <span className="mm-card-price-label">{camp.type === "wild" ? "協力金 ひとり" : "ひとり1泊"}</span>
+        <span className="mm-card-price-num">{range}</span>
+      </p>
+    );
+  }
   return (
-    <div className="panel-inner">
-      <div className="panel-header">
-        <button onClick={onClose} className="panel-close-btn" aria-label="パネルを閉じる">
-          ✕
-        </button>
+    <p className="mm-card-price">
+      <span className="mm-card-price-none">{isPriceInquiry(camp) ? "料金 要問合せ" : "料金 要確認"}</span>
+    </p>
+  );
+}
+
+/** ソロ区分と設備を文字で（ソロ区分＋設備3つまで）。公式で確かめた（=== true）ものだけ */
+function factsOf(camp: Campground): string[] {
+  const of = camp.officialFacts;
+  const solo =
+    camp.type === "wild"
+      ? "野営地"
+      : of?.solo?.status === "ソロ専用サイト"
+        ? "ソロ専用サイト"
+        : of?.solo?.status === "ソロ料金・プラン"
+          ? "ソロ料金あり"
+          : of?.solo?.status === "ソロ利用可の明記"
+            ? "ソロ利用可"
+            : null;
+  const f = camp.features;
+  const feats = [
+    f.bath === true && "風呂",
+    f.shower === true && "シャワー",
+    of?.jikabi?.status === "可" && "直火OK",
+    of?.jikabi?.status === "一部可" && "直火 一部OK",
+    of?.manager?.status === "24時間常駐" && "管理人 夜も常駐",
+    f.firewood === true && "薪",
+    f.shop === true && "売店",
+    f.carIn === true && "車横付け",
+    of?.bike?.status === "可" && "バイク可",
+    f.pet === true && "ペット可",
+    f.reservation === "不要" && "予約不要",
+  ].filter((x): x is string => typeof x === "string");
+  return [...(solo ? [solo] : []), ...feats.slice(0, 3)];
+}
+
+/** 行く前に知っておくべき例外（公認なし・情報確認中・夜は管理人がいない） */
+function warningsOf(camp: Campground): string[] {
+  const of = camp.officialFacts;
+  return [
+    isToleratedWildSite(camp) && "公認なし（黙認されている場所）",
+    !hasEvidence(camp) && "情報確認中",
+    (of?.manager?.status === "夜間不在" || of?.manager?.status === "日中のみ") && "夜は管理人がいない",
+  ].filter((x): x is string => typeof x === "string");
+}
+
+const FAV_KEY = "soro-favs";
+const FAV_EVENT = "soro-favs-change";
+
+/** 保存（一覧の保存ボタンと同じ保存先・同じ知らせ方） */
+function SaveButton({ camp }: { camp: Campground }) {
+  const favs = useFavorites();
+  const fav = favs.includes(camp.slug);
+  const toggle = () => {
+    let cur: string[] = [];
+    try {
+      const v = JSON.parse(localStorage.getItem(FAV_KEY) ?? "[]");
+      cur = Array.isArray(v) ? v : [];
+    } catch {
+      cur = [];
+    }
+    const next = fav ? cur.filter((s) => s !== camp.slug) : [...cur, camp.slug];
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify(next));
+    } catch {
+      /* ストレージが使えない環境では保存しない */
+    }
+    window.dispatchEvent(new Event(FAV_EVENT));
+    const live = document.getElementById("fav-status");
+    if (live) live.textContent = fav ? `${camp.name}を保存から外しました（${next.length}件）` : `${camp.name}を保存しました（${next.length}件）`;
+  };
+  return (
+    <button type="button" onClick={toggle} aria-pressed={fav} aria-label={`${camp.name}を保存`} className="mm-card-save">
+      <Icon name={fav ? "bookmarkFilled" : "bookmark"} size={16} />
+      {fav ? "保存済み" : "保存"}
+    </button>
+  );
+}
+
+function CampCardBody({ camp, onClose }: { camp: Campground; onClose: () => void }) {
+  const facts = factsOf(camp);
+  const warns = warningsOf(camp);
+  return (
+    <>
+      <button type="button" onClick={onClose} className="mm-icon-btn mm-card-close" aria-label="カードを閉じる">
+        <Icon name="close" size={20} />
+      </button>
+      <p className="mm-card-area">
+        {camp.prefecture}・{camp.area}
+      </p>
+      <h2 className="font-mincho mm-card-name">{camp.name}</h2>
+      <PriceLine camp={camp} />
+      {facts.length > 0 && <p className="mm-card-facts">{facts.join(" ・ ")}</p>}
+      {warns.length > 0 && <p className="mm-card-warn">{warns.join(" ・ ")}</p>}
+      <div className="mm-card-actions">
+        <Link href={`/camp/${camp.slug}`} className="mm-card-detail">
+          詳細を見る
+        </Link>
+        <SaveButton camp={camp} />
       </div>
-
-      <p className="panel-area">
-        {camp.prefecture}&nbsp;·&nbsp;{camp.area}
-      </p>
-
-      <h2 className="panel-name">{camp.name}</h2>
-
-      <p style={{ margin: "5px 0 8px", fontSize: "11px", lineHeight: 1.45, color: hasEvidence(camp) ? "#64748b" : "#a16207" }}>
-        {hasEvidence(camp)
-          ? camp.type === "wild"
-            ? "場所・注意点を記録"
-            : "情報源あり"
-          : "情報確認中"}
-        {isToleratedWildSite(camp) && " ・ 公認なし"}
-        {camp.type !== "wild" && ` ・ ${camp.priceVerified === true ? "料金確認済み" : "料金 要確認"}`}
-        {!hasVerifiedScores(camp) && " ・ 評価確認中"}
-      </p>
-
-      {tags.length > 0 && (
-        <div className="panel-tags">
-          {tags.map((t) => (
-            <span key={t} className="panel-tag">{t}</span>
-          ))}
-        </div>
-      )}
-
-      <a href={`/camp/${camp.slug}`} className="panel-detail-link">
-        詳細を見る →
-      </a>
-      {/* 場所を特定できていない施設には出さない（hasUsableCoord）。URL は lib/maps.ts */}
-      {hasUsableCoord(camp) && (
-        <a
-          href={nearbyShoppingUrl(camp)}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: "block", marginTop: "6px", fontSize: "11px", color: "#e8611f", textDecoration: "none" }}
-        >
-          🛒 周辺の買い物を探す
-        </a>
-      )}
-      {hasUsableCoord(camp) && (
-        <a
-          href={nearbyBathUrl(camp)}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: "block", marginTop: "6px", fontSize: "11px", color: "#e8611f", textDecoration: "none" }}
-        >
-          ♨️ 周辺の温泉を探す
-        </a>
-      )}
-    </div>
+    </>
   );
 }

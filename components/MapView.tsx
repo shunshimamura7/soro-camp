@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { hasEvidence, hasUsableCoord, hasVerifiedScores, isToleratedWildSite } from "@/lib/camp-core";
 import { nearbyBathUrl, nearbyShoppingUrl } from "@/lib/maps";
 import maplibregl from "maplibre-gl";
+import Icon from "@/components/Icon";
 import type { Campground } from "@/lib/types";
 import {
   MAP_STYLE,
@@ -39,10 +40,10 @@ function popupHtml(camp: Campground): string {
     (hasCoord
       ? `<a href="${shop}" target="_blank" rel="noopener noreferrer" ` +
         `style="display:block;margin-top:6px;font-size:11px;color:#e8611f;text-decoration:none;">` +
-        `🛒 周辺の買い物を探す</a>` +
+        `周辺の買い物を探す</a>` +
         `<a href="${bath}" target="_blank" rel="noopener noreferrer" ` +
         `style="display:block;margin-top:4px;font-size:11px;color:#e8611f;text-decoration:none;">` +
-        `♨️ 周辺の温泉を探す</a>`
+        `周辺の温泉を探す</a>`
       : '')
   );
 }
@@ -180,8 +181,9 @@ export default function MapView({ camps, height = 520 }: Props) {
         style={{ position: "absolute", inset: 0 }}
       />
       {/* 昼夜切り替えボタン */}
-      <button style={btnStyle} onClick={toggleTheme}>
-        {isDark ? "☀️ 昼モード" : "🌙 夜モード"}
+      <button style={btnStyle} onClick={toggleTheme} aria-pressed={isDark}>
+        <Icon name={isDark ? "sun" : "moon"} size={16} style={{ verticalAlign: "-3px", marginRight: 4 }} />
+        {isDark ? "昼モード" : "夜モード"}
       </button>
     </div>
   );
