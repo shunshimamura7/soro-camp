@@ -133,7 +133,7 @@ for (const [id, edit] of Object.entries(EDIT)) {
   /* needsPrice（2026-11-05）：公式が予約先をなっぷと案内しているが、料金は公式に無い施設。
    * なっぷの金額は使わない。料金0・priceVerified:false・needsPrice:true で載せる */
   if (r.needsPrice === true && (r.priceMin !== 0 || r.priceMax !== 0)) stop(`needsPrice なのに料金が0でない: ${r.name}`);
-  if (!['千葉', '山梨', '静岡', '神奈川'].includes(r.pref)) stop(`県が想定外: ${r.name} / ${r.pref}`);
+  if (!['千葉', '山梨', '静岡', '神奈川', '東京'].includes(r.pref)) stop(`県が想定外: ${r.name} / ${r.pref}`);
   if (r.muni && !norm(r.address).includes(norm(r.muni))) {
     stop(`公式住所に市町村名「${r.muni}」が無い: ${r.name} / ${r.address}`);
   }

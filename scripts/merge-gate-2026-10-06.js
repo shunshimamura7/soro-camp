@@ -37,6 +37,7 @@ const LEDGERS = {
   山梨: path.join(ROOT, 'data', 'yamanashi-nap-triage-2026-10-06.json'),
   静岡: path.join(ROOT, 'data', 'shizuoka-nap-triage-2026-10-10.json'),
   神奈川: path.join(ROOT, 'data', 'kanagawa-nap-triage-2026-10-10.json'),
+  東京: path.join(ROOT, 'data', 'tokyo-nap-triage-2026-12-24.json'), // 2026-12-24 追加（島を除く）
 };
 const ADDITIONS = path.join(__dirname, 'gate-additions-2026-10-06.json');
 
