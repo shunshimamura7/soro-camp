@@ -1,5 +1,6 @@
 'use client';
 import { useSyncExternalStore } from 'react';
+import Icon from './Icon';
 
 const KEY = 'soro-favs';
 /** 同じページ内の他のボタンに変更を伝えるためのイベント。storage イベントは別タブにしか飛ばない */
@@ -63,7 +64,16 @@ export function removeFavorite(slug: string) {
  * 🔥 は「焚き火OK」や「人気」に読まれ、詳細ページの「🔥 焚き火」チップとも意味が衝突していた
  * （審査員1・5）。保存の意味が伝わる形にし、文字ラベルも付ける。
  */
-export default function FavoriteButton({ slug, name }: { slug: string; name?: string }) {
+export default function FavoriteButton({
+  slug,
+  name,
+  variant = 'default',
+}: {
+  slug: string;
+  name?: string;
+  /** icon＝詳細ページ下の固定バー用の丸ボタン（48px）／wide＝詳細ページ右欄の横長ボタン。どちらも線アイコン */
+  variant?: 'default' | 'icon' | 'wide';
+}) {
   const favs = useFavorites();
   const fav = favs.includes(slug);
 
@@ -85,6 +95,24 @@ export default function FavoriteButton({ slug, name }: { slug: string; name?: st
 
   // ラベルは固定し、状態は aria-pressed だけで伝える（ラベルと状態が食い違って読まれていた。審査員6）
   const label = `${name ? `${name}を` : ''}保存`;
+  if (variant !== 'default') {
+    const wide = variant === 'wide';
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={fav}
+        aria-label={label}
+        title={label}
+        className={`inline-flex items-center justify-center gap-2 h-12 rounded-full border border-[#1c1915] text-[#1c1915] text-[14px] font-bold transition-colors hover:bg-[#efe7d9] ${
+          wide ? 'w-full px-4' : 'w-12 shrink-0'
+        }`}
+      >
+        <Icon name={fav ? 'bookmarkFilled' : 'bookmark'} size={20} className={fav ? 'text-[#e8611f]' : undefined} />
+        {wide && <span>{fav ? '保存済み' : '保存する'}</span>}
+      </button>
+    );
+  }
   return (
     <button
       type="button"

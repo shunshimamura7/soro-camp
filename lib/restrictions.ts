@@ -49,9 +49,9 @@ export function parseSource(source: string): { label: string; url?: string } {
 }
 
 /** 静的HTMLに出す既定のラベル。JS が動かなければこれが残る。 */
-export function defaultLabel(type: RestrictionType): string {
+export function defaultLabel(type: RestrictionType, plain = false): string {
   const { icon, label } = RESTRICTION_META[type];
-  return `${icon} ${label}（期間制限あり・要確認）`;
+  return plain ? `${label}（期間制限あり・要確認）` : `${icon} ${label}（期間制限あり・要確認）`;
 }
 
 /** 同じ type の制限をまとめる。バッジは type ごとに1つ出す。 */

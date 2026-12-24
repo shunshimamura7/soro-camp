@@ -16,9 +16,12 @@ import {
 export function RestrictionChip({
   type,
   list,
+  plain = false,
 }: {
   type: RestrictionType;
   list: Restriction[];
+  /** 絵文字なしの札（詳細ページ用）。public/restrictions.js も data-plain を見て絵文字を付けない */
+  plain?: boolean;
 }) {
   return (
     // public/restrictions.js が読み込み直後（React が画面を引き継ぐ前）に data-state とラベルを書き換えるので、
@@ -29,20 +32,21 @@ export function RestrictionChip({
       data-restriction-type={type}
       data-state="unknown"
       data-restrictions={JSON.stringify(list)}
+      {...(plain ? { "data-plain": "" } : {})}
       className="restriction-chip"
     >
-      <span data-restriction-label="" suppressHydrationWarning>{defaultLabel(type)}</span>
+      <span data-restriction-label="" suppressHydrationWarning>{defaultLabel(type, plain)}</span>
     </span>
   );
 }
 
 /** 施設が持つ制限をまとめて type ごとに1つずつ出す */
-export function RestrictionChips({ restrictions }: { restrictions?: Restriction[] }) {
+export function RestrictionChips({ restrictions, plain = false }: { restrictions?: Restriction[]; plain?: boolean }) {
   if (!restrictions || restrictions.length === 0) return null;
   return (
     <>
       {groupByType(restrictions).map(([type, list]) => (
-        <RestrictionChip key={type} type={type} list={list} />
+        <RestrictionChip key={type} type={type} list={list} plain={plain} />
       ))}
     </>
   );
