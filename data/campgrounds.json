@@ -10031,12 +10031,11 @@
     "slug": "eureka-camp-village",
     "name": "eureka camp village",
     "area": "大月市",
-    "status": "active",
+    "status": "unverified",
     "address": "山梨県大月市賑岡町奥山1473",
-    "priceMin": 4500,
-    "priceMax": 8000,
-    "priceVerified": true,
-    "priceNote": "サイト単位課金。最安は林間サイト（2区画・1〜4名・車の乗り入れ不可）で平日4,500円・土日祝6,000円・ハイシーズン8,000円。ソロでも区画料金は同額（2名から1人増えるごとに+2,500円）。オートサイトは平日・土日祝10,000円、ハイシーズン15,000円。旧称 KAGARIBI Camp Terrace で、2026年7月にリニューアルOPEN",
+    "priceMin": 0,
+    "priceMax": 0,
+    "priceVerified": false,
     "scores": {
       "quietness": 4,
       "scenery": 4,
@@ -10080,7 +10079,10 @@
     ],
     "coordsVerified": true,
     "coordsGsiChecked": true,
-    "scoresVerified": false
+    "scoresVerified": false,
+    "needsVerify": true,
+    "needsPrice": true,
+    "needsVerifyNote": "公式サイトが見つからない（2026-12-24 検索。出るのはなっぷ https://www.nap-camp.com/yamanashi/14539 だけ）。料金はなっぷの記載で、公式では確かめていない（なっぷの記載：サイト単位課金。最安は林間サイト（2区画・1〜4名・車の乗り入れ不可）で平日4,500円・土日祝6,000円・ハイシーズン8,000円。ソロでも区画料金は同額（2名から1人増えるごとに+2,500円）。オートサイトは平日・土日祝10,000円、ハイシーズン15,000円。旧称 KAGARIBI Camp Terrace で、2026年7月にリニューアルOPEN）"
   },
   {
     "id": "orange-mura-auto",
@@ -13430,8 +13432,8 @@
     "priceNote": "1名単位課金。公式「竹と星のリバーサイド」★利用料金「大人1人：6,600円(税込)」。他サイト（川の上・崖の上）は7,700円〜と書かれるが1名単価の明示がないため下限のみ採用",
     "features": {
       "reservation": "要",
-      "shower": true,
-      "showerNote": "シャワー　天然湧水の滝（https://camp.pgf.land/?page_id=1489）",
+      "shower": false,
+      "showerNote": "シャワーはございませんが、近くに小糸川温泉があります。（https://camp.pgf.land/?page_id=84）",
       "firewood": true,
       "firewoodNote": "焚き火　よく燃えて長持ちな、こだわりの薪をご用意しているよ♪（https://camp.pgf.land/?page_id=1489）",
       "nearbyOnsen": "小糸川温泉（徒歩1分）（https://camp.pgf.land/?page_id=1489）",
