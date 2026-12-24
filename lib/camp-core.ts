@@ -432,8 +432,8 @@ export function filterAndSort(
     switch (sort) {
       case "priceAsc": {
         const diff = priceKey(a) - priceKey(b);
-        // 末尾に溜まる未確認施設どうしは soloScore 順で安定させる
-        if (Number.isNaN(diff) || diff === 0) return calcSoloScore(b) - calcSoloScore(a);
+        // 末尾に溜まる未確認施設どうしは名前順で安定させる（5軸の点数は 2026-12-25 に並びから外した）
+        if (Number.isNaN(diff) || diff === 0) return a.name.localeCompare(b.name, "ja");
         return diff;
       }
       case "soloScore":
@@ -445,15 +445,14 @@ export function filterAndSort(
          * **ソロ専用が先**（既定・2026-12-17 見直し。旧名「情報が確かな順」はしゅん「変」。「ソロ向け」は test-filters が禁じている語なので使わない）。
          * ソロの人が見るサイトなので、ソロで泊まりやすいことが公式で分かる施設から並べる。
          *   1. 公式に「ソロ専用サイト」か「ソロ料金・プラン」が書いてある（officialFacts.solo）
-         *   2. 5軸の評価を確認できた施設は点数順（確認中は中立の同点）
-         *   3. 料金を公式で確認できた施設 → その中は1名総額が安い順
-         *   4. 名前順
+         *   2. 料金を公式で確認できた施設 → その中は1名総額が安い順
+         *   3. 名前順
+         * 5軸の点数（静けさ・絶景…）は並びに使わない（しゅん 2026-12-25「削除でいい」。確かめた点数が476件中11件しかなく、
+         * 残りは全部3.0で実質効いていなかった）。並び順のキー名 "soloScore" は URL の互換のため名前だけ残す。
          * 人気やおすすめの度合いではない。/about#sort に同じ順番を書く。
          */
         const soloDiff = Number(FEATURE_PREDICATES.soloSite(b)) - Number(FEATURE_PREDICATES.soloSite(a));
         if (soloDiff !== 0) return soloDiff;
-        const scoreDiff = calcSoloScore(b) - calcSoloScore(a);
-        if (scoreDiff !== 0) return scoreDiff;
         const priceDiff = Number(b.priceVerified === true) - Number(a.priceVerified === true);
         if (priceDiff !== 0) return priceDiff;
         const cheap = priceKey(a) - priceKey(b);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import type { Campground, OfficialFact } from "@/lib/types";
-import { hasEvidence, hasUsableCoord, hasVerifiedScores, isToleratedWildSite, activeCampgrounds } from "@/lib/camp";
+import { hasEvidence, hasUsableCoord, isToleratedWildSite, activeCampgrounds } from "@/lib/camp";
 import { campMapUrl, nearbyBathUrl, nearbyShoppingUrl } from "@/lib/maps";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -1048,16 +1048,13 @@ export default async function CampDetailPage({
             )}
 
             {/* このサイト側のデータの状況（座標・料金の未取得など）。施設の注意とは分けて小さく出す */}
-            {(siteStatus.length > 0 || !hasVerifiedScores(camp)) && (
+            {siteStatus.length > 0 && (
               <section className="mt-10 lg:mt-12 border-t border-[#efe7d9] pt-4">
                 <h2 className="text-[12px] font-bold text-[#5e5246]">このページのデータの状況</h2>
                 <ul className="mt-1 text-[12px] leading-[1.7] text-[#5e5246] list-disc pl-5 space-y-1">
                   {siteStatus.map((c) => (
                     <li key={c}><RichText text={c} strongClassName="font-normal" /></li>
                   ))}
-                  {!hasVerifiedScores(camp) && (
-                    <li>静けさ・景観などの5軸の点数は、根拠がそろうまで公開していません（推測の高評価を付けないため）。</li>
-                  )}
                 </ul>
               </section>
             )}
