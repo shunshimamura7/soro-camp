@@ -1,0 +1,287 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "12425",
+  "name": "キャンピングコテージ 伊奈キャンプ村",
+  "muni": "あきる野市",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式と思われる http://www.inacamp.jp/ は403で本文を読めなかった（未照合）。なっぷの施設種別は「ロッジ・ログハウス・コテージ」のみ。検索結果の公式ドメインのページ名も「白い椅子（定員4名 8畳）」「花筏（定員14名）」「竹の家」など建物と日帰りBBQで、テントサイトは確認できない。公式本文が未読なので、この判定はなっぷと検索の見出しに基づく。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/12425",
+   "http://www.inacamp.jp/",
+   "http://www.inacamp.jp/?page_id=4168"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12426",
+  "name": "あきる野キャンプ場 ウラルビレッジ（旧：麦の郷）",
+  "muni": "あきる野市",
+  "verdict": "追加",
+  "reason": "公式 ural-village.com（あきる野観光協会の【HP】欄からもリンク）で施設名「あきる野キャンプ場 ウラルビレッジ」と住所「東京都あきる野市 乙津2302番地」が一致。テントサイトA〜Cあり。予約は電話。冬季休業「2026年12月21日～2027年3月5日(冬期休業)」は季節営業扱いで、営業再開は「2027年3月6日(土)(より営業予定)」。予約開始日は未定「2027年2月15日に判断します」。",
+  "checkedUrls": [
+   "https://ural-village.com/",
+   "https://ural-village.com/12486125311248812461125151253112503.html",
+   "https://ural-village.com/1237220104320042604127861.html",
+   "https://ural-village.com/2604535373125101248312503.html",
+   "https://ural-village.com/12450124631247512473.html",
+   "https://ural-village.com/uploads/1/1/6/6/116683857/published/tentcamp20260301.png",
+   "https://www.akirunokanko.com/?p=3994"
+  ],
+  "officialUrl": "https://ural-village.com/",
+  "reservationUrl": "https://ural-village.com/1237220104320042604127861.html",
+  "address": "東京都あきる野市乙津2302番地",
+  "priceMin": 2600,
+  "priceMax": 3700,
+  "priceNote": "公式テントキャンプ料金表（画像）：入場料「1名あたり 600円」＋テント設営費（サイト利用料）「1サイトあたり 2,000円」＝2,600円。車は「駐車場（普通自動車）1台あたり 1,100円」を足して3,700円。バイクは500円。令和8年2月28日価格改定。",
+  "needsPrice": false,
+  "soloNote": "公式のキャンセル規定に「当日キャンセルは ソロの場合 テントサイト毎に2,600円」。テントサイトAは「ソロ用から3人用テント推奨」。ただし「ファミリー中心のキャンプ場です」との記載あり（限定ではない）。",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://ural-village.com/2604535373125101248312503.html",
+    "quote": "シャワー室"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://ural-village.com/2604535373125101248312503.html",
+    "quote": "薪・炭・レンタル品や各種販売品があります"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://ural-village.com/2604535373125101248312503.html",
+    "quote": "管理棟・売店"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12427",
+  "name": "コテージ森林村",
+  "muni": "あきる野市",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式 shinrinmura.com（住所「東京都あきる野市乙津810」一致）の宿泊は「ログハウスコテージA棟」「B棟」のみ（一棟￥29,000〜）。ほかは日帰りBBQ。持ち込みテント泊の案内なし。",
+  "checkedUrls": [
+   "http://shinrinmura.com/",
+   "https://www.shinrinmura.com/stay/"
+  ],
+  "officialUrl": "https://www.shinrinmura.com/",
+  "reservationUrl": "https://www.shinrinmura.com/reserve/",
+  "address": "東京都あきる野市乙津810",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12428",
+  "name": "十里木ランド",
+  "muni": "あきる野市",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "公式 10-rigiland.tokyo はBBQ・川遊びの日帰り施設。営業時間は「平日 9:00 〜 16:30」などで宿泊の案内がない。テントは「テント1張 10,000円（20名まで）」のBBQ用レンタルで泊まり用ではない。冬休み「11月下旬〜3月」。住所は観光協会ページの「あきる野市戸倉1376」で確認（公式本文内の住所照合はしていない）。",
+  "checkedUrls": [
+   "https://10-rigiland.tokyo/",
+   "https://www.akirunokanko.com/?p=326"
+  ],
+  "officialUrl": "https://10-rigiland.tokyo/",
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12430",
+  "name": "戸倉キャンプ場",
+  "muni": "あきる野市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "施設公式サイトも自治体の個別ページも見つからない。あきる野観光協会ページ（?p=320）は住所・電話のみでHP欄のリンクなし（観光協会は公式扱い不可）。あきる野市のBBQ場ページにも掲載なし。なっぷの種別はバンガローで、テントサイトは確認できない。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/12430",
+   "https://www.akirunokanko.com/?p=320",
+   "https://www.city.akiruno.tokyo.jp/kanko/0000001046.html"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12432",
+  "name": "自然人村",
+  "muni": "あきる野市",
+  "verdict": "追加",
+  "reason": "公式 shizenjin-mura.com（「〒190-0172 東京都あきる野市深沢198」一致）にテントサイトあり。「渓流沿いの森の中にひっそりとたたずむ村のキャンプサイト」。予約フォームに「テントサイト12月〜3月」の受付があり1名を選べる。「営業期間は年末年始を除き、年中無休」。車は場内に入れず、駐車場から約150m。",
+  "checkedUrls": [
+   "https://shizenjin-mura.com/stay/",
+   "https://shizenjin-mura.com/stay/camp/",
+   "https://shizenjin-mura.com/guide/",
+   "https://shizenjin-mura.com/faq/",
+   "https://select-type.com/rsv/?id=VNpTKy5ULNg&w_flg=1",
+   "https://www.akirunokanko.com/?p=322"
+  ],
+  "officialUrl": "https://shizenjin-mura.com/",
+  "reservationUrl": "https://select-type.com/rsv/?id=VNpTKy5ULNg&w_flg=1",
+  "address": "東京都あきる野市深沢198",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "料金は公式の予約フォームの中にしか無く、親が公式ページで照合できなかった（調査役の読み：大人2,000円＋普通車1,200円、12〜3月分）。料金は未確認として載せる",
+  "needsPrice": true,
+  "soloNote": "予約フォームの利用人数で「1名」を選択できる（1名〜4名）。",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://shizenjin-mura.com/stay/",
+    "quote": "有料のシャワールームもございます"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://shizenjin-mura.com/faq/",
+    "quote": "薪は針葉樹700円、広葉樹1,000円"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null,
+  "needsVerifyPriceNote": "公式予約フォーム（2026/12/27・1名で確認）：「大人（中学生以上） ￥2,000(税込) (26/12/1～)」。車は「普通車 ￥1,200(税込)」で計3,200円。バイクは￥800。これは12月〜3月の料金で、4〜11月の料金は未確認。"
+ },
+ {
+  "pref": "東京都",
+  "napId": "12434",
+  "name": "3rdプレイスあきる野（旧：山田大橋キャンプ場）",
+  "muni": "あきる野市",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "親判断（2026-12-24）：テント泊はオートサイト貸切のみで、ソロでも44,000円（12,000円超）。公式「グループや家族のみでご利用頂けます」。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：公式 3rdplace-a.com（住所「東京都あきる野市網代３１２」一致）に車乗り入れ可の貸切テントサイト（オートサイト）がある。【親の判断が必要】現在は全エリア貸切のみで、ソロでも44,000円（1名あたり12,000円超）。公式に人数下限の明記はないが「サイト内貸切のため、グループや家族のみでご利用頂けます」とあり、単独利用不可と読む余地もある。2027年1月分からの改定告知では、オートサイトはロッジ利用者向けの追加22,000円のみ言及で、単独利用の2027年料金は書かれていない。",
+  "checkedUrls": [
+   "https://3rdplace-a.com/",
+   "https://3rdplace-a.com/facilities",
+   "https://3rdplace-a.com/usage",
+   "https://3rdplace-a.com/archives/444",
+   "https://3rdplace-a.com/rentals"
+  ],
+  "officialUrl": "https://3rdplace-a.com/",
+  "reservationUrl": "https://3rdplace-a.com/usage",
+  "address": "東京都あきる野市網代312",
+  "priceMin": 44000,
+  "priceMax": 44000,
+  "priceNote": "公式施設詳細「オートサイト（貸切）・・・現在は全エリアの貸切のみ 〜15名　44,000円（税込み）」。「オートサイトは駐車料金はございません」。",
+  "needsPrice": false,
+  "soloNote": "1名利用の可否は記載なし。「サイト内貸切のため、グループや家族のみでご利用頂けます」。",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://3rdplace-a.com/facilities",
+    "quote": "トイレ・シャワー室あり"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://3rdplace-a.com/facilities",
+    "quote": "ペット同伴は　2,200円／頭"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://3rdplace-a.com/rentals",
+    "quote": "薪 （1カゴ）※ロッジ薪ストーブ追加orテントサイト"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12435",
+  "name": "大岳キャンプ場",
+  "muni": "あきる野市",
+  "verdict": "追加",
+  "reason": "公式 ootakecave.com（「【公式】大岳鍾乳洞　大岳キャンプ場」、住所「東京都あきる野市養沢1587」一致）。フリーサイト3カ所。予約は「1か月前からお電話にて」、料金表あり。定休は「木曜日（祝日の場合は休まず営業）」。閉鎖告知は見当たらない。",
+  "checkedUrls": [
+   "https://ootakecave.com/",
+   "https://ootakecave.com/page2.html",
+   "https://ootakecave.com/page4.html",
+   "https://ootakecave.com/page5.html",
+   "https://ootakecave.com/page6.html"
+  ],
+  "officialUrl": "https://ootakecave.com/",
+  "reservationUrl": "https://ootakecave.com/page2.html",
+  "address": "東京都あきる野市養沢1587",
+  "priceMin": 2200,
+  "priceMax": 3300,
+  "priceNote": "公式料金表「入場料（乳幼児含む）600円」＋「テント設営費　１張り 1600円」＝2,200円。車・バイクは「駐車代（バイク含む）１台 1100円」を足して3,300円。",
+  "needsPrice": false,
+  "soloNote": "記載なし（森林サイトは「ソロテントで約7張」）。",
+  "features": {
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://ootakecave.com/page5.html",
+    "quote": "薪　1つ 700円"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://ootakecave.com/page2.html",
+    "quote": "薪・炭の持ち込み\t不可（売店での購入をお願い致します。）"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://ootakecave.com/page2.html",
+    "quote": "ワンちゃん等のペットの同伴はお断わりしております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12436",
+  "name": "クラインガルテン野良坊",
+  "muni": "あきる野市",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式 yozawacenter.com（「東京都あきる野市養沢290-1」一致）のクラインガルデン野良坊は「【ログハウス】全10棟」（1棟1泊25,000円〜）。持ち込みテント泊の案内なし。養沢センター側は団体向け。",
+  "checkedUrls": [
+   "https://www.yozawacenter.com/",
+   "https://www.yozawacenter.com/loghouse",
+   "https://www.akirunokanko.com/?p=321"
+  ],
+  "officialUrl": "https://www.yozawacenter.com/",
+  "reservationUrl": "https://www.yozawacenter.com/reserve",
+  "address": "東京都あきる野市養沢290-1",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]

@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCampground, getAllSlugs } from "@/lib/camp";
 import { SITE_URL } from "@/lib/site";
-import { PREF_SLUG } from "@/lib/prefs";
+import { PREF_SLUG, prefFull } from "@/lib/prefs";
 import {
   RestrictionChips,
   RestrictionDetails,
@@ -334,7 +334,7 @@ export default async function CampDetailPage({
       description: plainText(camp.soloComment),
       address: {
         "@type": "PostalAddress",
-        addressRegion: `${camp.prefecture}県`,
+        addressRegion: `${prefFull(camp.prefecture)}`,
         streetAddress: camp.address,
         addressCountry: "JP",
       },
@@ -370,7 +370,7 @@ export default async function CampDetailPage({
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "トップ", item: SITE_URL },
         ...(prefSlug
-          ? [{ "@type": "ListItem", position: 2, name: camp.type === "wild" ? `${camp.prefecture}県の野営地` : `${camp.prefecture}県のソロキャンプ場`, item: camp.type === "wild" ? `${SITE_URL}/pref/${prefSlug}#wild` : `${SITE_URL}/pref/${prefSlug}` }]
+          ? [{ "@type": "ListItem", position: 2, name: camp.type === "wild" ? `${prefFull(camp.prefecture)}の野営地` : `${prefFull(camp.prefecture)}のソロキャンプ場`, item: camp.type === "wild" ? `${SITE_URL}/pref/${prefSlug}#wild` : `${SITE_URL}/pref/${prefSlug}` }]
           : []),
         { "@type": "ListItem", position: prefSlug ? 3 : 2, name: camp.name, item: `${SITE_URL}/camp/${camp.slug}` },
       ],
@@ -642,7 +642,7 @@ export default async function CampDetailPage({
               <span aria-hidden="true">›</span>
               {prefSlug ? (
                 <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] px-1 hover:text-[#a8400c]">
-                  {camp.prefecture}県
+                  {prefFull(camp.prefecture)}
                 </Link>
               ) : (
                 <span>{camp.prefecture}</span>
@@ -958,7 +958,7 @@ export default async function CampDetailPage({
             )}
 
             {related.length > 0 && (
-              <Section title={isWild ? `${camp.prefecture}県のほかの野営地` : `近くのソロキャンプ場（${camp.prefecture}県）`}>
+              <Section title={isWild ? `${prefFull(camp.prefecture)}のほかの野営地` : `近くのソロキャンプ場（${prefFull(camp.prefecture)}）`}>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {related.map((r) => (
                     <li key={r.slug}>
@@ -976,7 +976,7 @@ export default async function CampDetailPage({
                 </ul>
                 {prefSlug && (
                   <Link href={`/pref/${prefSlug}`} className={`mt-3 inline-flex items-center min-h-[44px] text-[14px] font-bold ${LINK}`}>
-                    {camp.prefecture}県のソロキャンプ場をすべて見る
+                    {prefFull(camp.prefecture)}のソロキャンプ場をすべて見る
                   </Link>
                 )}
               </Section>

@@ -9,3 +9,6 @@ export const PREF_SLUG: Record<string, string> = {
 export const PREF_BY_SLUG: Record<string, string> = Object.fromEntries(
   Object.entries(PREF_SLUG).map(([name, slug]) => [slug, name])
 );
+
+/** 「東京」→「東京都」、ほかは「◯◯県」。`${pref}県` と書くと「東京県」になる（2026-12-24 再審査で全員が指摘） */
+export const prefFull = (pref: string) => (pref === "東京" ? "東京都" : `${pref}県`);

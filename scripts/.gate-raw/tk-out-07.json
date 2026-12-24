@@ -1,0 +1,253 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "15946",
+  "name": "CalmbaseTOKYO",
+  "muni": "東大和市",
+  "verdict": "門落ち(住所を照合できない)",
+  "reason": "施設公式らしき https://www.calmbasetokyo.com/（検索結果に TOP と「予約・料金」ページあり）は Cloudflare に「Sorry, you have been blocked」で403となり本文を読めず、住所・料金・予約方法を照合できていない（回避はしていない）。公式が無いわけではないので、人がブラウザで開けば再判定できる。参考（なっぷのみ・根拠にしない）：東大和市蔵敷1-296-2、サイト基本料金9,000円～＋1人1,000円、通年営業・火曜定休。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/15946",
+   "https://www.calmbasetokyo.com/",
+   "https://www.instagram.com/calmbasenishiizuandtokyo/"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16147",
+  "name": "TONAKA",
+  "muni": "檜原村",
+  "verdict": "追加",
+  "reason": "施設公式 tonaka.tokyo の ACCESS に「190-0222 東京都西多摩郡檜原村人里6858-18」で一致。料金「1泊 ¥7,150〜」等の掲載あり。利用規約に「なっぷマイページ」でのキャンセル手続きの記載があり、公式から nap-camp.com/tokyo/16147 にリンク。「・オールシーズン営業、貸切利用が可能」、休業告知は見当たらず。区画テントサイト9。週末のみ営業・連泊不可。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16147",
+   "https://tonaka.tokyo/",
+   "https://tonaka.tokyo/rules.html",
+   "https://tonaka.tokyo/terms.html",
+   "https://tonaka.tokyo/charter.html"
+  ],
+  "officialUrl": "https://tonaka.tokyo/",
+  "reservationUrl": "https://www.nap-camp.com/tokyo/16147",
+  "address": "東京都西多摩郡檜原村人里6858-18",
+  "priceMin": 7150,
+  "priceMax": 9460,
+  "priceNote": "サイト課金。公式「■広場ビューサイト 01,02 1泊 ¥7,150〜 約120㎡ / 4名まで同一料金」〜「■雛壇 オートラージサイト 05 1泊 ¥9,460〜 約150㎡ / 6名まで同一料金」。いずれも「〜」付きの下限表示。全スペース貸切 ¥88,000～は除外。「週末のみの営業となります」。",
+  "needsPrice": false,
+  "soloNote": "記載なし（公式は「4名まで同一料金」で人数下限の記載なし）",
+  "features": {
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://tonaka.tokyo/terms.html",
+    "quote": "ペットの同伴はペット可の指定サイトのみご利用可能です。"
+   },
+   "nearbyOnsen": "数馬の湯（天然温泉）車で3分（公式 rules.html の近隣施設）"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16332",
+  "name": "リバーグリーン",
+  "muni": "青梅市",
+  "verdict": "閉鎖疑い",
+  "reason": "施設公式 rivergreen.life（住所「〒198-0086　東京都青梅市大柳町１６０４」で一致）に「※現在、キャンプのご予約は停止しております」と2か所に表示（コメントアウトではなく表示部分）。サウナ・宿泊棟・BBQは受付継続の様子。テント泊の再開時期の記載なし。なお wixsite の旧公式 https://rivergreenoume.wixsite.com/rivergreen-1 は本文を読めていない。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16332",
+   "https://rivergreen.life/",
+   "https://rivergreenoume.wixsite.com/rivergreen-1/about-1"
+  ],
+  "officialUrl": "https://rivergreen.life/",
+  "reservationUrl": null,
+  "address": "東京都青梅市大柳町1604",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16446",
+  "name": "CHILL OUT SECOND BASE",
+  "muni": "日の出町",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "施設公式（住所「東京都西多摩郡日の出町大久野4361-1」で一致）の /price に「1日1組 限定 貸切キャンプ場（大人6名様～最大8名様）」と人数下限の表示。料金はトップ30,000円・レギュラー24,000円（大人6名様まで）、オフシーズン「10,000円（大人2名様まで）」で、1名利用可の記載はない。定額なので1名で支払えば使える可能性は残る（親の判断余地あり）。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16446",
+   "https://www.chilloutsecondbase.com/",
+   "https://www.chilloutsecondbase.com/price",
+   "https://www.chilloutsecondbase.com/site",
+   "https://www.chilloutsecondbase.com/access",
+   "https://www.chilloutsecondbase.com/terms-of-servicer"
+  ],
+  "officialUrl": "https://www.chilloutsecondbase.com/",
+  "reservationUrl": "https://www.chilloutsecondbase.com/contact-8",
+  "address": "東京都西多摩郡日の出町大久野4361-1",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし（「大人6名様～最大8名様」、オフは「大人2名様まで」の定額）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16517",
+  "name": "錦江閣",
+  "muni": "あきる野市",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式（biglobe、施設概要の住所「東京都あきる野市舘谷34」で一致）は旅館で、施設は「客室 2～8人用棟：3 / 2～5人用棟：2（全和室）」、料金は一泊二食付きのみ。持ち込みテントの記載は確認した範囲に無い。宿泊プランは「（ご予約は2名様から）」。なっぷの施設タイプもバンガロー。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16517",
+   "http://www5e.biglobe.ne.jp/~kinkokak/03shisetu/index.html",
+   "http://www5e.biglobe.ne.jp/~kinkokak/04heya/index.html",
+   "http://www5e.biglobe.ne.jp/~kinkokak/06plan/index.html"
+  ],
+  "officialUrl": "http://www5e.biglobe.ne.jp/~kinkokak/",
+  "reservationUrl": null,
+  "address": "東京都あきる野市舘谷34",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "「宿泊は２名様から承っております。」",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16687",
+  "name": "THEATER 1",
+  "muni": "檜原村",
+  "verdict": "宿泊系のため対象外",
+  "reason": "なっぷの施設タイプは「ロッジ・ログハウス・コテージ / グランピング」、設備は備え付けの「グランピングテント」、専用のバス・キッチンで、持ち込みテントサイトの記載なし。検索では施設公式サイトを特定できず（宿泊予約サイト・紹介記事のみ）。所在は番地表記「檜原村8637-1」。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16687",
+   "https://travel.yahoo.co.jp/00051337",
+   "https://rurubu.jp/andmore/article/13998"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16745",
+  "name": "おおるりの家",
+  "muni": "八王子市",
+  "verdict": "宿泊系のため対象外",
+  "reason": "おおるりの家は夕やけ小やけふれあいの里内の宿泊施設（客室・大浴場）で、持ち込みテントは里の芝生広場の別メニュー。テント泊は同じ住所のなっぷ掲載「夕やけ小やけふれあいの里」(napId 13895、tk-in-05) 側で扱うのが妥当（重複回避。親の判断）。さらに公式お知らせに、お食事処と「おおるりの家」は「令和9年4月から当面の間営業を休止することになりました。」とある。参考（テント側・公式 barbecue/tent.php）：「１泊１，５００円」（6人まで・1張）＋入場料大人200円、4〜11月（月により金土日祝のみ）、3日前までの電話予約 042-652-3072、駐車場「200台（無料）」、大浴場の日帰り入浴500円。旧キャンプ場(テント泊)は休業で「持込テントエリアは拡大」。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16745",
+   "https://www.yuyakekoyake.jp/ooruri/",
+   "https://www.yuyakekoyake.jp/ooruri/stay.php",
+   "https://www.yuyakekoyake.jp/ooruri/bath.php",
+   "https://www.yuyakekoyake.jp/ooruri/access.php",
+   "https://www.yuyakekoyake.jp/barbecue/tent.php",
+   "https://www.yuyakekoyake.jp/barbecue/camp.php",
+   "https://www.yuyakekoyake.jp/barbecue/pdfs/bring_tent_20240618.pdf",
+   "https://www.yuyakekoyake.jp/news/news_detail.php?id=news6b1f2e0f2e8cc"
+  ],
+  "officialUrl": "https://www.yuyakekoyake.jp/ooruri/",
+  "reservationUrl": null,
+  "address": "東京都八王子市上恩方町2030",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "宿泊料金表に「1階（1人利用） 5,000円」あり",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16899",
+  "name": "Little  Grove 浅間坂",
+  "muni": "檜原村",
+  "verdict": "門落ち(料金も予約も公式に無し)",
+  "reason": "併設の浅間坂木庵の公式 sengenzaka.net に「浅間坂・木庵では新たにオープンしたキャンプサイトが人気です」とあるが、トップ・お湯・お宿などの読めたページにキャンプの料金も予約方法も無い（お宿ページの料金は旅館泊）。公式ページ本文で檜原村の住所表記も確認できず。料金・住所（檜原村数馬2315）が載るのは檜原村観光協会のページで、観光協会は門の対象外。参考（観光協会）：平日8,000円/1サイト（2名様まで）、土曜12,000円、薪・風呂込み、予約はなっぷ・電話・公式LINE。公式が更新されれば再判定の価値あり。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16899",
+   "https://sengenzaka.net/",
+   "https://sengenzaka.net/?page_id=18",
+   "https://sengenzaka.net/?page_id=20",
+   "https://sengenzaka.net/?page_id=22",
+   "https://hinohara-kankou.jp/spot/littlegrove%E6%B5%85%E9%96%93%E5%9D%82/"
+  ],
+  "officialUrl": "https://sengenzaka.net/",
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "16996",
+  "name": "HINOKO SHELTER",
+  "muni": "檜原村",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "親判断（2026-12-24）：小屋とサウナ付きの貸切。公式に料金がなく、なっぷでは30,000円〜（12,000円超）。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：施設運営者の公式 hinoko.jp/location/shelter/ に「東京都西多摩郡檜原村本宿5647-2」で一致。公式予約ページ(chillnn「HINOKO SHELTER | 公式予約」)で予約可。公式FAQに「ペットもご一緒にテントを張ってキャンプを楽しんでいただけます」、サイトに「テントスペース」あり。休業告知は見当たらず（予約は90日前/非会員30日前から）。要判断：小屋(SHELTER)＋サウナ付き1サイト貸切で宿泊系に近い。公式は「「会員制」という形を取っております」とも書くが、予約ページに「＜その他のお客様＞ご予約は30日前から」とあり非会員も予約可なので会員制の門落ちにしていない。料金は公式で取得できず。参考（なっぷのみ）：STAY 平日30,000円・土日祝45,000円で1人12,000円超。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/16996",
+   "https://hinoko.jp/location/shelter/",
+   "https://hinoko.jp/faq/",
+   "https://www.chillnn.com/ja/191b13d8d1470",
+   "https://mud-coast-242.notion.site/HINOKO-SHELTER-9ab2e7c7a77f43a8b3a9175f2d1dd59f"
+  ],
+  "officialUrl": "https://hinoko.jp/location/shelter/",
+  "reservationUrl": "https://www.chillnn.com/ja/191b13d8d1470",
+  "address": "東京都西多摩郡檜原村本宿5647-2",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "公式（hinoko.jp・chillnn予約ページの読めた範囲）に金額の表示なし。",
+  "needsPrice": true,
+  "soloNote": "記載なし（「各サイト8名様までとなります。」）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://hinoko.jp/faq/",
+    "quote": "シャワーは各棟 屋内と屋外にご用意がございます。"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://hinoko.jp/faq/",
+    "quote": "ペットもご一緒にテントを張ってキャンプを楽しんでいただけます。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]

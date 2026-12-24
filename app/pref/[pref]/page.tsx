@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { evidenceBackedCampgrounds, filterByType } from "@/lib/camp";
-import { PREF_BY_SLUG, PREF_SLUG } from "@/lib/prefs";
+import { PREF_BY_SLUG, PREF_SLUG, prefFull } from "@/lib/prefs";
 import { SITE_URL } from "@/lib/site";
 import CampCard from "@/components/CampCard";
 import { AREAS, areaKey } from "@/lib/areas";
@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ pref: str
   const { camps } = campsOf(name);
   const priced = camps.filter((c) => c.priceVerified === true && c.priceMin > 0);
   const min = priced.length ? Math.min(...priced.map((c) => c.priceMin)) : null;
-  const title = `${name}県のソロキャンプ場${camps.length}件【料金の安い順】`;
-  const description = `${name}県のソロキャンプ場${camps.length}件を、公式サイトで確認したソロ1名1泊の料金が安い順に掲載。${
+  const title = `${prefFull(name)}のソロキャンプ場${camps.length}件【料金の安い順】`;
+  const description = `${prefFull(name)}のソロキャンプ場${camps.length}件を、公式サイトで確認したソロ1名1泊の料金が安い順に掲載。${
     min !== null ? `最安は${min.toLocaleString()}円〜。` : ""
   }料金を公式で確認できたのは${priced.length}件。風呂・シャワー・ペット可などの設備も公式で確認したものだけを載せています。`;
   return {
@@ -65,14 +65,14 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "トップ", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: `${name}県のソロキャンプ場`, item: `${SITE_URL}/pref/${pref}` },
+        { "@type": "ListItem", position: 2, name: `${prefFull(name)}のソロキャンプ場`, item: `${SITE_URL}/pref/${pref}` },
       ],
     },
     // 一覧の並び（料金の安い順）をそのまま ItemList で出す（審査員8）
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: `${name}県のソロキャンプ場（料金の安い順）`,
+      name: `${prefFull(name)}のソロキャンプ場（料金の安い順）`,
       numberOfItems: camps.length,
       itemListElement: camps.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/camp/${c.slug}`, name: c.name })),
     },
@@ -84,10 +84,10 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
       <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] mb-2 flex gap-1 items-center">
         <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#a8400c]">トップ</Link>
         <span aria-hidden="true">›</span>
-        <span aria-current="page">{name}県</span>
+        <span aria-current="page">{prefFull(name)}</span>
       </nav>
       <h1 className="font-mincho text-[24px] md:text-[28px] leading-[1.4] text-[#1c1915]">
-        {name}県のソロキャンプ場 {camps.length}件<span className="block sm:inline font-sans font-bold text-[16px] text-[#5e5246] sm:ml-2">料金の安い順</span>
+        {prefFull(name)}のソロキャンプ場 {camps.length}件<span className="block sm:inline font-sans font-bold text-[16px] text-[#5e5246] sm:ml-2">料金の安い順</span>
       </h1>
       <p className="mt-3 max-w-[680px] text-[16px] leading-[1.8] text-[#3d342b]">
         料金を各施設の公式サイトで確認できたのは{priced.length}件
@@ -101,7 +101,7 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
         </Link>
       </p>
       {/* エリア別ページへ（5件以上のエリアだけ） */}
-      <nav aria-label={`${name}県のエリア`} className="mt-1 flex flex-wrap gap-2">
+      <nav aria-label={`${prefFull(name)}のエリア`} className="mt-1 flex flex-wrap gap-2">
         {AREAS.filter((a) => a.pref === name && camps.filter((c) => areaKey(c.area) === a.name).length >= 5).map((a) => (
           <Link key={a.slug} href={`/area/${a.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#1c1915] bg-transparent text-[14px] font-bold text-[#1c1915] hover:bg-[#efe7d9]">
             {a.name}（{camps.filter((c) => areaKey(c.area) === a.name).length}）
@@ -113,7 +113,7 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
           .filter(([n]) => n !== name)
           .map(([n, s]) => (
             <Link key={s} href={`/pref/${s}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
-              {n}県
+              {prefFull(n)}
             </Link>
           ))}
       </nav>
@@ -130,7 +130,7 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
 
       {wild.length > 0 && (
         <section id="wild" className="mt-12 md:mt-[72px] scroll-mt-4">
-          <h2 className="font-mincho text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915] mb-2">{name}県の野営地 {wild.length}件</h2>
+          <h2 className="font-mincho text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915] mb-2">{prefFull(name)}の野営地 {wild.length}件</h2>
           <p className="text-[14px] text-[#3d342b] mb-3">管理者のいない場所です。注意事項を読んでから使ってください。初めての一人キャンプならキャンプ場をおすすめします。</p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {wild.map((c) => (

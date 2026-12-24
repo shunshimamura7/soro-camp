@@ -1,0 +1,305 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "12458",
+  "name": "奥秋川ビレッジ",
+  "muni": "檜原村",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "親判断（2026-12-24）：1日1組の貸切で、ソロでも21,780円〜（12,000円超）。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：施設公式に住所「東京都西多摩郡檜原村樋里8902-1」と1日1組限定の貸切キャンプ場（テントサイト）の料金・電話予約あり。「最大5張り程度でのテント泊」「収容人数 1～12名様まで」。ソロでも1組料金のため1名12,000円超（21,780円～）。掲載可否は親の判断要。通年か冬季休業かは要注意：観光協会ページ（自治体公式ではない）は「休業期間 12月〜2月」、なっぷは通年営業。公式に休業告知は見当たらない。",
+  "checkedUrls": [
+   "https://www.okuakigawa-v.com/",
+   "https://www.okuakigawa-v.com/campsite/",
+   "https://www.okuakigawa-v.com/house-rule/",
+   "https://www.okuakigawa-v.com/qa/",
+   "https://hinohara-kankou.jp/spot/okuakigawavillage/",
+   "https://www.nap-camp.com/tokyo/12458"
+  ],
+  "officialUrl": "https://www.okuakigawa-v.com/",
+  "reservationUrl": "https://www.okuakigawa-v.com/schedule/",
+  "address": "東京都西多摩郡檜原村樋里8902-1",
+  "priceMin": 21780,
+  "priceMax": 24750,
+  "priceNote": "1組貸切料金。公式「キャンプ（宿泊） 1～5名様までのご利用料金プラン」「平日 ￥21,780-」「土日、祝祭日 ￥23,760-」「ハイシーズン ￥24,750-」。駐車「2台まで無料」。支払いは現金のみ。",
+  "needsPrice": false,
+  "soloNote": "公式「収容人数 1～12名様まで」。料金は1～5名の貸切で同額。",
+  "features": {
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.okuakigawa-v.com/campsite/",
+    "quote": "檜原村産材の薪＆焚火セット（焚火台含む）： 2,200（税込）"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.okuakigawa-v.com/house-rule/",
+    "quote": "ペットは禁止です。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12459",
+  "name": "清水苑キャンプ場",
+  "muni": "檜原村",
+  "verdict": "門落ち(公式なし)",
+  "reason": "施設の公式サイトは検索で見つからず。村公式サイトに載るパンフ（https://www.vill.hinohara.tokyo.jp/0000000817.html）は「檜原村観光協会　2021年7月発行」で、住所「檜原村 下元郷 27」と電話は一致するが料金なし。料金が載るのは観光協会ページ（テントサイト2,000円～、駐車場1,000円、休業11月～3月）のみで不可。親の判断要：村公式掲載の観光協会パンフ（電話番号あり）を自治体公式扱いにするなら再検討の余地あり。",
+  "checkedUrls": [
+   "https://www.vill.hinohara.tokyo.jp/0000000817.html",
+   "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000000/817/kawa-guide_U_210716.pdf",
+   "https://hinohara-kankou.jp/spot/shimizuen/",
+   "https://www.nap-camp.com/tokyo/12459"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": null,
+  "priceMax": null,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12460",
+  "name": "神戸園キャンプ場",
+  "muni": "檜原村",
+  "verdict": "門落ち(公式なし)",
+  "reason": "施設の公式サイトは検索で見つからず。村公式サイトに載るパンフ（https://www.vill.hinohara.tokyo.jp/0000000817.html）は「檜原村観光協会　2021年7月発行」で、住所「檜原村 神戸 8018」と電話は一致するが料金なし。料金が載るのは観光協会ページ（テントサイト利用料（車1台分含む）5,000円、休業12月～3月、2027年分予約は3月1日から）のみで不可。親の判断要：村公式掲載の観光協会パンフを自治体公式扱いにするなら再検討の余地あり。",
+  "checkedUrls": [
+   "https://www.vill.hinohara.tokyo.jp/0000000817.html",
+   "https://www.vill.hinohara.tokyo.jp/cmsfiles/contents/0000000/817/kawa-guide_U_210716.pdf",
+   "https://hinohara-kankou.jp/spot/kanotoen/",
+   "https://www.nap-camp.com/tokyo/12460"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": null,
+  "priceMax": null,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12461",
+  "name": "ロッヂ神戸岩",
+  "muni": "檜原村",
+  "verdict": "追加",
+  "reason": "施設公式に住所「東京都西多摩郡檜原村神戸8034-2」（https://kanotoiwa.com/access/）、ソロサイト「ご利用人数　１名」と料金、WEB予約あり。冬期休業「2026年12月21日 〜 2027年3月12日」、「2027年シーズンは、３月13日（土）より営業開始予定」（季節営業）。場内は「ファミリー層が中心」と案内するが単独利用の制限はない。",
+  "checkedUrls": [
+   "https://kanotoiwa.com/",
+   "https://kanotoiwa.com/facility/",
+   "https://kanotoiwa.com/access/",
+   "https://kanotoiwa.com/rental/",
+   "https://kanotoiwa.com/q-and-a/",
+   "https://kanotoiwa.com/terms-of-use/",
+   "https://kanotoiwa.com/news/"
+  ],
+  "officialUrl": "https://kanotoiwa.com/",
+  "reservationUrl": "https://www3.yadosys.com/reserve/ja/plan/list/147/eigjdhhbfigmhefcejhjhddn/all/20250315",
+  "address": "東京都西多摩郡檜原村神戸8034-2",
+  "priceMin": 3300,
+  "priceMax": 3850,
+  "priceNote": "ソロサイト。公式「１サイト：１泊　 最大1名様：車1台込」「バリューシーズン　　３，３００円」「レギュラーシーズン　３，３００円」「トップシーズン　　　３，８５０円」。",
+  "needsPrice": false,
+  "soloNote": "公式ソロサイト「ご利用人数　１名」",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://kanotoiwa.com/facility/",
+    "quote": "お１人様３３０円（大人・子供   同料金）"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://kanotoiwa.com/rental/",
+    "quote": "マキ 杉 1束 3kg"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://kanotoiwa.com/terms-of-use/",
+    "quote": "リード装着・狂犬病ワクチン接種済みの小〜中型犬のみ（1サイト2頭まで）。"
+   },
+   "nearbyOnsen": "瀬音の湯（公式「ロッヂ神戸岩より車で約15分の場所に、天然温泉施設「瀬音の湯」がございます。」）"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12464",
+  "name": "城南島海浜公園 キャンプ場",
+  "muni": "大田区",
+  "verdict": "追加",
+  "reason": "指定管理者の公式サイトに宿泊可のキャンプ場（第一・オート）と「完全予約制」の記載。住所「東京都大田区城南島4丁目2番2号」は公式（/jonanjima/）で一致。予約はなっぷ等のWEB予約へ誘導で、運営側ページに現行のサイト料は見つからず needsPrice。定休は毎週水曜と年末年始（12月26日～1月5日）。第二は日帰り専用。オートサイトは「『ファミリー・ソロ』限定」。",
+  "checkedUrls": [
+   "https://tokyo-south-seaside-parks.com/jonanjima-campground/",
+   "https://tokyo-south-seaside-parks.com/jonanjima/",
+   "https://www.nanbu-outdoor.com/jonan",
+   "https://www.nanbu-outdoor.com/jonan/jhowto",
+   "https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00001538.html",
+   "https://www.nap-camp.com/tokyo/12464"
+  ],
+  "officialUrl": "https://tokyo-south-seaside-parks.com/jonanjima-campground/",
+  "reservationUrl": "https://www.nap-camp.com/tokyo/12464",
+  "address": "東京都大田区城南島4丁目2番2号",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "運営ページに料金の掲載なし。参考：東京都海上公園条例 別表第四（利用料金の定め）「城南島海浜公園 キャンプ場 一人一日 三百円 オートキャンプ場 一区画一日 二千円」。条例の額で、実際の徴収額・1泊の日数の数え方は未確認のため金額は入れていない。",
+  "needsPrice": true,
+  "soloNote": "公式「●オートキャンプ場は『ファミリー・ソロ』限定です」",
+  "features": {
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.nanbu-outdoor.com/jonan/jhowto",
+    "quote": "ペット（犬や猫など）の入場はできません。"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://tokyo-south-seaside-parks.com/jonanjima-campground/",
+    "quote": "第二キャンプ場の受付は「管理事務所前売店」へ変更となりました。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12465",
+  "name": "平和島公園キャンプ場",
+  "muni": "大田区",
+  "verdict": "追加",
+  "reason": "大田区公式ページ（更新日2026年12月10日）に所在地「平和島四丁目2番2号」、使用料、うぐいすネット予約、夜間利用「午後5時から翌日午前9時まで」あり。休場は「12月28日（夜間）から翌年1月3日まで、悪天候時」のみ。18歳未満のみの宿泊は不可。区画の「4から6名程度が目安」は下限ではなく「人数の決まりはありません」。",
+  "checkedUrls": [
+   "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+   "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.files/heiwajima_camp_guide.pdf",
+   "https://www.city.ota.tokyo.jp/shisetsu/park/heiwajima.html"
+  ],
+  "officialUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+  "reservationUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+  "address": "東京都大田区平和島四丁目2番2号",
+  "priceMin": 800,
+  "priceMax": 1200,
+  "priceNote": "1区画・夜間1回の料金。公式「使用料は、1区画・1回（日中または夜間）当たりです。利用する人数によって、料金は変わりません。」A・Bサイト 区内1,000円／区外1,200円、Cサイト 区内800円／区外960円。車は有料駐車場（任意、公園内乗り入れ不可）。",
+  "needsPrice": false,
+  "soloNote": "公式「人数の決まりはありません。」",
+  "features": {
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+    "quote": "キャンプ場内へのペットの連れ込みはできます。"
+   },
+   "shop": {
+    "value": false,
+    "evidenceUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+    "quote": "キャンプ用品や食材の販売・貸出しは行っていません。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12467",
+  "name": "Nature Factory 東京町田（旧 大地沢青少年センター）",
+  "muni": "町田市",
+  "verdict": "追加",
+  "reason": "町田市の施設（指定管理者）の公式サイト「Nature Factory 東京町田」（旧 大地沢青少年センター、2023年4月改称。掲載名は新名称の検討要）。住所「東京都町田市相原町5307-2」一致。テントサイト料金と電話・WEB予約あり。「町田市内、市外を問わず、どなたでも利用できます」。予約区分の表記は「グループ」だが人数下限の記載はない（団体＝10人以上、それ以外の料金区分あり）。休館は第1・第3火曜、12月28日～1月4日ほか。キャビン停止（12/1～3/10）はテントに言及なし。",
+  "checkedUrls": [
+   "https://naturefactory-machida.com/",
+   "https://naturefactory-machida.com/fee/",
+   "https://naturefactory-machida.com/guide/",
+   "https://naturefactory-machida.com/yoyaku/",
+   "https://www.nap-camp.com/tokyo/12467"
+  ],
+  "officialUrl": "https://naturefactory-machida.com/",
+  "reservationUrl": "https://naturefactory-machida.com/yoyaku/",
+  "address": "東京都町田市相原町5307-2",
+  "priceMin": 410,
+  "priceMax": 410,
+  "priceNote": "テントサイト（定員5人×10区画）1室あたり、宿泊、レンタルなし、団体以外410円（団体310円）。公式「特記のない限り、1室あたりの料金です。」「テントサイト（定員5人×10区画） 宿泊 … レンタルなし 14:00-翌朝9:30 310円 410円」。テントレンタルありは620円／820円。",
+  "needsPrice": false,
+  "soloNote": "最低人数の記載なし。公式「どなたでも利用できます」。予約開始日の区分は「グループ」表記。",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://naturefactory-machida.com/guide/",
+    "quote": "浴場 16:00～21:30 ※宿泊者のみ使えます"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://naturefactory-machida.com/guide/",
+    "quote": "野外炊事用販売品：薪（1袋500円）、炭（2kg500円）、キャンプファイヤー薪（2,090円）"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://naturefactory-machida.com/guide/",
+    "quote": "事務所窓口にて、以下のものを販売しております。（販売時間9:00～17:00）"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://naturefactory-machida.com/guide/",
+    "quote": "ペット連れでのご利用はご遠慮いただいております。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13583",
+  "name": "WILDMAGIC",
+  "muni": "江東区",
+  "verdict": "閉鎖疑い",
+  "reason": "地域メディア2件が「2026年11月3日をもって閉店／営業終了」と報道（https://toyosu.tokyo/open-close/wild-magic-and-the-bbq-beach-close-flamma-open/ , https://koto.goguynet.jp/2026/09/20/wildmagic/）。公式 https://wildmagic.jp/ は描画しても本文が出ず確認不可。もともとBBQ・グランピング施設で持ち込みテント宿泊の情報もない。",
+  "checkedUrls": [
+   "https://toyosu.tokyo/open-close/wild-magic-and-the-bbq-beach-close-flamma-open/",
+   "https://koto.goguynet.jp/2026/09/20/wildmagic/",
+   "https://wildmagic.jp/",
+   "https://www.nap-camp.com/tokyo/13583"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": null,
+  "priceMax": null,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13838",
+  "name": "秋川渓谷リバーティオ",
+  "muni": "あきる野市",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式は「コテージリバーティオ」で宿泊は「眼下に秋川を望む２階建てのコテージ」の一棟料金のみ（￥46,000～、定員8名まで）。持ち込みテントサイトの案内なし（テントサウナのみ）。なっぷも施設タイプはロッジ・コテージのみ。",
+  "checkedUrls": [
+   "https://www.rivertio.com/",
+   "https://www.rivertio.com/cottage_stay/",
+   "https://www.rivertio.com/faq/",
+   "https://www.nap-camp.com/tokyo/13838"
+  ],
+  "officialUrl": "https://www.rivertio.com/",
+  "reservationUrl": "https://www.rivertio.com/reserve/",
+  "address": "東京都あきる野市小和田464",
+  "priceMin": null,
+  "priceMax": null,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]

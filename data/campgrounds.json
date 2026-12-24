@@ -27078,5 +27078,1012 @@
     ],
     "coordNote": "Googleマップの施設ピン（検索「奥秋テント村 丹波山村」→「奥秋テント村」〒409-0300 山梨県北都留郡丹波山村１９００、2026-12-18取得）。施設名と市区町村が一致",
     "coordsGsiChecked": true
+  },
+  {
+    "id": "ural-village-akiruno",
+    "slug": "ural-village-akiruno",
+    "name": "あきる野キャンプ場 ウラルビレッジ（旧：麦の郷）",
+    "prefecture": "東京",
+    "area": "あきる野",
+    "status": "active",
+    "address": "東京都あきる野市乙津2302番地",
+    "type": "campground",
+    "lat": 35.7456437,
+    "lng": 139.1866644,
+    "priceMin": 2600,
+    "priceMax": 3700,
+    "priceNote": "公式テントキャンプ料金表（画像）：入場料「1名あたり 600円」＋テント設営費（サイト利用料）「1サイトあたり 2,000円」＝2,600円。車は「駐車場（普通自動車）1台あたり 1,100円」を足して3,700円。バイクは500円。令和8年2月28日価格改定。",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "シャワー室（https://ural-village.com/2604535373125101248312503.html）",
+      "firewood": true,
+      "firewoodNote": "薪・炭・レンタル品や各種販売品があります（https://ural-village.com/2604535373125101248312503.html）",
+      "shop": true,
+      "shopNote": "管理棟・売店（https://ural-village.com/2604535373125101248312503.html）",
+      "reservationNote": "公式が案内する予約先: https://ural-village.com/1237220104320042604127861.html"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "3月上旬〜12月中旬（冬期休業 2026年12月21日〜2027年3月5日。公式）",
+    "soloComment": "秋川渓谷の乙津にあるテントサイト中心のキャンプ場。入場料600円＋テント1張2,000円で、ソロなら2,600円（車は1,100円加算）。テントサイトAは公式が「ソロ用から3人用テント推奨」としている。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://ural-village.com/",
+    "reservationUrl": "https://ural-village.com/1237220104320042604127861.html",
+    "cautions": [
+      "**冬期休業：2026年12月21日〜2027年3月5日**（3月6日から営業予定。予約開始日は2月15日に決めると公式に告知）",
+      "予約は電話",
+      "公式に「ファミリー中心のキャンプ場です」とある（ソロも利用可）"
+    ],
+    "source": [
+      "https://ural-village.com/",
+      "https://ural-village.com/1237220104320042604127861.html"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「あきる野キャンプ場 ウラルビレッジ（旧：麦の郷） あきる野市」→「あきる野キャンプ場ウラルビレッジ」〒190-0174 東京都あきる野市乙津２３０２、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "shizenjin-mura",
+    "slug": "shizenjin-mura",
+    "name": "自然人村",
+    "prefecture": "東京",
+    "area": "あきる野",
+    "status": "active",
+    "address": "東京都あきる野市深沢198",
+    "type": "campground",
+    "lat": 35.740638,
+    "lng": 139.2186902,
+    "priceMin": 0,
+    "priceMax": 0,
+    "priceNote": "料金は公式の予約フォームの中にしか無く、親が公式ページで照合できなかった（調査役の読み：大人2,000円＋普通車1,200円、12〜3月分）。料金は未確認として載せる",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "有料のシャワールームもございます（https://shizenjin-mura.com/stay/）",
+      "firewood": true,
+      "firewoodNote": "薪は針葉樹700円、広葉樹1,000円（https://shizenjin-mura.com/faq/）",
+      "reservationNote": "公式が案内する予約先: https://select-type.com/rsv/?id=VNpTKy5ULNg&w_flg=1"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（年末年始を除き年中無休。公式）",
+    "soloComment": "あきる野市深沢の渓流沿い、森の中のテントサイト。公式の予約フォームで1名を選べる。車は場内に入れず、駐車場から約150m歩く。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": false,
+    "needsPrice": true,
+    "officialUrl": "https://shizenjin-mura.com/",
+    "reservationUrl": "https://select-type.com/rsv/?id=VNpTKy5ULNg&w_flg=1",
+    "cautions": [
+      "**料金は公式の予約フォームの中にしか無く、このサイトでは確かめられていない**",
+      "車は場内に乗り入れできない（駐車場からサイトまで約150m）",
+      "営業は年末年始を除き年中無休（公式）"
+    ],
+    "source": [
+      "https://shizenjin-mura.com/",
+      "https://select-type.com/rsv/?id=VNpTKy5ULNg&w_flg=1"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「自然人村 あきる野市」→「自然人村」〒190-0172 東京都あきる野市深沢１９８、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "ootake-camp",
+    "slug": "ootake-camp",
+    "name": "大岳キャンプ場",
+    "prefecture": "東京",
+    "area": "あきる野",
+    "status": "active",
+    "address": "東京都あきる野市養沢1587",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 2200,
+    "priceMax": 3300,
+    "priceNote": "公式料金表「入場料（乳幼児含む）600円」＋「テント設営費　１張り 1600円」＝2,200円。車・バイクは「駐車代（バイク含む）１台 1100円」を足して3,300円。",
+    "features": {
+      "reservation": "要",
+      "firewood": true,
+      "firewoodNote": "薪　1つ 700円（https://ootakecave.com/page5.html）",
+      "shop": true,
+      "shopNote": "薪・炭の持ち込み\t不可（売店での購入をお願い致します。）（https://ootakecave.com/page2.html）",
+      "pet": false,
+      "petNote": "ワンちゃん等のペットの同伴はお断わりしております。（https://ootakecave.com/page2.html）",
+      "reservationNote": "公式が案内する予約先: https://ootakecave.com/page2.html"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（木曜定休・祝日は営業。公式）",
+    "soloComment": "大岳鍾乳洞のそばにあるシンプルなフリーサイト。入場料600円＋テント1張1,600円でソロ2,200円（車・バイクは1,100円加算）。森林サイトはソロテントで約7張の広さ。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://ootakecave.com/",
+    "reservationUrl": "https://ootakecave.com/page2.html",
+    "cautions": [
+      "**定休日は木曜日**（祝日は営業）",
+      "予約は1か月前から電話で受付"
+    ],
+    "source": [
+      "https://ootakecave.com/",
+      "https://ootakecave.com/page2.html"
+    ]
+  },
+  {
+    "id": "sakai-keikoku-camp",
+    "slug": "sakai-keikoku-camp",
+    "name": "境渓谷キャンプつり堀場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町境118－イ",
+    "type": "campground",
+    "lat": 35.800491,
+    "lng": 139.08141,
+    "priceMin": 0,
+    "priceMax": 0,
+    "priceNote": "テント泊料金は公式に記載なし（料金ページは「宿泊料金（バンガロー1棟 1 泊）」と日帰り料金のみ）。予約は「必ず電話でお願いします。」",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "温水シャワー（コインシャワー） 100円／3分（https://sakaikeikoku-c.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/）",
+      "firewood": true,
+      "firewoodNote": "炊飯用まき 600 円（https://sakaikeikoku-c.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/）",
+      "reservationNote": "公式が案内する予約先: https://sakaikeikoku-c.jimdofree.com/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-%E3%81%8A%E9%A1%98%E3%81%84-%E4%BA%88%E7%B4%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "奥多摩町境の渓谷にある、つり堀つきのバンガロー中心のキャンプ場。公式に「テントキャンプもOK」とある。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": false,
+    "needsPrice": true,
+    "officialUrl": "https://sakaikeikoku-c.jimdofree.com/",
+    "reservationUrl": "https://sakaikeikoku-c.jimdofree.com/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-%E3%81%8A%E9%A1%98%E3%81%84-%E4%BA%88%E7%B4%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+    "cautions": [
+      "**テント泊の料金は公式に載っていない**（料金ページはバンガローと日帰りだけ）",
+      "予約は必ず電話（公式）"
+    ],
+    "source": [
+      "https://sakaikeikoku-c.jimdofree.com/",
+      "https://sakaikeikoku-c.jimdofree.com/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-%E3%81%8A%E9%A1%98%E3%81%84-%E4%BA%88%E7%B4%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「境渓谷キャンプつり堀場 奥多摩町」→「境渓谷キャンプ場つり堀」〒198-0222 東京都西多摩郡奥多摩町境１１８、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "yamanofurusato-camp",
+    "slug": "yamanofurusato-camp",
+    "name": "山のふるさと村キャンプ場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町川野1740",
+    "type": "campground",
+    "lat": 35.7614522,
+    "lng": 139.0260963,
+    "priceMin": 200,
+    "priceMax": 200,
+    "priceNote": "公式「テントサイト 18区画 13:00～翌日10:00 一般 200円/1泊」。「高校生以上から大人料金」。駐車料の記載なし。「オートキャンプはできません。」",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "センター内にはキャンプサイト宿泊者の為のシャワー室(無料)や売店があります。（https://www.yamafuru.com/facility/camp/）",
+      "firewood": true,
+      "firewoodNote": "薪 炊事用 販売 700円 / 1束（https://www.yamafuru.com/facility/camp/tent/）",
+      "shop": true,
+      "shopNote": "調味料、お菓子、洗面道具、雑貨、飲み物、炭、薪などがあります。（https://www.yamafuru.com/facility/camp/）",
+      "pet": false,
+      "petNote": "ペットの連れ込みも禁止になります。（https://www.yamafuru.com/facility/camp/tent/）",
+      "reservationNote": "公式が案内する予約先: https://www.nap-camp.com/tokyo/12445"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（休園は年末年始 12/29〜1/3。公式）",
+    "soloComment": "奥多摩湖畔公園「山のふるさと村」のテントサイト（18区画）。都立公園の施設で、1泊200円。奥多摩湖畔の山の中で静か。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.yamafuru.com/facility/camp/tent/",
+    "reservationUrl": "https://www.nap-camp.com/tokyo/12445",
+    "cautions": [
+      "**オートキャンプはできない**（公式「オートキャンプはできません。」）",
+      "予約はなっぷ。2027年4月以降の予約開始は未定と公式に告知",
+      "休園は年末年始（12/29〜1/3）"
+    ],
+    "source": [
+      "https://www.yamafuru.com/facility/camp/tent/",
+      "https://www.nap-camp.com/tokyo/12445"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「山のふるさと村キャンプ場 奥多摩町」→「山のふるさと村 キャンプ場サービスセンター」〒198-0225 東京都西多摩郡奥多摩町川野１７４０、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "hyakkenjaya-camp",
+    "slug": "hyakkenjaya-camp",
+    "name": "百軒茶屋キャンプ場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町大丹波488",
+    "type": "campground",
+    "lat": 35.847382,
+    "lng": 139.154085,
+    "priceMin": 3100,
+    "priceMax": 3100,
+    "priceNote": "公式「テント（1泊）一張 1000円 入場料一人1600円」＋「乗用車 1台500円」=3100円（車なしなら2600円）。「価格はすべて税込価格です」",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "コインシャワー（https://www.hyakkenjaya.com/blank）",
+      "firewood": true,
+      "firewoodNote": "キャンプファイヤー用マキ（https://www.hyakkenjaya.com/blank）",
+      "pet": false,
+      "petNote": "ペット同伴は お断りさせていただきます（https://www.hyakkenjaya.com/blank）",
+      "reservationNote": "公式が案内する予約先: https://www.hyakkenjaya.com/blank"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "3月〜12月中旬（冬季休業 12月中旬〜2月末。公式）",
+    "soloComment": "大丹波川の清流沿いのキャンプ場。テント1張1,000円＋入場料1,600円でソロ2,600円、車は500円加算で3,100円。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.hyakkenjaya.com/",
+    "reservationUrl": "https://www.hyakkenjaya.com/blank",
+    "cautions": [
+      "**冬季休業：12月中旬〜2027年2月末**",
+      "バンガローの客が多い日はテント泊を受けないことがある（公式）",
+      "予約は電話"
+    ],
+    "source": [
+      "https://www.hyakkenjaya.com/",
+      "https://www.hyakkenjaya.com/blank"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「百軒茶屋キャンプ場 奥多摩町」→「百軒茶屋キャンプ場」〒198-0101 東京都西多摩郡奥多摩町大丹波４８８、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "nakachaya-camp",
+    "slug": "nakachaya-camp",
+    "name": "中茶屋キャンプ場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町大丹波478",
+    "type": "campground",
+    "lat": 35.845883,
+    "lng": 139.152821,
+    "priceMin": 2000,
+    "priceMax": 4300,
+    "priceNote": "人数課金。公式テントサイト「大人 (中学生以上) 2,000円（繁忙期2,500円）」＋「駐車料金 (車) 1,200円」。オートサイト「大人 2,300円（繁忙期2,800円）」「駐車料金 (車) 1,500円」。最小=テントサイト通常期・車なし2000、最大=オートサイト繁忙期+車4300。別途指定ゴミ袋400円（ゴミを捨てる場合）。",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "コインシャワー ※シャンプー・石鹸等は、ご持参ください 200円 (約3分)（https://www.nakachaya.com/）",
+      "firewood": true,
+      "firewoodNote": "炊事まき（１束） 700円より（https://www.nakachaya.com/）",
+      "shop": true,
+      "shopNote": "受付にて販売しております。お気軽にお声がけください。（https://www.nakachaya.com/）",
+      "pet": false,
+      "petNote": "当キャンプ場ではペットの同伴をご遠慮いただいております。（https://www.nakachaya.com/）"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "3月下旬〜12月上旬（不定休。公式）",
+    "soloComment": "大丹波川沿いのキャンプ場。公式が「ファミリー、そしてソロキャンプに」と書いている。テントサイトは大人2,000円（繁忙期2,500円）、車は1,200円。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.nakachaya.com/",
+    "reservationUrl": null,
+    "cautions": [
+      "**営業は3月下旬〜12月上旬**（冬季閉鎖・不定休）",
+      "予約は電話のみ（0428-85-1597）",
+      "ゴミを捨てるなら指定ゴミ袋400円"
+    ],
+    "source": [
+      "https://www.nakachaya.com/"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「中茶屋キャンプ場 奥多摩町」→「中茶屋キャンプ場」〒198-0101 東京都西多摩郡奥多摩町大丹波４７８、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "seitouen-camp",
+    "slug": "seitouen-camp",
+    "name": "清東園キャンプ場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町大丹波562",
+    "type": "campground",
+    "lat": 35.8436561,
+    "lng": 139.153868,
+    "priceMin": 3000,
+    "priceMax": 4000,
+    "priceNote": "公式「テントサイト 1張り 1名様 3,000円」＋駐車「乗用車 1,000円」（「基本的に1泊の料金は、宿泊代と駐車料金の合算」）。バス停目の前なので車なし3000、車あり4000。",
+    "features": {
+      "reservation": "要",
+      "bath": true,
+      "bathNote": "プラス100円でお風呂可（https://seitouen.com/price.html）",
+      "shower": true,
+      "showerNote": "宿泊様 お一人様 400円 10分間（https://seitouen.com/price.html）",
+      "firewood": true,
+      "firewoodNote": "※薪 800円～（https://seitouen.com/price.html）",
+      "reservationNote": "公式が案内する予約先: https://seitouen.com/contact.html"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "3月上旬〜12月中旬（2026年は12月13日で営業終了、2027年は3月上旬再開予定。公式）",
+    "soloComment": "大丹波の完全予約制のキャンプ場。公式の料金表に「テントサイト 1張り 1名様 3,000円」があり、車は1,000円。バス停の目の前。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://seitouen.com/",
+    "reservationUrl": "https://seitouen.com/contact.html",
+    "cautions": [
+      "**2026年は12月13日で営業終了。2027年は3月上旬に再開予定**（公式）",
+      "完全予約制"
+    ],
+    "source": [
+      "https://seitouen.com/",
+      "https://seitouen.com/contact.html"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「清東園キャンプ場 奥多摩町」→「清東園キャンプ場」〒198-0101 東京都西多摩郡奥多摩町大丹波５６２、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "kawai-camp",
+    "slug": "kawai-camp",
+    "name": "川井キャンプ場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町梅沢187",
+    "type": "campground",
+    "lat": 35.8115696,
+    "lng": 139.1649289,
+    "priceMin": 1800,
+    "priceMax": 4300,
+    "priceNote": "人数課金。公式河原フリーテントサイト「low料金1名／1,800円 high料金1名／2,300円」＋駐車 普通乗用車1泊「2,000円」。車なし1800〜車あり4300。林間テントサイトは区画料金（3名6,000円〜）。",
+    "features": {
+      "reservation": "要",
+      "reservationNote": "公式が案内する予約先: https://www3.yadosys.com/reserve/ja/room/calendar/147/ebdfgofcgndbeidadeejefdn/00000"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "JR川井駅から歩ける多摩川の河原のキャンプ場。河原のフリーサイトは1名1,800円（ハイシーズン2,300円）、車は1泊2,000円。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.okutamas.co.jp/kawai/",
+    "reservationUrl": "https://www3.yadosys.com/reserve/ja/room/calendar/147/ebdfgofcgndbeidadeejefdn/00000",
+    "cautions": [
+      "**休業中：令和8年12月1日〜3月末（トイレの改修工事）**（公式）",
+      "林間テントサイトは区画料金（3名6,000円〜）"
+    ],
+    "source": [
+      "https://www.okutamas.co.jp/kawai/",
+      "https://www3.yadosys.com/reserve/ja/room/calendar/147/ebdfgofcgndbeidadeejefdn/00000"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「川井キャンプ場 奥多摩町」→「川井キャンプ場」〒198-0103 東京都西多摩郡奥多摩町梅澤１８７、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "hikawa-camp",
+    "slug": "hikawa-camp",
+    "name": "氷川キャンプ場",
+    "prefecture": "東京",
+    "area": "奥多摩",
+    "status": "active",
+    "address": "東京都西多摩郡奥多摩町氷川702",
+    "type": "campground",
+    "lat": 35.8070869,
+    "lng": 139.0992978,
+    "priceMin": 2000,
+    "priceMax": 4900,
+    "priceNote": "人数課金。公式「テント持ち込み （河原） 通常料金1人1泊2,000円 トップ料金1人1泊2,500円」＋隣接町営駐車場 普通乗用車1泊2日「1,400円」（休日・7〜9月平日「2,400円」）。車なし2000〜車あり4900。",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "温水シャワー 金額 3分 200円（https://www.okutamas.co.jp/hikawa/tent-site/）",
+      "firewood": true,
+      "firewoodNote": "薪 850円～（https://www.okutamas.co.jp/hikawa/tent-site/）",
+      "pet": false,
+      "petNote": "■ペット を連れての入場不可（https://www.okutamas.co.jp/hikawa/）",
+      "reservationNote": "公式が案内する予約先: https://www3.yadosys.com/reserve/ja/room/calendar/147/hagngpfgelhcenelfjeddedn/all"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "奥多摩駅から歩いて行ける河原のキャンプ場。テント持ち込みは1人1泊2,000円（トップ料金2,500円）、車は隣の町営駐車場で1泊1,400円〜。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.okutamas.co.jp/hikawa/",
+    "reservationUrl": "https://www3.yadosys.com/reserve/ja/room/calendar/147/hagngpfgelhcenelfjeddedn/all",
+    "cautions": [
+      "**令和8年4月から毎週木曜日が定休日**（公式）",
+      "駐車場は町営で、休日・7〜9月の平日は1泊2,400円"
+    ],
+    "source": [
+      "https://www.okutamas.co.jp/hikawa/",
+      "https://www3.yadosys.com/reserve/ja/room/calendar/147/hagngpfgelhcenelfjeddedn/all"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「氷川キャンプ場 奥多摩町」→「氷川キャンプ場」〒198-0212 東京都西多摩郡奥多摩町氷川７０２ 702番地 キャンプ場管理事務所、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "lodge-kanotoiwa",
+    "slug": "lodge-kanotoiwa",
+    "name": "ロッヂ神戸岩",
+    "prefecture": "東京",
+    "area": "檜原村",
+    "status": "active",
+    "address": "東京都西多摩郡檜原村神戸8034-2",
+    "type": "campground",
+    "lat": 35.7527781,
+    "lng": 139.1136223,
+    "priceMin": 3300,
+    "priceMax": 3850,
+    "priceNote": "ソロサイト。公式「１サイト：１泊　 最大1名様：車1台込」「バリューシーズン　　３，３００円」「レギュラーシーズン　３，３００円」「トップシーズン　　　３，８５０円」。",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "お１人様３３０円（大人・子供   同料金）（https://kanotoiwa.com/facility/）",
+      "firewood": true,
+      "firewoodNote": "マキ 杉 1束 3kg（https://kanotoiwa.com/rental/）",
+      "pet": true,
+      "petNote": "リード装着・狂犬病ワクチン接種済みの小〜中型犬のみ（1サイト2頭まで）。（https://kanotoiwa.com/terms-of-use/）",
+      "reservationNote": "公式が案内する予約先: https://www3.yadosys.com/reserve/ja/plan/list/147/eigjdhhbfigmhefcejhjhddn/all/20250315"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "3月中旬〜12月中旬（冬期休業 2026年12月21日〜2027年3月12日。公式）",
+    "soloComment": "神戸岩の近くにあるキャンプ場で、**公式にソロサイト（ご利用人数1名・車1台込み）がある**。1泊3,300円（トップシーズン3,850円）。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://kanotoiwa.com/",
+    "reservationUrl": "https://www3.yadosys.com/reserve/ja/plan/list/147/eigjdhhbfigmhefcejhjhddn/all/20250315",
+    "cautions": [
+      "**冬期休業：2026年12月21日〜2027年3月12日**（3月13日から営業予定）",
+      "場内はファミリー層が中心と公式が案内している"
+    ],
+    "source": [
+      "https://kanotoiwa.com/",
+      "https://www3.yadosys.com/reserve/ja/plan/list/147/eigjdhhbfigmhefcejhjhddn/all/20250315"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「ロッヂ神戸岩 檜原村」→「ロッヂ神戸岩」〒190-0203 東京都西多摩郡檜原村神戸８０３４−２、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "jonanjima-camp",
+    "slug": "jonanjima-camp",
+    "name": "城南島海浜公園 キャンプ場",
+    "prefecture": "東京",
+    "area": "大田区",
+    "status": "active",
+    "address": "東京都大田区城南島4丁目2番2号",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 0,
+    "priceMax": 0,
+    "priceNote": "運営ページに料金の掲載なし。参考：東京都海上公園条例 別表第四（利用料金の定め）「城南島海浜公園 キャンプ場 一人一日 三百円 オートキャンプ場 一区画一日 二千円」。条例の額で、実際の徴収額・1泊の日数の数え方は未確認のため金額は入れていない。",
+    "features": {
+      "reservation": "要",
+      "shop": true,
+      "shopNote": "第二キャンプ場の受付は「管理事務所前売店」へ変更となりました。（https://tokyo-south-seaside-parks.com/jonanjima-campground/）",
+      "pet": false,
+      "petNote": "ペット（犬や猫など）の入場はできません。（https://www.nanbu-outdoor.com/jonan/jhowto）",
+      "reservationNote": "公式が案内する予約先: https://www.nap-camp.com/tokyo/12464"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（毎週水曜定休、年末年始 12月26日〜1月5日は休み。公式）",
+    "soloComment": "羽田空港の近く、城南島海浜公園のキャンプ場。完全予約制で、オートキャンプ場は公式に「『ファミリー・ソロ』限定」とある。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": false,
+    "needsPrice": true,
+    "officialUrl": "https://tokyo-south-seaside-parks.com/jonanjima-campground/",
+    "reservationUrl": "https://www.nap-camp.com/tokyo/12464",
+    "cautions": [
+      "**料金は運営の公式ページに載っていない**（予約はWEB予約サイトへ誘導）",
+      "**定休日は毎週水曜**、年末年始（12月26日〜1月5日）も休み",
+      "第二キャンプ場は日帰り専用"
+    ],
+    "source": [
+      "https://tokyo-south-seaside-parks.com/jonanjima-campground/",
+      "https://www.nap-camp.com/tokyo/12464"
+    ]
+  },
+  {
+    "id": "heiwajima-camp",
+    "slug": "heiwajima-camp",
+    "name": "平和島公園キャンプ場",
+    "prefecture": "東京",
+    "area": "大田区",
+    "status": "active",
+    "address": "東京都大田区平和島四丁目2番2号",
+    "type": "campground",
+    "lat": 35.5820647,
+    "lng": 139.7433564,
+    "priceMin": 800,
+    "priceMax": 1200,
+    "priceNote": "1区画・夜間1回の料金。公式「使用料は、1区画・1回（日中または夜間）当たりです。利用する人数によって、料金は変わりません。」A・Bサイト 区内1,000円／区外1,200円、Cサイト 区内800円／区外960円。車は有料駐車場（任意、公園内乗り入れ不可）。",
+    "features": {
+      "reservation": "要",
+      "shop": false,
+      "shopNote": "キャンプ用品や食材の販売・貸出しは行っていません。（https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html）",
+      "pet": true,
+      "petNote": "キャンプ場内へのペットの連れ込みはできます。（https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html）",
+      "reservationNote": "公式が案内する予約先: https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（12月28日夜間〜1月3日と悪天候時は休場。公式）",
+    "soloComment": "大田区立平和島公園のキャンプ場。料金は1区画・夜間1回あたりで人数に関係なく、区外の人はCサイト960円〜。公式に「人数の決まりはありません。」",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+    "reservationUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+    "cautions": [
+      "予約は区の施設予約システム（うぐいすネット）",
+      "夜間利用は午後5時〜翌午前9時。**18歳未満だけの宿泊は不可**",
+      "車は公園内に入れない（有料駐車場）",
+      "休場：12月28日（夜間）〜1月3日、悪天候時"
+    ],
+    "source": [
+      "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+      "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「平和島公園 キャンプ場 大田区」→「平和島公園キャンプ場」〒143-0006 東京都大田区平和島４丁目２−２、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "nature-factory-machida",
+    "slug": "nature-factory-machida",
+    "name": "Nature Factory 東京町田（旧 大地沢青少年センター）",
+    "prefecture": "東京",
+    "area": "町田",
+    "status": "active",
+    "address": "東京都町田市相原町5307-2",
+    "type": "campground",
+    "lat": 35.612271,
+    "lng": 139.2765934,
+    "priceMin": 410,
+    "priceMax": 410,
+    "priceNote": "テントサイト（定員5人×10区画）1室あたり、宿泊、レンタルなし、団体以外410円（団体310円）。公式「特記のない限り、1室あたりの料金です。」「テントサイト（定員5人×10区画） 宿泊 … レンタルなし 14:00-翌朝9:30 310円 410円」。テントレンタルありは620円／820円。",
+    "features": {
+      "reservation": "要",
+      "bath": true,
+      "bathNote": "浴場 16:00～21:30 ※宿泊者のみ使えます（https://naturefactory-machida.com/guide/）",
+      "firewood": true,
+      "firewoodNote": "野外炊事用販売品：薪（1袋500円）、炭（2kg500円）、キャンプファイヤー薪（2,090円）（https://naturefactory-machida.com/guide/）",
+      "shop": true,
+      "shopNote": "事務所窓口にて、以下のものを販売しております。（販売時間9:00～17:00）（https://naturefactory-machida.com/guide/）",
+      "pet": false,
+      "petNote": "ペット連れでのご利用はご遠慮いただいております。（https://naturefactory-machida.com/guide/）",
+      "reservationNote": "公式が案内する予約先: https://naturefactory-machida.com/yoyaku/"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（第1・第3火曜、12月28日〜1月4日ほか休館。公式）",
+    "soloComment": "町田市の青少年施設（旧 大地沢青少年センター）のテントサイト。1区画1泊410円で、公式に「どなたでも利用できます」とある。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://naturefactory-machida.com/",
+    "reservationUrl": "https://naturefactory-machida.com/yoyaku/",
+    "cautions": [
+      "休館：第1・第3火曜、12月28日〜1月4日ほか（公式）",
+      "予約区分の表記は「グループ」だが、人数の下限は書かれていない"
+    ],
+    "source": [
+      "https://naturefactory-machida.com/",
+      "https://naturefactory-machida.com/yoyaku/"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「大地沢青少年センター 町田市」→「Nature Factory東京町田」〒194-0211 東京都町田市相原町５３０７−２、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "wonderful-nature-village",
+    "slug": "wonderful-nature-village",
+    "name": "わんダフルネイチャーヴィレッジオートキャンプ場",
+    "prefecture": "東京",
+    "area": "あきる野",
+    "status": "active",
+    "address": "東京都あきる野市上代継600",
+    "type": "campground",
+    "lat": 35.717343,
+    "lng": 139.2617311,
+    "priceMin": 6500,
+    "priceMax": 15000,
+    "priceNote": "サイト課金。公式「以下の料金には 車1台＋人4名＋犬1頭が含まれます（個別サイトDは人6名）」。ヒルトップ個別サイトBの冬季6,500円が最安、個別サイトDのトップシーズン15,000円が最高。レイクサイドは通常10,000／ハイ13,000／トップ14,000／冬季8,000円。ソロでも1サイト料金。",
+    "features": {
+      "reservation": "要",
+      "shower": true,
+      "showerNote": "利用時間はサイト利用中ならいつでもOK（https://www.wnv.tokyo/intro/camp）",
+      "firewood": true,
+      "firewoodNote": "薪や炭、ちょっとしたキャンプ用品（ペグなど）サイトに行く前にチェック（https://www.wnv.tokyo/intro/camp）",
+      "shop": true,
+      "shopNote": "薪や炭、ちょっとしたキャンプ用品（ペグなど）サイトに行く前にチェック（https://www.wnv.tokyo/intro/camp）",
+      "pet": true,
+      "petNote": "愛犬と一緒に御宿泊いただけます。（https://www.wnv.tokyo/intro/camp）",
+      "reservationNote": "公式が案内する予約先: https://www.wnv.tokyo/camp-reserve"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "東京サマーランドの隣、愛犬と泊まれる施設のオートキャンプ場。料金は1サイト単位（車1台＋4名＋犬1頭込み）で、ソロでも同額。最安は冬季の個別サイト6,500円。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.wnv.tokyo/",
+    "reservationUrl": "https://www.wnv.tokyo/camp-reserve",
+    "cautions": [
+      "**犬連れの利用が中心**（公式「犬が苦手な方は、十分にご検討の上」）",
+      "ソロでも1サイト料金。繁忙期の個別サイトは15,000円まで上がる",
+      "予約は3か月前の1日からWEB"
+    ],
+    "source": [
+      "https://www.wnv.tokyo/",
+      "https://www.wnv.tokyo/camp-reserve"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「わんダフルネイチャーヴィレッジ あきる野市」→「わんダフルネイチャーヴィレッジ」〒197-0832 東京都あきる野市上代継白岩６００、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "yuyakekoyake-camp",
+    "slug": "yuyakekoyake-camp",
+    "name": "夕やけ小やけふれあいの里",
+    "prefecture": "東京",
+    "area": "八王子",
+    "status": "active",
+    "address": "東京都八王子市上恩方町2030",
+    "type": "campground",
+    "lat": 35.66968,
+    "lng": 139.2154334,
+    "priceMin": 1700,
+    "priceMax": 1700,
+    "priceNote": "公式「１泊１，５００円（屋外調理施設かまど１炉含む）」＋「入場時に別途入場料（大人200円、子供100円、２日通して使えます）」。駐車場は無料（市公式「駐車場200台 無料」）。",
+    "features": {
+      "reservation": "要",
+      "bath": true,
+      "bathNote": "おおるりの家（宿泊施設）で、日帰り入浴が可能です。（別途料金がかかります）（https://www.yuyakekoyake.jp/barbecue/tent.php）",
+      "reservationNote": "公式が案内する予約先: https://www.yuyakekoyake.jp/barbecue/tent.php"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "4月〜11月（持ち込みテント。7〜9月以外は金土日祝と祝前日のみ。公式）",
+    "soloComment": "八王子市の「夕やけ小やけふれあいの里」の持ち込みテントエリア。1泊1,500円＋入場料200円、駐車場は無料。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.yuyakekoyake.jp/",
+    "reservationUrl": "https://www.yuyakekoyake.jp/barbecue/tent.php",
+    "cautions": [
+      "**持ち込みテントは4〜11月だけ。7〜9月以外は金土日祝と祝前日のみ**",
+      "完全事前予約制（3日前まで）",
+      "**場内の日帰り入浴（おおるりの家）は2027年4月から休止**（公式）"
+    ],
+    "source": [
+      "https://www.yuyakekoyake.jp/",
+      "https://www.yuyakekoyake.jp/barbecue/tent.php"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「夕やけ小やけふれあいの里 八王子市」→「夕やけ小やけふれあいの里」〒192-0156 東京都八王子市上恩方町２０３０、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "kitaakigawa-kyukamura",
+    "slug": "kitaakigawa-kyukamura",
+    "name": "北秋川自然休暇村",
+    "prefecture": "東京",
+    "area": "檜原村",
+    "status": "active",
+    "address": "東京都西多摩郡檜原村9031-1",
+    "type": "campground",
+    "lat": 35.7358586,
+    "lng": 139.0916393,
+    "priceMin": 5500,
+    "priceMax": 6700,
+    "priceNote": "公式「オートキャンプサイト 料金1区画5,500円（駐車料金は別途掛かります）」、河原のキャンプサイト「1区画＝5,500円」。駐車料金は宿泊（1泊）乗用車1,200円・バイク400円。車なし5,500円〜乗用車6,700円。",
+    "features": {
+      "reservation": "要",
+      "bath": true,
+      "bathNote": "北秋川の清流を眼下に望む展望風呂に浸かり遊び疲れと日頃のストレスを洗い流してみませんか。（https://www.kitaakigawa-qkamura.jp/company/）",
+      "shower": true,
+      "showerNote": "お風呂利用料金（シャワー）（https://www.kitaakigawa-qkamura.jp/company/）",
+      "firewood": true,
+      "firewoodNote": "薪（一束）（https://www.kitaakigawa-qkamura.jp/rental/）",
+      "reservationNote": "公式が案内する予約先: https://www.kitaakigawa-qkamura.jp/contact/"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "4月1日〜11月30日（冬期は休業、毎週月・火曜定休。公式）",
+    "soloComment": "檜原村の北秋川沿い。オートサイト4区画と河原のサイト4区画で、どちらも1区画5,500円（車は1,200円）。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.kitaakigawa-qkamura.jp/",
+    "reservationUrl": "https://www.kitaakigawa-qkamura.jp/contact/",
+    "cautions": [
+      "**営業は4月1日〜11月30日（冬期は休業）**",
+      "**定休日は毎週月曜・火曜**（公式）"
+    ],
+    "source": [
+      "https://www.kitaakigawa-qkamura.jp/",
+      "https://www.kitaakigawa-qkamura.jp/contact/"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「北秋川自然休暇村 檜原村」→「北秋川自然休暇村」〒190-0200 東京都西多摩郡檜原村樋里９０３１、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "magonote-village",
+    "slug": "magonote-village",
+    "name": "MAGONOTE VILLAGE",
+    "prefecture": "東京",
+    "area": "あきる野",
+    "status": "active",
+    "address": "東京都あきる野市乙津918",
+    "type": "campground",
+    "lat": 35.7260447,
+    "lng": 139.1689434,
+    "priceMin": 3000,
+    "priceMax": 4620,
+    "priceNote": "公式シミュレータ テント泊「大人(1人) 3,000円」「駐車場(1台) 1,200円」、「７～９月はハイシーズン料金として合計額の１０%が別途かかります」。車なし通常期3,000円〜車ありの7〜9月4,620円。",
+    "features": {
+      "reservation": "要",
+      "firewood": true,
+      "firewoodNote": "薪(1束)（https://www.akiruno-magonotevillage.com/simulation）",
+      "reservationNote": "公式が案内する予約先: https://www.akiruno-magonotevillage.com/simulation"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "秋川渓谷の乙津にあるキャンプ場。テントやギアを全部持ち込む「テント泊」は大人1人3,000円、車は1,200円。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://www.akiruno-magonotevillage.com/",
+    "reservationUrl": "https://www.akiruno-magonotevillage.com/simulation",
+    "cautions": [
+      "7〜9月はハイシーズン料金として合計額の10%が加算（公式）",
+      "予約は電話"
+    ],
+    "source": [
+      "https://www.akiruno-magonotevillage.com/",
+      "https://www.akiruno-magonotevillage.com/simulation"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「MAGONOTE VILLAGE あきる野市」→「MAGONOTE VILLAGE」〒190-0174 東京都あきる野市乙津９１８、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "tenkoo-camp",
+    "slug": "tenkoo-camp",
+    "name": "TENKOO キャンプ場",
+    "prefecture": "東京",
+    "area": "八王子",
+    "status": "active",
+    "address": "東京都八王子市高月町2205",
+    "type": "campground",
+    "lat": 35.7077585,
+    "lng": 139.3188328,
+    "priceMin": 4400,
+    "priceMax": 5500,
+    "priceNote": "人数課金。公式「平日：¥4400[税込]/1人」「休日,休前日：¥5500[税込]/1人」。テント・寝袋レンタルは任意（「テント：¥1000〜/1張」）。駐車料の記載なし。",
+    "features": {
+      "reservation": "要",
+      "reservationNote": "公式が案内する予約先: https://select-type.com/s/tenkoo_camp"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "八王子市高月町のキャンプ場。料金は1人単位で、平日4,400円・休日と休前日5,500円。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://select-type.com/s/tenkoo_camp",
+    "reservationUrl": "https://select-type.com/s/tenkoo_camp",
+    "cautions": [
+      "**18歳未満は入場できない**（公式）",
+      "キャンプの案内は運営者の予約ページだけで、tenkoo.tokyo（同じ場所のサバゲーフィールド）側には載っていない",
+      "駐車料は公式に書かれていない"
+    ],
+    "source": [
+      "https://select-type.com/s/tenkoo_camp",
+      "https://select-type.com/s/tenkoo_camp"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「TENKOO キャンプ場 八王子市」→「Tenkoo キャンプ場」〒192-0002 東京都八王子市高月町２２０５、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
+  },
+  {
+    "id": "tonaka-hinohara",
+    "slug": "tonaka-hinohara",
+    "name": "TONAKA",
+    "prefecture": "東京",
+    "area": "檜原村",
+    "status": "active",
+    "address": "東京都西多摩郡檜原村人里6858-18",
+    "type": "campground",
+    "lat": 35.7179547,
+    "lng": 139.0710959,
+    "priceMin": 7150,
+    "priceMax": 9460,
+    "priceNote": "サイト課金。公式「■広場ビューサイト 01,02 1泊 ¥7,150〜 約120㎡ / 4名まで同一料金」〜「■雛壇 オートラージサイト 05 1泊 ¥9,460〜 約150㎡ / 6名まで同一料金」。いずれも「〜」付きの下限表示。全スペース貸切 ¥88,000～は除外。「週末のみの営業となります」。",
+    "features": {
+      "reservation": "要",
+      "pet": true,
+      "petNote": "ペットの同伴はペット可の指定サイトのみご利用可能です。（https://tonaka.tokyo/terms.html）",
+      "reservationNote": "公式が案内する予約先: https://www.nap-camp.com/tokyo/16147"
+    },
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "通年（週末のみの営業。公式「オールシーズン営業」）",
+    "soloComment": "檜原村人里の区画サイト9つのキャンプ場。料金は1サイト単位（4名まで同額）で、ソロでも1泊7,150円〜。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-24",
+    "priceVerified": true,
+    "officialUrl": "https://tonaka.tokyo/",
+    "reservationUrl": "https://www.nap-camp.com/tokyo/16147",
+    "cautions": [
+      "**週末のみの営業・連泊不可**（公式）",
+      "予約はなっぷ（公式からリンク）",
+      "料金はすべて「〜」付きの下限表示"
+    ],
+    "source": [
+      "https://tonaka.tokyo/",
+      "https://www.nap-camp.com/tokyo/16147"
+    ],
+    "coordNote": "Googleマップの施設ピン（検索「TONAKA 檜原村」→「TONAKA」〒190-0222 東京都西多摩郡檜原村村人里６８５８−１８、2026-12-18取得）。施設名と市区町村が一致",
+    "coordsGsiChecked": true
   }
 ]

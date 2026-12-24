@@ -1,0 +1,297 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "13876",
+  "name": "わんダフルネイチャーヴィレッジオートキャンプ場",
+  "muni": "あきる野市",
+  "verdict": "追加",
+  "reason": "施設公式 wnv.tokyo（株式会社東京サマーランド）に「〒197-0832 東京都あきる野市上代継600」。/intro/camp に料金と「ご予約は3ヶ月前の1日よりWEBにて受け付けております」。オートキャンプの休止告知なし（トップのHTML上の「2026年度シーズンは終了」ラベルはドッグプール・あじさいに付くもの）。冬季料金あり。犬連れ中心の施設だが注意事項は「犬が苦手な方は、十分にご検討の上、お申込みください」で、犬の同伴は必須と書かれていない。1サイト料金の上限は個別サイトDで15,000円（12,000円超、親判断）。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/13876",
+   "https://www.wnv.tokyo/",
+   "https://www.wnv.tokyo/intro/camp",
+   "https://www.wnv.tokyo/camp-reserve",
+   "https://www.wnv.tokyo/price",
+   "https://www.wnv.tokyo/guide"
+  ],
+  "officialUrl": "https://www.wnv.tokyo/",
+  "reservationUrl": "https://www.wnv.tokyo/camp-reserve",
+  "address": "東京都あきる野市上代継600",
+  "priceMin": 6500,
+  "priceMax": 15000,
+  "priceNote": "サイト課金。公式「以下の料金には 車1台＋人4名＋犬1頭が含まれます（個別サイトDは人6名）」。ヒルトップ個別サイトBの冬季6,500円が最安、個別サイトDのトップシーズン15,000円が最高。レイクサイドは通常10,000／ハイ13,000／トップ14,000／冬季8,000円。ソロでも1サイト料金。",
+  "needsPrice": false,
+  "soloNote": "記載なし（当施設は「愛犬と一緒に泊まれる施設となっており、ご利用の多くがワンちゃん連れ」。犬なし1名の可否は明記なし）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.wnv.tokyo/intro/camp",
+    "quote": "利用時間はサイト利用中ならいつでもOK"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.wnv.tokyo/intro/camp",
+    "quote": "薪や炭、ちょっとしたキャンプ用品（ペグなど）サイトに行く前にチェック"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.wnv.tokyo/intro/camp",
+    "quote": "薪や炭、ちょっとしたキャンプ用品（ペグなど）サイトに行く前にチェック"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://www.wnv.tokyo/intro/camp",
+    "quote": "愛犬と一緒に御宿泊いただけます。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13882",
+  "name": "秋川渓谷 OTSU NATURE GARDEN",
+  "muni": "あきる野市",
+  "verdict": "閉鎖疑い",
+  "reason": "施設公式 tokyo-okutama-otsunaturegarden.com（住所「東京都あきる野市乙津1293」一致）のメニューと専用ページに「オートキャンプ 現在受付停止中2026年06月」。テント泊できるオートキャンプが受付停止中（客室・日帰りBBQは営業の様子）。ページには区画2860円／合計8600円の記載が残る。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/13882",
+   "https://tokyo-okutama-otsunaturegarden.com/",
+   "https://tokyo-okutama-otsunaturegarden.com/%E3%82%AA%E3%83%BC%E3%83%88%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97/"
+  ],
+  "officialUrl": "https://tokyo-okutama-otsunaturegarden.com/",
+  "reservationUrl": null,
+  "address": "東京都あきる野市乙津1293",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13895",
+  "name": "夕やけ小やけふれあいの里",
+  "muni": "八王子市",
+  "verdict": "追加",
+  "reason": "八王子市公式（p003197、所在地「東京都八王子市上恩方町2030」、「キャンプ場（常設テント・持込テント）も併設」）と施設公式 yuyakekoyake.jp。持ち込みテントは「１泊１，５００円」「完全事前予約制（3日前まで）」。camp.php の「キャンプ場(テント泊)を休業」は常設テントの話で「持込テントエリアは拡大してご準備いたします」。注意：利用期間は4〜6月の金土日祝・祝前日、7〜9月全日、10・11月の金土日祝・祝前日のみ。おおるりの家（日帰り入浴）は2027年4月から休止。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/13895",
+   "https://www.city.hachioji.tokyo.jp/kankobunka/005/p003197.html",
+   "https://www.yuyakekoyake.jp/",
+   "https://www.yuyakekoyake.jp/barbecue/tent.php",
+   "https://www.yuyakekoyake.jp/barbecue/camp.php",
+   "https://www.yuyakekoyake.jp/ooruri/"
+  ],
+  "officialUrl": "https://www.yuyakekoyake.jp/",
+  "reservationUrl": "https://www.yuyakekoyake.jp/barbecue/tent.php",
+  "address": "東京都八王子市上恩方町2030",
+  "priceMin": 1700,
+  "priceMax": 1700,
+  "priceNote": "公式「１泊１，５００円（屋外調理施設かまど１炉含む）」＋「入場時に別途入場料（大人200円、子供100円、２日通して使えます）」。駐車場は無料（市公式「駐車場200台 無料」）。",
+  "needsPrice": false,
+  "soloNote": "記載なし（「１件につき６人まで」「各テントに必ず1名以上の成人（保護者）が同宿してください」）",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://www.yuyakekoyake.jp/barbecue/tent.php",
+    "quote": "おおるりの家（宿泊施設）で、日帰り入浴が可能です。（別途料金がかかります）"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13949",
+  "name": "北秋川自然休暇村",
+  "muni": "檜原村",
+  "verdict": "追加",
+  "reason": "施設公式 kitaakigawa-qkamura.jp（住所「東京都西多摩郡檜原村9031-1」一致）。company ページにオートキャンプサイト4区画・河原のキャンプサイト4区画と料金、contact に予約方法。営業期間「4月1日～11月30日（冬期は休業）」は季節営業。公式に「定休日：毎週/月曜日・火曜日」。2026年7月1日から料金改定の告知あり（告知本文に金額表はなく、company の現行表を採用）。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/13949",
+   "https://www.kitaakigawa-qkamura.jp/",
+   "https://www.kitaakigawa-qkamura.jp/company/",
+   "https://www.kitaakigawa-qkamura.jp/rental/",
+   "https://www.kitaakigawa-qkamura.jp/contact/",
+   "https://www.kitaakigawa-qkamura.jp/info/20260519/",
+   "https://www.kitaakigawa-qkamura.jp/info/20260114/"
+  ],
+  "officialUrl": "https://www.kitaakigawa-qkamura.jp/",
+  "reservationUrl": "https://www.kitaakigawa-qkamura.jp/contact/",
+  "address": "東京都西多摩郡檜原村9031-1",
+  "priceMin": 5500,
+  "priceMax": 6700,
+  "priceNote": "公式「オートキャンプサイト 料金1区画5,500円（駐車料金は別途掛かります）」、河原のキャンプサイト「1区画＝5,500円」。駐車料金は宿泊（1泊）乗用車1,200円・バイク400円。車なし5,500円〜乗用車6,700円。",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://www.kitaakigawa-qkamura.jp/company/",
+    "quote": "北秋川の清流を眼下に望む展望風呂に浸かり遊び疲れと日頃のストレスを洗い流してみませんか。"
+   },
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.kitaakigawa-qkamura.jp/company/",
+    "quote": "お風呂利用料金（シャワー）"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.kitaakigawa-qkamura.jp/rental/",
+    "quote": "薪（一束）"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13977",
+  "name": "WOODLAND CAMPUS（WOODLAND BOTHY 内）",
+  "muni": "あきる野市",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "親判断（2026-12-24）：ソロの総額が13,200円〜（12,000円超）。定員も「大人2〜4名」と食い違う。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：施設公式 woodlandbothy.jp/campus（「〒190-0171 東京都あきる野市養沢684」、「区画サイト（野外）」、料金と予約導線あり）。FAQの持ち込みについて「テントやキャンプ用品等をお持ち込みで…有料送迎」。FAQのCAMPUS欄は「大人１名様のご予約も承っております」だが、同じ欄の宿泊定員とcampusページは「大人2～4名」で矛盾（親判断）。なっぷは「定員大人4名」。料金が1人13,200円〜で12,000円超（親判断）。駐車場から山道を約20分歩く。1日1組。テント持込時の料金区分は公式に記載なし。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/13977",
+   "https://woodlandbothy.jp/",
+   "https://woodlandbothy.jp/campus/",
+   "https://woodlandbothy.jp/faq"
+  ],
+  "officialUrl": "https://woodlandbothy.jp/campus/",
+  "reservationUrl": "https://woodlandbothy.jp/campus/",
+  "address": "東京都あきる野市養沢684",
+  "priceMin": 13200,
+  "priceMax": 13200,
+  "priceNote": "人数課金。公式「料金 大人：13,200円(税込み)～」。下限のみ。食事・荷物送迎は別料金。",
+  "needsPrice": false,
+  "soloNote": "FAQ（CAMPUS欄）「大人１名様のご予約も承っております。」／同欄「定員：大人2名～4名」、campusページ「大人２～4名…利用することができます」",
+  "features": {
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://woodlandbothy.jp/faq",
+    "quote": "お風呂はお客様自身でお好きな時にお湯を入れて下さい。"
+   },
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://woodlandbothy.jp/campus/",
+    "quote": "当施設には山から湧き出る天然水を使ったシャワーと檜風呂が併設されております。"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://woodlandbothy.jp/faq",
+    "quote": "ペットアレルギーまたは、粗相の対応等の準備がないことから、お断りしております。"
+   },
+   "nearbyOnsen": "瀬音の湯（公式FAQの近隣施設）"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "13994",
+  "name": "ふれあい広場 BBQ&GLAMPING",
+  "muni": "檜原村",
+  "verdict": "宿泊系のため対象外",
+  "reason": "施設公式 fureaihiroba.tokyo は「FUREAI GLAMPING」「モロッカンスタイルのラグジュアリーテント」で、宿泊はグランピング、他は日帰りBBQ。持ち込みテントサイトの案内は見当たらない。なっぷの施設タイプもグランピングのみ。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/13994",
+   "https://fureaihiroba.tokyo/"
+  ],
+  "officialUrl": "https://fureaihiroba.tokyo/",
+  "reservationUrl": null,
+  "address": "東京都西多摩郡檜原村三都郷3186（なっぷ記載。公式での番地照合は未実施）",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14054",
+  "name": "CHILL OUT BASE WEST TAMA",
+  "muni": "日の出町",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "施設公式 chilloutbasewesttama.com/price「大人4名様～最大20名様の小規模団体を対象の貸切BBQ&キャンプ場」。住所は公式accessに「東京都西多摩郡日の出町大久野4299番地」。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14054",
+   "https://www.chilloutbasewesttama.com/price",
+   "https://www.chilloutbasewesttama.com/access",
+   "https://www.chilloutbasewesttama.com/information"
+  ],
+  "officialUrl": "https://www.chilloutbasewesttama.com/",
+  "reservationUrl": "https://www.chilloutbasewesttama.com/contact",
+  "address": "東京都西多摩郡日の出町大久野4299番地",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "公式「宿泊 大人1名6,500円」だが大人4名以上",
+  "needsPrice": false,
+  "soloNote": "公式「大人4名様～」（トップ10名〜・レギュラー6名〜・オフ4名〜）",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14212",
+  "name": "MAGONOTE VILLAGE",
+  "muni": "あきる野市",
+  "verdict": "追加",
+  "reason": "施設公式 akiruno-magonotevillage.com（「東京都あきる野市乙津918」一致）。料金シミュレータに「テント泊」大人3,000円、archives/2016「テント泊の受付を行っております」「全てのテントやギアをお持ち頂くプラン」、電話予約。確認した公式ページに休業告知なし（最新ブログ一覧は2026年10月）。テント泊の記事は2023年のもの。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14212",
+   "https://www.akiruno-magonotevillage.com/",
+   "https://www.akiruno-magonotevillage.com/simulation",
+   "https://www.akiruno-magonotevillage.com/archives/2016",
+   "https://www.akiruno-magonotevillage.com/faq",
+   "https://www.akiruno-magonotevillage.com/termsconditions"
+  ],
+  "officialUrl": "https://www.akiruno-magonotevillage.com/",
+  "reservationUrl": "https://www.akiruno-magonotevillage.com/simulation",
+  "address": "東京都あきる野市乙津918",
+  "priceMin": 3000,
+  "priceMax": 4620,
+  "priceNote": "公式シミュレータ テント泊「大人(1人) 3,000円」「駐車場(1台) 1,200円」、「７～９月はハイシーズン料金として合計額の１０%が別途かかります」。車なし通常期3,000円〜車ありの7〜9月4,620円。",
+  "needsPrice": false,
+  "soloNote": "記載なし（シミュレータは大人1人を選べる）",
+  "features": {
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.akiruno-magonotevillage.com/simulation",
+    "quote": "薪(1束)"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14387",
+  "name": "かなかな",
+  "muni": "檜原村",
+  "verdict": "門落ち(公式なし)",
+  "reason": "公式未確認（存在しないと確認したわけではない）。なっぷ記載の cafe-kanakana.jimdosite.com は Cloudflare のブロック画面（Sorry, you have been blocked）で本文を読めず、回避はしていない。他に施設公式・自治体公式のキャンプ掲載は検索で見つからず。人がブラウザで公式を開ければ再判定可。参考（なっぷ）：オートキャンプサイトあり、浴槽なし・簡易シャワー。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14387",
+   "https://cafe-kanakana.jimdosite.com"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]

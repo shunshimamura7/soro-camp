@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { evidenceBackedCampgrounds, filterByType } from "@/lib/camp";
-import { PREF_SLUG } from "@/lib/prefs";
+import { PREF_SLUG, prefFull } from "@/lib/prefs";
 import { AREAS, areaKey } from "@/lib/areas";
 import { SITE_URL } from "@/lib/site";
 import CampCard from "@/components/CampCard";
@@ -67,7 +67,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "トップ", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: `${a.pref}県のソロキャンプ場`, item: `${SITE_URL}/pref/${prefSlug}` },
+        { "@type": "ListItem", position: 2, name: `${prefFull(a.pref)}のソロキャンプ場`, item: `${SITE_URL}/pref/${prefSlug}` },
         { "@type": "ListItem", position: 3, name: `${a.name}のソロキャンプ場`, item: `${SITE_URL}/area/${a.slug}` },
       ],
     },
@@ -86,7 +86,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] mb-2 flex gap-1 items-center">
         <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#a8400c]">トップ</Link>
         <span aria-hidden="true">›</span>
-        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] px-1 hover:text-[#a8400c]">{a.pref}県</Link>
+        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] px-1 hover:text-[#a8400c]">{prefFull(a.pref)}</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{a.name}</span>
       </nav>
@@ -94,7 +94,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         {a.name}のソロキャンプ場 {a.camps.length}件
       </h1>
       <p className="mt-3 max-w-[680px] text-[16px] leading-[1.8] text-[#3d342b]">
-        {a.pref}県・{a.name}。料金を公式で確認できたのは{priced.length}件
+        {prefFull(a.pref)}・{a.name}。料金を公式で確認できたのは{priced.length}件
         {min !== null && <>（ソロ1名1泊の最安 <b className="text-[#1c1915] tabular-nums">{min.toLocaleString()}円〜</b>）</>}。
         場内に風呂{n((c) => c.features.bath === true)}件・
         チェックイン時刻が公式にある{n((c) => Boolean(c.officialFacts?.checkin))}件・
@@ -102,7 +102,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         バイクで利用可{n((c) => c.officialFacts?.bike?.status === "可")}件。
       </p>
       {others.length > 0 && (
-        <nav aria-label={`${a.pref}県のほかのエリア`} className="mt-3 mb-5 flex flex-wrap gap-2">
+        <nav aria-label={`${prefFull(a.pref)}のほかのエリア`} className="mt-3 mb-5 flex flex-wrap gap-2">
           {others.map((x) => (
             <Link key={x.slug} href={`/area/${x.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
               {x.name}
@@ -121,7 +121,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       </section>
       <p className="mt-8">
         <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] text-[14px] font-bold text-[#a8400c] underline hover:no-underline">
-          {a.pref}県のソロキャンプ場をすべて見る
+          {prefFull(a.pref)}のソロキャンプ場をすべて見る
         </Link>
       </p>
     </div>

@@ -57,8 +57,8 @@
    "latCandidate": "35.726186",
    "lngCandidate": "139.248188",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式と思われる http://www.inacamp.jp/ は403で本文を読めなかった（未照合）。なっぷの施設種別は「ロッジ・ログハウス・コテージ」のみ。検索結果の公式ドメインのページ名も「白い椅子（定員4名 8畳）」「花筏（定員14名）」「竹の家」など建物と日帰りBBQで、テントサイトは確認できない。公式本文が未読なので、この判定はなっぷと検索の見出しに基づく。"
   },
   {
    "napId": "12426",
@@ -68,9 +68,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12426",
    "latCandidate": "35.7456521",
    "lngCandidate": "139.1866841",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://ural-village.com/",
+   "verdict": "追加",
+   "reason": "公式 ural-village.com（あきる野観光協会の【HP】欄からもリンク）で施設名「あきる野キャンプ場 ウラルビレッジ」と住所「東京都あきる野市 乙津2302番地」が一致。テントサイトA〜Cあり。予約は電話。冬季休業「2026年12月21日～2027年3月5日(冬期休業)」は季節営業扱いで、営業再開は「2027年3月6日(土)(より営業予定)」。予約開始日は未定「2027年2月15日に判断します」。"
   },
   {
    "napId": "12427",
@@ -80,9 +80,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12427",
    "latCandidate": "35.7231377",
    "lngCandidate": "139.1761616",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.shinrinmura.com/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式 shinrinmura.com（住所「東京都あきる野市乙津810」一致）の宿泊は「ログハウスコテージA棟」「B棟」のみ（一棟￥29,000〜）。ほかは日帰りBBQ。持ち込みテント泊の案内なし。"
   },
   {
    "napId": "12428",
@@ -92,9 +92,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12428",
    "latCandidate": "35.7281405",
    "lngCandidate": "139.1899128",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://10-rigiland.tokyo/",
+   "verdict": "門落ち(宿泊不可)",
+   "reason": "公式 10-rigiland.tokyo はBBQ・川遊びの日帰り施設。営業時間は「平日 9:00 〜 16:30」などで宿泊の案内がない。テントは「テント1張 10,000円（20名まで）」のBBQ用レンタルで泊まり用ではない。冬休み「11月下旬〜3月」。住所は観光協会ページの「あきる野市戸倉1376」で確認（公式本文内の住所照合はしていない）。"
   },
   {
    "napId": "12429",
@@ -117,8 +117,8 @@
    "latCandidate": "35.731795",
    "lngCandidate": "139.201916",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "施設公式サイトも自治体の個別ページも見つからない。あきる野観光協会ページ（?p=320）は住所・電話のみでHP欄のリンクなし（観光協会は公式扱い不可）。あきる野市のBBQ場ページにも掲載なし。なっぷの種別はバンガローで、テントサイトは確認できない。"
   },
   {
    "napId": "12431",
@@ -140,9 +140,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12432",
    "latCandidate": "35.740638",
    "lngCandidate": "139.2186902",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://shizenjin-mura.com/",
+   "verdict": "追加",
+   "reason": "公式 shizenjin-mura.com（「〒190-0172 東京都あきる野市深沢198」一致）にテントサイトあり。「渓流沿いの森の中にひっそりとたたずむ村のキャンプサイト」。予約フォームに「テントサイト12月〜3月」の受付があり1名を選べる。「営業期間は年末年始を除き、年中無休」。車は場内に入れず、駐車場から約150m。"
   },
   {
    "napId": "12434",
@@ -152,9 +152,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12434",
    "latCandidate": "35.7221567",
    "lngCandidate": "139.2555836",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://3rdplace-a.com/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "親判断（2026-12-24）：テント泊はオートサイト貸切のみで、ソロでも44,000円（12,000円超）。公式「グループや家族のみでご利用頂けます」。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：公式 3rdplace-a.com（住所「東京都あきる野市網代３１２」一致）に車乗り入れ可の貸切テントサイト（オートサイト）がある。【親の判断が必要】現在は全エリア貸切のみで、ソロでも44,000円（1名あたり12,000円超）。公式に人数下限の明記はないが「サイト内貸切のため、グループや家族のみでご利用頂けます」とあり、単独利用不可と読む余地もある。2027年1月分からの改定告知では、オートサイトはロッジ利用者向けの追加22,000円のみ言及で、単独利用の2027年料金は書かれていない。"
   },
   {
    "napId": "12435",
@@ -164,9 +164,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12435",
    "latCandidate": "35.7624336",
    "lngCandidate": "139.1557199",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://ootakecave.com/",
+   "verdict": "追加",
+   "reason": "公式 ootakecave.com（「【公式】大岳鍾乳洞　大岳キャンプ場」、住所「東京都あきる野市養沢1587」一致）。フリーサイト3カ所。予約は「1か月前からお電話にて」、料金表あり。定休は「木曜日（祝日の場合は休まず営業）」。閉鎖告知は見当たらない。"
   },
   {
    "napId": "12436",
@@ -176,9 +176,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12436",
    "latCandidate": "35.7465714",
    "lngCandidate": "139.185523",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.yozawacenter.com/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式 yozawacenter.com（「東京都あきる野市養沢290-1」一致）のクラインガルデン野良坊は「【ログハウス】全10棟」（1棟1泊25,000円〜）。持ち込みテント泊の案内なし。養沢センター側は団体向け。"
   },
   {
    "napId": "12437",
@@ -188,9 +188,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12437",
    "latCandidate": "35.6193341",
    "lngCandidate": "139.483197",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.city.inagi.tokyo.jp/shisetsu/sports/1004891/1004892.html",
+   "verdict": "門落ち(宿泊不可)",
+   "reason": "稲城市公式FAQ「一般の方は宿泊できません。」（宿泊は市内小学校や青少年育成地区委員会等の教育活動のみ）。テント等の持ち込みも遠慮。一般開放ページには冬季閉村（再開は令和9年3月20日）とある。"
   },
   {
    "napId": "12438",
@@ -200,9 +200,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12438",
    "latCandidate": "35.6432027",
    "lngCandidate": "139.860474",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://kasai-bbq.zetton.co.jp/",
+   "verdict": "門落ち(宿泊不可)",
+   "reason": "バーベキュー専用施設。東京都公園協会の施設案内・運営者サイトは利用時間制（10:00～、夜営業期間あり）で宿泊・テント泊の案内なし。なっぷの区分も日帰り・デイキャンプのみ。"
   },
   {
    "napId": "12439",
@@ -212,9 +212,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12439",
    "latCandidate": "35.6186492",
    "lngCandidate": "139.8338437",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.tokyo-campground.com",
+   "verdict": "閉鎖疑い",
+   "reason": "江東区公式「キャンプ場・貸し自転車は、リニューアル工事に着手するため、令和7年4月から利用できなくなります。」、海上公園なびも利用中止（令和7年4月～令和9年3月予定）。新施設「TOKYO CAMPGROUND - 若洲公園キャンプ場 -」が2027年3月開業予定（https://www.tokyo-campground.com）。開業後に再調査。"
   },
   {
    "napId": "12441",
@@ -224,9 +224,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12441",
    "latCandidate": "35.7998983",
    "lngCandidate": "139.119711",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.americacampmura.jp/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式の宿泊ページはログハウス・ペンションビラ・ツリーハウス・コテージ・エコノミールームのみで、持ち込みテント泊の料金・プランなし。FAQは日帰りのテント・タープも「出来ません。」。"
   },
   {
    "napId": "12442",
@@ -236,9 +236,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12442",
    "latCandidate": "35.801395",
    "lngCandidate": "139.119936",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.americacampmura.jp/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "アメリカキャンプ村公式の宿泊ページ「別館」はコテージC1～C3と管理棟K-1の棟料金のみで、テントサイトの案内なし。なお公式に住所394の記載は確認できず（公式の記載は海沢230）。"
   },
   {
    "napId": "12443",
@@ -248,9 +248,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12443",
    "latCandidate": "35.8004906",
    "lngCandidate": "139.08141",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://sakaikeikoku-c.jimdofree.com/",
+   "verdict": "追加",
+   "reason": "公式サイトの住所「東京都西多摩郡奥多摩境118－イ」が一致。案内ページ「バンガロースタイルのキャンプ場(テントキャンプもOK)」、予約は電話。休業告知なし。料金ページはバンガロー・日帰りのみでテント泊料金の記載なし。"
   },
   {
    "napId": "12444",
@@ -261,8 +261,8 @@
    "latCandidate": "35.7961728",
    "lngCandidate": "139.0431595",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "施設公式・自治体公式のページを検索で確認できず。なっぷの口コミ（2025/09/21投稿）に「【現在はキャンプ場閉鎖】」とあり閉鎖の可能性もあるが、公式告知ではない。"
   },
   {
    "napId": "12445",
@@ -272,9 +272,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12445",
    "latCandidate": "35.7666881689692",
    "lngCandidate": "139.02350233505703",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.yamafuru.com/facility/camp/tent/",
+   "verdict": "追加",
+   "reason": "公式（東京都立奥多摩湖畔公園）で住所一致。テントサイト18区画、利用料金あり、予約はなっぷ。休園は年末年始（12/29～1/3）のみ。2027年4月以降の予約開始は未定との告知あり（閉鎖告知ではない）。"
   },
   {
    "napId": "12446",
@@ -284,9 +284,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12446",
    "latCandidate": "35.846983",
    "lngCandidate": "139.154098",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.hyakkenjaya.com/",
+   "verdict": "追加",
+   "reason": "公式サイトの住所「東京都西多摩郡奥多摩町 大丹波４８８」が一致。テント宿泊の料金と電話予約あり。「12月中旬～2027年2月末まで 冬季休業」は季節営業。バンガローの客が多い日はテント不可。"
   },
   {
    "napId": "12447",
@@ -296,9 +296,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12447",
    "latCandidate": "35.8458827",
    "lngCandidate": "139.1528215",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.nakachaya.com/",
+   "verdict": "追加",
+   "reason": "公式 https://www.nakachaya.com/ で名称・奥多摩町大丹波・料金・電話予約を確認。公式「※営業期間は3月下旬から12月上旬となります。（不定休）」で季節営業（お知らせに「冬季閉鎖について」）。テントサイトあり「家族との時間を楽しむ、また、自分だけの時間に深く浸る」「ファミリー、そしてソロキャンプに」。公式住所は大丹波478で、入力（なっぷ）の561と番地が違う（要注意・市区町村は一致）。予約は電話のみ: 0428-85-1597"
   },
   {
    "napId": "12448",
@@ -308,9 +308,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12448",
    "latCandidate": "35.8436441",
    "lngCandidate": "139.1538576",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://seitouen.com/",
+   "verdict": "追加",
+   "reason": "公式 https://seitouen.com/ で名称・住所「東京都西多摩郡奥多摩町大丹波５６２」一致、料金表にテントサイトあり、「完全予約制」。2026-12-07告知「2026年12月13日（日）をもちまして、本年度の営業を終了」「2027年度は、3月上旬の営業再開を予定」＝季節営業の冬季休業と判断。"
   },
   {
    "napId": "12449",
@@ -320,9 +320,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12449",
    "latCandidate": "35.814957",
    "lngCandidate": "139.130754",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "http://www.hatonosu.com/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式FAQ http://www.hatonosu.com/posts/faq9.html「申し訳ありません。当施設はテントサイトはありません。バンガロー・別荘バンガローの建物施設です。」"
   },
   {
    "napId": "12450",
@@ -333,8 +333,8 @@
    "latCandidate": "35.8077714",
    "lngCandidate": "139.1349372",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "検索（標準・拡張）で施設公式・町公式の掲載が見つからない。出たのはなっぷ・hinata・タウンページ等の民間ポータルのみ（www.hatonosu.com は棚沢161の別施設「鳩ノ巣バンガロー」）。なっぷの施設タイプはバンガローのみ、公式URL記載なし。"
   },
   {
    "napId": "12451",
@@ -344,9 +344,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12451",
    "latCandidate": "35.811566",
    "lngCandidate": "139.164923",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.okutamas.co.jp/kawai/",
+   "verdict": "追加",
+   "reason": "親判断（2026-12-24）：公式の休業告知は「令和8年12月1日〜3月末までトイレの改修工事に伴い、休業」で期限つき。閉鎖ではないので、清東園・百軒茶屋の冬季休業と同じく注意書きつきで掲載。元の根拠：公式 https://www.okutamas.co.jp/kawai/ 「川井キャンプ場 休業のお知らせ （11/8更新） 令和８年１２月１日～３月末までトイレの改修工事に伴い、休業とさせていただきます。」現在休業中のため閉鎖疑いに分類。廃業ではなく期限つきの改修休業（文面上は2027年3月末まで）で、他の門（公式・住所・料金・テント泊）は満たす。親の判断で追加（休業注記つき）か4月以降に再確認を推奨。"
   },
   {
    "napId": "12452",
@@ -356,9 +356,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12452",
    "latCandidate": "35.806798",
    "lngCandidate": "139.09945",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.okutamas.co.jp/hikawa/",
+   "verdict": "追加",
+   "reason": "公式 https://www.okutamas.co.jp/hikawa/ で名称・住所「〒198-0212 東京都西多摩郡奥多摩町氷川702」一致、テント泊料金・Web予約あり。「１０月１５日から１２月２９日までは 無休 にて営業」「令和8年4月より毎週木曜日が定休日」。年始以降の営業日は掲示なしだが、休業告知は見当たらない（料金表に12月～3月の扱いあり）。"
   },
   {
    "napId": "12453",
@@ -369,8 +369,8 @@
    "latCandidate": "35.7604389",
    "lngCandidate": "139.2094444",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "施設公式・日の出町公式の掲載が見つからない。tokyogrown.jp（公益財団法人東京都農林水産振興財団の運営）の紹介ページはあるが都・町の公式サイトではない。同ページは料金「【バーベキューサイト】1000円、【バンガロー】8人用2万円～」「無休（12～3月は休業）」でテント泊料金の記載なし。他は楽天・hinata・大多摩観光連盟等。"
   },
   {
    "napId": "12454",
@@ -381,8 +381,8 @@
    "latCandidate": "35.74321",
    "lngCandidate": "139.129928",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "会員制。檜原村観光協会 https://hinohara-kankou.jp/spot/moku/ 「会員制のキャンプ場です。…ファミリー中心のキャンプ場です。」「お問い合わせ先 ※非公開（会員制）」。施設公式・村公式も見つからない（公式なしにも該当）。"
   },
   {
    "napId": "12455",
@@ -405,8 +405,8 @@
    "latCandidate": "35.726190421978984",
    "lngCandidate": "139.15575563907623",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(宿泊不可)",
+   "reason": "檜原村観光協会 https://hinohara-kankou.jp/spot/bbqtaniai/ は「屋根付きバーベキュー場」「営業時間 9:00~17:00」で、テント泊・宿泊料金の記載なし。hinata も利用プランは「デイキャンプ・日帰り」。施設公式サイトは確認できず（公式なしにも該当）。なっぷは利用タイプの記載があっても公式根拠にしない。"
   },
   {
    "napId": "12458",
@@ -416,9 +416,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12458",
    "latCandidate": "35.7325169",
    "lngCandidate": "139.110028",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.okuakigawa-v.com/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "親判断（2026-12-24）：1日1組の貸切で、ソロでも21,780円〜（12,000円超）。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：施設公式に住所「東京都西多摩郡檜原村樋里8902-1」と1日1組限定の貸切キャンプ場（テントサイト）の料金・電話予約あり。「最大5張り程度でのテント泊」「収容人数 1～12名様まで」。ソロでも1組料金のため1名12,000円超（21,780円～）。掲載可否は親の判断要。通年か冬季休業かは要注意：観光協会ページ（自治体公式ではない）は「休業期間 12月〜2月」、なっぷは通年営業。公式に休業告知は見当たらない。"
   },
   {
    "napId": "12459",
@@ -429,8 +429,8 @@
    "latCandidate": "35.7253198",
    "lngCandidate": "139.1583462",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "施設の公式サイトは検索で見つからず。村公式サイトに載るパンフ（https://www.vill.hinohara.tokyo.jp/0000000817.html）は「檜原村観光協会　2021年7月発行」で、住所「檜原村 下元郷 27」と電話は一致するが料金なし。料金が載るのは観光協会ページ（テントサイト2,000円～、駐車場1,000円、休業11月～3月）のみで不可。親の判断要：村公式掲載の観光協会パンフ（電話番号あり）を自治体公式扱いにするなら再検討の余地あり。"
   },
   {
    "napId": "12460",
@@ -441,8 +441,8 @@
    "latCandidate": "35.7460067",
    "lngCandidate": "139.1222845",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "施設の公式サイトは検索で見つからず。村公式サイトに載るパンフ（https://www.vill.hinohara.tokyo.jp/0000000817.html）は「檜原村観光協会　2021年7月発行」で、住所「檜原村 神戸 8018」と電話は一致するが料金なし。料金が載るのは観光協会ページ（テントサイト利用料（車1台分含む）5,000円、休業12月～3月、2027年分予約は3月1日から）のみで不可。親の判断要：村公式掲載の観光協会パンフを自治体公式扱いにするなら再検討の余地あり。"
   },
   {
    "napId": "12461",
@@ -452,9 +452,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12461",
    "latCandidate": "35.752833967731874",
    "lngCandidate": "139.11351236407094",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://kanotoiwa.com/",
+   "verdict": "追加",
+   "reason": "施設公式に住所「東京都西多摩郡檜原村神戸8034-2」（https://kanotoiwa.com/access/）、ソロサイト「ご利用人数　１名」と料金、WEB予約あり。冬期休業「2026年12月21日 〜 2027年3月12日」、「2027年シーズンは、３月13日（土）より営業開始予定」（季節営業）。場内は「ファミリー層が中心」と案内するが単独利用の制限はない。"
   },
   {
    "napId": "12464",
@@ -464,9 +464,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12464",
    "latCandidate": "35.5781253264765",
    "lngCandidate": "139.78298800866776",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://tokyo-south-seaside-parks.com/jonanjima-campground/",
+   "verdict": "追加",
+   "reason": "指定管理者の公式サイトに宿泊可のキャンプ場（第一・オート）と「完全予約制」の記載。住所「東京都大田区城南島4丁目2番2号」は公式（/jonanjima/）で一致。予約はなっぷ等のWEB予約へ誘導で、運営側ページに現行のサイト料は見つからず needsPrice。定休は毎週水曜と年末年始（12月26日～1月5日）。第二は日帰り専用。オートサイトは「『ファミリー・ソロ』限定」。"
   },
   {
    "napId": "12465",
@@ -476,9 +476,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12465",
    "latCandidate": "35.5817353",
    "lngCandidate": "139.7421397",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.city.ota.tokyo.jp/shisetsu/sports/camp/heiwajima_camp.html",
+   "verdict": "追加",
+   "reason": "大田区公式ページ（更新日2026年12月10日）に所在地「平和島四丁目2番2号」、使用料、うぐいすネット予約、夜間利用「午後5時から翌日午前9時まで」あり。休場は「12月28日（夜間）から翌年1月3日まで、悪天候時」のみ。18歳未満のみの宿泊は不可。区画の「4から6名程度が目安」は下限ではなく「人数の決まりはありません」。"
   },
   {
    "napId": "12467",
@@ -488,9 +488,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/12467",
    "latCandidate": "35.6122672",
    "lngCandidate": "139.2765702",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://naturefactory-machida.com/",
+   "verdict": "追加",
+   "reason": "町田市の施設（指定管理者）の公式サイト「Nature Factory 東京町田」（旧 大地沢青少年センター、2023年4月改称。掲載名は新名称の検討要）。住所「東京都町田市相原町5307-2」一致。テントサイト料金と電話・WEB予約あり。「町田市内、市外を問わず、どなたでも利用できます」。予約区分の表記は「グループ」だが人数下限の記載はない（団体＝10人以上、それ以外の料金区分あり）。休館は第1・第3火曜、12月28日～1月4日ほか。キャビン停止（12/1～3/10）はテントに言及なし。"
   },
   {
    "napId": "12468",
@@ -513,8 +513,8 @@
    "latCandidate": "35.650531",
    "lngCandidate": "139.789782",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "閉鎖疑い",
+   "reason": "地域メディア2件が「2026年11月3日をもって閉店／営業終了」と報道（https://toyosu.tokyo/open-close/wild-magic-and-the-bbq-beach-close-flamma-open/ , https://koto.goguynet.jp/2026/09/20/wildmagic/）。公式 https://wildmagic.jp/ は描画しても本文が出ず確認不可。もともとBBQ・グランピング施設で持ち込みテント宿泊の情報もない。"
   },
   {
    "napId": "13838",
@@ -524,9 +524,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13838",
    "latCandidate": "35.725085",
    "lngCandidate": "139.212109",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.rivertio.com/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式は「コテージリバーティオ」で宿泊は「眼下に秋川を望む２階建てのコテージ」の一棟料金のみ（￥46,000～、定員8名まで）。持ち込みテントサイトの案内なし（テントサウナのみ）。なっぷも施設タイプはロッジ・コテージのみ。"
   },
   {
    "napId": "13876",
@@ -536,9 +536,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13876",
    "latCandidate": "35.7175416",
    "lngCandidate": "139.2766154",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.wnv.tokyo/",
+   "verdict": "追加",
+   "reason": "施設公式 wnv.tokyo（株式会社東京サマーランド）に「〒197-0832 東京都あきる野市上代継600」。/intro/camp に料金と「ご予約は3ヶ月前の1日よりWEBにて受け付けております」。オートキャンプの休止告知なし（トップのHTML上の「2026年度シーズンは終了」ラベルはドッグプール・あじさいに付くもの）。冬季料金あり。犬連れ中心の施設だが注意事項は「犬が苦手な方は、十分にご検討の上、お申込みください」で、犬の同伴は必須と書かれていない。1サイト料金の上限は個別サイトDで15,000円（12,000円超、親判断）。"
   },
   {
    "napId": "13882",
@@ -548,9 +548,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13882",
    "latCandidate": "35.725436",
    "lngCandidate": "139.179697",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://tokyo-okutama-otsunaturegarden.com/",
+   "verdict": "閉鎖疑い",
+   "reason": "施設公式 tokyo-okutama-otsunaturegarden.com（住所「東京都あきる野市乙津1293」一致）のメニューと専用ページに「オートキャンプ 現在受付停止中2026年06月」。テント泊できるオートキャンプが受付停止中（客室・日帰りBBQは営業の様子）。ページには区画2860円／合計8600円の記載が残る。"
   },
   {
    "napId": "13895",
@@ -560,9 +560,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13895",
    "latCandidate": "35.6707528",
    "lngCandidate": "139.2178112",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.yuyakekoyake.jp/",
+   "verdict": "追加",
+   "reason": "八王子市公式（p003197、所在地「東京都八王子市上恩方町2030」、「キャンプ場（常設テント・持込テント）も併設」）と施設公式 yuyakekoyake.jp。持ち込みテントは「１泊１，５００円」「完全事前予約制（3日前まで）」。camp.php の「キャンプ場(テント泊)を休業」は常設テントの話で「持込テントエリアは拡大してご準備いたします」。注意：利用期間は4〜6月の金土日祝・祝前日、7〜9月全日、10・11月の金土日祝・祝前日のみ。おおるりの家（日帰り入浴）は2027年4月から休止。"
   },
   {
    "napId": "13949",
@@ -572,9 +572,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13949",
    "latCandidate": "35.735888247632865",
    "lngCandidate": "139.0918213315308",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.kitaakigawa-qkamura.jp/",
+   "verdict": "追加",
+   "reason": "施設公式 kitaakigawa-qkamura.jp（住所「東京都西多摩郡檜原村9031-1」一致）。company ページにオートキャンプサイト4区画・河原のキャンプサイト4区画と料金、contact に予約方法。営業期間「4月1日～11月30日（冬期は休業）」は季節営業。公式に「定休日：毎週/月曜日・火曜日」。2026年7月1日から料金改定の告知あり（告知本文に金額表はなく、company の現行表を採用）。"
   },
   {
    "napId": "13977",
@@ -584,9 +584,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13977",
    "latCandidate": "35.760163",
    "lngCandidate": "139.176993",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://woodlandbothy.jp/campus/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "親判断（2026-12-24）：ソロの総額が13,200円〜（12,000円超）。定員も「大人2〜4名」と食い違う。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：施設公式 woodlandbothy.jp/campus（「〒190-0171 東京都あきる野市養沢684」、「区画サイト（野外）」、料金と予約導線あり）。FAQの持ち込みについて「テントやキャンプ用品等をお持ち込みで…有料送迎」。FAQのCAMPUS欄は「大人１名様のご予約も承っております」だが、同じ欄の宿泊定員とcampusページは「大人2～4名」で矛盾（親判断）。なっぷは「定員大人4名」。料金が1人13,200円〜で12,000円超（親判断）。駐車場から山道を約20分歩く。1日1組。テント持込時の料金区分は公式に記載なし。"
   },
   {
    "napId": "13994",
@@ -596,9 +596,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/13994",
    "latCandidate": "35.742781296887905",
    "lngCandidate": "139.13016680358282",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://fureaihiroba.tokyo/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "施設公式 fureaihiroba.tokyo は「FUREAI GLAMPING」「モロッカンスタイルのラグジュアリーテント」で、宿泊はグランピング、他は日帰りBBQ。持ち込みテントサイトの案内は見当たらない。なっぷの施設タイプもグランピングのみ。"
   },
   {
    "napId": "14054",
@@ -608,9 +608,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/14054",
    "latCandidate": "35.774080635005184",
    "lngCandidate": "139.20422053337097",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.chilloutbasewesttama.com/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "施設公式 chilloutbasewesttama.com/price「大人4名様～最大20名様の小規模団体を対象の貸切BBQ&キャンプ場」。住所は公式accessに「東京都西多摩郡日の出町大久野4299番地」。"
   },
   {
    "napId": "14079",
@@ -632,9 +632,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/14212",
    "latCandidate": "35.726647855177255",
    "lngCandidate": "139.16898895257034",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.akiruno-magonotevillage.com/",
+   "verdict": "追加",
+   "reason": "施設公式 akiruno-magonotevillage.com（「東京都あきる野市乙津918」一致）。料金シミュレータに「テント泊」大人3,000円、archives/2016「テント泊の受付を行っております」「全てのテントやギアをお持ち頂くプラン」、電話予約。確認した公式ページに休業告知なし（最新ブログ一覧は2026年10月）。テント泊の記事は2023年のもの。"
   },
   {
    "napId": "14387",
@@ -645,8 +645,8 @@
    "latCandidate": "35.704223788842164",
    "lngCandidate": "139.1182959675789",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "公式未確認（存在しないと確認したわけではない）。なっぷ記載の cafe-kanakana.jimdosite.com は Cloudflare のブロック画面（Sorry, you have been blocked）で本文を読めず、回避はしていない。他に施設公式・自治体公式のキャンプ掲載は検索で見つからず。人がブラウザで公式を開ければ再判定可。参考（なっぷ）：オートキャンプサイトあり、浴槽なし・簡易シャワー。"
   },
   {
    "napId": "14440",
@@ -657,8 +657,8 @@
    "latCandidate": "35.8002399",
    "lngCandidate": "139.1728542",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "WebSearch（標準・拡張）で施設公式・自治体公式が見つからない。出るのはなっぷ・hinata等の民間ポータルのみ。なっぷの住所は「東京都青梅市御岳」まで、hinataは「御岳２丁目２８３」で公式HP欄にURLなし。なっぷはプラン準備中。"
   },
   {
    "napId": "14492",
@@ -668,9 +668,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/14492",
    "latCandidate": "35.74909755515007",
    "lngCandidate": "139.08165118288545",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.haiirochokkiri.com/mosaic-tokyo-hinohara/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "同じ住所(檜原村4966)の運営者公式は現在「MOSAIC Tokyo hinohara」で「プライベートアウトドアロッジ」「1日1組限定　貸切プラン」。施設名「ひのはらふじくらキャンプ場」は公式に無い。公式には「ロッジ泊はもちろん…キャンプも選択肢に」「テントや寝袋のレンタルをご用意」とあるが、持ち込みテント単独のプランは確認できず、なっぷの掲載プランも「ロッジ付＋サイト」¥60,500～の1件のみ。電話番号042-588-4695はいこーよの旧キャンプ場と一致。"
   },
   {
    "napId": "14635",
@@ -681,8 +681,8 @@
    "latCandidate": "35.68949915383984",
    "lngCandidate": "139.5187667444275",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(宿泊不可)",
+   "reason": "日帰りBBQ広場。予約ページ（TableCheck）に「火の使用時間は10：00～16：00まで」「テント（日よけ含む）・タープ・パラソル・ハンモック等の使用はできません。（園内全域）」。なっぷも「日帰り・デイキャンプ」のみ。"
   },
   {
    "napId": "14636",
@@ -693,8 +693,8 @@
    "latCandidate": "35.68068511866139",
    "lngCandidate": "139.5242870850418",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(宿泊不可)",
+   "reason": "日帰りBBQ広場。予約ページに「火の使用時間は10：00～16：00まで」「テント（日よけ含む）・タープ・パラソル・ハンモック等の使用はできません。」。なっぷも「日帰り・デイキャンプ」のみ。"
   },
   {
    "napId": "14844",
@@ -704,9 +704,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/14844",
    "latCandidate": "35.73010511910732",
    "lngCandidate": "139.13240226548461",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://mokki.jp/mokkibasecamp/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "親判断（2026-12-24）：1組貸切でソロでも14,000〜21,000円（12,000円超）。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：運営者（東京チェンソーズ）公式ページに「MOKKI BASE CAMP」「所在地 東京都西多摩郡檜原村697」、料金と予約（なっぷ）あり。「1日1組限定の貸し切りキャンプサイト」「テント泊はもちろん」。休業告知は同ページに無し（冬季はシャワーのみ利用中止）。会員制の MOKKI NO MORI とは別で、公式 guide に「MOKKI BASE CAMPは会員制ではありません」。注意：貸切料金のためソロ1名でも14,000円～で、1人12,000円を超える（親の判断）。"
   },
   {
    "napId": "14876",
@@ -716,9 +716,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/14876",
    "latCandidate": "35.6936432",
    "lngCandidate": "139.3016915",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://arawore.jp/?page_id=7743",
+   "verdict": "閉鎖疑い",
+   "reason": "運営クラブ公式（arawore.jp アローレパーク）の描画本文で「犬目の森キャンプ場」の見出し直下に「※一般への貸出は行っておりません」。同サイトの個別ページ(?page_id=7758)は404。開始時期や再開予定の記載は無し。なっぷはプランの表示なし。親で再確認推奨（サイトが不安定で curl は404/接続失敗、ブラウザ描画でのみ本文取得）。"
   },
   {
    "napId": "14986",
@@ -728,9 +728,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/14986",
    "latCandidate": "35.70785994452627",
    "lngCandidate": "139.31872194313135",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://select-type.com/s/tenkoo_camp",
+   "verdict": "追加",
+   "reason": "運営者自身のページ（SelectType製の「TENKOOキャンプ場」）に「〒1920002 東京都八王子市高月町2205」、宿泊料金と予約あり。同ページから tenkoo.tokyo（同名のサバゲーフィールド公式、住所「八王子市高月2205」）へリンク。休業告知は見当たらず。注意：公式ドメイン tenkoo.tokyo 側にキャンプの案内は無く、キャンプの公式は無料ホームページ作成サービス上のページ。「18歳未満の方は入場できません」。"
   },
   {
    "napId": "15791",
@@ -740,9 +740,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/15791",
    "latCandidate": "35.7022103",
    "lngCandidate": "139.773994",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.jrtk.jp/campass/facility/akihabara.php",
+   "verdict": "閉鎖疑い",
+   "reason": "JR東日本都市開発の公式に「campass秋葉原は、リニューアルオープンに向けて、2025年11月9日（日）の営業終了後、しばらくの間お休みいたします。」。"
   },
   {
    "napId": "15836",
@@ -753,8 +753,8 @@
    "latCandidate": "35.79992912058855",
    "lngCandidate": "139.179372549057",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(公式なし)",
+   "reason": "WebSearch（標準・拡張2回）で施設公式・自治体公式が見つからない。なっぷ、いこーよ、地域情報サイト baigo.fun のみ。baigo.fun では予約方法が「なっぷ」か店頭（HEALTHY SMOOTHIE）で、公式サイトの案内なし。"
   },
   {
    "napId": "15946",
@@ -765,8 +765,8 @@
    "latCandidate": "35.7570641",
    "lngCandidate": "139.4168791",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "門落ち(住所を照合できない)",
+   "reason": "施設公式らしき https://www.calmbasetokyo.com/（検索結果に TOP と「予約・料金」ページあり）は Cloudflare に「Sorry, you have been blocked」で403となり本文を読めず、住所・料金・予約方法を照合できていない（回避はしていない）。公式が無いわけではないので、人がブラウザで開けば再判定できる。参考（なっぷのみ・根拠にしない）：東大和市蔵敷1-296-2、サイト基本料金9,000円～＋1人1,000円、通年営業・火曜定休。"
   },
   {
    "napId": "16147",
@@ -776,9 +776,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16147",
    "latCandidate": "35.717716832144134",
    "lngCandidate": "139.0711789429188",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://tonaka.tokyo/",
+   "verdict": "追加",
+   "reason": "施設公式 tonaka.tokyo の ACCESS に「190-0222 東京都西多摩郡檜原村人里6858-18」で一致。料金「1泊 ¥7,150〜」等の掲載あり。利用規約に「なっぷマイページ」でのキャンセル手続きの記載があり、公式から nap-camp.com/tokyo/16147 にリンク。「・オールシーズン営業、貸切利用が可能」、休業告知は見当たらず。区画テントサイト9。週末のみ営業・連泊不可。"
   },
   {
    "napId": "16332",
@@ -788,9 +788,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16332",
    "latCandidate": "35.78745936516281",
    "lngCandidate": "139.2466709351654",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://rivergreen.life/",
+   "verdict": "閉鎖疑い",
+   "reason": "施設公式 rivergreen.life（住所「〒198-0086　東京都青梅市大柳町１６０４」で一致）に「※現在、キャンプのご予約は停止しております」と2か所に表示（コメントアウトではなく表示部分）。サウナ・宿泊棟・BBQは受付継続の様子。テント泊の再開時期の記載なし。なお wixsite の旧公式 https://rivergreenoume.wixsite.com/rivergreen-1 は本文を読めていない。"
   },
   {
    "napId": "16446",
@@ -800,9 +800,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16446",
    "latCandidate": "35.7767263",
    "lngCandidate": "139.2008726",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.chilloutsecondbase.com/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "施設公式（住所「東京都西多摩郡日の出町大久野4361-1」で一致）の /price に「1日1組 限定 貸切キャンプ場（大人6名様～最大8名様）」と人数下限の表示。料金はトップ30,000円・レギュラー24,000円（大人6名様まで）、オフシーズン「10,000円（大人2名様まで）」で、1名利用可の記載はない。定額なので1名で支払えば使える可能性は残る（親の判断余地あり）。"
   },
   {
    "napId": "16517",
@@ -812,9 +812,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16517",
    "latCandidate": "35.72687418458766",
    "lngCandidate": "139.23378971067845",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "http://www5e.biglobe.ne.jp/~kinkokak/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "公式（biglobe、施設概要の住所「東京都あきる野市舘谷34」で一致）は旅館で、施設は「客室 2～8人用棟：3 / 2～5人用棟：2（全和室）」、料金は一泊二食付きのみ。持ち込みテントの記載は確認した範囲に無い。宿泊プランは「（ご予約は2名様から）」。なっぷの施設タイプもバンガロー。"
   },
   {
    "napId": "16687",
@@ -825,8 +825,8 @@
    "latCandidate": "35.73925358845474",
    "lngCandidate": "139.10657711828546",
    "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "verdict": "宿泊系のため対象外",
+   "reason": "なっぷの施設タイプは「ロッジ・ログハウス・コテージ / グランピング」、設備は備え付けの「グランピングテント」、専用のバス・キッチンで、持ち込みテントサイトの記載なし。検索では施設公式サイトを特定できず（宿泊予約サイト・紹介記事のみ）。所在は番地表記「檜原村8637-1」。"
   },
   {
    "napId": "16745",
@@ -836,9 +836,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16745",
    "latCandidate": "35.67097502787325",
    "lngCandidate": "139.21776828081883",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://www.yuyakekoyake.jp/ooruri/",
+   "verdict": "宿泊系のため対象外",
+   "reason": "おおるりの家は夕やけ小やけふれあいの里内の宿泊施設（客室・大浴場）で、持ち込みテントは里の芝生広場の別メニュー。テント泊は同じ住所のなっぷ掲載「夕やけ小やけふれあいの里」(napId 13895、tk-in-05) 側で扱うのが妥当（重複回避。親の判断）。さらに公式お知らせに、お食事処と「おおるりの家」は「令和9年4月から当面の間営業を休止することになりました。」とある。参考（テント側・公式 barbecue/tent.php）：「１泊１，５００円」（6人まで・1張）＋入場料大人200円、4〜11月（月により金土日祝のみ）、3日前までの電話予約 042-652-3072、駐車場「200台（無料）」、大浴場の日帰り入浴500円。旧キャンプ場(テント泊)は休業で「持込テントエリアは拡大」。"
   },
   {
    "napId": "16759",
@@ -860,9 +860,9 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16899",
    "latCandidate": "35.725168548748805",
    "lngCandidate": "139.06506991439915",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://sengenzaka.net/",
+   "verdict": "門落ち(料金も予約も公式に無し)",
+   "reason": "併設の浅間坂木庵の公式 sengenzaka.net に「浅間坂・木庵では新たにオープンしたキャンプサイトが人気です」とあるが、トップ・お湯・お宿などの読めたページにキャンプの料金も予約方法も無い（お宿ページの料金は旅館泊）。公式ページ本文で檜原村の住所表記も確認できず。料金・住所（檜原村数馬2315）が載るのは檜原村観光協会のページで、観光協会は門の対象外。参考（観光協会）：平日8,000円/1サイト（2名様まで）、土曜12,000円、薪・風呂込み、予約はなっぷ・電話・公式LINE。公式が更新されれば再判定の価値あり。"
   },
   {
    "napId": "16996",
@@ -872,9 +872,22 @@
    "napUrl": "https://www.nap-camp.com/tokyo/16996",
    "latCandidate": "35.710860044172136",
    "lngCandidate": "139.15088035582565",
-   "officialUrl": null,
-   "verdict": "UNMEASURED",
-   "reason": null
+   "officialUrl": "https://hinoko.jp/location/shelter/",
+   "verdict": "門落ち(単独利用不可)",
+   "reason": "親判断（2026-12-24）：小屋とサウナ付きの貸切。公式に料金がなく、なっぷでは30,000円〜（12,000円超）。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：施設運営者の公式 hinoko.jp/location/shelter/ に「東京都西多摩郡檜原村本宿5647-2」で一致。公式予約ページ(chillnn「HINOKO SHELTER | 公式予約」)で予約可。公式FAQに「ペットもご一緒にテントを張ってキャンプを楽しんでいただけます」、サイトに「テントスペース」あり。休業告知は見当たらず（予約は90日前/非会員30日前から）。要判断：小屋(SHELTER)＋サウナ付き1サイト貸切で宿泊系に近い。公式は「「会員制」という形を取っております」とも書くが、予約ページに「＜その他のお客様＞ご予約は30日前から」とあり非会員も予約可なので会員制の門落ちにしていない。料金は公式で取得できず。参考（なっぷのみ）：STAY 平日30,000円・土日祝45,000円で1人12,000円超。"
   }
- ]
+ ],
+ "progress": {
+  "asOf": "2026-12-24",
+  "内訳": {
+   "宿泊系のため対象外": 12,
+   "追加": 20,
+   "門落ち(宿泊不可)": 6,
+   "閉鎖疑い": 12,
+   "門落ち(公式なし)": 9,
+   "門落ち(単独利用不可)": 8,
+   "門落ち(住所を照合できない)": 1,
+   "門落ち(料金も予約も公式に無し)": 1
+  }
+ }
 }

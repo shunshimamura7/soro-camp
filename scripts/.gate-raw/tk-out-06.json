@@ -1,0 +1,227 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "14440",
+  "name": "御岳プライベートキャンプ",
+  "muni": "青梅市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "WebSearch（標準・拡張）で施設公式・自治体公式が見つからない。出るのはなっぷ・hinata等の民間ポータルのみ。なっぷの住所は「東京都青梅市御岳」まで、hinataは「御岳２丁目２８３」で公式HP欄にURLなし。なっぷはプラン準備中。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14440",
+   "https://camp-spot.hinata.me/spots/01319"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14492",
+  "name": "ひのはらふじくらキャンプ場",
+  "muni": "檜原村",
+  "verdict": "宿泊系のため対象外",
+  "reason": "同じ住所(檜原村4966)の運営者公式は現在「MOSAIC Tokyo hinohara」で「プライベートアウトドアロッジ」「1日1組限定　貸切プラン」。施設名「ひのはらふじくらキャンプ場」は公式に無い。公式には「ロッジ泊はもちろん…キャンプも選択肢に」「テントや寝袋のレンタルをご用意」とあるが、持ち込みテント単独のプランは確認できず、なっぷの掲載プランも「ロッジ付＋サイト」¥60,500～の1件のみ。電話番号042-588-4695はいこーよの旧キャンプ場と一致。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14492",
+   "https://www.haiirochokkiri.com/mosaic-tokyo-hinohara/",
+   "https://iko-yo.net/facilities/163243"
+  ],
+  "officialUrl": "https://www.haiirochokkiri.com/mosaic-tokyo-hinohara/",
+  "reservationUrl": null,
+  "address": "東京都西多摩郡檜原村4966",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14635",
+  "name": "都立武蔵野公園バーベキュー広場",
+  "muni": "小金井市",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "日帰りBBQ広場。予約ページ（TableCheck）に「火の使用時間は10：00～16：00まで」「テント（日よけ含む）・タープ・パラソル・ハンモック等の使用はできません。（園内全域）」。なっぷも「日帰り・デイキャンプ」のみ。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14635",
+   "https://www.tablecheck.com/shops/bbq-toritsumusashino/reserve"
+  ],
+  "officialUrl": null,
+  "reservationUrl": "https://www.tablecheck.com/shops/bbq-toritsumusashino/reserve",
+  "address": "東京都小金井市東町5－5－1（なっぷ表記）",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14636",
+  "name": "都立野川公園バーベキュー広場",
+  "muni": "三鷹市",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "日帰りBBQ広場。予約ページに「火の使用時間は10：00～16：00まで」「テント（日よけ含む）・タープ・パラソル・ハンモック等の使用はできません。」。なっぷも「日帰り・デイキャンプ」のみ。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/14636",
+   "https://www.tablecheck.com/shops/bbq-toritsunogawa/reserve"
+  ],
+  "officialUrl": null,
+  "reservationUrl": "https://www.tablecheck.com/shops/bbq-toritsunogawa/reserve",
+  "address": "東京都三鷹市大沢６−４−１（なっぷ表記）",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14844",
+  "name": "MOKKI BASE CAMP",
+  "muni": "檜原村",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "親判断（2026-12-24）：1組貸切でソロでも14,000〜21,000円（12,000円超）。掲載の基準（ソロ1泊12,000円超は載せない）により門落ち。調査役の判定は追加だった。元の根拠：運営者（東京チェンソーズ）公式ページに「MOKKI BASE CAMP」「所在地 東京都西多摩郡檜原村697」、料金と予約（なっぷ）あり。「1日1組限定の貸し切りキャンプサイト」「テント泊はもちろん」。休業告知は同ページに無し（冬季はシャワーのみ利用中止）。会員制の MOKKI NO MORI とは別で、公式 guide に「MOKKI BASE CAMPは会員制ではありません」。注意：貸切料金のためソロ1名でも14,000円～で、1人12,000円を超える（親の判断）。",
+  "checkedUrls": [
+   "https://mokki.jp/mokkibasecamp/",
+   "https://mokki.jp/guide/",
+   "https://www.nap-camp.com/tokyo/14844"
+  ],
+  "officialUrl": "https://mokki.jp/mokkibasecamp/",
+  "reservationUrl": "https://www.nap-camp.com/tokyo/14844",
+  "address": "東京都西多摩郡檜原村697",
+  "priceMin": 14000,
+  "priceMax": 21000,
+  "priceNote": "1組貸切の基本料金。公式「基本料金 ※1 平日 ¥14,000~/1泊 土日 ¥21,000~/1泊（大人/小学生以上5名まで）」。宿泊は「なっぷ」でクレジットカード決済。",
+  "needsPrice": false,
+  "soloNote": "公式「ソロキャンプやペット同伴もOK。」（料金は1組の基本料金）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://mokki.jp/mokkibasecamp/",
+    "quote": "温水シャワー ※シャワーは凍結防止のため冬季（12月～3月まで）は利用中止です"
+   },
+   "pet": {
+    "value": true,
+    "evidenceUrl": "https://mokki.jp/mokkibasecamp/",
+    "quote": "ソロキャンプやペット同伴もOK。"
+   },
+   "nearbyOnsen": "秋川渓谷 瀬音の湯（公式「キャンプ場からお車でおよそ20分」）"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14876",
+  "name": "犬目の森キャンプ場",
+  "muni": "八王子市",
+  "verdict": "閉鎖疑い",
+  "reason": "運営クラブ公式（arawore.jp アローレパーク）の描画本文で「犬目の森キャンプ場」の見出し直下に「※一般への貸出は行っておりません」。同サイトの個別ページ(?page_id=7758)は404。開始時期や再開予定の記載は無し。なっぷはプランの表示なし。親で再確認推奨（サイトが不安定で curl は404/接続失敗、ブラウザ描画でのみ本文取得）。",
+  "checkedUrls": [
+   "https://arawore.jp/?page_id=7743",
+   "https://arawore.jp/?page_id=7758",
+   "https://www.nap-camp.com/tokyo/14876"
+  ],
+  "officialUrl": "https://arawore.jp/?page_id=7743",
+  "reservationUrl": null,
+  "address": "東京都八王子市犬目町1717（なっぷ表記）",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "14986",
+  "name": "TENKOO　キャンプ場",
+  "muni": "八王子市",
+  "verdict": "追加",
+  "reason": "運営者自身のページ（SelectType製の「TENKOOキャンプ場」）に「〒1920002 東京都八王子市高月町2205」、宿泊料金と予約あり。同ページから tenkoo.tokyo（同名のサバゲーフィールド公式、住所「八王子市高月2205」）へリンク。休業告知は見当たらず。注意：公式ドメイン tenkoo.tokyo 側にキャンプの案内は無く、キャンプの公式は無料ホームページ作成サービス上のページ。「18歳未満の方は入場できません」。",
+  "checkedUrls": [
+   "https://select-type.com/s/tenkoo_camp",
+   "https://tenkoo.tokyo/",
+   "https://tenkoo.tokyo/access.html",
+   "https://www.nap-camp.com/tokyo/14986"
+  ],
+  "officialUrl": "https://select-type.com/s/tenkoo_camp",
+  "reservationUrl": "https://select-type.com/s/tenkoo_camp",
+  "address": "東京都八王子市高月町2205",
+  "priceMin": 4400,
+  "priceMax": 5500,
+  "priceNote": "人数課金。公式「平日：¥4400[税込]/1人」「休日,休前日：¥5500[税込]/1人」。テント・寝袋レンタルは任意（「テント：¥1000〜/1張」）。駐車料の記載なし。",
+  "needsPrice": false,
+  "soloNote": "1名料金の表示（/1人）あり。人数下限の記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "15791",
+  "name": "キャンプ練習場campass秋葉原",
+  "muni": "台東区",
+  "verdict": "閉鎖疑い",
+  "reason": "JR東日本都市開発の公式に「campass秋葉原は、リニューアルオープンに向けて、2025年11月9日（日）の営業終了後、しばらくの間お休みいたします。」。",
+  "checkedUrls": [
+   "https://www.jrtk.jp/campass/facility/akihabara.php",
+   "https://www.nap-camp.com/tokyo/15791"
+  ],
+  "officialUrl": "https://www.jrtk.jp/campass/facility/akihabara.php",
+  "reservationUrl": null,
+  "address": "東京都台東区秋葉原4番9号",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "15836",
+  "name": "MITAKECAMP ADVENTURE",
+  "muni": "青梅市",
+  "verdict": "門落ち(公式なし)",
+  "reason": "WebSearch（標準・拡張2回）で施設公式・自治体公式が見つからない。なっぷ、いこーよ、地域情報サイト baigo.fun のみ。baigo.fun では予約方法が「なっぷ」か店頭（HEALTHY SMOOTHIE）で、公式サイトの案内なし。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/15836",
+   "https://www.nap-camp.com/tokyo/15836/plans/20029594",
+   "https://baigo.fun/shops/mitakecamp-adventure.html"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]

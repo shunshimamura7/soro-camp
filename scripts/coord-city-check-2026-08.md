@@ -43,15 +43,15 @@ row.verdict = normalizePref(muni.pref) === normalizePref(camp.prefecture) ? 'OK'
 比較元は **`address` だけ**。`area` は「道志川」「朝霧高原」のような通称なので使えず、
 `prefecture` は address と同じ人が同じ推測から書くので突き合わせても意味がない（§6-15）。
 
-## 集計（全 520件）
+## 集計（全 540件）
 
 | 判定 | 件数 |
 |---|---|
-| `OK` | 488 |
+| `OK` | 506 |
 | `CITY_MISMATCH` | 2 |
 | `NO_ADDRESS` | 1 |
 | `PREF_MISMATCH` | 1 |
-| `SEA` | 28 |
+| `SEA` | 30 |
 
 うち `WARD_MISMATCH`（OK 扱い）: **1件** ／ address が無く比較できず: **1件**
 
@@ -81,7 +81,7 @@ row.verdict = normalizePref(muni.pref) === normalizePref(camp.prefecture) ? 'OK'
 
 | slug | status | address | 逆ジオ（県 / 市区町村 / 大字） | 標高 | `coordsGsiChecked` |
 |---|---|---|---|---|---|
-| `shizunami-beach-camp` | active | （空） | 静岡県 / **牧之原市** / 片浜 | 3.4m | — |
+| `shizunami-beach-camp` | unverified | （空） | 静岡県 / **牧之原市** / 片浜 | 3.4m | — |
 
 ## PREF_MISMATCH（1件・市区町村は見ていない）
 

@@ -1,0 +1,283 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "12447",
+  "name": "中茶屋キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "公式 https://www.nakachaya.com/ で名称・奥多摩町大丹波・料金・電話予約を確認。公式「※営業期間は3月下旬から12月上旬となります。（不定休）」で季節営業（お知らせに「冬季閉鎖について」）。テントサイトあり「家族との時間を楽しむ、また、自分だけの時間に深く浸る」「ファミリー、そしてソロキャンプに」。公式住所は大丹波478で、入力（なっぷ）の561と番地が違う（要注意・市区町村は一致）。予約は電話のみ: 0428-85-1597",
+  "checkedUrls": [
+   "https://www.nakachaya.com/",
+   "https://www.nap-camp.com/tokyo/12447"
+  ],
+  "officialUrl": "https://www.nakachaya.com/",
+  "reservationUrl": null,
+  "address": "東京都西多摩郡奥多摩町大丹波478",
+  "priceMin": 2000,
+  "priceMax": 4300,
+  "priceNote": "人数課金。公式テントサイト「大人 (中学生以上) 2,000円（繁忙期2,500円）」＋「駐車料金 (車) 1,200円」。オートサイト「大人 2,300円（繁忙期2,800円）」「駐車料金 (車) 1,500円」。最小=テントサイト通常期・車なし2000、最大=オートサイト繁忙期+車4300。別途指定ゴミ袋400円（ゴミを捨てる場合）。",
+  "needsPrice": false,
+  "soloNote": "公式「ファミリー、そしてソロキャンプに」",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.nakachaya.com/",
+    "quote": "コインシャワー ※シャンプー・石鹸等は、ご持参ください 200円 (約3分)"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.nakachaya.com/",
+    "quote": "炊事まき（１束） 700円より"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.nakachaya.com/",
+    "quote": "受付にて販売しております。お気軽にお声がけください。"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.nakachaya.com/",
+    "quote": "当キャンプ場ではペットの同伴をご遠慮いただいております。"
+   },
+   "nearbyOnsen": "奥多摩温泉 もえぎの湯"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12448",
+  "name": "清東園キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "公式 https://seitouen.com/ で名称・住所「東京都西多摩郡奥多摩町大丹波５６２」一致、料金表にテントサイトあり、「完全予約制」。2026-12-07告知「2026年12月13日（日）をもちまして、本年度の営業を終了」「2027年度は、3月上旬の営業再開を予定」＝季節営業の冬季休業と判断。",
+  "checkedUrls": [
+   "https://seitouen.com/",
+   "https://seitouen.com/price.html",
+   "https://seitouen.com/2026/12/07/304/",
+   "https://www.nap-camp.com/tokyo/12448"
+  ],
+  "officialUrl": "https://seitouen.com/",
+  "reservationUrl": "https://seitouen.com/contact.html",
+  "address": "東京都西多摩郡奥多摩町大丹波562",
+  "priceMin": 3000,
+  "priceMax": 4000,
+  "priceNote": "公式「テントサイト 1張り 1名様 3,000円」＋駐車「乗用車 1,000円」（「基本的に1泊の料金は、宿泊代と駐車料金の合算」）。バス停目の前なので車なし3000、車あり4000。",
+  "needsPrice": false,
+  "soloNote": "公式料金表「テントサイト 1張り 1名様 3,000円」",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://seitouen.com/price.html",
+    "quote": "宿泊様 お一人様 400円 10分間"
+   },
+   "bath": {
+    "value": true,
+    "evidenceUrl": "https://seitouen.com/price.html",
+    "quote": "プラス100円でお風呂可"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://seitouen.com/price.html",
+    "quote": "※薪 800円～"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12449",
+  "name": "鳩の巣バンガロー",
+  "muni": "奥多摩町",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式FAQ http://www.hatonosu.com/posts/faq9.html「申し訳ありません。当施設はテントサイトはありません。バンガロー・別荘バンガローの建物施設です。」",
+  "checkedUrls": [
+   "http://www.hatonosu.com/",
+   "http://www.hatonosu.com/posts/faq9.html",
+   "http://www.hatonosu.com/tariff.html"
+  ],
+  "officialUrl": "http://www.hatonosu.com/",
+  "reservationUrl": "http://www.hatonosu.com/contact.html",
+  "address": "東京都西多摩郡奥多摩町棚澤161",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "テント泊なし",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12450",
+  "name": "鳩ノ巣ガーデンキャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "門落ち(公式なし)",
+  "reason": "検索（標準・拡張）で施設公式・町公式の掲載が見つからない。出たのはなっぷ・hinata・タウンページ等の民間ポータルのみ（www.hatonosu.com は棚沢161の別施設「鳩ノ巣バンガロー」）。なっぷの施設タイプはバンガローのみ、公式URL記載なし。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/12450",
+   "https://camp-spot.hinata.me/spots/hatonosu-garden",
+   "https://map.camp-quests.com/campgrounds/hatanosugarden/",
+   "http://www.hatonosu.com/"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "公式の料金なし",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12451",
+  "name": "川井キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "親判断（2026-12-24）：公式の休業告知は「令和8年12月1日〜3月末までトイレの改修工事に伴い、休業」で期限つき。閉鎖ではないので、清東園・百軒茶屋の冬季休業と同じく注意書きつきで掲載。元の根拠：公式 https://www.okutamas.co.jp/kawai/ 「川井キャンプ場 休業のお知らせ （11/8更新） 令和８年１２月１日～３月末までトイレの改修工事に伴い、休業とさせていただきます。」現在休業中のため閉鎖疑いに分類。廃業ではなく期限つきの改修休業（文面上は2027年3月末まで）で、他の門（公式・住所・料金・テント泊）は満たす。親の判断で追加（休業注記つき）か4月以降に再確認を推奨。",
+  "checkedUrls": [
+   "https://www.okutamas.co.jp/kawai/",
+   "https://www.okutamas.co.jp/kawai/tent-site/",
+   "https://www.okutamas.co.jp/kawai/day-camp/",
+   "https://www.okutamas.co.jp/kawai/campground-information/",
+   "https://www.nap-camp.com/tokyo/12451"
+  ],
+  "officialUrl": "https://www.okutamas.co.jp/kawai/",
+  "reservationUrl": "https://www3.yadosys.com/reserve/ja/room/calendar/147/ebdfgofcgndbeidadeejefdn/00000",
+  "address": "東京都西多摩郡奥多摩町梅沢187",
+  "priceMin": 1800,
+  "priceMax": 4300,
+  "priceNote": "人数課金。公式河原フリーテントサイト「low料金1名／1,800円 high料金1名／2,300円」＋駐車 普通乗用車1泊「2,000円」。車なし1800〜車あり4300。林間テントサイトは区画料金（3名6,000円〜）。",
+  "needsPrice": false,
+  "soloNote": "河原フリーは1名料金あり。『ソロ』の明記なし",
+  "features": {
+   "nearbyOnsen": "奥多摩温泉 もえぎの湯"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12452",
+  "name": "氷川キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "公式 https://www.okutamas.co.jp/hikawa/ で名称・住所「〒198-0212 東京都西多摩郡奥多摩町氷川702」一致、テント泊料金・Web予約あり。「１０月１５日から１２月２９日までは 無休 にて営業」「令和8年4月より毎週木曜日が定休日」。年始以降の営業日は掲示なしだが、休業告知は見当たらない（料金表に12月～3月の扱いあり）。",
+  "checkedUrls": [
+   "https://www.okutamas.co.jp/hikawa/",
+   "https://www.okutamas.co.jp/hikawa/tent-site/",
+   "https://www.okutamas.co.jp/hikawa/price/use-of-accommodation/",
+   "https://www.okutamas.co.jp/hikawa/guide/campground-information/"
+  ],
+  "officialUrl": "https://www.okutamas.co.jp/hikawa/",
+  "reservationUrl": "https://www3.yadosys.com/reserve/ja/room/calendar/147/hagngpfgelhcenelfjeddedn/all",
+  "address": "東京都西多摩郡奥多摩町氷川702",
+  "priceMin": 2000,
+  "priceMax": 4900,
+  "priceNote": "人数課金。公式「テント持ち込み （河原） 通常料金1人1泊2,000円 トップ料金1人1泊2,500円」＋隣接町営駐車場 普通乗用車1泊2日「1,400円」（休日・7〜9月平日「2,400円」）。車なし2000〜車あり4900。",
+  "needsPrice": false,
+  "soloNote": "公式「テント泊 2,000円/1名1泊～」",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.okutamas.co.jp/hikawa/tent-site/",
+    "quote": "温水シャワー 金額 3分 200円"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.okutamas.co.jp/hikawa/tent-site/",
+    "quote": "薪 850円～"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.okutamas.co.jp/hikawa/",
+    "quote": "■ペット を連れての入場不可"
+   },
+   "nearbyOnsen": "奥多摩温泉 もえぎの湯"
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12453",
+  "name": "おおばキャンプ村",
+  "muni": "日の出町",
+  "verdict": "門落ち(公式なし)",
+  "reason": "施設公式・日の出町公式の掲載が見つからない。tokyogrown.jp（公益財団法人東京都農林水産振興財団の運営）の紹介ページはあるが都・町の公式サイトではない。同ページは料金「【バーベキューサイト】1000円、【バンガロー】8人用2万円～」「無休（12～3月は休業）」でテント泊料金の記載なし。他は楽天・hinata・大多摩観光連盟等。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/12453",
+   "https://tokyogrown.jp/node/571879",
+   "https://camp-spot.hinata.me/spots/ooba/price",
+   "https://map.camp-quests.com/campgrounds/oobacampmura/",
+   "http://ohtama.or.jp/guidance/1985-campsites/"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "公式の料金なし",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12454",
+  "name": "キャンピングガーデンモク",
+  "muni": "檜原村",
+  "verdict": "門落ち(単独利用不可)",
+  "reason": "会員制。檜原村観光協会 https://hinohara-kankou.jp/spot/moku/ 「会員制のキャンプ場です。…ファミリー中心のキャンプ場です。」「お問い合わせ先 ※非公開（会員制）」。施設公式・村公式も見つからない（公式なしにも該当）。",
+  "checkedUrls": [
+   "https://hinohara-kankou.jp/spot/moku/",
+   "https://hinohara-kankou.jp/articles/014/",
+   "https://www.nap-camp.com/tokyo/12454"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "観光協会掲載のみ（公式ではないため不採用）",
+  "needsPrice": false,
+  "soloNote": "会員制・ファミリー中心",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12457",
+  "name": "バーベキュー場谷合",
+  "muni": "檜原村",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "檜原村観光協会 https://hinohara-kankou.jp/spot/bbqtaniai/ は「屋根付きバーベキュー場」「営業時間 9:00~17:00」で、テント泊・宿泊料金の記載なし。hinata も利用プランは「デイキャンプ・日帰り」。施設公式サイトは確認できず（公式なしにも該当）。なっぷは利用タイプの記載があっても公式根拠にしない。",
+  "checkedUrls": [
+   "https://hinohara-kankou.jp/spot/bbqtaniai/",
+   "https://camp-spot.hinata.me/spots/bbq-taniai",
+   "https://camp.8park.jp/taniai.html",
+   "https://www.akigawakeikoku.info/hinohara/bbq-taniai/",
+   "https://www.nap-camp.com/tokyo/12457"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": "",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "宿泊料金の記載なし",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]

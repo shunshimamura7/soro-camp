@@ -1,0 +1,275 @@
+[
+ {
+  "pref": "東京都",
+  "napId": "12437",
+  "name": "稲城ふれあいの森",
+  "muni": "稲城市",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "稲城市公式FAQ「一般の方は宿泊できません。」（宿泊は市内小学校や青少年育成地区委員会等の教育活動のみ）。テント等の持ち込みも遠慮。一般開放ページには冬季閉村（再開は令和9年3月20日）とある。",
+  "checkedUrls": [
+   "https://www.city.inagi.tokyo.jp/kosodate/seisyounennkenzenikusei/1004645/1004657.html",
+   "https://www.city.inagi.tokyo.jp/kosodate/seisyounennkenzenikusei/1004645/1004648.html",
+   "https://www.city.inagi.tokyo.jp/kosodate/seisyounennkenzenikusei/1004645/1010630.html",
+   "https://www.city.inagi.tokyo.jp/shisetsu/sports/1004891/1004892.html",
+   "https://www.nap-camp.com/tokyo/12437"
+  ],
+  "officialUrl": "https://www.city.inagi.tokyo.jp/shisetsu/sports/1004891/1004892.html",
+  "reservationUrl": null,
+  "address": "東京都稲城市坂浜4丁目40番36号",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12438",
+  "name": "葛西臨海公園バーベキュー広場",
+  "muni": "江戸川区",
+  "verdict": "門落ち(宿泊不可)",
+  "reason": "バーベキュー専用施設。東京都公園協会の施設案内・運営者サイトは利用時間制（10:00～、夜営業期間あり）で宿泊・テント泊の案内なし。なっぷの区分も日帰り・デイキャンプのみ。",
+  "checkedUrls": [
+   "https://www.tokyo-park.or.jp/park/kasairinkai/facility/",
+   "https://kasai-bbq.zetton.co.jp/",
+   "https://kasai-sora-mido-bbq.zetton.co.jp/",
+   "https://www.nap-camp.com/tokyo/12438"
+  ],
+  "officialUrl": "https://kasai-bbq.zetton.co.jp/",
+  "reservationUrl": null,
+  "address": "東京都江戸川区臨海町6丁目2",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12439",
+  "name": "若洲公園キャンプ場",
+  "muni": "江東区",
+  "verdict": "閉鎖疑い",
+  "reason": "江東区公式「キャンプ場・貸し自転車は、リニューアル工事に着手するため、令和7年4月から利用できなくなります。」、海上公園なびも利用中止（令和7年4月～令和9年3月予定）。新施設「TOKYO CAMPGROUND - 若洲公園キャンプ場 -」が2027年3月開業予定（https://www.tokyo-campground.com）。開業後に再調査。",
+  "checkedUrls": [
+   "https://www.city.koto.lg.jp/promotion/spot/wakasu.html",
+   "https://www.city.koto.lg.jp/470604/wakasu/news.html",
+   "https://www.tptc.co.jp/park/03_07",
+   "https://www.aozora-2023.com/post/wakasukoen_camp",
+   "https://www.tokyo-campground.com"
+  ],
+  "officialUrl": "https://www.tokyo-campground.com",
+  "reservationUrl": null,
+  "address": "東京都江東区若洲三丁目2番1号",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12441",
+  "name": "アメリカキャンプ村",
+  "muni": "奥多摩町",
+  "verdict": "宿泊系のため対象外",
+  "reason": "公式の宿泊ページはログハウス・ペンションビラ・ツリーハウス・コテージ・エコノミールームのみで、持ち込みテント泊の料金・プランなし。FAQは日帰りのテント・タープも「出来ません。」。",
+  "checkedUrls": [
+   "https://www.americacampmura.jp/",
+   "https://www.americacampmura.jp/stay/",
+   "https://www.americacampmura.jp/faq/",
+   "https://www.americacampmura.jp/guide/",
+   "https://www.nap-camp.com/tokyo/12441"
+  ],
+  "officialUrl": "https://www.americacampmura.jp/",
+  "reservationUrl": "https://www.americacampmura.jp/stay/",
+  "address": "東京都西多摩郡奥多摩町海沢230",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "公式はログハウス等の棟料金のみ",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12442",
+  "name": "アメリカキャンプ村ログコテージ別館（旧：海沢キャンプビレッジ）",
+  "muni": "奥多摩町",
+  "verdict": "宿泊系のため対象外",
+  "reason": "アメリカキャンプ村公式の宿泊ページ「別館」はコテージC1～C3と管理棟K-1の棟料金のみで、テントサイトの案内なし。なお公式に住所394の記載は確認できず（公式の記載は海沢230）。",
+  "checkedUrls": [
+   "https://www.americacampmura.jp/stay/",
+   "https://www.americacampmura.jp/faq/",
+   "https://www.nap-camp.com/tokyo/12442"
+  ],
+  "officialUrl": "https://www.americacampmura.jp/",
+  "reservationUrl": "https://www.americacampmura.jp/stay/",
+  "address": null,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "公式はコテージ等の棟料金のみ",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12443",
+  "name": "境渓谷キャンプつり堀場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "公式サイトの住所「東京都西多摩郡奥多摩境118－イ」が一致。案内ページ「バンガロースタイルのキャンプ場(テントキャンプもOK)」、予約は電話。休業告知なし。料金ページはバンガロー・日帰りのみでテント泊料金の記載なし。",
+  "checkedUrls": [
+   "https://sakaikeikoku-c.jimdofree.com/",
+   "https://sakaikeikoku-c.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/",
+   "https://sakaikeikoku-c.jimdofree.com/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+   "https://sakaikeikoku-c.jimdofree.com/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-%E3%81%8A%E9%A1%98%E3%81%84-%E4%BA%88%E7%B4%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"
+  ],
+  "officialUrl": "https://sakaikeikoku-c.jimdofree.com/",
+  "reservationUrl": "https://sakaikeikoku-c.jimdofree.com/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85-%E3%81%8A%E9%A1%98%E3%81%84-%E4%BA%88%E7%B4%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+  "address": "東京都西多摩郡奥多摩町境118－イ",
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "テント泊料金は公式に記載なし（料金ページは「宿泊料金（バンガロー1棟 1 泊）」と日帰り料金のみ）。予約は「必ず電話でお願いします。」",
+  "needsPrice": true,
+  "soloNote": "記載なし",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://sakaikeikoku-c.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/",
+    "quote": "温水シャワー（コインシャワー） 100円／3分"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://sakaikeikoku-c.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/",
+    "quote": "炊飯用まき 600 円"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12444",
+  "name": "水根沢キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "門落ち(公式なし)",
+  "reason": "施設公式・自治体公式のページを検索で確認できず。なっぷの口コミ（2025/09/21投稿）に「【現在はキャンプ場閉鎖】」とあり閉鎖の可能性もあるが、公式告知ではない。",
+  "checkedUrls": [
+   "https://www.nap-camp.com/tokyo/12444"
+  ],
+  "officialUrl": null,
+  "reservationUrl": null,
+  "address": null,
+  "priceMin": 0,
+  "priceMax": 0,
+  "priceNote": "",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {},
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12445",
+  "name": "山のふるさと村キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "公式（東京都立奥多摩湖畔公園）で住所一致。テントサイト18区画、利用料金あり、予約はなっぷ。休園は年末年始（12/29～1/3）のみ。2027年4月以降の予約開始は未定との告知あり（閉鎖告知ではない）。",
+  "checkedUrls": [
+   "https://www.yamafuru.com/",
+   "https://www.yamafuru.com/facility/camp/",
+   "https://www.yamafuru.com/facility/camp/tent/",
+   "https://www.yamafuru.com/faq/",
+   "https://yamafuru.blogspot.com/2026/08/20273.html",
+   "https://www.nap-camp.com/tokyo/12445"
+  ],
+  "officialUrl": "https://www.yamafuru.com/facility/camp/tent/",
+  "reservationUrl": "https://www.nap-camp.com/tokyo/12445",
+  "address": "東京都西多摩郡奥多摩町川野1740",
+  "priceMin": 200,
+  "priceMax": 200,
+  "priceNote": "公式「テントサイト 18区画 13:00～翌日10:00 一般 200円/1泊」。「高校生以上から大人料金」。駐車料の記載なし。「オートキャンプはできません。」",
+  "needsPrice": false,
+  "soloNote": "記載なし（公式に人数下限の記載なし。なっぷのサイト説明に「定員1～2名」の区画あり）",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.yamafuru.com/facility/camp/",
+    "quote": "センター内にはキャンプサイト宿泊者の為のシャワー室(無料)や売店があります。"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.yamafuru.com/facility/camp/tent/",
+    "quote": "薪 炊事用 販売 700円 / 1束"
+   },
+   "shop": {
+    "value": true,
+    "evidenceUrl": "https://www.yamafuru.com/facility/camp/",
+    "quote": "調味料、お菓子、洗面道具、雑貨、飲み物、炭、薪などがあります。"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.yamafuru.com/facility/camp/tent/",
+    "quote": "ペットの連れ込みも禁止になります。"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ },
+ {
+  "pref": "東京都",
+  "napId": "12446",
+  "name": "百軒茶屋キャンプ場",
+  "muni": "奥多摩町",
+  "verdict": "追加",
+  "reason": "公式サイトの住所「東京都西多摩郡奥多摩町 大丹波４８８」が一致。テント宿泊の料金と電話予約あり。「12月中旬～2027年2月末まで 冬季休業」は季節営業。バンガローの客が多い日はテント不可。",
+  "checkedUrls": [
+   "https://www.hyakkenjaya.com/",
+   "https://www.hyakkenjaya.com/blank",
+   "https://www.nap-camp.com/tokyo/12446"
+  ],
+  "officialUrl": "https://www.hyakkenjaya.com/",
+  "reservationUrl": "https://www.hyakkenjaya.com/blank",
+  "address": "東京都西多摩郡奥多摩町大丹波488",
+  "priceMin": 3100,
+  "priceMax": 3100,
+  "priceNote": "公式「テント（1泊）一張 1000円 入場料一人1600円」＋「乗用車 1台500円」=3100円（車なしなら2600円）。「価格はすべて税込価格です」",
+  "needsPrice": false,
+  "soloNote": "記載なし",
+  "features": {
+   "shower": {
+    "value": true,
+    "evidenceUrl": "https://www.hyakkenjaya.com/blank",
+    "quote": "コインシャワー"
+   },
+   "firewood": {
+    "value": true,
+    "evidenceUrl": "https://www.hyakkenjaya.com/blank",
+    "quote": "キャンプファイヤー用マキ"
+   },
+   "pet": {
+    "value": false,
+    "evidenceUrl": "https://www.hyakkenjaya.com/blank",
+    "quote": "ペット同伴は お断りさせていただきます"
+   }
+  },
+  "coordsFromOfficialMap": null,
+  "suspiciousContent": null
+ }
+]
