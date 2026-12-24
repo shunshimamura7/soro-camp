@@ -373,6 +373,42 @@ if (unbacked.length > 0) {
   }
 }
 
+// ── 安い順・予算に「要問合せ」を混ぜない（2026-12-24 審査4）──────────────────
+// 安い順の1・2枚目が「要問合せ」、予算3,000円以下の1枚目も「要問合せ」だった。
+// lib/camp-core.ts をその場で JS に変換して、実際の並べ替え・絞り込みを通して確かめる。
+{
+  const ts = require("typescript");
+  const out = ts.transpileModule(campSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const m = { exports: {} };
+  new Function("module", "exports", "require", out)(m, m.exports, require);
+  const core = m.exports;
+  const all = require("../data/campgrounds.json").filter((c) => c.status === "active");
+  // 本物のデータには今は該当が無いので、「要問合せ」の見本を1件足して確かめる
+  const base = all.find((c) => c.type !== "wild" && c.priceVerified === true && c.priceMin > 0);
+  const inquiry = { ...base, id: "__inquiry__", slug: "__inquiry__", name: "見本（要問合せ）", priceMin: 0, priceMax: 0, priceNote: "要問合せ" };
+  const freeSample = all.find((c) => c.type !== "wild" && core.isConfirmedFree(c));
+  if (!core.isPriceInquiry(inquiry)) errors.push("isPriceInquiry: 0円・0円で無料と書いていないキャンプ場を「要問合せ」と判定しない");
+  if (freeSample && core.isPriceInquiry(freeSample)) errors.push(`isPriceInquiry: 無料と確かめた ${freeSample.slug} を「要問合せ」にしている`);
+  for (const tab of ["campground", "wild"]) {
+    const camps = core.filterByType(tab === "campground" ? [inquiry, ...all] : all, tab);
+    const sorted = core.filterAndSort(camps, core.DEFAULT_FILTERS, "priceAsc");
+    const first = sorted[0];
+    if (first && !(first.priceMin > 0 || core.isConfirmedFree(first))) {
+      errors.push(`安い順（${tab}）の先頭 ${first.slug} が金額なし・無料未確認（priceMin=${first.priceMin}）`);
+    }
+    // 金額のある施設・無料確認済みより前に「要問合せ」が来ない
+    const lastComparable = sorted.map((c) => core.hasComparablePrice(c)).lastIndexOf(true);
+    const firstInquiry = sorted.findIndex((c) => core.isPriceInquiry(c));
+    if (firstInquiry >= 0 && firstInquiry < lastComparable) errors.push(`安い順（${tab}）で「要問合せ」が金額のある施設より前にある（${sorted[firstInquiry].slug}）`);
+    for (const budget of [1000, 3000, 10000]) {
+      const hit = core.filterAndSort(camps, { ...core.DEFAULT_FILTERS, budgetMax: budget }, "priceAsc");
+      const bad = hit.find((c) => !core.hasComparablePrice(c) || c.priceMin > budget);
+      if (bad) errors.push(`予算${budget}円以下（${tab}）に料金未確認・要問合せの ${bad.slug} が入っている`);
+    }
+  }
+  if (!/hasComparablePrice\(c\)\s*\?\s*c\.priceMin/.test(campSrc)) errors.push("filterAndSort の priceKey が hasComparablePrice を使っていない");
+}
+
 // ── 画面用の JS にデータを入れない（地図チャンクに campgrounds.json が丸ごと入っていた。審査員9）──
 for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/lite.ts", "lib/rich.tsx"]) {
   const src = fs.readFileSync(path.join(root, rel), "utf8");

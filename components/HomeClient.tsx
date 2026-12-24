@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef, startTransition, useTransition } from "react";
+import { useState, useMemo, useEffect, useLayoutEffect, useRef, startTransition, useTransition } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { filterAndSort, filterByType, countByType, countMatching, DEFAULT_FILTERS, FEATURE_FILTER_KEYS } from "@/lib/camp-core";
@@ -10,6 +10,7 @@ import type { Campground } from "@/lib/types";
 import FilterBar from "@/components/FilterBar";
 import CampCard from "@/components/CampCard";
 import { useFavorites } from "@/components/FavoriteButton";
+import { overlayState, overlaysInHistory } from "@/lib/useOverlayHistory";
 
 const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
 
@@ -99,6 +100,23 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
    */
   const showList = !isTop;
   const restored = useRef(false);
+  /**
+   * 条件の復元が終わるまで一覧を見せない（2026-12-24 審査10）。
+   * 以前は /search?pref=yamanashi を開くと、条件を読む前の全件（千葉が先頭）が一瞬出て、山梨だけに丸ごと入れ替わっていた
+   * （CLS 390px 0.881 / 1280px 0.600）。HTML を読んだ時点では app/search/page.tsx の小さなスクリプトが
+   * <html data-restoring> を付け、ページ内の移動（詳細から戻る等）ではここで付ける。描く前に付けて、復元後に描く前に外す。
+   */
+  const [restoreDone, setRestoreDone] = useState(false);
+  useLayoutEffect(() => {
+    if (isTop) return;
+    const html = document.documentElement;
+    if (!restoreDone) {
+      if (window.location.search) html.dataset.restoring = "1";
+      return;
+    }
+    delete html.dataset.restoring;
+  }, [isTop, restoreDone]);
+  useEffect(() => () => { delete document.documentElement.dataset.restoring; }, []);
   useEffect(() => {
     if (isTop || !arrived) return;
     arrivedFromTop.current = null;
@@ -126,16 +144,41 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
       return;
     }
     restored.current = true;
+    setRestoreDone(true);
     // トップ（PC）の「どこでキャンプする？」から来たら、パネルを開いておく
     if (q.get("open")) requestAnimationFrame(() => window.dispatchEvent(new CustomEvent("soro:open-filter", { detail: "type" })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  /** いまの条件の URL。シートを開いている間は「シートの履歴」の URL だけが書き換わるので、閉じたあと合わせ直すのにも使う */
+  const currentUrlRef = useRef("");
   useEffect(() => {
-    if (!restored.current) return;
     const qs = buildQuery(filters, sort, typeTab);
-    const url = qs ? `/search?${qs}` : "/search";
-    if (url !== window.location.pathname + window.location.search) history.replaceState(null, "", url);
+    currentUrlRef.current = qs ? `/search?${qs}` : "/search";
+    if (!restored.current) return;
+    const url = currentUrlRef.current;
+    // シート・地図の印（overlays）は残す。消すと「戻る」でシートが閉じずにページを離れる
+    if (url !== window.location.pathname + window.location.search) history.replaceState(overlayState(), "", url);
   }, [filters, sort, typeTab]);
+  /**
+   * 戻る・進むのあと（2026-12-24）。
+   * - シートを開いたまま条件を変えると、書き換わるのはシートの履歴の URL だけ。閉じて戻った先は古い条件の URL なので合わせ直す
+   * - 進むで地図の履歴に戻ってきたら地図を開き直す
+   */
+  useEffect(() => {
+    const onPop = () => {
+      if (!isTop && restored.current && window.location.pathname.replace(/\/$/, "") === "/search") {
+        const url = currentUrlRef.current;
+        if (url && url !== window.location.pathname + window.location.search) history.replaceState(overlayState(), "", url);
+      }
+      if (overlaysInHistory().includes("map")) setMapOpen(true);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [isTop]);
+  /** 地図から詳細へ行って戻ってきたら、地図を開き直す（履歴に地図の印が残っている） */
+  useEffect(() => {
+    if (overlaysInHistory().includes("map")) setMapOpen(true);
+  }, []);
 
   /**
    * トップでは一覧ページを先に読み込んでおく（2026-12-17 しゅん「検索すると、すぐジャンプしない」）。
@@ -158,7 +201,10 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
     // シートは閉じずに、そのまま一覧ページへ移る（2026-12-17 しゅん「押す→すぐ切り替わらない。一瞬おかしい」）。
     // 先にシートを閉じると、トップの写真が一瞬見えてから切り替わっていた。移った先は一番上から見せる（下の arrivedFromTop）
     arrivedFromTop.current = { filters, sort, typeTab };
-    router.push(s2 ? `/search?${s2}` : "/search", { scroll: false });
+    const href = s2 ? `/search?${s2}` : "/search";
+    // シートから来たときは、シートの履歴を一覧ページで上書きする（戻る1回でトップへ。シートの分で止まらない）
+    if (overlaysInHistory().length > 0) router.replace(href, { scroll: false });
+    else router.push(href, { scroll: false });
   };
 
   const [morePending, startMore] = useTransition();
@@ -435,7 +481,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
       {showList && (
         <>
       {/* 一覧 */}
-      <section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`} onClickCapture={(e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[href^="/camp/"]'); if (a) saveListPos(a); }}>
+      <section data-list-section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`} onClickCapture={(e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[href^="/camp/"]'); if (a) saveListPos(a); }}>
         {results.length === 0 ? (
           <div className="text-center py-16 text-[#4a3f35]">
             <p className="text-4xl mb-3" aria-hidden="true">🏕</p>
@@ -462,10 +508,18 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
             </button>
           </div>
         ) : (
-          <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <div className="relative">
+            {/* 条件の復元中は一覧を隠し（場所は取ったまま）、同じ位置に骨組みを出す（globals.css html[data-restoring]） */}
+            <div data-list-grid className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               {results.slice(0, limit).map((camp) => (
                 <CampCard key={camp.id} camp={camp} bathFilterActive={filters.bath} />
+              ))}
+            </div>
+            <div data-list-skeleton aria-hidden="true" className="absolute inset-x-0 top-0 hidden grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="h-[260px] rounded-2xl border border-[#e9e2d8] bg-[#fffcf5] p-4">
+                  {i === 0 && <p className="text-[13px] text-[#6a6156]">読み込み中…</p>}
+                </div>
               ))}
             </div>
             {limit < results.length && (
@@ -480,7 +534,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
                 </button>
               </div>
             )}
-          </>
+          </div>
         )}
 
         {/* 情報確認中の扱い。数字を1つの式で見せる（審査員1・7・10） */}

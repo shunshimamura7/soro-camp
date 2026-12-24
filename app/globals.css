@@ -261,6 +261,16 @@ html {
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   backdrop-filter: blur(4px);
 }
+/*
+ * パネル（PC・タブレットは右から幅320px）が開いている間は、地図の×をパネルの外へずらす（2026-12-24 審査6）。
+ * 以前は地図の×（z10）がパネルの×に完全に重なり、パネルを閉じるつもりで押すと地図ごと閉じていた。
+ * スマホはパネルが下から出るので重ならない
+ */
+@media (min-width: 640px) {
+  .map-modal-root.panel-is-open .map-modal-close-btn {
+    right: 332px;
+  }
+}
 .map-modal-close-btn:hover {
   background: rgba(232, 97, 31, 0.18);
   border-color: #e8611f;
@@ -321,14 +331,16 @@ html {
   margin-bottom: -4px;
 }
 
+/* タップ領域 44px（2026-12-24 審査6・7。以前は28px）。内側の余白に食い込ませて、右上 12px の位置に置く */
 .panel-close-btn {
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px 0 0;
   border-radius: 50%;
   background: transparent;
   border: 1px solid rgba(196, 180, 154, 0.25);
   color: #6a5e54;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -464,4 +476,25 @@ h1, h2, p { word-break: auto-phrase; }
    HomeClient の「戻ったときの位置の復元」が付け外しする（2026-12-18 総点検） */
 html[data-list-restore] article {
   content-visibility: visible !important;
+}
+
+/* /search を条件つきで開いたとき、条件の復元が終わるまで一覧を隠して骨組みを出す（2026-12-24 審査10）。
+   付け外しは app/search/page.tsx の小さなスクリプトと HomeClient。一覧は visibility で隠すので場所は取ったまま */
+html[data-restoring] [data-list-section],
+html[data-restoring] footer {
+  visibility: hidden;
+}
+html[data-restoring] [data-list-skeleton] {
+  display: grid;
+  visibility: visible;
+}
+html[data-restoring] [data-testid="result-count"] {
+  position: relative;
+  color: transparent;
+}
+html[data-restoring] [data-testid="result-count"]::after {
+  content: "…件";
+  position: absolute;
+  right: 0;
+  color: #6a6156;
 }
