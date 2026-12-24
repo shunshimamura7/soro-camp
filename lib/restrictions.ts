@@ -8,10 +8,11 @@ import type { Restriction, RestrictionType } from "./types";
  * このファイルは常に「要確認」側の初期表示を組み立てる役に徹する。
  */
 
-export const RESTRICTION_META: Record<RestrictionType, { icon: string; label: string }> = {
-  bonfire: { icon: "🔥", label: "焚き火" },
-  camping: { icon: "⛺", label: "キャンプ" },
-  access:  { icon: "🚧", label: "立入" },
+/** 札の文字。絵文字はやめて文字だけ（2026-12-24 リニューアル）。public/restrictions.js の META と同じにする */
+export const RESTRICTION_META: Record<RestrictionType, { label: string }> = {
+  bonfire: { label: "焚き火" },
+  camping: { label: "キャンプ" },
+  access:  { label: "立入" },
 };
 
 /**
@@ -49,9 +50,11 @@ export function parseSource(source: string): { label: string; url?: string } {
 }
 
 /** 静的HTMLに出す既定のラベル。JS が動かなければこれが残る。 */
-export function defaultLabel(type: RestrictionType, plain = false): string {
-  const { icon, label } = RESTRICTION_META[type];
-  return plain ? `${label}（期間制限あり・要確認）` : `${icon} ${label}（期間制限あり・要確認）`;
+/** plain は 2026-12-24 に絵文字を全廃したので意味がなくなった（呼び出し側の互換のため残す） */
+export function defaultLabel(type: RestrictionType, _plain = false): string {
+  void _plain;
+  const { label } = RESTRICTION_META[type];
+  return `${label}（期間制限あり・要確認）`;
 }
 
 /** 同じ type の制限をまとめる。バッジは type ごとに1つ出す。 */

@@ -11,6 +11,8 @@ import FilterBar from "@/components/FilterBar";
 import CampCard from "@/components/CampCard";
 import { useFavorites } from "@/components/FavoriteButton";
 import { overlayState, overlaysInHistory } from "@/lib/useOverlayHistory";
+import Link from "next/link";
+import Icon from "@/components/Icon";
 
 const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
 
@@ -31,6 +33,19 @@ type Props = {
    * 2026-12-17 しゅん「絞込みでやったあと、完全別枠に飛べる？」→ 「◯件を表示」で /search へ移る
    */
   mode?: "top" | "results";
+  /** トップの数字帯と「県から探す」。ビルド時にデータから数えたもの（app/page.tsx） */
+  stats?: TopStats;
+};
+
+export type TopStats = {
+  /** 掲載（情報源を確認できたキャンプ場。野営地は含めない） */
+  listed: number;
+  /** そのうち料金を公式で確かめた件数（金額がある・無料と確かめた。要問合せは含めない） */
+  priceChecked: number;
+  /** データの最終更新日（YYYY-MM-DD） */
+  updated: string | null;
+  /** 県ごとの件数（0件の県は入れない） */
+  prefs: { slug: string; name: string; count: number }[];
 };
 
 /**
@@ -52,7 +67,7 @@ function buildQuery(filters: Filters, sort: SortKey, typeTab: TypeTab): string {
   return q.toString();
 }
 
-export default function HomeClient({ backed, pending, mode = "top" }: Props) {
+export default function HomeClient({ backed, pending, mode = "top", stats }: Props) {
   const isTop = mode === "top";
   const router = useRouter();
   const [arrived] = useState(() => (mode === "results" ? arrivedFromTop.current : null));
@@ -319,17 +334,19 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
    * 写真のギャラリー（2026-12-17 しゅん「ここは写真と文字だけでいい。クリックしても飛ばなくていい。あくまでデザイン」）。
    * 押しても絞り込まない。写真はすべて運営者撮影（車のナンバーが写る部分は切り落とし、色はそのまま）。wide は横いっぱい
    */
-  const gallery = [
-    { img: "/feature-field.jpg", alt: "晴れた日、見晴らしのいい芝のサイトに停めたバイク（運営者撮影）", title: "芝の上で、\n風を待つ。", wide: false },
-    { img: "/feature-yamanaka.jpg", alt: "冬の快晴、山中湖の湖畔から見た雪の富士山（運営者撮影）", title: "冬の、\n富士。", wide: false },
-    { img: "/feature-misaki.jpg", alt: "青い海に突き出た岩山と、遠くに雪をかぶった富士山（運営者撮影）", title: "海と岩と、遠くに富士。", wide: true },
-    { img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", wide: false },
-    { img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", wide: false },
-    { img: "/feature-onsen-umi.jpg", alt: "岩場の上、海を見下ろす露天風呂（運営者撮影）", title: "海を見ながら、湯に浸かる。", wide: true },
-    { img: "/feature-meshi.jpg", alt: "トレーにのせた霜降りの牛肉（運営者撮影）", title: "ひとり飯は、\nいい肉で。", wide: false },
-    { img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", wide: false },
-    { img: "/hero-fuji-1600.jpg", alt: "夕方、山頂が赤く染まった富士山と手前の森（運営者撮影）", title: "夕方、山が染まる。", wide: true },
+  const gallery: { img: string; alt: string; title: string; wide: boolean; webp: number[]; sizes: string }[] = [
+    { img: "/feature-field.jpg", alt: "晴れた日、見晴らしのいい芝のサイトに停めたバイク（運営者撮影）", title: "芝の上で、\n風を待つ。", wide: false, webp: [480, 900], sizes: "(min-width: 768px) 410px, 71vw" },
+    { img: "/feature-yamanaka.jpg", alt: "冬の快晴、山中湖の湖畔から見た雪の富士山（運営者撮影）", title: "冬の、\n富士。", wide: false, webp: [480, 900], sizes: "(min-width: 768px) 410px, 49vw" },
+    { img: "/feature-misaki.jpg", alt: "青い海に突き出た岩山と、遠くに雪をかぶった富士山（運営者撮影）", title: "海と岩と、遠くに富士。", wide: true, webp: [480, 960], sizes: "(min-width: 768px) 832px, 92vw" },
+    { img: "/feature-takibi.jpg", alt: "夜、丸太の上で燃える焚き火（運営者撮影）", title: "夜の、\n焚き火。", wide: false, webp: [480, 600], sizes: "(min-width: 768px) 410px, 44vw" },
+    { img: "/feature-maki.jpg", alt: "かごいっぱいの薪と小枝（運営者撮影）", title: "薪は、\n現地で。", wide: false, webp: [480, 600], sizes: "(min-width: 768px) 410px, 44vw" },
+    { img: "/feature-onsen-umi.jpg", alt: "岩場の上、海を見下ろす露天風呂（運営者撮影）", title: "海を見ながら、湯に浸かる。", wide: true, webp: [480, 960], sizes: "(min-width: 768px) 832px, 92vw" },
+    { img: "/feature-meshi.jpg", alt: "トレーにのせた霜降りの牛肉（運営者撮影）", title: "ひとり飯は、\nいい肉で。", wide: false, webp: [480, 900], sizes: "(min-width: 768px) 499px, 93vw" },
+    { img: "/feature-beer.jpg", alt: "芝生のサイトで飲む一杯（運営者撮影）", title: "芝生で、\n乾杯。", wide: false, webp: [480, 600], sizes: "(min-width: 768px) 410px, 44vw" },
+    { img: "/hero-fuji-1600.jpg", alt: "夕方、山頂が赤く染まった富士山と手前の森（運営者撮影）", title: "夕方、山が染まる。", wide: true, webp: [960, 1600], sizes: "(min-width: 768px) 984px, 168vw" },
   ];
+  /** 同じ写真の WebP（scripts/make-webp-2026-12-24.py で書き出し。色は変えていない）。sizes は枠いっぱいに切り抜いたときの表示幅 */
+  const webpSet = (img: string, ws: number[]) => ws.map((w) => `${img.replace(/\.jpg$/, "")}-${w}.webp ${w}w`).join(", ");
 
   /** トップの検索バー・「01〜03」から絞り込みを開く。FilterBar が受け取って、該当の段までスクロールする */
   const openFilter = (section: "type" | "area" | "budget" | "features") =>
@@ -345,21 +362,19 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
     <>
       {isTop ? (
         <>
-      {/* Hero（2026-11-05 2回目：短くし、違いを3点の帯で見せる。審査員5・10） */}
       {/*
-        トップ（2026-12-17 デザインE・雑誌型。しゅん「E、ただ合格ではない。とりあえずこれで」）。
-        明朝の大見出し → 写真 → 検索バー → 「01〜04 探し方」の行。色は生成りと墨の2色だけ。
-        写真はしゅん撮影の富士山（人と車のナンバーが写らない範囲で切り出し）
-      */}
-      {/*
-        ヒーロー（2026-12-17 写真見本の C 案。しゅん「C」）。
-        しゅん撮影の夕暮れの焚き火を全面に敷き、明朝の縦書きで「火を見て、ひとり。」。
-        写真は右端の車（ナンバー）を切り落とし、色はそのまま。スマホは焚き火と街の灯りが入る縦長の切り出し
+        トップ（2026-12-24 リニューアル。見本 /soro-design Main.dc.html）。
+        - 写真としゅん撮影の焚き火・縦書きの「火を見て、ひとり。」は残す（2026-12-17 しゅん「C」）
+        - 写真の下部に横書きで「何のサイトか」を大きく言う（審査1）。件数はビルド時の実数。「SOLO CAMP GUIDE」は外した
+        - 「条件で探す」が主役（ember の丸）、「地図で見る」は枠線の副ボタン（審査1・2）
+        - 数字帯と「県から探す」（審査1）。写真9枚はそのまま残す（押せない。しゅん「あくまでデザイン」）
       */}
       <section className="max-w-4xl mx-auto md:px-8 md:pt-6" aria-label="サイトの紹介">
-        <div className="relative h-[520px] sm:h-[560px] overflow-hidden bg-[#0e0d0b]">
+        <div className="relative h-[440px] sm:h-[560px] overflow-hidden bg-[#0e0d0b]">
           <picture>
+            <source media="(min-width: 768px)" type="image/webp" srcSet="/hero-night-1600-960.webp 960w, /hero-night-1600-1600.webp 1600w" sizes="832px" />
             <source media="(min-width: 768px)" srcSet="/hero-night-1600.jpg" />
+            <source type="image/webp" srcSet="/hero-night-m-800.webp" />
             <img
               src="/hero-night-m.jpg"
               alt="夕暮れ、遠くに街の灯りが見える芝のサイトで燃える焚き火とランタン（運営者撮影）"
@@ -369,54 +384,99 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
               className="absolute inset-0 w-full h-full object-cover object-[60%_50%]"
             />
           </picture>
-          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/60" />
-          <p className="absolute left-4 sm:left-6 top-[18px] m-0 text-[11px] sm:text-[12px] tracking-[0.2em] text-white">SOLO CAMP GUIDE</p>
-          <h1 className="font-mincho absolute right-5 sm:right-8 top-14 m-0 [writing-mode:vertical-rl] text-[34px] sm:text-[42px] font-extrabold leading-[1.5] tracking-[0.08em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">
+          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,13,11,.25)_0%,rgba(14,13,11,0)_30%,rgba(14,13,11,0)_45%,rgba(14,13,11,.82)_100%)]" />
+          <h1 className="font-mincho absolute right-5 sm:right-8 top-7 sm:top-10 m-0 [writing-mode:vertical-rl] text-[28px] sm:text-[40px] leading-[1.5] tracking-[0.12em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">
             火を見て、ひとり。
             <span className="sr-only">神奈川・静岡・山梨・千葉・東京のソロキャンプ場ガイド</span>
           </h1>
-          <p className="absolute left-4 sm:left-6 right-[96px] bottom-[18px] m-0 text-[13px] sm:text-[14px] leading-[1.7] text-white [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">
-            神奈川・静岡・山梨・千葉・東京の、ひとりで行けるキャンプ場{backedCamp}件。料金はひとり1泊の総額で、公式ページで確かめたものだけ。
-          </p>
+          <div className="absolute left-5 sm:left-8 right-5 bottom-6 sm:bottom-8 text-white [text-shadow:0_1px_6px_rgba(0,0,0,.5)]">
+            <p className="font-mincho m-0 text-[24px] sm:text-[28px] leading-[1.4]">
+              ひとりで泊まれる<br />キャンプ場 <span className="tabular-nums">{stats?.listed ?? backedCamp}</span>件
+            </p>
+            <p className="m-0 mt-2 text-[14px] leading-[1.7] text-[#ece4d6]">
+              神奈川・静岡・山梨・千葉・東京<br />料金は公式で確かめた、ひとり1泊の総額
+            </p>
+          </div>
         </div>
       </section>
-      {/*
-        地図ボタン（2026-12-17）。画面の下に浮かせていたが、しゅん「ずっとあるから、どこでキャンプするの上に置いて」。
-        野営地タブでも使うので、タブに関係なく出す
-      */}
-      <section className="max-w-4xl mx-auto px-4 md:px-8 pt-4">
+      <section className="max-w-4xl mx-auto px-5 md:px-8 pt-5 flex flex-col gap-3" aria-label="探し方">
+        {/* 主役：条件で探す。aria-label は scripts/verify-filterbar が「種類・エリア」で探すので頭をそろえる */}
+        <button
+          type="button"
+          onClick={() => openFilter("type")}
+          aria-label={`種類・エリア・予算・こだわりの条件で探す（${stats?.listed ?? backedCamp}件から）`}
+          className="w-full min-h-[64px] rounded-full border border-[#d9cfbd] bg-[#fffdf8] hover:border-[#1c1915] flex items-center gap-3 pl-6 pr-2 text-left transition-colors"
+        >
+          <span className="flex-1 flex flex-col">
+            <span className="text-[16px] font-bold text-[#1c1915]">条件で探す</span>
+            <span className="text-[12px] text-[#5e5246]">県・予算・風呂や薪などで{stats?.listed ?? backedCamp}件から絞る</span>
+          </span>
+          <span aria-hidden="true" className="w-12 h-12 shrink-0 rounded-full bg-[#e8611f] text-[#1c1915] flex items-center justify-center">
+            <Icon name="search" size={20} strokeWidth={2} />
+          </span>
+        </button>
+        {/* 副：地図で見る（枠線）。野営地タブでも使うので、タブに関係なく出す */}
         <button
           ref={mapButtonRef}
           type="button"
           onClick={() => setMapOpen(true)}
           onPointerEnter={() => void import("@/components/MapModal")}
           onFocus={() => void import("@/components/MapModal")}
-          className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-[#24201b] text-[#fffcf5] text-[15px] font-bold"
+          className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[16px] font-bold hover:bg-[#efe7d9] transition-colors"
         >
-          <span aria-hidden="true">🗺</span>地図で見る
+          <Icon name="map" size={20} strokeWidth={1.6} />地図で見る
         </button>
       </section>
-        <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3" aria-label="探し方">
-          <button
-            type="button"
-            onClick={() => openFilter("type")}
-            aria-label="種類・エリア・予算・こだわりで探す"
-            className="w-full min-h-[60px] rounded-full border border-[#e2d9c8] bg-[#fffcf5] flex items-center gap-3 pl-5 pr-2 text-left"
-          >
-            <span aria-hidden="true" className="text-[18px]">📍</span>
-            <span className="flex-1 flex flex-col">
-              <span className="text-[15px] font-bold text-[#24201b]">どこでキャンプする？</span>
-              <span className="text-[12px] text-[#6a6156]">種類 ・ エリア ・ 予算 ・ こだわり</span>
+
+      {stats && (
+        <section className="max-w-4xl mx-auto px-5 md:px-8 pt-6" aria-label="掲載の数字">
+          {/* 数字はすべてビルド時にデータから数える（app/page.tsx）。調べ方は /about */}
+          <Link href="/about" className="grid grid-cols-3 text-center py-4 border-y border-[#e2d9c8] text-[#1c1915] hover:bg-[#efe7d9] transition-colors">
+            <span className="flex flex-col">
+              <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">{stats.listed}</span>
+              <span className="text-[12px] text-[#5e5246]">掲載</span>
             </span>
-            <span aria-hidden="true" className="w-11 h-11 rounded-full bg-[#24201b] text-[#fffcf5] flex items-center justify-center text-[18px]">🔍</span>
-          </button>
-          <h2 className="font-mincho mt-7 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方</h2>
+            <span className="flex flex-col border-x border-[#e2d9c8]">
+              <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">{stats.priceChecked}</span>
+              <span className="text-[12px] text-[#5e5246]">料金を公式で確認</span>
+            </span>
+            <span className="flex flex-col">
+              <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">
+                {stats.updated ? <time dateTime={stats.updated}>{Number(stats.updated.slice(5, 7))}/{Number(stats.updated.slice(8, 10))}</time> : "—"}
+              </span>
+              <span className="text-[12px] text-[#5e5246]">データ更新</span>
+            </span>
+          </Link>
+        </section>
+      )}
+
+      {stats && stats.prefs.length > 0 && (
+        <section className="max-w-4xl mx-auto px-5 md:px-8 pt-8 md:pt-12" aria-labelledby="pref-tiles">
+          <h2 id="pref-tiles" className="font-mincho m-0 mb-4 text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915]">県から探す</h2>
+          <ul className="m-0 p-0 list-none grid grid-cols-2 md:grid-cols-4 gap-2">
+            {stats.prefs.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/pref/${p.slug}`} className="h-[72px] px-4 flex flex-col justify-center rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] text-[#1c1915] hover:border-[#1c1915] transition-colors">
+                  <span className="font-mincho text-[19px] leading-[1.3]">{p.name}</span>
+                  <span className="text-[14px] text-[#5e5246] tabular-nums">{p.count}件</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+        <section className="max-w-4xl mx-auto px-5 md:px-8 pt-8 md:pt-12" aria-labelledby="enjoy">
+          <h2 id="enjoy" className="font-mincho m-0 mb-4 text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915]">ひとりの楽しみ方</h2>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8">
             {gallery.map((g) => (
               <figure key={g.img} className={`relative m-0 overflow-hidden bg-[#24201b] ${g.wide ? "col-span-2" : ""}`}>
-                <img src={g.img} alt={g.alt} width={600} height={660} loading="lazy" className={`block w-full object-cover ${g.wide ? "h-[200px] sm:h-[300px]" : "h-[190px] sm:h-[260px]"}`} />
+                <picture>
+                  <source type="image/webp" srcSet={webpSet(g.img, g.webp)} sizes={g.sizes} />
+                  <img src={g.img} alt={g.alt} width={600} height={660} loading="lazy" decoding="async" className={`block w-full object-cover ${g.wide ? "h-[200px] sm:h-[300px]" : "h-[190px] sm:h-[260px]"}`} />
+                </picture>
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
-                <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] font-extrabold leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
+                <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
               </figure>
             ))}
           </div>
@@ -449,18 +509,18 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
         savedCount={favCount}
       />
       {showList && typeTab === "wild" && (
-        <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3">
-          <div className="rounded-2xl border border-[#e3c6a6] bg-[#fdf3ea] p-4 sm:p-5">
-            <h2 className="font-bold text-[15px] sm:text-[17px] text-[#1c1814] mb-1">この場所について</h2>
-            <p className="text-[13px] sm:text-sm font-semibold text-[#7a4a10] mb-2">
+        <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-3">
+          <div className="rounded-[4px] border border-[#e3c6a6] bg-[#fbeee2] p-4 sm:p-5">
+            <h2 className="font-mincho text-[19px] leading-[1.4] text-[#1c1915] mb-2">この場所について</h2>
+            <p className="text-[14px] font-bold text-[#7a4a10] mb-2">
               野営地は、管理人や受付がないことが多い自己責任の場所です。初めての一人キャンプなら「キャンプ場」をおすすめします。
             </p>
-            <ul className="text-[13px] sm:text-sm leading-relaxed text-[#4a3f35] space-y-1.5 list-disc pl-5">
+            <ul className="text-[14px] leading-relaxed text-[#3d342b] space-y-1.5 list-disc pl-5">
               <li><b>直火は原則できません。</b>焚き火台を使い、ゴミ・灰はすべて持ち帰ります。</li>
               <li><b>場所ごとに事情が違います。</b>受付のある時期・トイレの有無は各ページで確認してください。</li>
             </ul>
-            <details className="mt-2 text-[13px] sm:text-sm text-[#4a3f35]">
-              <summary className="min-h-[44px] flex items-center cursor-pointer font-semibold text-[#b5440e]">詳しく読む</summary>
+            <details className="mt-2 text-[14px] text-[#3d342b]">
+              <summary className="min-h-[44px] flex items-center cursor-pointer font-bold text-[#a8400c]">詳しく読む</summary>
               <ul className="leading-relaxed space-y-1.5 list-disc pl-5">
                 <li>予約・料金・チェックインの仕組みがなく、設備も基本的にありません。照明や人目もないことが多いです。</li>
                 <li><b>「公認なし」の場所が含まれます。</b>自治体や河川管理者が野営地として管理しているわけではなく、禁止されていないだけの場所です。</li>
@@ -481,17 +541,16 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
       {showList && (
         <>
       {/* 一覧 */}
-      <section data-list-section className="max-w-4xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`} onClickCapture={(e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[href^="/camp/"]'); if (a) saveListPos(a); }}>
+      <section data-list-section className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-4 sm:py-6" aria-label={`${tabName}の一覧`} onClickCapture={(e) => { const a = (e.target as HTMLElement).closest<HTMLElement>('a[href^="/camp/"]'); if (a) saveListPos(a); }}>
         {results.length === 0 ? (
           <div className="text-center py-16 text-[#4a3f35]">
-            <p className="text-4xl mb-3" aria-hidden="true">🏕</p>
-            <p>{onlyFavs && favCount === 0 ? "まだ保存したキャンプ場はありません。カードの「☆保存」で保存できます。" : `条件に合う${tabName}が見つかりませんでした。`}</p>
+            <p className="text-[16px]">{onlyFavs && favCount === 0 ? "まだ保存したキャンプ場はありません。カードの右上の「保存」で保存できます。" : `条件に合う${tabName}が見つかりませんでした。`}</p>
             {hiddenHits > 0 && (
-              <p className="mt-3 text-[13px] leading-relaxed">
+              <p className="mt-3 text-[14px] leading-relaxed">
                 情報確認中の施設には{hiddenHits}件あります。
                 <button
                   onClick={() => setShowEvidencePending(true)}
-                  className="ml-1 min-h-[44px] font-semibold text-[#b5440e] underline hover:no-underline"
+                  className="ml-1 min-h-[44px] font-bold text-[#a8400c] underline hover:no-underline"
                 >
                   含めて表示する
                 </button>
@@ -502,13 +561,15 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
                 setFilters(DEFAULT_FILTERS);
                 setOnlyFavs(false);
               }}
-              className="mt-4 min-h-[44px] px-4 rounded-xl border border-[#b5440e] text-[#b5440e] text-sm font-semibold"
+              className="mt-4 min-h-[44px] px-5 rounded-full border border-[#1c1915] text-[#1c1915] text-[14px] font-bold"
             >
               条件をリセット
             </button>
           </div>
         ) : (
           <div className="relative">
+            {/* 料金の但し書きは一覧の上に1回だけ（各カードの「公式で確認」バッジはやめた。審査2）。未確認のカードだけ「料金 要確認」と出る */}
+            {typeTab !== "wild" && <p className="m-0 mb-3 text-[12px] text-[#5e5246]">料金はすべて、公式で確かめたひとり1泊の総額</p>}
             {/* 条件の復元中は一覧を隠し（場所は取ったまま）、同じ位置に骨組みを出す（globals.css html[data-restoring]） */}
             <div data-list-grid className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               {results.slice(0, limit).map((camp) => (
@@ -517,8 +578,8 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
             </div>
             <div data-list-skeleton aria-hidden="true" className="absolute inset-x-0 top-0 hidden grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[260px] rounded-2xl border border-[#e9e2d8] bg-[#fffcf5] p-4">
-                  {i === 0 && <p className="text-[13px] text-[#6a6156]">読み込み中…</p>}
+                <div key={i} className="h-[246px] rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-4">
+                  {i === 0 && <p className="text-[14px] text-[#5e5246]">読み込み中…</p>}
                 </div>
               ))}
             </div>
@@ -528,7 +589,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
                   type="button"
                   onClick={() => startMore(() => setLimit((n) => n + PAGE))}
                   aria-busy={morePending}
-                  className="min-h-[44px] px-5 rounded-xl border border-[#b5440e] bg-white text-[#b5440e] text-sm font-semibold"
+                  className="min-h-[48px] px-6 rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[14px] font-bold"
                 >
                   {morePending ? "読み込み中…" : `もっと見る（残り${results.length - limit}件）`}
                 </button>
@@ -538,7 +599,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
         )}
 
         {/* 情報確認中の扱い。数字を1つの式で見せる（審査員1・7・10） */}
-        <div className="mt-8 rounded-2xl border border-[#e9e2d8] bg-white p-4 text-[13px] leading-relaxed text-[#4a3f35]">
+        <div className="mt-8 rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-4 text-[14px] leading-relaxed text-[#3d342b]">
           <p>
             掲載 {totalAll}件 ＝ 情報源を確認できた {backed.length}件 ＋ 情報確認中 {pending.length}件。
             既定では情報源を確認できた施設だけを表示しています。
@@ -546,7 +607,7 @@ export default function HomeClient({ backed, pending, mode = "top" }: Props) {
           <button
             onClick={() => setShowEvidencePending((v) => !v)}
             aria-pressed={showEvidencePending}
-            className="mt-2 min-h-[44px] px-3 rounded-xl border border-[#b5440e] bg-white text-[13px] font-semibold text-[#b5440e]"
+            className="mt-2 min-h-[44px] px-4 rounded-full border border-[#1c1915] bg-transparent text-[14px] font-bold text-[#1c1915]"
           >
             {showEvidencePending ? "情報源を確認できた施設だけに戻す" : `情報確認中の${pending.length}件も表示する`}
           </button>

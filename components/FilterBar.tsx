@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   countMatching,
@@ -35,7 +36,7 @@ type Props = {
   typeTab: "campground" | "wild";
   onTypeTabChange: (t: "campground" | "wild") => void;
   typeCounts: { campground: number; wild: number };
-  /** 保存した件数。1件以上のときだけバーの右に「★ N」を出し、/saved へ飛ぶ */
+  /** 保存した件数。1件以上のときだけバーの右に「しおり N」を出し、/saved へ飛ぶ */
   savedCount?: number;
   /** 「◯件を表示」を押したとき（トップは押すまで一覧を出さない） */
   onApply?: () => void;
@@ -69,53 +70,52 @@ const FEATURE_GROUPS: FeatureGroup[] = [
   {
     title: "設備",
     items: [
-      { key: "bath",          label: "♨️ 風呂あり" },
-      { key: "shower",        label: "🚿 シャワー" },
-      { key: "westernToilet", label: "🚽 洋式トイレ" },
-      { key: "warmToilet",    label: "🚽 温水洗浄トイレ" },
+      { key: "bath",          label: "風呂あり" },
+      { key: "shower",        label: "シャワー" },
+      { key: "westernToilet", label: "洋式トイレ" },
+      { key: "warmToilet",    label: "温水洗浄トイレ" },
     ],
   },
   {
     title: "買える",
     items: [
-      { key: "firewood", label: "🪵 薪を買える" },
-      { key: "shop",     label: "🏪 売店あり" },
+      { key: "firewood", label: "薪を買える" },
+      { key: "shop",     label: "売店あり" },
     ],
   },
   {
     title: "その他",
     items: [
-      { key: "pet",           label: "🐕 ペット可" },
-      { key: "carIn",         label: "🚗 車横付け" },
-      { key: "wifi",          label: "📶 Wi-Fi" },
-      { key: "noReservation", label: "✅ 予約不要" },
-      { key: "fishing",       label: "🎣 釣りができる" },
+      { key: "pet",           label: "ペット可" },
+      { key: "carIn",         label: "車横付け" },
+      { key: "wifi",          label: "Wi-Fi" },
+      { key: "noReservation", label: "予約不要" },
+      { key: "fishing",       label: "釣りができる" },
       /**
        * `bath`（場内の入浴施設）とは別の条件。
        * 「近くに温泉がある」を風呂ありに混ぜると、**場内に風呂が無い施設が
        * 風呂ありで出てくる。**判定は `lib/camp.ts` の `FEATURE_PREDICATES` に1か所だけ。
        */
-      { key: "nearbyOnsen",   label: "♨️ 温泉15分以内" },
+      { key: "nearbyOnsen",   label: "温泉15分以内" },
       /** season が「通年」で始まるものだけ。営業期間が要確認の施設は入れない */
-      { key: "yearRound",     label: "❄️ 通年営業（冬も）" },
-      { key: "priceChecked",  label: "💴 料金を公式で確認済み" },
+      { key: "yearRound",     label: "通年営業（冬も）" },
+      { key: "priceChecked",  label: "料金を公式で確認済み" },
     ],
   },
   {
     title: "公式ページに書いてある",
     items: [
-      { key: "soloSite",     label: "⛺ ソロ専用サイト・ソロ料金" },
-      { key: "bikeOk",       label: "🏍 バイクで利用可" },
-      { key: "jikabiOk",     label: "🔥 直火OK（一部含む）" },
-      { key: "managerNight", label: "🏠 管理人が夜も常駐" },
-      { key: "womenOnly",    label: "♀ 女性専用の区画・設備" },
-      { key: "nightSafe",    label: "🌙 夜も安心（常駐・閉門・女性専用）" },
+      { key: "soloSite",     label: "ソロ専用サイト・ソロ料金" },
+      { key: "bikeOk",       label: "バイクで利用可" },
+      { key: "jikabiOk",     label: "直火OK（一部含む）" },
+      { key: "managerNight", label: "管理人が夜も常駐" },
+      { key: "womenOnly",    label: "女性専用の区画・設備" },
+      { key: "nightSafe",    label: "夜も安心（常駐・閉門・女性専用）" },
     ],
   },
 ];
 
-/** 見出しの絵文字。見出しの文字そのものには混ぜない（scripts/verify-filterbar が見出しの文字で探す） */
-const GROUP_ICON: Record<string, string> = { 設備: "🛁", 買える: "🛒", その他: "✨", 公式ページに書いてある: "📄" };
+/* 見出し・項目の絵文字は 2026-12-24 にやめた（端末ごとに色と形が変わり、🚽 が2つ並ぶなど区別にも使えなかった。審査2）。項目は文字だけ */
 
 /** 「選択中」のチップと「すべて解除」で使う、全条件の平坦なリスト */
 const ALL_FEATURES: FeatureFilter[] = FEATURE_GROUPS.flatMap((g) => g.items);
@@ -142,13 +142,13 @@ const pillBase =
   "inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full text-[14px] font-medium border transition-colors duration-150 shrink-0 whitespace-nowrap";
 const cellBase =
   "w-full inline-flex items-center justify-start gap-1.5 min-h-[44px] px-3 rounded-xl " +
-  "text-[13px] sm:text-[14px] font-medium border transition-colors duration-150 text-left whitespace-nowrap";
+  "text-[14px] font-medium border transition-colors duration-150 text-left whitespace-nowrap";
 // 選んでも文字の太さは変えない（太くすると幅が変わり、折り返して段がずれる。2026-12-17）
 const pillActive = "bg-[#24201b] text-[#fffcf5] border-[#24201b]";
 const pillInactive = "bg-[#fffcf5] text-[#24201b] border-[#e2d9c8] hover:border-[#24201b]";
 /** バーの下の「選択中」チップ（明るい地）。押すとその条件だけ外れる */
 const chipBase =
-  "inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full bg-[#24201b] text-[#fffcf5] text-[13px] font-bold";
+  "inline-flex items-center gap-1 min-h-[44px] px-4 rounded-full bg-[#1c1915] text-white text-[14px] font-bold";
 /** 押しても0件になる条件。消さずに、押せない状態で件数だけ見せる。 */
 const pillEmpty = "bg-[#f5f0e6] text-[#776d61] border-[#ece4d5] cursor-not-allowed";
 
@@ -391,12 +391,12 @@ export default function FilterBar({
         key={key}
         data-feature={key}
         aria-pressed={selected}
-        aria-label={`${label.replace(/^\S+\s/, "")} ${n}件`}
+        aria-label={`${label} ${n}件`}
         disabled={disabled}
         onClick={() => toggleFeature(key)}
         className={`${cellBase} ${selected ? pillActive : disabled ? pillEmpty : pillInactive}`}
       >
-        {selected && <span aria-hidden="true" className="font-bold">✓</span>}
+        {selected && <Icon name="check" size={16} strokeWidth={2} className="shrink-0" />}
         <span className="truncate">{label}</span>
         <Count n={n} selected={selected} disabled={disabled} />
       </button>
@@ -415,7 +415,7 @@ export default function FilterBar({
           disabled={!hasConditions}
           aria-hidden={!hasConditions}
           tabIndex={hasConditions ? 0 : -1}
-          className={`shrink-0 min-h-[44px] rounded-lg px-2.5 text-[13px] font-semibold text-[#24201b] underline hover:bg-[#efe7d8] transition-colors ${hasConditions ? "" : "invisible"}`}
+          className={`shrink-0 min-h-[44px] rounded-full px-3 text-[14px] font-bold text-[#24201b] underline hover:bg-[#efe7d8] transition-colors ${hasConditions ? "" : "invisible"}`}
         >
           条件をリセット
         </button>
@@ -423,7 +423,7 @@ export default function FilterBar({
 
       {/* 並び順の切り替えは置かない（2026-12-17 しゅん「これいらん」）。一覧は既定の「ソロ専用が先」で並ぶ */}
       <div data-section="type">
-        <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">⛺ 種類</p>
+        <p className="text-[12px] font-bold text-[#5e5246] mb-2">種類</p>
         <div role="group" aria-label="施設の種類" className="grid grid-cols-2 gap-2">
           {(["campground", "wild"] as const).map((t) => {
             const on = typeTab === t;
@@ -450,7 +450,7 @@ export default function FilterBar({
 
       {!isWild && (<>
       <div data-section="area">
-        <p className="text-[12px] font-bold text-[#6a6156] mb-1.5">🗾 県</p>
+        <p className="text-[12px] font-bold text-[#5e5246] mb-2">県</p>
         {/* 格子にして、✓や件数で幅が変わっても折り返し位置が動かないようにする */}
         <div className="grid grid-cols-3 gap-2">
           {PREFECTURES.map((p) => {
@@ -474,7 +474,7 @@ export default function FilterBar({
 
       <div data-section="budget">
         <div className="flex items-baseline gap-2">
-          <span className="text-[12px] font-bold text-[#6a6156]">💴 予算（ひとり1泊の総額）</span>
+          <span className="text-[12px] font-bold text-[#5e5246]">予算（ひとり1泊の総額）</span>
           <span className="text-[14px] font-semibold text-[#24201b]">
             {budgetLabel}
             <span data-count className="ml-1.5 tabular-nums font-normal text-[#6a6156]">{budgetCount}件</span>
@@ -496,7 +496,7 @@ export default function FilterBar({
           aria-valuetext={`${filters.budgetMax === null ? "上限なし" : `${filters.budgetMax.toLocaleString()}円以下`}・${budgetCount}件`}
           className="mt-1 w-full h-11 cursor-pointer accent-[#24201b] bg-transparent"
         />
-        <div className="flex justify-between text-[11px] text-[#6a6156] -mt-1">
+        <div className="flex justify-between text-[12px] text-[#5e5246] -mt-1">
           <span>0円</span>
           <span>上限なし</span>
         </div>
@@ -513,7 +513,6 @@ export default function FilterBar({
       {FEATURE_GROUPS.map((group, gi) => (
         <div key={group.title} {...(gi === 0 ? { "data-section": "features" } : {})}>
           <div className="flex items-baseline gap-1 mb-1.5">
-          <span aria-hidden="true" className="text-[12px]">{GROUP_ICON[group.title]}</span>
           <p className="text-[12px] font-bold text-[#6a6156]">
             {group.title}
             {group.title === "設備" && <span className="ml-2 font-normal">※件数は公式で「あり」と確認できた施設だけ</span>}
@@ -554,19 +553,19 @@ export default function FilterBar({
         hidden={hideBar}
         className={`sticky top-0 z-30 h-14 ${BAR_BG} border-b border-[#e2d9c8]`}
       >
-        <div className="max-w-4xl mx-auto h-full px-4 md:px-8 flex items-center gap-2">
+        <div className="max-w-4xl lg:max-w-6xl mx-auto h-full px-4 md:px-8 flex items-center gap-2">
           <button
             ref={triggerRef}
             data-testid="filter-open"
             onClick={onFilterButton}
             aria-expanded={isDesktop ? panelOpen : showSheet}
             aria-controls={isDesktop ? "filter-panel" : "filter-sheet"}
-            className="shrink-0 inline-flex items-center gap-1.5 h-11 px-3 rounded-xl border border-[#24201b] bg-[#fffcf5] text-[#24201b] text-[14px] font-bold hover:bg-[#efe7d8] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-[#1c1915] bg-[#1c1915] text-white text-[14px] font-bold hover:bg-[#3d342b] transition-colors"
           >
-            <span aria-hidden="true">🔍</span>
+            <Icon name="filter" size={16} strokeWidth={1.8} />
             <span>絞り込み</span>
             {activeConditionCount > 0 && (
-              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-[#24201b] text-[#fffcf5] text-[12px] font-bold tabular-nums">
+              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-[#e8611f] text-[#1c1915] text-[12px] font-bold tabular-nums">
                 {activeConditionCount}
               </span>
             )}
@@ -579,20 +578,20 @@ export default function FilterBar({
               onClick={onMapOpen}
               onPointerEnter={() => void import("@/components/MapModal")}
               onFocus={() => void import("@/components/MapModal")}
-              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-3 rounded-xl border border-[#24201b] bg-[#24201b] text-[#fffcf5] text-[14px] font-bold"
+              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[14px] font-bold hover:bg-[#efe7d9] transition-colors"
             >
-              <span aria-hidden="true">🗺</span>
+              <Icon name="map" size={16} strokeWidth={1.7} />
               <span>地図で見る</span>
             </button>
           )}
           {savedCount > 0 && (
-            <Link href="/saved" aria-label={`保存した${savedCount}件を見る`} className="shrink-0 inline-flex items-center gap-1 h-11 px-3 rounded-xl border border-[#e2d9c8] bg-[#fffcf5] text-[14px] font-bold text-[#24201b]">
-              <span aria-hidden="true">★</span>{savedCount}
+            <Link href="/saved" aria-label={`保存した${savedCount}件を見る`} className="shrink-0 inline-flex items-center gap-1 h-11 px-3 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#1c1915] tabular-nums">
+              <Icon name="bookmark" size={16} strokeWidth={1.7} />{savedCount}
             </Link>
           )}
           <span
             data-testid="result-count"
-            className="ml-auto shrink-0 min-w-[64px] text-right text-[15px] font-bold text-[#24201b] tabular-nums whitespace-nowrap"
+            className="ml-auto shrink-0 min-w-[64px] text-right text-[16px] font-bold text-[#1c1915] tabular-nums whitespace-nowrap"
           >
             {isWild ? "野営地 " : ""}{total}件
           </span>
@@ -605,7 +604,7 @@ export default function FilterBar({
       */}
       {!hideBar && activeConditionCount > 0 && (
         <div data-testid="active-conditions" className="bg-[#f5f0e6] border-b border-[#e2d9c8]">
-          <div className="max-w-4xl mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center gap-1.5">
+          <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center gap-1.5">
             {filters.prefecture !== DEFAULT_FILTERS.prefecture && (
               <button type="button" onClick={() => set("prefecture", DEFAULT_FILTERS.prefecture)} aria-label={`${filters.prefecture} を外す`} className={chipBase}>
                 {filters.prefecture}<span aria-hidden="true">×</span>
@@ -617,11 +616,11 @@ export default function FilterBar({
               </button>
             )}
             {selectedFeatures.map(({ key, label }) => (
-              <button key={key} type="button" onClick={() => toggleFeature(key)} aria-label={`${label.replace(/^\S+\s/, "")} を外す`} className={chipBase}>
-                {label.replace(/^\S+\s/, "")}<span aria-hidden="true">×</span>
+              <button key={key} type="button" onClick={() => toggleFeature(key)} aria-label={`${label} を外す`} className={chipBase}>
+                {label}<span aria-hidden="true">×</span>
               </button>
             ))}
-            <button type="button" onClick={reset} className="min-h-[44px] px-2 text-[13px] font-semibold text-[#24201b] underline underline-offset-2">
+            <button type="button" onClick={reset} className="min-h-[44px] px-2 text-[14px] font-bold text-[#1c1915] underline underline-offset-2">
               すべて解除
             </button>
           </div>
@@ -636,7 +635,7 @@ export default function FilterBar({
           data-testid="filter-panel"
           className={`hidden md:block ${PANEL_BG} border-b border-[#e2d9c8] scroll-mt-14`}
         >
-          <div className="max-w-4xl mx-auto px-4 md:px-8 py-4">{panelBody}</div>
+          <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-4">{panelBody}</div>
         </div>
       )}
 
@@ -661,14 +660,14 @@ export default function FilterBar({
             className={`absolute inset-x-0 bottom-0 max-h-[85dvh] flex flex-col rounded-t-2xl ${SHEET_BG} border-t border-[#e2d9c8] outline-none`}
           >
             <div className="flex items-center justify-between px-4 h-14 border-b border-[#e2d9c8] shrink-0">
-              <p className="text-[16px] font-bold text-[#24201b]">絞り込み</p>
+              <p className="font-mincho text-[19px] leading-[1.4] text-[#1c1915]">絞り込み</p>
               <button
                 data-testid="filter-sheet-close"
                 onClick={closeSheet}
                 aria-label="閉じる"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[#24201b] text-[22px] hover:bg-[#efe7d8]"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[#1c1915] hover:bg-[#efe7d8]"
               >
-                ×
+                <Icon name="close" size={20} strokeWidth={1.8} />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4">{panelBody}</div>
@@ -684,7 +683,7 @@ export default function FilterBar({
                   if (closeOnApply) closeSheet();
                   else setApplying(true);
                 }}
-                className="w-full min-h-[48px] rounded-xl bg-[#24201b] text-[#fffcf5] text-[16px] font-bold disabled:opacity-80"
+                className="w-full min-h-[48px] rounded-full bg-[#1c1915] text-white text-[16px] font-bold disabled:opacity-80"
               >
                 {applying ? "表示しています…" : `${resultCount}件を表示`}
               </button>

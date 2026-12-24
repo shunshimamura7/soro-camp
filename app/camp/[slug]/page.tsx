@@ -1021,7 +1021,7 @@ export default async function CampDetailPage({
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         <div className="mx-auto flex max-w-[1080px] items-center gap-2 px-4 py-3.5">
-          <FavoriteButton slug={camp.slug} name={camp.name} variant="icon" />
+          <FavoriteButton slug={camp.slug} name={camp.name} variant="round" />
           {primary.label !== "Googleマップで開く" && (
             <a
               href={mapsUrl}

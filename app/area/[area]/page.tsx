@@ -81,21 +81,21 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 md:px-8 pt-4 sm:pt-8">
+    <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-4 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav aria-label="パンくずリスト" className="text-[13px] text-[#6b5d50] mb-2 flex gap-1 items-center">
-        <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#b5440e]">トップ</Link>
+      <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] mb-2 flex gap-1 items-center">
+        <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#a8400c]">トップ</Link>
         <span aria-hidden="true">›</span>
-        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] px-1 hover:text-[#b5440e]">{a.pref}県</Link>
+        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] px-1 hover:text-[#a8400c]">{a.pref}県</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{a.name}</span>
       </nav>
-      <h1 className="text-[22px] sm:text-3xl font-bold text-[#1c1814] leading-tight">
+      <h1 className="font-mincho text-[24px] md:text-[28px] leading-[1.4] text-[#1c1915]">
         {a.name}のソロキャンプ場 {a.camps.length}件
       </h1>
-      <p className="mt-3 text-[14px] leading-relaxed text-[#4a3f35]">
+      <p className="mt-3 max-w-[680px] text-[16px] leading-[1.8] text-[#3d342b]">
         {a.pref}県・{a.name}。料金を公式で確認できたのは{priced.length}件
-        {min !== null && <>（ソロ1名1泊の最安 <b className="text-[#1c1814]">{min.toLocaleString()}円〜</b>）</>}。
+        {min !== null && <>（ソロ1名1泊の最安 <b className="text-[#1c1915] tabular-nums">{min.toLocaleString()}円〜</b>）</>}。
         場内に風呂{n((c) => c.features.bath === true)}件・
         チェックイン時刻が公式にある{n((c) => Boolean(c.officialFacts?.checkin))}件・
         直火OK（一部含む）{n((c) => ["可", "一部可"].includes(c.officialFacts?.jikabi?.status ?? ""))}件・
@@ -104,22 +104,23 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       {others.length > 0 && (
         <nav aria-label={`${a.pref}県のほかのエリア`} className="mt-3 mb-5 flex flex-wrap gap-2">
           {others.map((x) => (
-            <Link key={x.slug} href={`/area/${x.slug}`} className="inline-flex items-center min-h-[44px] px-3 rounded-xl border border-[#d8d0c6] bg-white text-[13px] font-semibold text-[#4a3f35] hover:border-[#b5440e]">
+            <Link key={x.slug} href={`/area/${x.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
               {x.name}
             </Link>
           ))}
         </nav>
       )}
       <section aria-labelledby="area-list">
-        <h2 id="area-list" className="text-[18px] font-bold text-[#1c1814] mb-3">料金の安い順</h2>
+        <h2 id="area-list" className="font-mincho text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915] mb-1">料金の安い順</h2>
+        <p className="m-0 mb-3 text-[12px] text-[#5e5246]">料金はすべて、公式で確かめたひとり1泊の総額</p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
           {a.camps.map((c) => (
             <CampCard key={c.id} camp={c} headingLevel={3} />
           ))}
         </div>
       </section>
-      <p className="mt-6">
-        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-[#b5440e] underline hover:no-underline">
+      <p className="mt-8">
+        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] text-[14px] font-bold text-[#a8400c] underline hover:no-underline">
           {a.pref}県のソロキャンプ場をすべて見る
         </Link>
       </p>

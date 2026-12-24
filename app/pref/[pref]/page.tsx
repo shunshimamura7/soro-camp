@@ -79,31 +79,31 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 md:px-8 pt-4 sm:pt-8">
+    <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-4 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav aria-label="パンくずリスト" className="text-[13px] text-[#6b5d50] mb-2 flex gap-1 items-center">
-        <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#b5440e]">トップ</Link>
+      <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] mb-2 flex gap-1 items-center">
+        <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#a8400c]">トップ</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{name}県</span>
       </nav>
-      <h1 className="text-[22px] sm:text-3xl font-bold text-[#1c1814] leading-tight">
-        {name}県のソロキャンプ場 {camps.length}件<span className="block sm:inline text-[16px] sm:text-xl text-[#4a3f35] sm:ml-2">料金の安い順</span>
+      <h1 className="font-mincho text-[24px] md:text-[28px] leading-[1.4] text-[#1c1915]">
+        {name}県のソロキャンプ場 {camps.length}件<span className="block sm:inline font-sans font-bold text-[16px] text-[#5e5246] sm:ml-2">料金の安い順</span>
       </h1>
-      <p className="mt-3 text-[14px] leading-relaxed text-[#4a3f35]">
+      <p className="mt-3 max-w-[680px] text-[16px] leading-[1.8] text-[#3d342b]">
         料金を各施設の公式サイトで確認できたのは{priced.length}件
-        {min !== null && <>（ソロ1名1泊の最安 <b className="text-[#1c1814]">{min.toLocaleString()}円〜</b>、3,000円以下は{under3000}件）</>}。
+        {min !== null && <>（ソロ1名1泊の最安 <b className="text-[#1c1915] tabular-nums">{min.toLocaleString()}円〜</b>、3,000円以下は{under3000}件）</>}。
         場内に風呂があるのは{bath}件。料金が公式に載っていない施設は、安い順の後ろに「料金 要確認」として並べています。
       </p>
-      <p className="mt-2 text-[13px]">
+      <p className="mt-2 text-[14px]">
         {/* 絞り込みは一覧ページ /search（2026-12-17 からトップには一覧が無い）。この県を選んだ状態で開く */}
-        <Link href={`/search?pref=${pref}`} className="inline-flex items-center min-h-[44px] font-semibold text-[#b5440e] underline hover:no-underline">
+        <Link href={`/search?pref=${pref}`} className="inline-flex items-center min-h-[44px] font-bold text-[#a8400c] underline hover:no-underline">
           風呂・ペット可・予算などで絞り込む
         </Link>
       </p>
       {/* エリア別ページへ（5件以上のエリアだけ） */}
       <nav aria-label={`${name}県のエリア`} className="mt-1 flex flex-wrap gap-2">
         {AREAS.filter((a) => a.pref === name && camps.filter((c) => areaKey(c.area) === a.name).length >= 5).map((a) => (
-          <Link key={a.slug} href={`/area/${a.slug}`} className="inline-flex items-center min-h-[44px] px-3 rounded-xl border border-[#b5440e] bg-white text-[13px] font-semibold text-[#b5440e] hover:bg-[#fdf3ea]">
+          <Link key={a.slug} href={`/area/${a.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#1c1915] bg-transparent text-[14px] font-bold text-[#1c1915] hover:bg-[#efe7d9]">
             {a.name}（{camps.filter((c) => areaKey(c.area) === a.name).length}）
           </Link>
         ))}
@@ -112,14 +112,15 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
         {Object.entries(PREF_SLUG)
           .filter(([n]) => n !== name)
           .map(([n, s]) => (
-            <Link key={s} href={`/pref/${s}`} className="inline-flex items-center min-h-[44px] px-3 rounded-xl border border-[#d8d0c6] bg-white text-[13px] font-semibold text-[#4a3f35] hover:border-[#b5440e]">
+            <Link key={s} href={`/pref/${s}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
               {n}県
             </Link>
           ))}
       </nav>
 
       <section aria-labelledby="pref-list">
-        <h2 id="pref-list" className="text-[18px] font-bold text-[#1c1814] mb-3">キャンプ場 {camps.length}件（料金の安い順）</h2>
+        <h2 id="pref-list" className="font-mincho text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915] mb-1">キャンプ場 {camps.length}件（料金の安い順）</h2>
+        <p className="m-0 mb-3 text-[12px] text-[#5e5246]">料金はすべて、公式で確かめたひとり1泊の総額</p>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
           {camps.map((c) => (
             <CampCard key={c.id} camp={c} headingLevel={3} />
@@ -128,9 +129,9 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
       </section>
 
       {wild.length > 0 && (
-        <section id="wild" className="mt-10 scroll-mt-4">
-          <h2 className="text-[18px] font-bold text-[#1c1814] mb-1">{name}県の野営地 {wild.length}件</h2>
-          <p className="text-[13px] text-[#4a3f35] mb-3">管理者のいない場所です。注意事項を読んでから使ってください。初めての一人キャンプならキャンプ場をおすすめします。</p>
+        <section id="wild" className="mt-12 md:mt-[72px] scroll-mt-4">
+          <h2 className="font-mincho text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915] mb-2">{name}県の野営地 {wild.length}件</h2>
+          <p className="text-[14px] text-[#3d342b] mb-3">管理者のいない場所です。注意事項を読んでから使ってください。初めての一人キャンプならキャンプ場をおすすめします。</p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {wild.map((c) => (
               <CampCard key={c.id} camp={c} headingLevel={3} />

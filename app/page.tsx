@@ -1,7 +1,8 @@
-import { evidenceBackedCampgrounds, evidencePendingCampgrounds } from "@/lib/camp";
+import { evidenceBackedCampgrounds, evidencePendingCampgrounds, filterByType, hasComparablePrice, latestVerifiedDate } from "@/lib/camp";
+import { PREF_SLUG } from "@/lib/prefs";
 import { toLite } from "@/lib/lite";
 import { SITE_URL } from "@/lib/site";
-import HomeClient from "@/components/HomeClient";
+import HomeClient, { type TopStats } from "@/components/HomeClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -15,6 +16,22 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function HomePage() {
   const backed = evidenceBackedCampgrounds.map(toLite);
   const pending = evidencePendingCampgrounds.map(toLite);
+  /*
+    トップの数字（2026-12-24 審査1）。すべてビルド時にデータから数える（手で書くと更新し忘れる）。
+    掲載＝情報源を確認できたキャンプ場（野営地は別。ヒーローの「キャンプ場 ◯件」と同じ数）。
+    料金を公式で確認＝そのうち金額がある、または無料と確かめたもの（「要問合せ」は入れない）。
+    県の件数は県別ページ（/pref/…）の見出しと同じ数え方。0件の県はタイルを出さない
+  */
+  const camps = filterByType(evidenceBackedCampgrounds, "campground");
+  const stats: TopStats = {
+    listed: camps.length,
+    priceChecked: camps.filter(hasComparablePrice).length,
+    updated: latestVerifiedDate(),
+    prefs: Object.entries(PREF_SLUG)
+      .map(([name, slug]) => ({ slug, name, count: camps.filter((c) => c.prefecture === name).length }))
+      .filter((p) => p.count > 0)
+      .sort((a, b) => b.count - a.count),
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -26,7 +43,11 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HomeClient backed={backed} pending={pending} />
+      {/*
+        ヒーロー写真の <link rel="preload"> は置かない（2026-12-24）。置くと、ヘッダーの「/」へのリンクが先読みされたときに
+        ほかのページでもヒーロー写真（約105KB）を取りに行っていた。写真は HTML の <picture>（fetchPriority="high"）で十分早く見つかる
+      */}
+      <HomeClient backed={backed} pending={pending} stats={stats} />
     </>
   );
 }
