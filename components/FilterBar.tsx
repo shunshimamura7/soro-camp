@@ -46,6 +46,12 @@ type Props = {
   jumpOnApply?: boolean;
   /** 「◯件を表示」でシートを閉じるか（トップは閉じずに一覧ページへ移る。閉じると一瞬トップが見える） */
   closeOnApply?: boolean;
+  /**
+   * 地図の「絞り込み」から開いたか（2026-12-24 審査3・6）。true の間は決定ボタンが「地図で◯件を見る」になり、
+   * 決定・×・戻るで閉じたら onMapReturn を呼んで地図に戻る。PC のパネルにも同じボタンを出す
+   */
+  mapReturn?: boolean;
+  onMapReturn?: () => void;
 };
 
 /** 掲載している4県。データを画面側の JS に入れないため固定で持つ（2026-11-05）。県を増やしたらここも足す */
@@ -67,10 +73,25 @@ type FeatureFilter = { key: FeatureFilterKey; label: string };
 type FeatureGroup = { title: string; items: FeatureFilter[] };
 
 const FEATURE_GROUPS: FeatureGroup[] = [
+  /**
+   * よく使う6つを一番上に（2026-12-24 審査3：ソロ・直火・バイクがシートの一番下で、最初の画面には風呂・トイレしか見えなかった）。
+   * ラベルは切れない短さにする（以前は「通年営業（冬も）」「ソロ専用サイト・ソロ料金」など6個が「…」で切れていた）。
+   * 定義は見出しの横の注記に書く
+   */
+  {
+    title: "よく使う",
+    items: [
+      { key: "bath",     label: "風呂あり" },
+      { key: "soloSite", label: "ソロ用あり" },
+      { key: "jikabiOk", label: "直火OK" },
+      { key: "firewood", label: "薪を買える" },
+      { key: "yearRound", label: "通年営業" },
+      { key: "bikeOk",   label: "バイク可" },
+    ],
+  },
   {
     title: "設備",
     items: [
-      { key: "bath",          label: "風呂あり" },
       { key: "shower",        label: "シャワー" },
       { key: "westernToilet", label: "洋式トイレ" },
       { key: "warmToilet",    label: "温水洗浄トイレ" },
@@ -79,8 +100,13 @@ const FEATURE_GROUPS: FeatureGroup[] = [
   {
     title: "買える",
     items: [
-      { key: "firewood", label: "薪を買える" },
       { key: "shop",     label: "売店あり" },
+    ],
+  },
+  {
+    title: "料金",
+    items: [
+      { key: "priceChecked",  label: "料金確認済み" },
     ],
   },
   {
@@ -90,30 +116,35 @@ const FEATURE_GROUPS: FeatureGroup[] = [
       { key: "carIn",         label: "車横付け" },
       { key: "wifi",          label: "Wi-Fi" },
       { key: "noReservation", label: "予約不要" },
-      { key: "fishing",       label: "釣りができる" },
+      { key: "fishing",       label: "釣り可" },
       /**
        * `bath`（場内の入浴施設）とは別の条件。
        * 「近くに温泉がある」を風呂ありに混ぜると、**場内に風呂が無い施設が
        * 風呂ありで出てくる。**判定は `lib/camp.ts` の `FEATURE_PREDICATES` に1か所だけ。
        */
       { key: "nearbyOnsen",   label: "温泉15分以内" },
-      /** season が「通年」で始まるものだけ。営業期間が要確認の施設は入れない */
-      { key: "yearRound",     label: "通年営業（冬も）" },
-      { key: "priceChecked",  label: "料金を公式で確認済み" },
     ],
   },
   {
     title: "公式ページに書いてある",
     items: [
-      { key: "soloSite",     label: "ソロ専用サイト・ソロ料金" },
-      { key: "bikeOk",       label: "バイクで利用可" },
-      { key: "jikabiOk",     label: "直火OK（一部含む）" },
-      { key: "managerNight", label: "管理人が夜も常駐" },
-      { key: "womenOnly",    label: "女性専用の区画・設備" },
-      { key: "nightSafe",    label: "夜も安心（常駐・閉門・女性専用）" },
+      { key: "managerNight", label: "夜も管理人" },
+      { key: "womenOnly",    label: "女性専用あり" },
+      { key: "nightSafe",    label: "夜も安心" },
     ],
   },
 ];
+
+/** PC の6列格子でグループが占める幅と、その中の列数（Tailwind は文字列のまま書く必要がある） */
+const LG_SPAN: Record<number, string> = { 1: "lg:col-span-1", 2: "lg:col-span-2", 3: "lg:col-span-3", 6: "lg:col-span-6" };
+const LG_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 6: "lg:grid-cols-6" };
+
+/** 見出しの横の注記（短いラベルの正式な意味） */
+const GROUP_NOTES: Record<string, string> = {
+  よく使う: "ソロ用・直火・バイクは公式に書いてある施設だけ。通年＝冬も営業",
+  設備: "件数は公式で「あり」と確認できた施設だけ",
+  公式ページに書いてある: "夜も安心＝夜も管理人がいる・夜は門を閉める・女性専用のどれか。書いていない施設は「不可」ではありません",
+};
 
 /* 見出し・項目の絵文字は 2026-12-24 にやめた（端末ごとに色と形が変わり、🚽 が2つ並ぶなど区別にも使えなかった。審査2）。項目は文字だけ */
 
@@ -142,7 +173,7 @@ const pillBase =
   "inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full text-[14px] font-medium border transition-colors duration-150 shrink-0 whitespace-nowrap";
 const cellBase =
   "w-full inline-flex items-center justify-start gap-1.5 min-h-[44px] px-3 rounded-xl " +
-  "text-[14px] font-medium border transition-colors duration-150 text-left whitespace-nowrap";
+  "text-[14px] font-medium border transition-colors duration-150 text-left";
 // 選んでも文字の太さは変えない（太くすると幅が変わり、折り返して段がずれる。2026-12-17）
 const pillActive = "bg-[#24201b] text-[#fffcf5] border-[#24201b]";
 const pillInactive = "bg-[#fffcf5] text-[#24201b] border-[#e2d9c8] hover:border-[#24201b]";
@@ -195,6 +226,8 @@ export default function FilterBar({
   hideBar = false,
   jumpOnApply = true,
   closeOnApply = true,
+  mapReturn = false,
+  onMapReturn,
   camps,
 }: Props) {
   const isWild = typeTab === "wild";
@@ -223,6 +256,10 @@ export default function FilterBar({
     onApplyRef.current = onApply;
   });
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const mapReturnRef = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    mapReturnRef.current = mapReturn && onMapReturn ? onMapReturn : null;
+  });
 
   const set = <K extends keyof Filters>(key: K, val: Filters[K]) =>
     onFiltersChange({ ...filters, [key]: val });
@@ -251,7 +288,10 @@ export default function FilterBar({
   /** 戻るで閉じたとき（履歴はもう戻っている） */
   const closeSheetByBack = useCallback(() => {
     setSheetOpen(false);
-    triggerRef.current?.focus({ preventScroll: true });
+    const back = mapReturnRef.current;
+    // 地図から開いたときは、閉じたら地図に戻る（決定・×・背景・Esc・戻る のどれでも）
+    if (back) back();
+    else triggerRef.current?.focus({ preventScroll: true });
   }, []);
   /**
    * 端末・ブラウザの「戻る」でシートだけ閉じる（2026-12-24 審査3・7。以前はページごと前へ戻っていた）。
@@ -327,6 +367,24 @@ export default function FilterBar({
   }, [showSheet, closeSheet]);
 
   /**
+   * PC のパネル（2026-12-24 審査10）：開いたら最初の項目へフォーカスを入れ、Esc で閉じて「絞り込み」ボタンへ戻す。
+   * スマホのシートは上の処理のまま（ここは PC 幅のときだけ）
+   */
+  const showPanel = panelOpen && isDesktop;
+  useEffect(() => {
+    if (!showPanel) return;
+    const first = panelRef.current?.querySelector<HTMLElement>('button:not([disabled]):not([tabindex="-1"]), input');
+    first?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setPanelOpen(false);
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showPanel]);
+
+  /**
    * トップの検索バー・「01〜03」からの呼び出し（2026-12-17）。
    * PC はパネル、スマホはシートを開き、押された段（エリア／予算／こだわり）までスクロールする
    */
@@ -335,17 +393,29 @@ export default function FilterBar({
       const section = (e as CustomEvent<string>).detail;
       const desktop = window.matchMedia("(min-width: 768px)").matches;
       if (desktop) {
+        /*
+          PC（2026-12-24 審査1・3）：以前はトップのページの中（写真のずっと下）にパネルを開いて scrollIntoView していたため、
+          移る途中で画面が数千px流れ、1〜3秒白くなっていた。トップでは何も開かずにそのまま一覧ページへ移り
+          （移った先が ?open=1 でパネルを開く）、一覧ページではパネルがバーのすぐ下にあるので、一番上へ一瞬で戻すだけにする
+        */
+        if (onApplyRef.current) {
+          onApplyRef.current();
+          return;
+        }
         setPanelOpen(true);
-        onApplyRef.current?.(); // PC はパネルの下に一覧がすぐ出る（「表示」ボタンが無いため）
-      } else setSheetOpen(true);
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          const root = desktop ? panelRef.current : sheetRef.current;
-          if (desktop) root?.scrollIntoView({ block: "start" });
-          // 「種類」はいちばん上の段なので、シートの頭（説明と「条件をリセット」）から見せる
-          if (section !== "type") root?.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: "start" });
-        })
-      );
+        const html = document.documentElement;
+        const prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        html.style.scrollBehavior = prev;
+        return;
+      }
+      setSheetOpen(true);
+      // 「種類」はいちばん上の段なので、シートの頭（説明と「条件をリセット」）から見せる
+      if (section !== "type")
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => sheetRef.current?.querySelector(`[data-section="${section}"]`)?.scrollIntoView({ block: "start" }))
+        );
     };
     window.addEventListener("soro:open-filter", onOpen);
     return () => window.removeEventListener("soro:open-filter", onOpen);
@@ -397,7 +467,8 @@ export default function FilterBar({
         className={`${cellBase} ${selected ? pillActive : disabled ? pillEmpty : pillInactive}`}
       >
         {selected && <Icon name="check" size={16} strokeWidth={2} className="shrink-0" />}
-        <span className="truncate">{label}</span>
+        {/* 切らない（2026-12-24 審査3）。ラベルは短くしてあるので、狭い端末でも折り返しで収まる */}
+        <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
         <Count n={n} selected={selected} disabled={disabled} />
       </button>
     );
@@ -422,7 +493,9 @@ export default function FilterBar({
       </div>
 
       {/* 並び順の切り替えは置かない（2026-12-17 しゅん「これいらん」）。一覧は既定の「ソロ専用が先」で並ぶ */}
-      <div data-section="type">
+      {/* PC は「種類」と「県」を1段に並べてパネルを低くする（審査1：パネルが約990pxあり、最初のカードが画面外だった） */}
+      <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+      <div data-section="type" className="md:w-[280px] md:shrink-0">
         <p className="text-[12px] font-bold text-[#5e5246] mb-2">種類</p>
         <div role="group" aria-label="施設の種類" className="grid grid-cols-2 gap-2">
           {(["campground", "wild"] as const).map((t) => {
@@ -448,11 +521,11 @@ export default function FilterBar({
         )}
       </div>
 
-      {!isWild && (<>
-      <div data-section="area">
+      {!isWild && (
+      <div data-section="area" className="md:flex-1 md:min-w-0">
         <p className="text-[12px] font-bold text-[#5e5246] mb-2">県</p>
         {/* 格子にして、✓や件数で幅が変わっても折り返し位置が動かないようにする */}
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 lg:grid-cols-6 gap-2">
           {PREFECTURES.map((p) => {
             const selected = filters.prefecture === p;
             const n = countWith({ prefecture: p });
@@ -472,8 +545,12 @@ export default function FilterBar({
         </div>
       </div>
 
-      <div data-section="budget">
-        <div className="flex items-baseline gap-2">
+      )}
+      </div>
+
+      {!isWild && (<>
+      <div data-section="budget" className="lg:flex lg:items-center lg:gap-6">
+        <div className="flex items-baseline gap-2 lg:w-[280px] lg:shrink-0">
           <span className="text-[12px] font-bold text-[#5e5246]">予算（ひとり1泊の総額）</span>
           <span className="text-[14px] font-semibold text-[#24201b]">
             {budgetLabel}
@@ -494,9 +571,9 @@ export default function FilterBar({
           }}
           aria-label="予算の上限（ソロ1名1泊の総額）"
           aria-valuetext={`${filters.budgetMax === null ? "上限なし" : `${filters.budgetMax.toLocaleString()}円以下`}・${budgetCount}件`}
-          className="mt-1 w-full h-11 cursor-pointer accent-[#24201b] bg-transparent"
+          className="mt-1 lg:mt-0 w-full h-11 cursor-pointer accent-[#24201b] bg-transparent"
         />
-        <div className="flex justify-between text-[12px] text-[#5e5246] -mt-1">
+        <div className="flex justify-between text-[12px] text-[#5e5246] -mt-1 lg:hidden">
           <span>0円</span>
           <span>上限なし</span>
         </div>
@@ -510,20 +587,24 @@ export default function FilterBar({
         こだわり条件。**幅360pxで2列**、sm 以上で3列。
         折りたたみをやめて全部出す（畳むと、そこに条件があること自体が見えない）。
       */}
+      {/*
+        PC（1024px 以上）はグループを6列の格子に並べ、小さいグループ（設備3・買える1・料金1）を1段にまとめる（審査1：パネルが高く、最初のカードが画面外）
+      */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-6 lg:gap-x-2 lg:gap-y-4">
       {FEATURE_GROUPS.map((group, gi) => (
-        <div key={group.title} {...(gi === 0 ? { "data-section": "features" } : {})}>
+        <div key={group.title} className={LG_SPAN[group.items.length] ?? "lg:col-span-6"} {...(gi === 0 ? { "data-section": "features" } : {})}>
           <div className="flex items-baseline gap-1 mb-1.5">
           <p className="text-[12px] font-bold text-[#6a6156]">
             {group.title}
-            {group.title === "設備" && <span className="ml-2 font-normal">※件数は公式で「あり」と確認できた施設だけ</span>}
-            {group.title === "公式ページに書いてある" && <span className="ml-2 font-normal">※公式の文章にはっきり書いてある施設だけ。書いていない施設は「不可」ではありません</span>}
+            {GROUP_NOTES[group.title] && <span className="ml-2 font-normal">※{GROUP_NOTES[group.title]}</span>}
           </p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 sm:gap-2">
+          <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 ${LG_COLS[group.items.length] ?? "lg:grid-cols-6"} gap-1.5 sm:gap-2`}>
             {group.items.map(renderFeature)}
           </div>
         </div>
       ))}
+      </div>
 
       <p className="text-[12px] leading-relaxed text-[#6a6156]">
         予算は、ソロ1名が実際に払う総額の最安額で絞り込みます。
@@ -535,6 +616,7 @@ export default function FilterBar({
         )}
         {" "}
         設備は、公式情報で「あり」と確認できた施設だけが該当します（未確認は含みません）。
+        料金確認済みは、公式で料金（無料を含む）を確かめた施設です。
       </p>
       </>)}
     </div>
@@ -635,7 +717,25 @@ export default function FilterBar({
           data-testid="filter-panel"
           className={`hidden md:block ${PANEL_BG} border-b border-[#e2d9c8] scroll-mt-14`}
         >
-          <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-4">{panelBody}</div>
+          <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-4">
+            {panelBody}
+            {/* 地図から開いたときだけ：地図に戻るボタン（PC のパネルは条件を押すとすぐ一覧が変わるので、ふだんは決定ボタンが無い） */}
+            {mapReturn && onMapReturn && (
+              <div className="mt-4 flex justify-end">
+                <button
+                  type="button"
+                  data-testid="filter-panel-map"
+                  onClick={() => {
+                    setPanelOpen(false);
+                    onMapReturn();
+                  }}
+                  className="min-h-[48px] px-6 rounded-full bg-[#1c1915] text-white text-[16px] font-bold inline-flex items-center gap-2"
+                >
+                  <Icon name="map" size={20} strokeWidth={1.6} />地図で{resultCount}件を見る
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -676,7 +776,8 @@ export default function FilterBar({
                 data-testid="filter-sheet-apply"
                 disabled={applying}
                 onClick={() => {
-                  jumpToListRef.current = jumpOnApply;
+                  // 地図に戻るときは一覧の頭へ飛ばない
+                  jumpToListRef.current = jumpOnApply && !mapReturn;
                   // トップは一覧ページへ移る（router.replace で積んだ履歴を上書きする）ので、戻さずに手放す
                   if (!closeOnApply) sheetHistory.forget();
                   onApply?.();
@@ -685,7 +786,7 @@ export default function FilterBar({
                 }}
                 className="w-full min-h-[48px] rounded-full bg-[#1c1915] text-white text-[16px] font-bold disabled:opacity-80"
               >
-                {applying ? "表示しています…" : `${resultCount}件を表示`}
+                {applying ? "表示しています…" : mapReturn ? `地図で${resultCount}件を見る` : `${resultCount}件を表示`}
               </button>
             </div>
           </div>

@@ -295,3 +295,39 @@
 .mm-root .maplibregl-ctrl-top-left .maplibregl-ctrl-attrib { margin: 8px 0 0 8px; }
 /* 現在地は MapLibre の仕組みだけ使い、ボタンは右下の自前の丸にする */
 .mm-root .maplibregl-ctrl-bottom-right { display: none; }
+
+/* 重なる料金札は点にする（2026-12-24 審査6。lib/map-cluster.ts の declutter）。料金が分かっている点は白地に炭の縁で、料金未確認の点（ember）と見分ける */
+.mm-pin.has-price.is-squeezed { width: 28px; height: 28px; }
+.mm-pin.has-price.is-squeezed span { display: none; }
+.mm-pin.has-price.is-squeezed::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fffdf8;
+  border: 2px solid #1c1915;
+}
+.mm-root.is-dark .mm-pin.has-price.is-squeezed::after { background: #1c1915; border-color: #fffdf8; }
+
+/* 読み込み中は下端の真ん中に小さく（ピンは先に出るので、地図の真ん中を隠さない） */
+.mm-status.is-loading { justify-content: flex-end; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+
+/* 現在地が使えなかった時の一言 */
+.mm-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  max-width: calc(100% - 96px);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: #1c1915;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  z-index: 15;
+}
+@media (max-width: 767px) {
+  .mm-toast { left: 12px; right: 68px; transform: none; max-width: none; border-radius: 8px; }
+}

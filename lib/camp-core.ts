@@ -1,4 +1,5 @@
 import type { Campground } from "./types";
+import { parseSeason, inSeason } from "./season";
 
 /**
  * データ（data/campgrounds.json）を読まない判定・絞り込み・並べ替え（2026-11-05 分離）。
@@ -244,8 +245,12 @@ const FEATURE_PREDICATES: Record<FeatureFilterKey, (c: Campground) => boolean> =
    * 「要確認」は通年に入れない（未確認を混ぜない）。定休日つきの「通年（火曜定休）」は入る。
    */
   yearRound:     (c) => c.season.startsWith("通年"),
-  /** 料金を公式で確認でき、金額が出ているもの（2026-11-05 審査2回目。要問合せ・未確認は入れない） */
-  priceChecked:  (c) => c.priceVerified === true && c.priceMin > 0,
+  /**
+   * 料金を公式で確認できたもの（2026-11-05 審査2回目。要問合せ・未確認は入れない）。
+   * 2026-12-24 審査3：トップの数字（app/page.tsx の hasComparablePrice）と食い違っていた（389 と 387。無料と確かめた2件）。
+   * 同じ判定（金額がある、または無料と確かめた）にそろえる
+   */
+  priceChecked:  (c) => hasComparablePrice(c),
   /**
    * ここから下は公式ページの原文から抜き出した記述（data/official-facts-*.json）で判定する。
    * 原文に書いてあるものだけが該当。書いていない施設は「不可」ではなく「記載なし」。
@@ -391,10 +396,23 @@ export function countByType(camps: Campground[]): { campground: number; wild: nu
   };
 }
 
+/**
+ * 既定の並びで後ろへ回す「今月は休業期間」の施設か（2026-12-24 審査4・8）。
+ * カードの「◯月は休業期間」の札（components/OffSeasonChip.tsx）と同じ判定：月の範囲が読めて certain、かつ今月が範囲外。
+ * month は閲覧時の月（1〜12）。0 や未指定なら誰も後ろへ回さない（静的書き出しの時点では月を決めない）
+ */
+export function isOffSeasonNow(camp: Campground, month: number | undefined): boolean {
+  if (!month) return false;
+  const s = parseSeason(camp.season);
+  return s.kind === "range" && s.certain && !inSeason(s.from, s.to, month);
+}
+
 export function filterAndSort(
   camps: Campground[],
   filters: Filters,
-  sort: SortKey
+  sort: SortKey,
+  /** 閲覧時の月。既定の並び（soloScore）でだけ、今月が休業期間の施設を後ろへ回す */
+  month?: number
 ): Campground[] {
   let result = camps.filter((c) => matchesFilters(c, filters));
 
@@ -420,6 +438,9 @@ export function filterAndSort(
       }
       case "soloScore":
       default: {
+        // 今月が休業期間と確実に分かる施設は後ろへ（並び替えの切り替えUIは付けない。順番の中身だけ）
+        const offDiff = Number(isOffSeasonNow(a, month)) - Number(isOffSeasonNow(b, month));
+        if (offDiff !== 0) return offDiff;
         /**
          * **ソロ専用が先**（既定・2026-12-17 見直し。旧名「情報が確かな順」はしゅん「変」。「ソロ向け」は test-filters が禁じている語なので使わない）。
          * ソロの人が見るサイトなので、ソロで泊まりやすいことが公式で分かる施設から並べる。

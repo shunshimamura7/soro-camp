@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo, useEffect, useLayoutEffect, useRef, startTransition, useTransition } from "react";
+import { Fragment, useState, useMemo, useEffect, useLayoutEffect, useRef, startTransition, useTransition } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { filterAndSort, filterByType, countByType, countMatching, DEFAULT_FILTERS, FEATURE_FILTER_KEYS } from "@/lib/camp-core";
+import { filterAndSort, filterByType, countByType, countMatching, isOffSeasonNow, DEFAULT_FILTERS, FEATURE_FILTER_KEYS } from "@/lib/camp-core";
 import { PREF_SLUG, PREF_BY_SLUG } from "@/lib/prefs";
 import type { Filters, SortKey, TypeTab } from "@/lib/camp-core";
 import type { Campground } from "@/lib/types";
@@ -52,7 +52,7 @@ export type TopStats = {
  * トップの「◯件を表示」から移ってきたときの条件（ページをまたいで残る印）。
  * 移った先はこれで最初から絞り込んだ状態で描く（URL から読み直すまでの一瞬、全件が見えていた）。一番上へ戻すのにも使う
  */
-const arrivedFromTop: { current: null | { filters: Filters; sort: SortKey; typeTab: TypeTab } } = { current: null };
+const arrivedFromTop: { current: null | { filters: Filters; sort: SortKey; typeTab: TypeTab; fromMap?: boolean } } = { current: null };
 
 /** 条件を URL のクエリにする（/search で復元できる形） */
 function buildQuery(filters: Filters, sort: SortKey, typeTab: TypeTab): string {
@@ -75,6 +75,22 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
   const [sort, setSort] = useState<SortKey>(arrived?.sort ?? "soloScore");
   const [typeTab, setTypeTab] = useState<TypeTab>(arrived?.typeTab ?? "campground");
   const [mapOpen, setMapOpen] = useState(false);
+  /**
+   * 地図の「絞り込み」から絞り込みを開いたか（2026-12-24 審査3・6）。決定・×・戻るで地図に戻す。
+   * トップの地図から来て一覧ページへ移ったときは、移った先で続きをする（スマホは地図を開く、PC はパネルに「地図で◯件を見る」）
+   */
+  const [fromMap, setFromMapState] = useState(false);
+  /** 同じ瞬間に読む所（トップの goResults）があるので ref にも持つ */
+  const fromMapRef = useRef(false);
+  const setFromMap = (v: boolean) => {
+    fromMapRef.current = v;
+    setFromMapState(v);
+  };
+  /**
+   * 閲覧時の月（2026-12-24 審査4・8）。既定の並びで、今月が休業期間と確実に分かる施設を後ろへ回すのに使う。
+   * 静的書き出しの HTML は月を決めずに作り（0）、条件の復元と同じ所で入れる（復元が済むまで一覧は隠れているので、並びが入れ替わる様子は見えない）
+   */
+  const [month, setMonth] = useState(0);
   const [showEvidencePending, setShowEvidencePending] = useState(false);
   const [onlyFavs, setOnlyFavs] = useState(false);
   const [limit, setLimit] = useState(PAGE);
@@ -102,7 +118,15 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
    * キャンプ場側で「風呂あり」を選んだまま野営地へ切り替えると、原因の見えない0件になっていた）
    */
   const effectiveFilters = typeTab === "wild" ? DEFAULT_FILTERS : filters;
-  const results = useMemo(() => filterAndSort(scopedCamps, effectiveFilters, sort), [scopedCamps, effectiveFilters, sort]);
+  const results = useMemo(() => filterAndSort(scopedCamps, effectiveFilters, sort, month), [scopedCamps, effectiveFilters, sort, month]);
+  /** 今月が休業期間の施設が始まる位置（既定の並びのとき、その手前に区切りを1行出す）。無ければ -1 */
+  const offSeasonFrom = useMemo(() => {
+    if (sort !== "soloScore" || !month) return -1;
+    const i = results.findIndex((c) => isOffSeasonNow(c, month));
+    return i > 0 ? i : -1;
+  }, [results, sort, month]);
+  /** カードの設備の行で先頭に出す、絞り込み中の条件 */
+  const activeFeatureKeys = useMemo(() => FEATURE_FILTER_KEYS.filter((k) => effectiveFilters[k]), [effectiveFilters]);
 
 
   /**
@@ -126,7 +150,8 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
     if (isTop) return;
     const html = document.documentElement;
     if (!restoreDone) {
-      if (window.location.search) html.dataset.restoring = "1";
+      // 条件が無くても付ける（今月休業の施設を後ろへ回す並び替えが、復元と同時に入るため）
+      html.dataset.restoring = "1";
       return;
     }
     delete html.dataset.restoring;
@@ -159,7 +184,13 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
       return;
     }
     restored.current = true;
+    setMonth(new Date().getMonth() + 1);
     setRestoreDone(true);
+    // トップの地図の「絞り込み」から来た：スマホは地図を開き直す。PC はパネルに「地図で◯件を見る」を出す（?open=1 でパネルが開く）
+    if (arrived?.fromMap) {
+      if (q.get("open")) setFromMap(true);
+      else setMapOpen(true);
+    }
     // トップ（PC）の「どこでキャンプする？」から来たら、パネルを開いておく
     if (q.get("open")) requestAnimationFrame(() => window.dispatchEvent(new CustomEvent("soro:open-filter", { detail: "type" })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -215,7 +246,7 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
     const s2 = params.toString();
     // シートは閉じずに、そのまま一覧ページへ移る（2026-12-17 しゅん「押す→すぐ切り替わらない。一瞬おかしい」）。
     // 先にシートを閉じると、トップの写真が一瞬見えてから切り替わっていた。移った先は一番上から見せる（下の arrivedFromTop）
-    arrivedFromTop.current = { filters, sort, typeTab };
+    arrivedFromTop.current = { filters, sort, typeTab, fromMap: fromMapRef.current };
     const href = s2 ? `/search?${s2}` : "/search";
     // シートから来たときは、シートの履歴を一覧ページで上書きする（戻る1回でトップへ。シートの分で止まらない）
     if (overlaysInHistory().length > 0) router.replace(href, { scroll: false });
@@ -351,6 +382,27 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
   /** トップの検索バー・「01〜03」から絞り込みを開く。FilterBar が受け取って、該当の段までスクロールする */
   const openFilter = (section: "type" | "area" | "budget" | "features") =>
     window.dispatchEvent(new CustomEvent("soro:open-filter", { detail: section }));
+
+  /**
+   * 絞り込みを閉じたあと地図を開き直す。×や「◯件を表示」で閉じたときは、シートの分の履歴を戻している最中なので、
+   * 戻りきってから開く（先に開くと、地図の分の履歴まで戻されて閉じてしまう）
+   */
+  const reopenMap = () => {
+    setFromMap(false);
+    if (!overlaysInHistory().includes("filter")) {
+      setMapOpen(true);
+      return;
+    }
+    let fired = false;
+    const fire = () => {
+      if (fired) return;
+      fired = true;
+      window.removeEventListener("popstate", fire);
+      setMapOpen(true);
+    };
+    window.addEventListener("popstate", fire);
+    setTimeout(fire, 500);
+  };
 
   const closeMap = () => {
     setMapOpen(false);
@@ -520,6 +572,8 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
         jumpOnApply={!isTop}
         closeOnApply={!isTop}
         hideBar={isTop}
+        mapReturn={fromMap}
+        onMapReturn={reopenMap}
         typeCounts={typeCounts}
         savedCount={favCount}
       />
@@ -587,13 +641,20 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
             {typeTab !== "wild" && <p className="m-0 mb-3 text-[12px] text-[#5e5246]">料金はすべて、公式で確かめたひとり1泊の総額</p>}
             {/* 条件の復元中は一覧を隠し（場所は取ったまま）、同じ位置に骨組みを出す（globals.css html[data-restoring]） */}
             <div data-list-grid className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-              {results.slice(0, limit).map((camp) => (
-                <CampCard key={camp.id} camp={camp} bathFilterActive={filters.bath} />
+              {results.slice(0, limit).map((camp, i) => (
+                <Fragment key={camp.id}>
+                  {i === offSeasonFrom && (
+                    <p data-offseason-divider className="col-span-full m-0 pt-4 text-[14px] text-[#5e5246] border-t border-[#e2d9c8]">
+                      ここから下は、{month}月が休業期間の施設
+                    </p>
+                  )}
+                  <CampCard camp={camp} activeFilters={activeFeatureKeys} />
+                </Fragment>
               ))}
             </div>
             <div data-list-skeleton aria-hidden="true" className="absolute inset-x-0 top-0 hidden grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[246px] rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-4">
+                <div key={i} className="h-[240px] rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-4">
                   {i === 0 && <p className="text-[14px] text-[#5e5246]">読み込み中…</p>}
                 </div>
               ))}
@@ -637,7 +698,10 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
           onClose={closeMap}
           filters={filters}
           typeTab={typeTab}
-          onOpenFilters={() => openFilter("type")}
+          onOpenFilters={() => {
+            setFromMap(true);
+            openFilter("type");
+          }}
         />
       )}
     </>
