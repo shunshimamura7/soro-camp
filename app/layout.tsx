@@ -93,13 +93,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ヘッダー（2026-12-24 リニューアル見本 Main.dc.html）。羅針盤の線アイコン＋明朝19pxのサイト名、右に「このサイトについて」と保存。
           左右の余白と幅は、ページごとの本文にそろえる（components/HeaderWidth.tsx。2026-12-24）
         */}
+        {/* ヘッダーとフッターのリンクは先読みしない。トップ・一覧は全施設のデータ（約120KB）を持つので、どのページでも先読みで重くなっていた（2026-12-24 再審査10） */}
         <header className="border-b border-[#e2d9c8] bg-[#f5f0e6] pt-[env(safe-area-inset-top)]">
           <HeaderWidth>
-            <Link href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1915] hover:text-[#a8400c] transition-colors">
+            <Link prefetch={false} href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1915] hover:text-[#a8400c] transition-colors">
               <Icon name="compass" size={20} strokeWidth={1.8} className="shrink-0 text-[#e8611f]" />
               <span className="font-mincho text-[19px] leading-[1.4] whitespace-nowrap">ソロキャン羅針盤</span>
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/about"
               className="shrink-0 inline-flex items-center min-h-[44px] px-2 text-[14px] font-bold text-[#1c1915] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#1c1915] transition-colors"
             >
@@ -107,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="sm:hidden">サイトについて</span>
               <span className="hidden sm:inline">このサイトについて</span>
             </Link>
-            <Link href="/saved" aria-label="保存したキャンプ場" className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#1c1915] hover:text-[#a8400c]">
+            <Link prefetch={false} href="/saved" aria-label="保存したキャンプ場" className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#1c1915] hover:text-[#a8400c]">
               <Icon name="bookmark" size={20} strokeWidth={1.6} />
             </Link>
           </HeaderWidth>
@@ -132,24 +133,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <h2 id="ft-pref" className="m-0 mb-1 text-[12px] font-bold text-[#5e5246]">都県から探す</h2>
                 <ul className="m-0 p-0 list-none">
                   {FOOTER_PREFS.map(([slug, name]) => (
-                    <li key={slug}><Link href={`/pref/${slug}`} className={FOOT_LINK}>{name}</Link></li>
+                    <li key={slug}><Link prefetch={false} href={`/pref/${slug}`} className={FOOT_LINK}>{name}</Link></li>
                   ))}
                 </ul>
               </nav>
               <nav aria-labelledby="ft-site" className="md:order-last">
                 <h2 id="ft-site" className="m-0 mb-1 text-[12px] font-bold text-[#5e5246]">このサイト</h2>
                 <ul className="m-0 p-0 list-none">
-                  <li><Link href="/search" className={FOOT_LINK}>条件で探す</Link></li>
-                  <li><Link href="/updates" className={FOOT_LINK}>最近確認した施設</Link></li>
-                  <li><Link href="/saved" className={FOOT_LINK}>保存したキャンプ場</Link></li>
-                  <li><Link href="/about" className={FOOT_LINK}>このサイトについて</Link></li>
+                  <li><Link prefetch={false} href="/search" className={FOOT_LINK}>条件で探す</Link></li>
+                  <li><Link prefetch={false} href="/updates" className={FOOT_LINK}>最近確認した施設</Link></li>
+                  <li><Link prefetch={false} href="/saved" className={FOOT_LINK}>保存したキャンプ場</Link></li>
+                  <li><Link prefetch={false} href="/about" className={FOOT_LINK}>このサイトについて</Link></li>
                 </ul>
               </nav>
               <nav aria-labelledby="ft-area" className="col-span-2 md:col-span-1">
                 <h2 id="ft-area" className="m-0 mb-1 text-[12px] font-bold text-[#5e5246]">エリアから探す</h2>
                 <ul className="m-0 p-0 list-none grid grid-cols-2 sm:grid-cols-3 gap-x-6">
                   {footerAreas.map((a) => (
-                    <li key={a.slug}><Link href={`/area/${a.slug}`} className={FOOT_LINK}>{a.name}<span className="ml-1 text-[12px] text-[#5e5246]">{prefFull(a.pref)}</span></Link></li>
+                    <li key={a.slug}><Link prefetch={false} href={`/area/${a.slug}`} className={FOOT_LINK}>{a.name}<span className="ml-1 text-[12px] text-[#5e5246]">{prefFull(a.pref)}</span></Link></li>
                   ))}
                 </ul>
               </nav>

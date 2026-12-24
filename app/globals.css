@@ -27,7 +27,8 @@ body {
 
 /* キーボード操作のフォーカスを、明るい背景でも炭色の帯の上でも見えるようにする（審査員6） */
 :focus-visible {
-  outline: 3px solid #e8611f;
+  /* #e8611f は地 #f5f0e6 で 3.0:1 ちょうど。#b5440e で 5:1 を超える（2026-12-24 再審査10） */
+  outline: 3px solid #b5440e;
   outline-offset: 2px;
 }
 
