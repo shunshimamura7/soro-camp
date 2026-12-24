@@ -17,5 +17,20 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   const backed = evidenceBackedCampgrounds.map(toLite);
   const pending = evidencePendingCampgrounds.map(toLite);
-  return <HomeClient backed={backed} pending={pending} mode="results" />;
+  return (
+    <>
+      {/*
+        条件つき（?pref=… など）で開いたら、一覧を描く前に <html data-restoring> を付ける（2026-12-24 審査10）。
+        条件の復元が終わると HomeClient が外す。画面側の JS が動かなかったときのため、8秒で自動で外す
+        （遅い回線で JS の読み込みが3秒を超えても全件が一瞬出ないよう、審査の「3秒」より長くした）
+      */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){if(!location.search)return;var h=document.documentElement;h.setAttribute('data-restoring','1');setTimeout(function(){h.removeAttribute('data-restoring')},8000)})();",
+        }}
+      />
+      <HomeClient backed={backed} pending={pending} mode="results" />
+    </>
+  );
 }

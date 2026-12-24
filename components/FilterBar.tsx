@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   countMatching,
+  hasComparablePrice,
   hasActiveConditions,
   DEFAULT_FILTERS,
   BUDGET_LIMIT,
   BUDGET_STEP,
 } from "@/lib/camp-core";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useOverlayHistory, overlaysInHistory } from "@/lib/useOverlayHistory";
 import type { FeatureFilterKey, Filters, SortKey } from "@/lib/camp-core";
 import type { Campground } from "@/lib/types";
 
@@ -243,13 +245,29 @@ export default function FilterBar({
     (filters.prefecture !== DEFAULT_FILTERS.prefecture ? 1 : 0) +
     (filters.budgetMax !== null ? 1 : 0);
 
-  const closeSheet = useCallback(() => {
+  // PC 幅ではシートを出さない（PC はパネルで見せる）。幅が変わったらシートは消え、ロックも外れる
+  const showSheet = sheetOpen && !isDesktop;
+
+  /** 戻るで閉じたとき（履歴はもう戻っている） */
+  const closeSheetByBack = useCallback(() => {
     setSheetOpen(false);
     triggerRef.current?.focus({ preventScroll: true });
   }, []);
-
-  // PC 幅ではシートを出さない（PC はパネルで見せる）。幅が変わったらシートは消え、ロックも外れる
-  const showSheet = sheetOpen && !isDesktop;
+  /**
+   * 端末・ブラウザの「戻る」でシートだけ閉じる（2026-12-24 審査3・7。以前はページごと前へ戻っていた）。
+   * 進むでこの履歴に戻ってきたら開き直す
+   */
+  const sheetHistory = useOverlayHistory("filter", showSheet, closeSheetByBack, () => setSheetOpen(true));
+  const releaseSheet = sheetHistory.release;
+  /** ×・背景・Esc・「◯件を表示」で閉じるとき。積んだ履歴も消す（あとで戻るを2回押さないと離れない、を防ぐ） */
+  const closeSheet = useCallback(() => {
+    releaseSheet();
+    closeSheetByBack();
+  }, [releaseSheet, closeSheetByBack]);
+  /** 詳細などから戻ってきたら、開いていたシートを開き直す（履歴はもう積んである） */
+  useEffect(() => {
+    if (overlaysInHistory().includes("filter") && !window.matchMedia("(min-width: 768px)").matches) setSheetOpen(true);
+  }, []);
   // シート表示中は Tab をシートの中で循環させる（背景のカードへ抜けていた。審査員6）
   useFocusTrap(sheetRef, showSheet);
 
@@ -359,7 +377,8 @@ export default function FilterBar({
   const budgetCount = countWith({ budgetMax: filters.budgetMax });
   // 予算で絞ると、料金を確認できていない施設は候補から外れる。
   // 黙って減らすと「なぜ減ったのか」が分からないので、件数を出して理由を書く。
-  const priceUnverified = camps.filter((c) => c.priceVerified !== true).length;
+  // 「要問合せ」（金額が書いていない）も同じく外れるので数に入れる（2026-12-24）
+  const priceUnverified = camps.filter((c) => !hasComparablePrice(c)).length;
 
   /** グリッドの1マス。押すとその条件が入り、数字は「押したあとの件数」 */
   const renderFeature = ({ key, label }: FeatureFilter) => {
@@ -512,7 +531,7 @@ export default function FilterBar({
         {filters.budgetMax !== null && priceUnverified > 0 && (
           <span className="text-[#8f330a]">
             {" "}
-            料金を確認できていない{priceUnverified}件は、予算で絞ると候補から外れます。
+            料金を確認できていない・要問合せの{priceUnverified}件は、予算で絞ると候補から外れます。
           </span>
         )}
         {" "}
@@ -573,7 +592,7 @@ export default function FilterBar({
           )}
           <span
             data-testid="result-count"
-            className="ml-auto shrink-0 text-[15px] font-bold text-[#24201b] tabular-nums whitespace-nowrap"
+            className="ml-auto shrink-0 min-w-[64px] text-right text-[15px] font-bold text-[#24201b] tabular-nums whitespace-nowrap"
           >
             {isWild ? "野営地 " : ""}{total}件
           </span>
@@ -659,6 +678,8 @@ export default function FilterBar({
                 disabled={applying}
                 onClick={() => {
                   jumpToListRef.current = jumpOnApply;
+                  // トップは一覧ページへ移る（router.replace で積んだ履歴を上書きする）ので、戻さずに手放す
+                  if (!closeOnApply) sheetHistory.forget();
                   onApply?.();
                   if (closeOnApply) closeSheet();
                   else setApplying(true);

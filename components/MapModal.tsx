@@ -3,6 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useFocusTrap } from "@/lib/useFocusTrap";
+import { useOverlayHistory, overlayState } from "@/lib/useOverlayHistory";
 import { hasEvidence, hasUsableCoord, hasVerifiedScores, isToleratedWildSite } from "@/lib/camp-core";
 import { nearbyBathUrl, nearbyShoppingUrl } from "@/lib/maps";
 import { createPortal } from "react-dom";
@@ -66,21 +67,50 @@ export default function MapModal({ camps, onClose }: Props) {
     setPanelOpen(true);
   }, []);
 
-  const closePanel = useCallback(() => {
+  /** 戻るで閉じたとき（履歴はもう戻っている） */
+  const closePanelByBack = useCallback(() => {
     setPanelOpen(false);
     setTimeout(() => setSelected(null), 260);
   }, []);
+
+  /**
+   * 端末・ブラウザの「戻る」（2026-12-24 審査6・7）。地図を開いたら1つ、ピンのシートを開いたらもう1つ積む。
+   * 1回目の戻るでピンのシート、2回目で地図が閉じる。以前は地図ごとページを離れていた
+   */
+  const mapHistory = useOverlayHistory("map", true, onClose);
+  const pinHistory = useOverlayHistory("pin", panelOpen, closePanelByBack);
+  const releasePin = pinHistory.release;
+  const releaseMap = mapHistory.release;
+  /** ×・地図の空いた所・Esc でピンのシートを閉じる。積んだ履歴も消す */
+  const closePanel = useCallback(() => {
+    releasePin();
+    closePanelByBack();
+  }, [releasePin, closePanelByBack]);
+  /** ×・Esc で地図を閉じる。ピンの分もまとめて履歴を消す */
+  const closeMap = useCallback(() => {
+    releaseMap();
+    onClose();
+  }, [releaseMap, onClose]);
+
+  // 選んだピンを履歴に覚えておく（詳細を見て戻ったら、同じピンのシートを開き直す）
+  useEffect(() => {
+    if (!panelOpen || !selected) return;
+    const st = overlayState();
+    if (st.overlays?.[st.overlays.length - 1] === "pin" && st.pin !== selected.slug) {
+      window.history.replaceState({ ...st, pin: selected.slug }, "");
+    }
+  }, [panelOpen, selected]);
 
   // ESC: パネル→閉、モーダル→閉
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (panelOpen) closePanel();
-      else onClose();
+      else closeMap();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [panelOpen, closePanel, onClose]);
+  }, [panelOpen, closePanel, closeMap]);
 
   // 開いたらダイアログへフォーカスを入れ、中で Tab を循環させる（審査員6）
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -162,6 +192,16 @@ export default function MapModal({ camps, onClose }: Props) {
       bindPinCursor(map);
       readyRef.current = true;
 
+      // 詳細から戻ってきたら、見ていたピンのシートを開き直す（履歴に印が残っている）
+      const st = overlayState();
+      if (st.overlays?.includes("pin") && st.pin) {
+        const camp = campsRef.current.find((c) => c.slug === st.pin);
+        if (camp) {
+          openPanel(camp);
+          setSelectedPin(map, camp.slug);
+        }
+      }
+
       /**
        * 旧実装はマーカーの div に touchstart/touchmove/touchend を自前で張り、
        * MapLibre のパン処理と競合していた。circle レイヤなら MapLibre 自身が
@@ -210,6 +250,8 @@ export default function MapModal({ camps, onClose }: Props) {
       aria-modal="true"
       aria-label="キャンプ場の地図"
       tabIndex={-1}
+      // パネルが開いている間は、地図の×をパネルの外へずらす（globals.css .map-modal-root.panel-is-open。2026-12-24 審査6）
+      className={`map-modal-root${panelOpen ? " panel-is-open" : ""}`}
       style={{ position: "fixed", inset: 0, zIndex: 100, background: "#0e0d0b" }}
     >
       {/* Map canvas */}
@@ -225,7 +267,7 @@ export default function MapModal({ camps, onClose }: Props) {
 
       {/* × モーダル閉じるボタン（右上） */}
       <button
-        onClick={onClose}
+        onClick={closeMap}
         className="map-modal-close-btn"
         aria-label="地図を閉じる"
       >

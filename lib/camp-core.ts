@@ -298,6 +298,30 @@ export const DEFAULT_FILTERS: Filters = {
   soloSite: false,
 };
 
+/**
+ * 0円が「無料」だと公式で確かめてあるか。
+ * 野営地の 0円は無料開放を確かめたもの。キャンプ場は料金の説明（priceNote）が「無料」で始まるものだけ
+ * （scripts/test-filters.js の「金額のない要問合せを確認済みにしない」と同じ基準）。
+ */
+export function isConfirmedFree(camp: Campground): boolean {
+  if (camp.priceVerified !== true || camp.priceMin !== 0 || camp.priceMax !== 0) return false;
+  return camp.type === "wild" || /^\**無料/.test(camp.priceNote || "");
+}
+
+/**
+ * 「要問合せ」の施設（2026-12-24 審査4）。料金は公式で見たが金額が書いていない（priceMin=0 かつ priceMax=0）のに、
+ * 無料とも確かめていないもの。**0円ではない**ので、安い順では末尾へ回し、予算の絞り込みには入れない。
+ * 本当に無料と確かめたもの（isConfirmedFree）は 0円として今までどおり先頭に並ぶ。
+ */
+export function isPriceInquiry(camp: Campground): boolean {
+  return camp.priceVerified === true && camp.priceMin === 0 && camp.priceMax === 0 && !isConfirmedFree(camp);
+}
+
+/** 金額として並べ替え・予算に使ってよい料金か（公式で確認済み、かつ「要問合せ」ではない） */
+export function hasComparablePrice(camp: Campground): boolean {
+  return camp.priceVerified === true && !isPriceInquiry(camp);
+}
+
 export function hasActiveConditions(filters: Filters): boolean {
   if (filters.prefecture !== "全部" || filters.budgetMax !== null) return true;
   return FEATURE_FILTER_KEYS.some((key) => filters[key]);
@@ -315,7 +339,8 @@ export function matchesFilters(camp: Campground, filters: Filters): boolean {
   }
   // 予算検索は、公式料金を確認済みの施設だけを対象にする。未確認の金額で「予算内」とは判定しない。
   if (filters.budgetMax !== null) {
-    if (camp.priceVerified !== true) return false;
+    // 「要問合せ」（金額が書いていない）は 0円ではないので入れない（2026-12-24）
+    if (!hasComparablePrice(camp)) return false;
     if (camp.priceMin > filters.budgetMax) return false;
   }
   return FEATURE_FILTER_KEYS.every((key) => !filters[key] || FEATURE_PREDICATES[key](camp));
@@ -379,7 +404,7 @@ export function filterAndSort(
    * 「価格順にしたら施設が減った」という別の事故になるので除外はしない。
    */
   const priceKey = (c: Campground) =>
-    c.priceVerified === true ? c.priceMin : Number.POSITIVE_INFINITY;
+    hasComparablePrice(c) ? c.priceMin : Number.POSITIVE_INFINITY;
 
   result = [...result].sort((a, b) => {
     // 同一の検索結果内でも根拠URLのある施設を先に出す。
