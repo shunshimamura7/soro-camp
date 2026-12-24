@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Campground } from "@/lib/types";
 import { hasEvidence, hasUsableCoord, isToleratedWildSite, isConfirmedFree, isPriceInquiry } from "@/lib/camp-core";
+import type { FeatureFilterKey } from "@/lib/camp-core";
 import { parseSeason } from "@/lib/season";
 import { RestrictionChips, EligibilityChip } from "@/components/RestrictionChip";
 import FavoriteButton from "@/components/FavoriteButton";
@@ -11,27 +12,39 @@ import { RichText } from "@/lib/rich";
 /**
  * カードに出す設備。**文字だけ**で、ソロで泊まるときに効くものから並べる（2026-12-24 審査2・4・8）。
  * 先頭4つと「ほか◯」だけ出す。判定はすべて `=== true`（未指定＝未確認は出さない）。
+ * key は絞り込みの条件（lib/camp-core の FeatureFilterKey）。絞り込み中の条件は先頭へ回す（審査4：
+ * ペット可で絞っても半分のカードに「ペット可」が出ていなかった）
  */
-function getFeatureLabels(c: Campground, bathFilterActive: boolean): string[] {
+type FeatureLabel = { label: string; keys: FeatureFilterKey[] };
+function getFeatureLabels(c: Campground, active: readonly FeatureFilterKey[]): FeatureLabel[] {
   const f = c.features;
   const of = c.officialFacts;
-  const out: string[] = [];
-  if (f.bath === true) out.push("風呂");
-  if (f.carIn === true) out.push("車横付け");
-  if (f.shower === true && !bathFilterActive) out.push("シャワー");
-  if (f.firewood === true) out.push("薪");
-  if (of?.jikabi?.status === "可") out.push("直火OK");
-  if (of?.jikabi?.status === "一部可") out.push("直火 一部OK");
-  if (of?.bike?.status === "可") out.push("バイク可");
-  if (of?.bike?.status === "制限あり") out.push("バイク 条件つき");
-  if (f.shop === true) out.push("売店");
-  if (of?.manager?.status === "24時間常駐") out.push("管理人 夜も常駐");
-  if (of?.women?.status) out.push(WOMEN_LABEL[of.women.status] ?? "女性専用あり");
-  if (f.pet === true) out.push("ペット可");
-  if (f.reservation === "不要") out.push("予約不要");
-  if (f.fishing === true) out.push("釣り可");
-  if (f.wifi === true) out.push("Wi-Fi");
-  return out;
+  const out: FeatureLabel[] = [];
+  const add = (label: string, ...keys: FeatureFilterKey[]) => out.push({ label, keys });
+  if (f.bath === true) add("風呂", "bath");
+  if (f.carIn === true) add("車横付け", "carIn");
+  // 風呂で絞っている時はシャワーを省く（場所をとる）。シャワーでも絞っている時は省かない
+  if (f.shower === true && (!active.includes("bath") || active.includes("shower"))) add("シャワー", "shower");
+  if (f.firewood === true) add("薪", "firewood");
+  if (of?.jikabi?.status === "可") add("直火OK", "jikabiOk");
+  if (of?.jikabi?.status === "一部可") add("直火 一部OK", "jikabiOk");
+  if (of?.bike?.status === "可") add("バイク可", "bikeOk");
+  if (of?.bike?.status === "制限あり") add("バイク 条件つき");
+  if (f.shop === true) add("売店", "shop");
+  if (of?.manager?.status === "24時間常駐") add("管理人 夜も常駐", "managerNight", "nightSafe");
+  if (of?.women?.status) add(WOMEN_LABEL[of.women.status] ?? "女性専用あり", "womenOnly", "nightSafe");
+  if (f.pet === true) add("ペット可", "pet");
+  if (f.reservation === "不要") add("予約不要", "noReservation");
+  if (f.fishing === true) add("釣り可", "fishing");
+  if (f.wifi === true) add("Wi-Fi", "wifi");
+  // ここから下は絞り込み中だけ出す（ふだんは設備の行を短く保つ）
+  if (active.includes("warmToilet") && (f.toilet === "ウォシュレット" || f.toilet === "温水便座")) add("温水洗浄トイレ", "warmToilet", "westernToilet");
+  else if (active.includes("westernToilet") && (f.toilet === "洋式" || f.toilet === "ウォシュレット" || f.toilet === "温水便座")) add("洋式トイレ", "westernToilet");
+  if (active.includes("nearbyOnsen") && typeof f.nearbyOnsenMinutes === "number" && f.nearbyOnsenMinutes <= 15) add(`温泉 ${f.nearbyOnsenMinutes}分`, "nearbyOnsen");
+  if (active.length === 0) return out;
+  // 絞り込み中の条件に当たるものを先頭へ（中の順番はそのまま）
+  const hit = (x: FeatureLabel) => x.keys.some((k) => active.includes(k));
+  return [...out.filter(hit), ...out.filter((x) => !hit(x))];
 }
 
 /** 可否未確認を「焚き火不可」と誤表示しない。明示的な禁止・不可の根拠がある場合だけ出す。 */
@@ -90,12 +103,14 @@ function PriceLine({ camp }: { camp: Campground }) {
 
 /** 営業期間の1行（2026-12-24 審査4）。読みかえは lib/season.ts、今月の休業は閲覧時に OffSeasonChip が判定 */
 function SeasonText({ season }: { season: string }) {
+  /* 出す物が無い時は null（行ごと省くかどうかはカード側で parseSeason を見て決める） */
   const s = parseSeason(season);
   switch (s.kind) {
     case "yearRound":
       return <span className="text-[14px] font-bold text-[#24613a]">通年営業</span>;
     case "unknown":
-      return <span className="text-[14px] text-[#5e5246]">営業期間 未確認</span>;
+      // 未確認は出さない（2026-12-24 審査4・8：68%が未確認で「未確認」が並び、作りかけに見えた）。詳細ページには残る
+      return null;
     case "range":
       return (
         <>
@@ -110,7 +125,14 @@ function SeasonText({ season }: { season: string }) {
   }
 }
 
-type Props = { camp: Campground; bathFilterActive?: boolean; headingLevel?: 2 | 3 };
+type Props = {
+  camp: Campground;
+  /** 互換用（県・エリアページ）。風呂で絞っている時と同じ扱いにする */
+  bathFilterActive?: boolean;
+  /** 絞り込み中の条件。設備の行で先頭に出し、色で示す */
+  activeFilters?: readonly FeatureFilterKey[];
+  headingLevel?: 2 | 3;
+};
 
 /**
  * 一覧のカード（2026-12-24 リニューアル。見本 /soro-design List.dc.html）。
@@ -122,15 +144,21 @@ type Props = { camp: Campground; bathFilterActive?: boolean; headingLevel?: 2 | 
  * - 設備は絵文字のチップをやめて文字だけ（審査2）。下端にそろえて、横に並ぶカードの骨格をそろえる
  * - 施設名は見出し（h2/h3）にし、リンクの当たりをカード全体に広げる（審査員6）。DOM は施設名→保存の順
  */
-export default function CampCard({ camp, bathFilterActive = false, headingLevel = 2 }: Props) {
+const NO_FILTERS: readonly FeatureFilterKey[] = [];
+
+export default function CampCard({ camp, bathFilterActive = false, activeFilters = NO_FILTERS, headingLevel = 2 }: Props) {
   const H = headingLevel === 3 ? "h3" : "h2";
-  const labels = getFeatureLabels(camp, bathFilterActive);
+  const active: readonly FeatureFilterKey[] = bathFilterActive && !activeFilters.includes("bath") ? [...activeFilters, "bath"] : activeFilters;
+  const labels = getFeatureLabels(camp, active);
   const shown = labels.slice(0, 4);
   const more = labels.length - shown.length;
   const of = camp.officialFacts;
   const solo = of?.solo?.status === "ソロ専用サイト" ? "ソロ専用サイト" : of?.solo?.status === "ソロ料金・プラン" ? "ソロ料金あり" : null;
   const nightAway = of?.manager?.status === "夜間不在" || of?.manager?.status === "日中のみ";
   const isWild = camp.type === "wild";
+  const seasonKind = parseSeason(camp.season).kind;
+  /** ソロ区分の札も営業期間も無いカードは、その行ごと省く（空の行で高さをとらない） */
+  const showMetaRow = isWild || Boolean(solo) || seasonKind !== "unknown";
   const noBonfire = isNoBonfire(camp.features);
   const tolerated = isToleratedWildSite(camp);
   const evidence = hasEvidence(camp);
@@ -142,8 +170,8 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
   return (
     <article
       className="relative flex flex-col gap-2 p-4 bg-[#fffdf8] rounded-[4px] border border-[#e2d9c8] hover:border-[#e8611f] focus-within:border-[#e8611f] transition-colors"
-      /* 画面外のカードは描画を省く。仮の高さは実測の中央値（390px・1280px とも約246px。2026-12-24）。戻ったときの位置合わせは HomeClient */
-      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 246px" }}
+      /* 画面外のカードは描画を省く。仮の高さは実測の中央値（390px 240px・1280px 245px。営業期間の未確認行を省いた後の 2026-12-24 実測）。戻ったときの位置合わせは HomeClient */
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 240px" }}
     >
       <div className="flex flex-col gap-0.5">
         <H className="order-2 m-0 font-mincho text-[19px] leading-[1.4] text-[#1c1915] [text-wrap:pretty]">
@@ -162,14 +190,16 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
 
       <PriceLine camp={camp} />
 
-      <div className="flex items-center gap-2 min-h-[24px] overflow-hidden">
-        {isWild ? (
-          <span className={`${tag} border border-[#e8611f] text-[#a8400c]`}>野営地</span>
-        ) : (
-          solo && <span className={`${tag} border border-[#e8611f] text-[#a8400c]`}>{solo}</span>
-        )}
-        <SeasonText season={camp.season} />
-      </div>
+      {showMetaRow && (
+        <div className="flex items-center gap-2 min-h-[24px] overflow-hidden">
+          {isWild ? (
+            <span className={`${tag} border border-[#e8611f] text-[#a8400c]`}>野営地</span>
+          ) : (
+            solo && <span className={`${tag} border border-[#e8611f] text-[#a8400c]`}>{solo}</span>
+          )}
+          <SeasonText season={camp.season} />
+        </div>
+      )}
 
       {/* 例外の札。今そこへ行けるか・情報が欠けていないかだけを出す */}
       {hasExceptions && (
@@ -199,7 +229,15 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
         {shown.length > 0 ? (
           <>
             <span className="sr-only">設備：</span>
-            {shown.join(" ・ ")}
+            {shown.map((x, i) => {
+              const on = active.length > 0 && x.keys.some((k) => active.includes(k));
+              return (
+                <span key={x.label}>
+                  {i > 0 && " ・ "}
+                  {on ? <b className="font-bold text-[#a8400c]">{x.label}</b> : x.label}
+                </span>
+              );
+            })}
             {more > 0 && <span className="text-[#5e5246]"> ほか{more}</span>}
           </>
         ) : (

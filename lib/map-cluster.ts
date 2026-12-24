@@ -61,15 +61,35 @@ export function addClusterSource(map: MlMap, camps: Campground[]): void {
   });
 }
 
-type Entry = { marker: maplibregl.Marker; el: HTMLButtonElement; kind: "cluster" | "pin"; slug?: string };
+type Entry = { marker: maplibregl.Marker; el: HTMLButtonElement; kind: "cluster" | "pin"; slug?: string; lngLat?: [number, number]; price?: number };
+type PinProps = { slug: string; name: string; label: string };
+
+/** 札の大きさの見積もり（12px 太字の数字 ≒ 7.5px／字＋左右の余白20px、高さ28px）。重なりの判定に使う */
+const labelBox = (label: string) => ({ w: label.length * 7.5 + 22, h: 28 });
+/** 札の料金（安い順に優先して札のまま残す）。無料は0 */
+const labelPrice = (label: string) => (label === "無料" ? 0 : Number(label.replace(/[^\d]/g, "")) || Number.POSITIVE_INFINITY);
 
 /**
  * 画面内のまとまり・ピンを HTML の札として貼り、動かすたびに差し替える。
  * onPick(slug) はピンを押した時。まとまりは押すと寄るだけ。
  */
-export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
+export function createPinMarkers(map: MlMap, onPick: (slug: string) => void, camps: Campground[] = []) {
   const live = new Map<string, Entry>();
   let selected: string | null = null;
+  /**
+   * 選んだピンの位置と札（2026-12-24 審査6・7）。選んだピンがまとまりの中に入っていても（390px で寄りが足りない・
+   * 詳細から戻った直後など）、選んだピンだけは別に貼って見えるようにする
+   */
+  let bySlug = new Map<string, { props: PinProps; lngLat: [number, number] }>();
+  const setLookup = (list: Campground[]) => {
+    bySlug = new Map(
+      toClusterFeatures(list).features.map((f) => [
+        String(f.properties?.slug),
+        { props: f.properties as PinProps, lngLat: f.geometry.coordinates as [number, number] },
+      ])
+    );
+  };
+  setLookup(camps);
 
   /** 指を動かした（地図をなでた）時は選ばない */
   const guardTap = (el: HTMLElement, onTap: () => void) => {
@@ -109,8 +129,7 @@ export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
     return { marker: new maplibregl.Marker({ element: el }).setLngLat(coords), el, kind: "cluster" };
   };
 
-  const makePin = (f: GeoJSONFeature): Entry => {
-    const p = f.properties as { slug: string; name: string; label: string };
+  const makePin = (p: PinProps, coords: [number, number]): Entry => {
     const el = document.createElement("button");
     el.type = "button";
     el.className = p.label ? "mm-pin has-price" : "mm-pin is-dot";
@@ -122,8 +141,14 @@ export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
     el.setAttribute("aria-label", p.label ? `${p.name} ${p.label}` : `${p.name}（料金 要確認）`);
     el.dataset.slug = p.slug;
     guardTap(el, () => onPick(p.slug));
-    const coords = (f.geometry as Point).coordinates as [number, number];
-    return { marker: new maplibregl.Marker({ element: el }).setLngLat(coords), el, kind: "pin", slug: p.slug };
+    return {
+      marker: new maplibregl.Marker({ element: el }).setLngLat(coords),
+      el,
+      kind: "pin",
+      slug: p.slug,
+      lngLat: coords,
+      price: p.label ? labelPrice(p.label) : undefined,
+    };
   };
 
   const paintSelected = (e: Entry) => {
@@ -133,6 +158,29 @@ export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
     e.el.setAttribute("aria-pressed", on ? "true" : "false");
     // 選んだ札を他の札より前へ
     e.el.style.zIndex = on ? "3" : e.el.classList.contains("has-price") ? "2" : "1";
+  };
+
+  /**
+   * 寄った時の料金札の重なりを減らす（2026-12-24 審査6：道志周辺で38ピン中23が重なっていた）。
+   * 優先（選んだピン → 安い順）に札を置いていき、もう置いた札と重なる札は点（.is-squeezed）にする。
+   * 点にしても押せるし、読み上げの名前と料金はそのまま。倍率か貼った札が変わった時だけ計算し直す
+   */
+  let lastSig = "";
+  const declutter = () => {
+    const sig = `${map.getZoom().toFixed(2)}|${live.size}|${selected ?? ""}|${[...live.keys()].join(",")}`;
+    if (sig === lastSig) return;
+    lastSig = sig;
+    const pins = [...live.values()].filter((e) => e.kind === "pin" && e.price !== undefined && e.lngLat);
+    pins.sort((a, b) => Number(b.slug === selected) - Number(a.slug === selected) || (a.price ?? 0) - (b.price ?? 0));
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
+    for (const e of pins) {
+      const pt = map.project(e.lngLat!);
+      const { w, h } = labelBox(e.el.textContent ?? "");
+      const box = { x: pt.x - w / 2, y: pt.y - h / 2, w, h };
+      const hit = e.slug !== selected && placed.some((b) => box.x < b.x + b.w + 2 && b.x < box.x + box.w + 2 && box.y < b.y + b.h + 2 && b.y < box.y + box.h + 2);
+      e.el.classList.toggle("is-squeezed", hit);
+      if (!hit) placed.push(box);
+    }
   };
 
   const update = () => {
@@ -145,10 +193,25 @@ export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
       if (want.has(key)) continue; // タイルの境目で同じものが2回返る
       want.add(key);
       if (live.has(key)) continue;
-      const entry = props.cluster ? makeCluster(f) : makePin(f);
+      const entry = props.cluster
+        ? makeCluster(f)
+        : makePin(props as unknown as PinProps, (f.geometry as Point).coordinates as [number, number]);
       entry.marker.addTo(map);
       paintSelected(entry);
       live.set(key, entry);
+    }
+    // 選んだピンがまとまりに入って見えない時は、選んだピンだけ別に貼る（まとまりの上に重ねる）
+    if (selected && !want.has(`p:${selected}`) && bySlug.has(selected)) {
+      const key = `s:${selected}`;
+      want.add(key);
+      if (!live.has(key)) {
+        const { props, lngLat } = bySlug.get(selected)!;
+        const entry = makePin(props, lngLat);
+        entry.el.classList.add("is-floating");
+        entry.marker.addTo(map);
+        paintSelected(entry);
+        live.set(key, entry);
+      }
     }
     for (const [key, e] of live) {
       if (!want.has(key)) {
@@ -156,6 +219,7 @@ export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
         live.delete(key);
       }
     }
+    declutter();
   };
 
   map.on("render", update);
@@ -165,8 +229,10 @@ export function createPinMarkers(map: MlMap, onPick: (slug: string) => void) {
     setSelected(slug: string | null) {
       selected = slug;
       for (const e of live.values()) paintSelected(e);
+      update();
     },
     setData(camps: Campground[]) {
+      setLookup(camps);
       // まとまりの番号はデータごとに振り直されるので、貼った札は全部捨てる
       for (const e of live.values()) e.marker.remove();
       live.clear();

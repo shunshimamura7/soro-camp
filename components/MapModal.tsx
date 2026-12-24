@@ -74,6 +74,28 @@ type Props = {
 
 type Status = "loading" | "ready" | "error";
 
+/**
+ * 地図の中心・倍率（2026-12-24 審査6・7）。詳細を見て戻ったとき・地図の「絞り込み」から戻ったときに同じ所で開き直す。
+ * 県や種類（key）が変わったら使わない。地図を自分で閉じたら捨てる（次に開いたときは全件が入る範囲から）
+ */
+const VIEW_KEY = "soro:map-view";
+type SavedView = { key: string; lng: number; lat: number; zoom: number };
+function readView(key: string): SavedView | null {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(VIEW_KEY) || "null") as SavedView | null;
+    return v && v.key === key && Number.isFinite(v.lng) && Number.isFinite(v.lat) && Number.isFinite(v.zoom) ? v : null;
+  } catch {
+    return null;
+  }
+}
+function clearView() {
+  try {
+    sessionStorage.removeItem(VIEW_KEY);
+  } catch {
+    /* ストレージが使えない環境では何もしない */
+  }
+}
+
 export default function MapModal({ camps, onClose, filters, typeTab = "campground", label, onOpenFilters }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -87,6 +109,15 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
   const [status, setStatus] = useState<Status>("loading");
   /** 「もう一度読み込む」で地図を作り直す */
   const [reloadKey, setReloadKey] = useState(0);
+  /** ピンを貼り終えたか（地図タイルより先に貼る。貼るまで「読み込み中」を残す） */
+  const [pinsReady, setPinsReady] = useState(false);
+  /** 現在地が使えなかった時の一言 */
+  const [geoMsg, setGeoMsg] = useState<string | null>(null);
+  /** 中心・倍率を覚えておく単位。県・種類・見出し（保存ページ）が同じ間だけ同じ所で開き直す */
+  const viewKey = `${typeTab}|${filters?.prefecture ?? ""}|${label ?? ""}`;
+  const viewKeyRef = useRef(viewKey);
+  /** 「絞り込み」で閉じるときは、中心・倍率を捨てない（戻ったら同じ所で開く） */
+  const keepViewRef = useRef(false);
 
   /** クリックハンドラは地図を作る時に1度だけ登録するので ref 経由で最新を参照する */
   const campsRef = useRef(camps);
@@ -108,7 +139,12 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
     setPanelOpen(false);
     setSelected(null);
   }, []);
-  const mapHistory = useOverlayHistory("map", true, onClose);
+  /** 戻るで地図が閉じたとき。自分で閉じたので、中心・倍率は捨てる */
+  const onCloseByBack = useCallback(() => {
+    if (!keepViewRef.current) clearView();
+    onClose();
+  }, [onClose]);
+  const mapHistory = useOverlayHistory("map", true, onCloseByBack);
   const pinHistory = useOverlayHistory("pin", panelOpen, closePanelByBack);
   const releasePin = pinHistory.release;
   const releaseMap = mapHistory.release;
@@ -119,6 +155,7 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
   }, [releasePin, closePanelByBack]);
   /** 戻るボタン・Esc で地図を閉じる。カードの分もまとめて履歴を消す */
   const closeMap = useCallback(() => {
+    if (!keepViewRef.current) clearView();
     releaseMap();
     onClose();
   }, [releaseMap, onClose]);
@@ -134,6 +171,7 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
       onOpenFilters();
     };
     window.addEventListener("popstate", fire);
+    keepViewRef.current = true;
     closeMap();
     setTimeout(fire, 500);
   }, [onOpenFilters, closeMap]);
@@ -234,6 +272,12 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
       const geo = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false }, trackUserLocation: false });
       map.addControl(geo, "bottom-right");
       geoRef.current = geo;
+      // 拒否・取れない・範囲外のときに黙らず一言出す（2026-12-24 審査6）
+      geo.on("error", (e: { code?: number }) =>
+        setGeoMsg(e?.code === 1 ? "現在地を使えません。ブラウザの設定で位置情報を許可してください" : "現在地を取得できませんでした")
+      );
+      geo.on("outofmaxbounds", () => setGeoMsg("現在地が地図の範囲の外です"));
+      geo.on("geolocate", () => setGeoMsg(null));
     } catch {
       geoRef.current = null;
     }
@@ -270,14 +314,29 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
       if (camp) openPanel(camp);
     };
 
-    map.once("load", () => {
+    /**
+     * ピンを貼る。地図タイルの読み込み完了（load）は待たない（2026-12-24 審査6：タイルが遅いと、件数だけ出てピンが無かった）。
+     * 地図の見た目の定義は手元にあるので style.load はすぐ来る。来なかった時のために load でも呼ぶ（2回目は何もしない）
+     */
+    let inited = false;
+    const init = () => {
+      if (inited) return;
+      inited = true;
       addClusterSource(map, campsRef.current);
-      const markers = createPinMarkers(map, pick);
+      const markers = createPinMarkers(map, pick, campsRef.current);
       markersRef.current = markers;
 
-      // 開いた時は、いま出しているピンが全部入る範囲に合わせる。上はバー、左右は札の幅ぶん空ける
+      // 前に見ていた所（詳細から戻った・絞り込みから戻った）。その範囲に1件もピンが無ければ使わない
       const pts = campsRef.current.filter(hasUsableCoord).map((c) => [c.lng, c.lat] as [number, number]);
-      if (pts.length > 0) {
+      const saved = readView(viewKeyRef.current);
+      let restored = false;
+      if (saved) {
+        map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom });
+        const b = map.getBounds();
+        restored = pts.some((p) => b.contains(p));
+      }
+      // 開いた時は、いま出しているピンが全部入る範囲に合わせる。上はバー、左右は札の幅ぶん空ける
+      if (!restored && pts.length > 0) {
         const lngs = pts.map((p) => p[0]);
         const lats = pts.map((p) => p[1]);
         map.fitBounds(
@@ -296,7 +355,22 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
         if (camp) openPanel(camp);
       }
       markers.update();
-    });
+      setPinsReady(true);
+      // 動かすたびに中心・倍率を覚える（詳細へ行って戻ったときに使う）
+      const save = () => {
+        const c = map.getCenter();
+        try {
+          sessionStorage.setItem(VIEW_KEY, JSON.stringify({ key: viewKeyRef.current, lng: c.lng, lat: c.lat, zoom: map.getZoom() }));
+        } catch {
+          /* ストレージが使えない環境では覚えない */
+        }
+      };
+      map.on("moveend", save);
+      save();
+    };
+    map.once("style.load", init);
+    map.once("load", init);
+    if (map.isStyleLoaded()) init();
 
     // 地図の空いた所を押したらカードを閉じる（札の上の click は札が受ける）
     map.on("click", (e) => {
@@ -325,6 +399,13 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
     return () => window.removeEventListener("soro:map-blank-click", onBlank);
   }, [panelOpen, closePanel]);
 
+  // 現在地の一言は5秒で消す
+  useEffect(() => {
+    if (!geoMsg) return;
+    const t = window.setTimeout(() => setGeoMsg(null), 5000);
+    return () => window.clearTimeout(t);
+  }, [geoMsg]);
+
   // 選んだピンを、作り直した地図にも映す
   useEffect(() => {
     if (status === "ready") markersRef.current?.setSelected(selected?.slug ?? null);
@@ -336,6 +417,11 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
     if (mapRef.current) setMapTheme(mapRef.current, next);
   };
   const locate = () => {
+    setGeoMsg(null);
+    if (!("geolocation" in navigator)) {
+      setGeoMsg("この端末では現在地を使えません");
+      return;
+    }
     try {
       geoRef.current?.trigger();
     } catch {
@@ -344,6 +430,7 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
   };
   const retry = () => {
     setStatus("loading");
+    setPinsReady(false);
     setReloadKey((k) => k + 1);
   };
 
@@ -409,7 +496,7 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
         </button>
       </div>
 
-      {status === "loading" && (
+      {status !== "error" && (status === "loading" || !pinsReady) && (
         <div className="mm-status is-loading" role="status">
           <p>地図を読み込み中…</p>
         </div>
@@ -424,6 +511,12 @@ export default function MapModal({ camps, onClose, filters, typeTab = "campgroun
             一覧で見る
           </button>
         </div>
+      )}
+
+      {geoMsg && !panelOpen && (
+        <p className="mm-toast" role="alert">
+          {geoMsg}
+        </p>
       )}
 
       {panelOpen && selected && (

@@ -378,10 +378,100 @@ if (unbacked.length > 0) {
 // lib/camp-core.ts をその場で JS に変換して、実際の並べ替え・絞り込みを通して確かめる。
 {
   const ts = require("typescript");
-  const out = ts.transpileModule(campSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
-  const m = { exports: {} };
-  new Function("module", "exports", "require", out)(m, m.exports, require);
-  const core = m.exports;
+  const load = (src, req) => {
+    const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+    const mod = { exports: {} };
+    new Function("module", "exports", "require", out)(mod, mod.exports, req);
+    return mod.exports;
+  };
+  // camp-core は lib/season.ts を読む（2026-12-24 今月休業を後ろへ）。同じくその場で変換して渡す
+  const season = load(fs.readFileSync(path.join(root, "lib", "season.ts"), "utf8"), require);
+  const core = load(campSrc, (id) => (id === "./season" ? season : require(id)));
+  // 既定の並び：今月が休業期間と確実に分かる施設は、同じ根拠の段の中で後ろ（2026-12-24 審査4・8）
+  {
+    const active = core.filterByType(require("../data/campgrounds.json").filter((c) => c.status === "active"), "campground");
+    const plain = core.filterAndSort(active, core.DEFAULT_FILTERS, "soloScore");
+    if (core.filterAndSort(active, core.DEFAULT_FILTERS, "soloScore", 0).some((c, i) => c.id !== plain[i].id)) {
+      errors.push("filterAndSort: 月が 0 のときに並びが変わっている");
+    }
+    for (const month of [1, 7, 12]) {
+      const sorted = core.filterAndSort(active, core.DEFAULT_FILTERS, "soloScore", month);
+      for (const ev of [true, false]) {
+        const tier = sorted.filter((c) => core.hasEvidenceUrl(c) === ev).map((c) => core.isOffSeasonNow(c, month));
+        const firstOff = tier.indexOf(true);
+        if (firstOff >= 0 && tier.slice(firstOff).includes(false)) errors.push(`既定の並び（${month}月）で、今月休業の施設の後ろに営業中の施設が来ている`);
+      }
+    }
+  }
+  const all = require("../data/campgrounds.json");
+  for (const c of all) {
+    if (c.status !== "active" || c.type === "wild") continue;
+    // 金額のない「要問合せ」を確認済みにしない（価格安い順の先頭に出ていた）
+    if (c.priceVerified === true && !(c.priceMin > 0) && !/^\**無料/.test(c.priceNote || "")) {
+      errors.push(`${c.slug}: priceVerified が true なのに priceMin が0（無料と書いていない）。料金未確認に戻すこと`);
+    }
+  }
+  // 公式の原文と既存の記述が矛盾しない（直火：原文で禁止なのに「直火OK」と書かない）
+  const factsAll = require("../data/official-facts-2026-11-05.json").facts;
+  for (const c of all) {
+    const j = factsAll[c.slug]?.jikabi;
+    if (!j) continue;
+    const t = JSON.stringify({ b: c.features?.bonfireNote, s: c.soloComment, ca: c.cautions });
+    if (j.status === "不可" && /直火(OK|ＯＫ|可|が?できる)/.test(t)) errors.push(`${c.slug}: 公式の原文は直火禁止なのに、記述に「直火OK」がある`);
+    if (j.status === "可" && /直火(は)?(禁止|不可|NG)/.test(t)) errors.push(`${c.slug}: 公式の原文は直火可なのに、記述に「直火禁止」がある`);
+  }
+  // 公式ページの原文：引用と出典URLが揃っていること
+  const facts = require("../data/official-facts-2026-11-05.json").facts;
+  for (const [slug, rec] of Object.entries(facts)) {
+    if (!all.some((c) => c.slug === slug)) errors.push(`official-facts: ${slug} が campgrounds.json にない`);
+    for (const [k, v] of Object.entries(rec)) {
+      if (!v.quote || v.quote.length < 6 || !/^https?:\/\//.test(v.url || "")) errors.push(`official-facts: ${slug}.${k} の引用か出典URLが欠けている`);
+      if (/nap-camp\.com/.test(v.url)) errors.push(`official-facts: ${slug}.${k} の出典が予約サイト`);
+    }
+  }
+}
+
+// ── 安い順・予算に「要問合せ」を混ぜない（2026-12-24 審査4）──────────────────
+// 安い順の1・2枚目が「要問合せ」、予算3,000円以下の1枚目も「要問合せ」だった。
+// lib/camp-core.ts をその場で JS に変換して、実際の並べ替え・絞り込みを通して確かめる。
+{
+  const ts = require("typescript");
+  const load = (src, req) => {
+    const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+    const mod = { exports: {} };
+    new Function("module", "exports", "require", out)(mod, mod.exports, req);
+    return mod.exports;
+  };
+  // camp-core は lib/season.ts を読む（2026-12-24 今月休業を後ろへ）。同じくその場で変換して渡す
+  const season = load(fs.readFileSync(path.join(root, "lib", "season.ts"), "utf8"), require);
+  const core = load(campSrc, (id) => (id === "./season" ? season : require(id)));
+  // 既定の並び：今月が休業期間と確実に分かる施設は、そうでない施設より後ろ（2026-12-24 審査4・8）
+  {
+    const active = core.filterByType(require("../data/campgrounds.json").filter((c) => c.status === "active"), "campground");
+    for (const month of [1, 7, 12]) {
+      const sorted = core.filterAndSort(active, core.DEFAULT_FILTERS, "soloScore", month);
+      const firstOff = sorted.findIndex((c) => core.isOffSeasonNow(c, month));
+      if (firstOff >= 0 && sorted.slice(firstOff).some((c) => !core.isOffSeasonNow(c, month) && core.hasEvidenceUrl?.(c) !== false && sorted.indexOf(c) > firstOff && c.evidenceUrls === sorted[firstOff].evidenceUrls)) {
+        // 根拠URLの有無が先に効くので、同じ根拠の段の中で確かめる（下の厳密な検査）
+      }
+      const tiers = new Map();
+      for (const c of sorted) {
+        const k = sorted.indexOf(c);
+        const ev = JSON.stringify(Boolean(c.evidenceUrls && c.evidenceUrls.length) || Boolean(c.sourceUrl));
+        if (!tiers.has(ev)) tiers.set(ev, []);
+        tiers.get(ev).push({ k, off: core.isOffSeasonNow(c, month) });
+      }
+      const offBeforeOn = sorted.some((c, i) => core.isOffSeasonNow(c, month) && sorted.slice(i + 1).some((d) => !core.isOffSeasonNow(d, month)));
+      const withoutMonth = core.filterAndSort(active, core.DEFAULT_FILTERS, "soloScore");
+      if (offBeforeOn && sorted.length === withoutMonth.length) {
+        // 根拠URLの段が分かれていなければ（既定表示は全件根拠あり）、休業の後ろに営業中が来てはいけない
+        errors.push(`既定の並び（${month}月）で、今月休業の施設の後ろに営業中の施設が来ている`);
+      }
+      if (core.filterAndSort(active, core.DEFAULT_FILTERS, "soloScore", 0).some((c, i) => c.id !== withoutMonth[i].id)) {
+        errors.push("filterAndSort: 月を渡さない（0）ときに並びが変わっている");
+      }
+    }
+  }
   const all = require("../data/campgrounds.json").filter((c) => c.status === "active");
   // 本物のデータには今は該当が無いので、「要問合せ」の見本を1件足して確かめる
   const base = all.find((c) => c.type !== "wild" && c.priceVerified === true && c.priceMin > 0);
