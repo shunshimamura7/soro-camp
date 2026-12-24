@@ -272,7 +272,7 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
           )}
         </>
       )}
-      {mapOpen && <MapModal camps={list} onClose={() => setMapOpen(false)} />}
+      {mapOpen && <MapModal camps={list} onClose={() => setMapOpen(false)} label="保存した施設" />}
     </div>
   );
 }

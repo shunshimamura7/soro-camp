@@ -616,7 +616,15 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
         </>
       )}
 
-      {mapOpen && <MapModal camps={results} onClose={closeMap} />}
+      {mapOpen && (
+        <MapModal
+          camps={results}
+          onClose={closeMap}
+          filters={filters}
+          typeTab={typeTab}
+          onOpenFilters={() => openFilter("type")}
+        />
+      )}
     </>
   );
 }

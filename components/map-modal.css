@@ -1,0 +1,297 @@
+/*
+ * 地図モーダル専用（2026-12-24 リニューアル D3）。共通の globals.css には足さない。
+ * 色はサイトの決まりどおり：地 #f5f0e6・面 #fffdf8・罫 #e2d9c8・文字 #1c1915・補足 #5e5246・ember #e8611f。
+ */
+.mm-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #ece8df;
+  color: #1c1915;
+}
+.mm-root.is-dark { background: #0e0d0b; }
+
+/* 上の不透明バー */
+.mm-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  padding: 0 12px;
+  padding-top: env(safe-area-inset-top, 0px);
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f0e6;
+  border-bottom: 1px solid #e2d9c8;
+  z-index: 20;
+}
+.mm-icon-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #1c1915;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.mm-icon-btn:hover { background: #efe7d9; }
+.mm-bar-text { flex: 1; min-width: 0; }
+.mm-bar-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-bar-sub { margin: 0; font-size: 12px; line-height: 1.4; color: #5e5246; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-filter-btn {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid #1c1915;
+  background: transparent;
+  color: #1c1915;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mm-filter-btn:hover { background: #efe7d9; }
+
+/* 地図の面（バーの下から） */
+.mm-canvas {
+  position: absolute;
+  top: calc(65px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* まとまり（cluster）：炭色の丸＋白い件数 */
+.mm-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #1c1915;
+  color: #fff;
+  border: 2px solid #fff;
+  font: 700 14px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px rgba(14, 13, 11, 0.3);
+  cursor: pointer;
+  padding: 0;
+}
+.mm-cluster.is-s { width: 36px; height: 36px; }
+.mm-cluster.is-m { width: 44px; height: 44px; }
+.mm-cluster.is-l { width: 48px; height: 48px; }
+.mm-cluster:focus-visible, .mm-pin:focus-visible { outline: 3px solid #e8611f; outline-offset: 2px; }
+
+/* 個別のピン：料金の札／料金未確認は点 */
+.mm-pin {
+  /* position は MapLibre の .maplibregl-marker（absolute）のまま。relative にすると札が縦に積み重なってずれる */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+/* 当たりを指の大きさまで広げる（見た目は小さいまま） */
+.mm-pin::before { content: ""; position: absolute; inset: -8px; }
+.mm-pin.has-price span {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  background: #fffdf8;
+  border: 1px solid #1c1915;
+  color: #1c1915;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.mm-pin.is-dot { width: 28px; height: 28px; }
+.mm-pin.is-dot::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e8611f;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(14, 13, 11, 0.35);
+}
+.mm-pin.has-price.is-selected span {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+  background: #e8611f;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.mm-pin.is-dot.is-selected::after {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.mm-root.is-dark .mm-pin.is-dot::after { border-color: #12100e; box-shadow: 0 0 8px rgba(232, 97, 31, 0.7); }
+.mm-root.is-dark .mm-pin.is-dot.is-selected::after { border-color: #fff; }
+
+/* 右下のまるいボタン（夜モード・現在地）。親指の届く下側 */
+.mm-fabs {
+  position: absolute;
+  right: 12px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+.mm-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid #e2d9c8;
+  background: #fffdf8;
+  color: #1c1915;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(14, 13, 11, 0.18);
+  cursor: pointer;
+}
+.mm-root.is-dark .mm-fab { background: #1c1915; color: #f5f0e6; border-color: #3d342b; }
+
+/* ピンを押した時のカード。スマホは下、PC は右 */
+.mm-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  max-height: 45dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fffdf8;
+  color: #1c1915;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(14, 13, 11, 0.18);
+  padding: 16px;
+  z-index: 15;
+  box-sizing: border-box;
+}
+.mm-card-close { position: absolute; top: 4px; right: 4px; }
+.mm-card-area { margin: 0; padding-right: 44px; font-size: 13px; color: #5e5246; }
+.mm-card-name { margin: 4px 0 0; padding-right: 32px; font-size: 18px; font-weight: 800; line-height: 1.35; color: #1c1915; }
+.mm-card-price { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.mm-card-price-label { font-size: 12px; color: #5e5246; }
+.mm-card-price-num { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.mm-card-price-none { font-size: 16px; font-weight: 700; color: #7a4a10; }
+.mm-card-facts { margin: 6px 0 0; font-size: 14px; color: #3d342b; line-height: 1.5; }
+.mm-card-warn { margin: 6px 0 0; font-size: 13px; color: #a8400c; font-weight: 700; line-height: 1.5; }
+.mm-card-actions { display: flex; gap: 8px; margin-top: 12px; }
+.mm-card-detail {
+  flex: 1;
+  height: 44px;
+  border-radius: 9999px;
+  background: #1c1915;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.mm-card-detail:hover { background: #3d342b; }
+.mm-card-save {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid #1c1915;
+  background: transparent;
+  color: #1c1915;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mm-card-save[aria-pressed="true"] { color: #a8400c; border-color: #a8400c; }
+
+@media (min-width: 768px) {
+  .mm-card {
+    left: auto;
+    right: 16px;
+    top: calc(65px + 16px);
+    bottom: auto;
+    width: 360px;
+    max-height: calc(100dvh - 65px - 32px);
+  }
+}
+@media (max-width: 767px) {
+  /* カードを開いている間は、下のボタンをカードの裏に残さない */
+  .mm-root.card-open .mm-fabs { display: none; }
+}
+
+/* 読み込み中・読み込めなかった時 */
+.mm-status {
+  position: absolute;
+  top: calc(65px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  z-index: 12;
+  pointer-events: none;
+}
+.mm-status.is-loading p {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 253, 248, 0.95);
+  font-size: 14px;
+  color: #3d342b;
+}
+.mm-status.is-error { background: #0e0d0b; color: #f5f0e6; pointer-events: auto; z-index: 18; }
+.mm-status.is-error p { margin: 0; font-size: 16px; line-height: 1.6; max-width: 320px; }
+.mm-status-btn {
+  min-width: 200px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mm-status-btn.is-primary { background: #e8611f; color: #1c1915; border: 0; }
+.mm-status-btn.is-secondary { background: transparent; color: #f5f0e6; border: 1px solid #f5f0e6; }
+
+/* 出典（地理院タイル）は左上。下のカードにも右のカードにも隠れない */
+.mm-root .maplibregl-ctrl-top-left .maplibregl-ctrl-attrib { margin: 8px 0 0 8px; }
+/* 現在地は MapLibre の仕組みだけ使い、ボタンは右下の自前の丸にする */
+.mm-root .maplibregl-ctrl-bottom-right { display: none; }
