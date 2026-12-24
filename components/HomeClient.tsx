@@ -415,15 +415,13 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
       {isTop ? (
         <>
       {/*
-        トップ（2026-12-24 リニューアル。見本 /soro-design Main.dc.html）。
-        - 写真としゅん撮影の焚き火・縦書きの「火を見て、ひとり。」は残す（2026-12-17 しゅん「C」）
-        - 写真の下部に横書きで「何のサイトか」を大きく言う（審査1）。件数はビルド時の実数。「SOLO CAMP GUIDE」は外した
-        - 「条件で探す」が主役（ember の丸）、「地図で見る」は枠線の副ボタン（審査1・2）
-        - 数字帯と「県から探す」（審査1）。写真9枚はそのまま残す（押せない。しゅん「あくまでデザイン」）
+        トップは 2026-12-17 の版に戻した（しゅん 2026-12-25「トップ画面は前のバージョンがいい」）。
+        12-24 のリニューアルで入れた横書きの大見出し・数字帯・県タイル・「条件で探す」はやめた。
+        前の版との違いは、絵文字を線アイコンにしたこと（サイト全体で絵文字をやめたため）、写真の WebP、案内文に東京を足したことだけ。
+        ヒーロー（2026-12-17 写真見本の C 案。しゅん「C」）：しゅん撮影の夕暮れの焚き火を全面に敷き、明朝の縦書きで「火を見て、ひとり。」。
       */}
       <section className="max-w-4xl mx-auto md:px-8 md:pt-6" aria-label="サイトの紹介">
-        {/* PC（md 以上）は 440px に抑え、初画面にボタンと数字帯まで入れる（2026-12-24 再審査1） */}
-        <div className="relative h-[440px] sm:h-[560px] md:h-[440px] overflow-hidden bg-[#0e0d0b]">
+        <div className="relative h-[520px] sm:h-[560px] overflow-hidden bg-[#0e0d0b]">
           <picture>
             <source media="(min-width: 768px)" type="image/webp" srcSet="/hero-night-1600-960.webp 960w, /hero-night-1600-1600.webp 1600w" sizes="832px" />
             <source media="(min-width: 768px)" srcSet="/hero-night-1600.jpg" />
@@ -437,93 +435,48 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
               className="absolute inset-0 w-full h-full object-cover object-[60%_50%]"
             />
           </picture>
-          <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,13,11,.25)_0%,rgba(14,13,11,0)_30%,rgba(14,13,11,0)_45%,rgba(14,13,11,.82)_100%)]" />
-          <h1 className="font-mincho absolute right-5 sm:right-8 top-7 sm:top-10 m-0 [writing-mode:vertical-rl] text-[28px] sm:text-[40px] leading-[1.5] tracking-[0.12em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/60" />
+          <p className="absolute left-4 sm:left-6 top-[18px] m-0 text-[12px] tracking-[0.2em] text-white">SOLO CAMP GUIDE</p>
+          <h1 className="font-mincho absolute right-5 sm:right-8 top-14 m-0 [writing-mode:vertical-rl] whitespace-nowrap text-[34px] sm:text-[42px] font-extrabold leading-[1.5] tracking-[0.08em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,.5)]">
             火を見て、ひとり。
             <span className="sr-only">神奈川・静岡・山梨・千葉・東京のソロキャンプ場ガイド</span>
           </h1>
-          <div className="absolute left-5 sm:left-8 right-5 bottom-6 sm:bottom-8 text-white [text-shadow:0_1px_6px_rgba(0,0,0,.5)]">
-            <p className="font-mincho m-0 text-[24px] sm:text-[28px] leading-[1.4]">
-              ひとりで泊まれる<br />キャンプ場 <span className="tabular-nums">{stats?.listed ?? backedCamp}</span>件
-            </p>
-            <p className="m-0 mt-2 text-[14px] leading-[1.7] text-[#ece4d6]">
-              神奈川・静岡・山梨・千葉・東京<br />料金は公式で確かめた、ひとり1泊の総額
-            </p>
-          </div>
+          <p className="absolute left-4 sm:left-6 right-[96px] bottom-[18px] m-0 text-[13px] sm:text-[14px] leading-[1.7] text-white [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">
+            神奈川・静岡・山梨・千葉・東京の、ひとりで行けるキャンプ場{backedCamp}件。料金はひとり1泊の総額で、公式ページで確かめたものだけ。
+          </p>
         </div>
       </section>
-      {/* PC は「条件で探す」と「地図で見る」を横並び（2026-12-24 再審査1）。スマホは縦のまま */}
-      <section className="max-w-4xl mx-auto px-5 md:px-8 pt-5 flex flex-col md:flex-row gap-3" aria-label="探し方">
-        {/* 主役：条件で探す。aria-label は scripts/verify-filterbar が「種類・エリア」で探すので頭をそろえる */}
-        <button
-          type="button"
-          onClick={() => openFilter("type")}
-          aria-label={`種類・エリア・予算・こだわりの条件で探す（${stats?.listed ?? backedCamp}件から）`}
-          className="w-full md:flex-1 min-h-[64px] rounded-full border border-[#d9cfbd] bg-[#fffdf8] hover:border-[#1c1915] flex items-center gap-3 pl-6 pr-2 text-left transition-colors"
-        >
-          <span className="flex-1 flex flex-col">
-            <span className="text-[16px] font-bold text-[#1c1915]">条件で探す</span>
-            <span className="text-[12px] text-[#5e5246]">県・予算・風呂や薪などで{stats?.listed ?? backedCamp}件から絞る</span>
-          </span>
-          <span aria-hidden="true" className="w-12 h-12 shrink-0 rounded-full bg-[#e8611f] text-[#1c1915] flex items-center justify-center">
-            <Icon name="search" size={20} strokeWidth={2} />
-          </span>
-        </button>
-        {/* 副：地図で見る（枠線）。野営地タブでも使うので、タブに関係なく出す */}
+      {/*
+        地図ボタン（2026-12-17）。画面の下に浮かせていたが、しゅん「ずっとあるから、どこでキャンプするの上に置いて」。
+        野営地タブでも使うので、タブに関係なく出す
+      */}
+      <section className="max-w-4xl mx-auto px-4 md:px-8 pt-4">
         <button
           ref={mapButtonRef}
           type="button"
           onClick={() => setMapOpen(true)}
           onPointerEnter={() => void import("@/components/MapModal")}
           onFocus={() => void import("@/components/MapModal")}
-          className="w-full md:w-[200px] md:shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] md:min-h-[64px] rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[16px] font-bold hover:bg-[#efe7d9] transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-[#24201b] text-[#fffcf5] text-[15px] font-bold"
         >
-          <Icon name="map" size={20} strokeWidth={1.6} />地図で見る
+          <Icon name="map" size={20} />地図で見る
         </button>
       </section>
-
-      {stats && (
-        <section className="max-w-4xl mx-auto px-5 md:px-8 pt-6" aria-label="掲載の数字">
-          {/* 数字はすべてビルド時にデータから数える（app/page.tsx）。調べ方は /about */}
-          <Link href="/about" className="grid grid-cols-3 text-center py-4 border-y border-[#e2d9c8] text-[#1c1915] hover:bg-[#efe7d9] transition-colors">
-            <span className="flex flex-col">
-              <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">{stats.listed}</span>
-              {/* ヒーローの「キャンプ場 ◯件」と同じ数（野営地は含めない）。about・地図の数と取り違えないよう「キャンプ場」と書く（再審査9） */}
-              <span className="text-[12px] text-[#5e5246]">キャンプ場を掲載</span>
+        <section className="max-w-4xl mx-auto px-4 md:px-8 pt-3" aria-label="探し方">
+          <button
+            type="button"
+            onClick={() => openFilter("type")}
+            aria-label="種類・エリア・予算・こだわりで探す"
+            className="w-full min-h-[60px] rounded-full border border-[#e2d9c8] bg-[#fffcf5] flex items-center gap-3 pl-5 pr-2 text-left"
+          >
+            <Icon name="pin" size={20} className="text-[#24201b] shrink-0" />
+            <span className="flex-1 flex flex-col">
+              <span className="text-[15px] font-bold text-[#24201b]">どこでキャンプする？</span>
+              <span className="text-[12px] text-[#6a6156]">種類 ・ エリア ・ 予算 ・ こだわり</span>
             </span>
-            <span className="flex flex-col border-x border-[#e2d9c8]">
-              <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">{stats.priceChecked}</span>
-              <span className="text-[12px] text-[#5e5246]">料金を公式で確認</span>
-            </span>
-            <span className="flex flex-col">
-              <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">
-                {stats.updated ? <time dateTime={stats.updated}>{Number(stats.updated.slice(5, 7))}/{Number(stats.updated.slice(8, 10))}</time> : "—"}
-              </span>
-              <span className="text-[12px] text-[#5e5246]">データ更新</span>
-            </span>
-          </Link>
-        </section>
-      )}
-
-      {stats && stats.prefs.length > 0 && (
-        <section className="max-w-4xl mx-auto px-5 md:px-8 pt-8 md:pt-12" aria-labelledby="pref-tiles">
-          <h2 id="pref-tiles" className="font-mincho m-0 mb-4 text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915]">県から探す</h2>
-          {/* PC は東京を含む5つが1段に並ぶよう5列（4列だと1つ余っていた。再審査1） */}
-          <ul className="m-0 p-0 list-none grid grid-cols-2 md:grid-cols-5 gap-2">
-            {stats.prefs.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/pref/${p.slug}`} className="h-[72px] px-4 flex flex-col justify-center rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] text-[#1c1915] hover:border-[#1c1915] transition-colors">
-                  <span className="font-mincho text-[19px] leading-[1.3]">{p.name}</span>
-                  <span className="text-[14px] text-[#5e5246] tabular-nums">{p.count}件</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-        <section className="max-w-4xl mx-auto px-5 md:px-8 pt-8 md:pt-12" aria-labelledby="enjoy">
-          <h2 id="enjoy" className="font-mincho m-0 mb-4 text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915]">ひとりの楽しみ方</h2>
+            <span aria-hidden="true" className="w-11 h-11 rounded-full bg-[#24201b] text-[#fffcf5] flex items-center justify-center"><Icon name="search" size={20} /></span>
+          </button>
+          <h2 className="font-mincho mt-7 mb-3 text-[22px] sm:text-[26px] font-extrabold text-[#24201b]">ひとりの楽しみ方</h2>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8">
             {gallery.map((g) => (
               <figure key={g.img} className={`relative m-0 overflow-hidden bg-[#24201b] ${g.wide ? "col-span-2" : ""}`}>
@@ -532,20 +485,9 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
                   <img src={g.img} alt={g.alt} width={600} height={660} loading="lazy" decoding="async" className={`block w-full object-cover ${g.wide ? "h-[200px] sm:h-[300px]" : "h-[190px] sm:h-[260px]"}`} />
                 </picture>
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
-                <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
+                <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] font-extrabold leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
               </figure>
             ))}
-          </div>
-          {/* 写真を見終わった人の次の行動（2026-12-24 再審査1）。写真そのものは押せないまま */}
-          <div className="flex justify-center mb-8">
-            <button
-              type="button"
-              onClick={() => openFilter("type")}
-              className="w-full max-w-[420px] inline-flex items-center justify-center gap-2 min-h-[56px] px-6 rounded-[8px] bg-[#e8611f] text-[#1c1915] text-[16px] font-bold hover:brightness-95 transition-[filter]"
-            >
-              <Icon name="search" size={20} strokeWidth={2} />
-              <span>キャンプ場 <span className="tabular-nums">{stats?.listed ?? backedCamp}</span>件から条件で探す</span>
-            </button>
           </div>
         </section>
 
