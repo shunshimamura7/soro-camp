@@ -1,4 +1,5 @@
 import type { Restriction, RestrictionType, Eligibility } from "@/lib/types";
+import Icon from "@/components/Icon";
 import {
   defaultLabel,
   formatPeriod,
@@ -58,7 +59,7 @@ export function RestrictionDetails({ restrictions }: { restrictions?: Restrictio
   if (!restrictions || restrictions.length === 0) return null;
   return (
     <section className="mb-4 rounded-xl border-2 border-amber-500 bg-amber-50 px-4 py-3 [overflow-wrap:anywhere]">
-      <h2 className="text-xs sm:text-sm font-bold text-amber-800 mb-1.5">
+      <h2 className="text-[14px] font-bold text-amber-800 mb-2">
         期間限定の制限
       </h2>
       <ul className="flex flex-col gap-1.5">
@@ -67,7 +68,7 @@ export function RestrictionDetails({ restrictions }: { restrictions?: Restrictio
           return (
             <li
               key={`${r.type}-${r.from}-${r.to}`}
-              className="text-[13px] sm:text-sm text-amber-900 leading-relaxed"
+              className="text-[14px] text-amber-900 leading-relaxed"
             >
               <span className="font-bold">{formatPeriod(r)}</span>：{r.reason}
               {src.url ? (
@@ -79,7 +80,8 @@ export function RestrictionDetails({ restrictions }: { restrictions?: Restrictio
                     rel="noopener noreferrer"
                     className="underline hover:no-underline"
                   >
-                    {src.label} ↗
+                    {src.label}
+                    <Icon name="external" size={16} className="inline-block align-[-3px] ml-0.5" />
                   </a>
                 </>
               ) : (
@@ -123,7 +125,7 @@ export function EligibilityChip({ eligibility }: { eligibility?: Eligibility }) 
   if (!eligibility) return null;
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border ${ELIGIBILITY_STYLE[eligibility.type]}`}
+      className={`inline-flex items-center px-2 py-0.5 rounded-[2px] text-[12px] font-bold border ${ELIGIBILITY_STYLE[eligibility.type]}`}
     >
       {eligibility.label}
     </span>
@@ -142,14 +144,14 @@ export function EligibilityNote({ eligibility }: { eligibility?: Eligibility }) 
       }`}
     >
       <p
-        className={`text-[13px] sm:text-sm font-bold leading-relaxed ${
+        className={`text-[14px] font-bold leading-relaxed ${
           strong ? "text-rose-800" : "text-amber-800"
         }`}
       >
         {ELIGIBILITY_HEADLINE[eligibility.type]}
       </p>
       <p
-        className={`mt-1 text-[13px] sm:text-sm leading-relaxed ${
+        className={`mt-1 text-[14px] leading-relaxed ${
           strong ? "text-rose-900" : "text-amber-900"
         }`}
       >
@@ -164,7 +166,8 @@ export function EligibilityNote({ eligibility }: { eligibility?: Eligibility }) 
               rel="noopener noreferrer"
               className="underline hover:no-underline"
             >
-              {src.label} ↗
+              {src.label}
+              <Icon name="external" size={16} className="inline-block align-[-3px] ml-0.5" />
             </a>
           </>
         ) : (

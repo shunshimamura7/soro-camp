@@ -1,5 +1,6 @@
 'use client';
 import { useSyncExternalStore } from 'react';
+import Icon from '@/components/Icon';
 
 const KEY = 'soro-favs';
 /** 同じページ内の他のボタンに変更を伝えるためのイベント。storage イベントは別タブにしか飛ばない */
@@ -59,11 +60,12 @@ export function removeFavorite(slug: string) {
 }
 
 /**
- * 保存ボタン（2026-11-05 に 🔥 から ☆／★ に変更）。
- * 🔥 は「焚き火OK」や「人気」に読まれ、詳細ページの「🔥 焚き火」チップとも意味が衝突していた
- * （審査員1・5）。保存の意味が伝わる形にし、文字ラベルも付ける。
+ * 保存ボタン。
+ * 2026-11-05：🔥 から ☆／★ に変更（🔥 は「焚き火OK」に読まれていた。審査員1・5）。
+ * 2026-12-24：絵文字をやめ、しおりの線アイコンに（components/Icon.tsx）。保存済みは塗りつぶし。
+ * 一覧カードは variant="icon"（右上のアイコンだけ。見本 List.dc.html）、詳細などは文字つき。
  */
-export default function FavoriteButton({ slug, name }: { slug: string; name?: string }) {
+export default function FavoriteButton({ slug, name, variant = 'label' }: { slug: string; name?: string; variant?: 'label' | 'icon' }) {
   const favs = useFavorites();
   const fav = favs.includes(slug);
 
@@ -92,12 +94,12 @@ export default function FavoriteButton({ slug, name }: { slug: string; name?: st
       aria-pressed={fav}
       aria-label={label}
       title={label}
-      className={`relative z-10 inline-flex items-center justify-center gap-1 min-w-[44px] h-11 px-2 rounded-lg text-[13px] font-semibold transition-colors ${
-        fav ? 'text-[#b5440e]' : 'text-[#6b5d50] hover:text-[#b5440e]'
+      className={`relative z-10 inline-flex items-center justify-center gap-1 min-w-[44px] h-11 ${variant === 'icon' ? 'px-0' : 'px-2'} rounded-full text-[12px] font-bold transition-colors ${
+        fav ? 'text-[#a8400c]' : 'text-[#1c1915] hover:text-[#a8400c]'
       }`}
     >
-      <span aria-hidden="true" className="text-[18px] leading-none">{fav ? '★' : '☆'}</span>
-      <span className="text-[12px]">{fav ? '保存済み' : '保存'}</span>
+      <Icon name={fav ? 'bookmarkFilled' : 'bookmark'} size={20} strokeWidth={1.6} />
+      {variant === 'label' && <span>{fav ? '保存済み' : '保存'}</span>}
     </button>
   );
 }

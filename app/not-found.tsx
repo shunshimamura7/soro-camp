@@ -12,17 +12,17 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
-    <div className="max-w-4xl mx-auto px-4 md:px-8 py-12 text-[#24201b]">
-      <p className="m-0 text-[12px] tracking-[0.2em] text-[#6a6156]">404</p>
-      <h1 className="font-mincho mt-2 text-[26px] sm:text-[34px] font-extrabold leading-[1.4]">ページが見つかりません</h1>
-      <p className="mt-3 text-[14px] leading-relaxed text-[#4a3f35]">
+    <div className="max-w-4xl mx-auto px-4 md:px-8 py-12 text-[#1c1915]">
+      <p className="m-0 text-[12px] tracking-[0.2em] text-[#5e5246]">404</p>
+      <h1 className="font-mincho mt-2 text-[24px] sm:text-[28px] leading-[1.4]">ページが見つかりません</h1>
+      <p className="mt-3 text-[16px] leading-[1.8] text-[#3d342b]">
         アドレスが変わったか、掲載をやめた施設のページかもしれません。下から探し直せます。
       </p>
       <div className="mt-6 flex flex-col gap-3">
-        <Link href="/search" className="inline-flex items-center justify-center min-h-[52px] rounded-full bg-[#24201b] text-[#fffcf5] text-[15px] font-bold">
+        <Link href="/search" className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-[#e8611f] text-[#1c1915] text-[16px] font-bold">
           キャンプ場を探す
         </Link>
-        <Link href="/" className="inline-flex items-center justify-center min-h-[48px] rounded-full border border-[#e2d9c8] bg-[#fffcf5] text-[15px] font-bold text-[#24201b]">
+        <Link href="/" className="inline-flex items-center justify-center min-h-[48px] rounded-full border border-[#1c1915] bg-transparent text-[16px] font-bold text-[#1c1915]">
           トップへ
         </Link>
       </div>

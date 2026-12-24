@@ -69,10 +69,11 @@
     return { label: label || m[0], url: m[0] };
   }
 
+  // 札の文字。絵文字はやめて文字だけ（2026-12-24 リニューアル）。lib/restrictions.ts の RESTRICTION_META と同じにする
   var META = {
-    bonfire: { icon: '🔥', label: '焚き火' },
-    camping: { icon: '⛺', label: 'キャンプ' },
-    access:  { icon: '🚧', label: '立入' },
+    bonfire: { label: '焚き火' },
+    camping: { label: 'キャンプ' },
+    access:  { label: '立入' },
   };
 
   // ── ここから下は DOM 用。node から require したときは走らない ────────────────
@@ -97,7 +98,7 @@
     if (!list || !list.length) return;
 
     var type = chip.getAttribute('data-restriction-type') || list[0].type;
-    var meta = META[type] || { icon: '⚠️', label: '制限' };
+    var meta = META[type] || { label: '制限' };
 
     var hit = null;
     for (var i = 0; i < list.length; i++) {
@@ -110,8 +111,8 @@
     var labelEl = chip.querySelector('[data-restriction-label]');
     if (labelEl) {
       labelEl.textContent = hit
-        ? meta.icon + ' ' + meta.label + '（期間制限中）'
-        : meta.icon + ' ' + meta.label;
+        ? meta.label + '（期間制限中）'
+        : meta.label;
     }
 
     chip.setAttribute('data-state', state);

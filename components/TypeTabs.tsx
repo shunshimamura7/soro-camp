@@ -25,11 +25,11 @@ const TABS: Array<{ key: TypeTab; label: string }> = [
 
 const base =
   "flex-1 min-w-0 flex items-center justify-center gap-1 sm:gap-1.5 " +
-  "min-h-[44px] px-2 sm:px-4 rounded-xl border transition-colors " +
-  "font-bold text-[14px] sm:text-[15px] whitespace-nowrap";
+  "min-h-[44px] px-2 sm:px-4 rounded-full border transition-colors " +
+  "font-bold text-[14px] sm:text-[16px] whitespace-nowrap";
 // 2026-12-17 デザインE：選択中は墨地に生成りの文字（15:1）。旧：#b5440e 地に白
-const active = "bg-[#24201b] text-[#fffcf5] border-[#24201b]";
-const inactive = "bg-[#fffcf5] text-[#24201b] border-[#e2d9c8] hover:border-[#24201b]";
+const active = "bg-[#1c1915] text-white border-[#1c1915]";
+const inactive = "bg-[#fffdf8] text-[#1c1915] border-[#e2d9c8] hover:border-[#1c1915]";
 
 export default function TypeTabs({ value, onChange, counts }: Props) {
   return (
@@ -50,8 +50,8 @@ export default function TypeTabs({ value, onChange, counts }: Props) {
           >
             <span>{label}</span>
             <span
-              className={`font-normal text-[13px] tabular-nums ${
-                selected ? "text-white" : "text-[#6b5d50]"
+              className={`font-normal text-[14px] tabular-nums ${
+                selected ? "text-white" : "text-[#5e5246]"
               }`}
             >
               {counts[key]}

@@ -3,9 +3,12 @@ import Link from "next/link";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { latestVerifiedDate } from "@/lib/camp";
+import Icon from "@/components/Icon";
 
 
 const SITE_NAME = "ソロキャン羅針盤";
+/** 見出しの明朝。太さは 800 だけ（font-extrabold）。display=swap で、届くまで描画を止めない */
+const MINCHO_CSS = "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap";
 const SITE_DESCRIPTION =
   "神奈川・静岡・山梨・千葉・東京のソロキャンプ場ガイド。料金と設備は各施設の公式サイトで裏取りしたものだけを掲載し、料金はソロ1名1泊の総額で表示。予算・風呂・ペット可・売店などで絞り込めます。";
 
@@ -49,49 +52,66 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ja">
       <head>
-        {/* 2026-12-17 デザインE（雑誌型）：見出しは明朝（Shippori Mincho B1）、本文は Noto Sans JP。Inter は使わない */}
+        {/*
+          フォント（2026-12-24）。本文のゴシックは端末のフォント（globals.css の body）で、外から読み込まない。
+          見出しの明朝（Shippori Mincho B1 の 800 だけ）は、描画を止めない形で後から読み込む：
+          media="print" で取りに行かせ（描画を待たない）、届いたら all に切り替える。font-display は swap
+          （届くまでは端末の明朝で出し、届いたら差し替える）。JS が動かない時は noscript の link で読む。
+          経緯：2026-12-17 のデザインEで Noto Sans JP と明朝を Google Fonts の CSS で読み込んだら、
+          その CSS が描画を止め、模擬4Gでトップの最初の表示が 4.7秒になっていた（審査10）
+        */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" />
+        <link id="mincho-css" rel="stylesheet" href={MINCHO_CSS} media="print" />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.getElementById('mincho-css');if(!l)return;function a(){l.media='all'}if(l.sheet)a();else l.addEventListener('load',a)})();" }} />
+        <noscript><link rel="stylesheet" href={MINCHO_CSS} /></noscript>
       </head>
-      <body className="bg-[#f5f0e6] text-[#24201b] min-h-screen">
+      <body className="bg-[#f5f0e6] text-[#1c1915] min-h-screen">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[#0e0d0b] focus:px-4 focus:py-3 focus:text-white"
         >
           本文へスキップ
         </a>
-        <header className="border-b border-[#e2d9c8] px-3 sm:px-4 py-2 sm:py-2.5 bg-[#f5f0e6] pt-[max(0.5rem,env(safe-area-inset-top))]">
-          <div className="max-w-4xl mx-auto flex items-center gap-2 sm:gap-3 min-h-[44px]">
-            <Link href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1814] hover:text-[#b5440e] transition-colors">
-              <span className="min-w-0">
-                <span className="block font-mincho font-extrabold text-[19px] sm:text-[21px] leading-tight">ソロキャン羅針盤</span>
-                <span className="text-[12px] text-[#6b5d50] hidden sm:block">神奈川・静岡・山梨・千葉・東京 ソロキャンプ場ガイド</span>
-              </span>
+        {/*
+          ヘッダー（2026-12-24 リニューアル見本 Main.dc.html）。羅針盤の線アイコン＋明朝19pxのサイト名、右に「このサイトについて」と保存。
+          左右の余白は本文（max-w-4xl px-4 md:px-8）とそろえる（1280px で左端が32pxずれていた。審査1）
+        */}
+        <header className="border-b border-[#e2d9c8] bg-[#f5f0e6] pt-[env(safe-area-inset-top)]">
+          <div className="max-w-4xl mx-auto px-4 md:px-8 h-14 flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1915] hover:text-[#a8400c] transition-colors">
+              <Icon name="compass" size={20} strokeWidth={1.8} className="shrink-0 text-[#e8611f]" />
+              <span className="font-mincho text-[19px] leading-[1.4] whitespace-nowrap">ソロキャン羅針盤</span>
             </Link>
             <Link
               href="/about"
-              className="shrink-0 inline-flex items-center min-h-[44px] px-2 text-[13px] font-bold text-[#24201b] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#24201b] transition-colors"
+              className="shrink-0 inline-flex items-center min-h-[44px] px-2 text-[14px] font-bold text-[#1c1915] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#1c1915] transition-colors"
             >
-              このサイトについて
+              {/* 390px で1行に収めるため、スマホは短く */}
+              <span className="sm:hidden">サイトについて</span>
+              <span className="hidden sm:inline">このサイトについて</span>
+            </Link>
+            <Link href="/saved" aria-label="保存したキャンプ場" className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#1c1915] hover:text-[#a8400c]">
+              <Icon name="bookmark" size={20} strokeWidth={1.6} />
             </Link>
           </div>
         </header>
 
         <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
 
-        <footer className="border-t border-[#e9e2d8] mt-12 py-8 px-4 text-center text-[12px] text-[#6b5d50]">
+        <footer className="border-t border-[#e2d9c8] mt-12 md:mt-[72px] py-8 px-4 text-center text-[12px] text-[#5e5246]">
           {/* 県別ページへの静的リンク（JS なしでもクローラが辿れる入口。審査員8） */}
           <nav aria-label="県別のキャンプ場" className="mb-4 flex flex-wrap justify-center gap-x-1 text-[14px]">
             {[["kanagawa", "神奈川"], ["shizuoka", "静岡"], ["yamanashi", "山梨"], ["chiba", "千葉"], ["tokyo", "東京"]].map(([slug, name]) => (
-              <Link key={slug} href={`/pref/${slug}`} className="inline-flex items-center min-h-[44px] px-2.5 font-semibold text-[#b5440e] underline underline-offset-2 hover:no-underline">
+              <Link key={slug} href={`/pref/${slug}`} className="inline-flex items-center min-h-[44px] px-2.5 font-bold text-[#a8400c] underline underline-offset-2 hover:no-underline">
                 {name}のソロキャンプ場
               </Link>
             ))}
-            <Link href="/updates" className="inline-flex items-center min-h-[44px] px-2.5 font-semibold text-[#b5440e] underline underline-offset-2 hover:no-underline">最近確認した施設</Link>
-            <Link href="/about" className="inline-flex items-center min-h-[44px] px-2.5 font-semibold text-[#b5440e] underline underline-offset-2 hover:no-underline">このサイトについて</Link>
+            <Link href="/updates" className="inline-flex items-center min-h-[44px] px-2.5 font-bold text-[#a8400c] underline underline-offset-2 hover:no-underline">最近確認した施設</Link>
+            <Link href="/about" className="inline-flex items-center min-h-[44px] px-2.5 font-bold text-[#a8400c] underline underline-offset-2 hover:no-underline">このサイトについて</Link>
           </nav>
-          <p>© 2026 ソロキャン羅針盤 — 情報の正確性に努めていますが、訪問前に各キャンプ場へご確認ください。</p>
+          <p className="font-mincho text-[16px] text-[#1c1915]">ソロキャン羅針盤</p>
+          <p className="mt-1">© 2026 ソロキャン羅針盤 — 情報の正確性に努めていますが、訪問前に各キャンプ場へご確認ください。</p>
           {/* データの lastVerified の最大値。固定で書くと更新時に直し忘れる */}
           {lastVerified && <p className="mt-1">データの最終更新: {lastVerified}（施設ごとの確認日は各詳細ページ）</p>}
         </footer>
