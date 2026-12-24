@@ -116,7 +116,7 @@ export default function AboutPage() {
       </h1>
       <p className="text-[16px] text-[#3d342b] leading-[1.8] mb-8">
         神奈川・静岡・山梨・千葉・東京のキャンプ場と野営地を、ソロキャンプの視点で比較するためのサイトです。
-        掲載 {total} 件 ＝ 公開 {backed} 件（キャンプ場 {backedCamp}・野営地 {backedWild}）＋ 情報確認中 {pending} 件。
+        いま載せているのは<b className="tabular-nums">キャンプ場 {backedCamp} 件と野営地 {backedWild} 件</b>です（トップの「キャンプ場 {backedCamp}件」と同じ数）。
       </p>
 
       {/* 3行の要約（2026-11-05。初めての人が式を読まなくても分かるように。審査員1） */}
@@ -233,6 +233,9 @@ export default function AboutPage() {
         <p className="text-[16px] text-[#3d342b] leading-[1.8] mb-4">
           掲載情報は各キャンプ場の公式サイト、予約サイト、地図サービス、および公開情報をもとに整理しています。
           現在は {evidenceBacked} 件に情報源の入口を記録し、根拠URLのない施設は一覧で「情報確認中」と表示します。
+          {/* 件数の内訳（2026-12-24 再審査9）。冒頭に式を書くと、トップ・地図の数と3通りに見えていたので、ここへ移した */}
+          件数の内訳：掲載 {total} 件 ＝ 情報源を確認できた {backed} 件（キャンプ場 {backedCamp}・野営地 {backedWild}）＋ 情報確認中 {pending} 件。
+          地図に出るのは、このうち公式の地図などで位置を確かめた施設だけです。
           スコアは公開情報にもとづく当サイトの評価であり、実測値ではありません。
         </p>
 

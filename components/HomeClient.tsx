@@ -370,7 +370,8 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
         - 数字帯と「県から探す」（審査1）。写真9枚はそのまま残す（押せない。しゅん「あくまでデザイン」）
       */}
       <section className="max-w-4xl mx-auto md:px-8 md:pt-6" aria-label="サイトの紹介">
-        <div className="relative h-[440px] sm:h-[560px] overflow-hidden bg-[#0e0d0b]">
+        {/* PC（md 以上）は 440px に抑え、初画面にボタンと数字帯まで入れる（2026-12-24 再審査1） */}
+        <div className="relative h-[440px] sm:h-[560px] md:h-[440px] overflow-hidden bg-[#0e0d0b]">
           <picture>
             <source media="(min-width: 768px)" type="image/webp" srcSet="/hero-night-1600-960.webp 960w, /hero-night-1600-1600.webp 1600w" sizes="832px" />
             <source media="(min-width: 768px)" srcSet="/hero-night-1600.jpg" />
@@ -399,13 +400,14 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
           </div>
         </div>
       </section>
-      <section className="max-w-4xl mx-auto px-5 md:px-8 pt-5 flex flex-col gap-3" aria-label="探し方">
+      {/* PC は「条件で探す」と「地図で見る」を横並び（2026-12-24 再審査1）。スマホは縦のまま */}
+      <section className="max-w-4xl mx-auto px-5 md:px-8 pt-5 flex flex-col md:flex-row gap-3" aria-label="探し方">
         {/* 主役：条件で探す。aria-label は scripts/verify-filterbar が「種類・エリア」で探すので頭をそろえる */}
         <button
           type="button"
           onClick={() => openFilter("type")}
           aria-label={`種類・エリア・予算・こだわりの条件で探す（${stats?.listed ?? backedCamp}件から）`}
-          className="w-full min-h-[64px] rounded-full border border-[#d9cfbd] bg-[#fffdf8] hover:border-[#1c1915] flex items-center gap-3 pl-6 pr-2 text-left transition-colors"
+          className="w-full md:flex-1 min-h-[64px] rounded-full border border-[#d9cfbd] bg-[#fffdf8] hover:border-[#1c1915] flex items-center gap-3 pl-6 pr-2 text-left transition-colors"
         >
           <span className="flex-1 flex flex-col">
             <span className="text-[16px] font-bold text-[#1c1915]">条件で探す</span>
@@ -422,7 +424,7 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
           onClick={() => setMapOpen(true)}
           onPointerEnter={() => void import("@/components/MapModal")}
           onFocus={() => void import("@/components/MapModal")}
-          className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[16px] font-bold hover:bg-[#efe7d9] transition-colors"
+          className="w-full md:w-[200px] md:shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] md:min-h-[64px] rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[16px] font-bold hover:bg-[#efe7d9] transition-colors"
         >
           <Icon name="map" size={20} strokeWidth={1.6} />地図で見る
         </button>
@@ -434,7 +436,8 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
           <Link href="/about" className="grid grid-cols-3 text-center py-4 border-y border-[#e2d9c8] text-[#1c1915] hover:bg-[#efe7d9] transition-colors">
             <span className="flex flex-col">
               <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">{stats.listed}</span>
-              <span className="text-[12px] text-[#5e5246]">掲載</span>
+              {/* ヒーローの「キャンプ場 ◯件」と同じ数（野営地は含めない）。about・地図の数と取り違えないよう「キャンプ場」と書く（再審査9） */}
+              <span className="text-[12px] text-[#5e5246]">キャンプ場を掲載</span>
             </span>
             <span className="flex flex-col border-x border-[#e2d9c8]">
               <span className="font-mincho text-[24px] leading-[1.4] tabular-nums">{stats.priceChecked}</span>
@@ -453,7 +456,8 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
       {stats && stats.prefs.length > 0 && (
         <section className="max-w-4xl mx-auto px-5 md:px-8 pt-8 md:pt-12" aria-labelledby="pref-tiles">
           <h2 id="pref-tiles" className="font-mincho m-0 mb-4 text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915]">県から探す</h2>
-          <ul className="m-0 p-0 list-none grid grid-cols-2 md:grid-cols-4 gap-2">
+          {/* PC は東京を含む5つが1段に並ぶよう5列（4列だと1つ余っていた。再審査1） */}
+          <ul className="m-0 p-0 list-none grid grid-cols-2 md:grid-cols-5 gap-2">
             {stats.prefs.map((p) => (
               <li key={p.slug}>
                 <Link href={`/pref/${p.slug}`} className="h-[72px] px-4 flex flex-col justify-center rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] text-[#1c1915] hover:border-[#1c1915] transition-colors">
@@ -479,6 +483,17 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
                 <figcaption className="font-mincho absolute left-3 right-3 bottom-3 text-white text-[19px] sm:text-[24px] leading-[1.3] whitespace-pre-line">{g.title}</figcaption>
               </figure>
             ))}
+          </div>
+          {/* 写真を見終わった人の次の行動（2026-12-24 再審査1）。写真そのものは押せないまま */}
+          <div className="flex justify-center mb-8">
+            <button
+              type="button"
+              onClick={() => openFilter("type")}
+              className="w-full max-w-[420px] inline-flex items-center justify-center gap-2 min-h-[56px] px-6 rounded-[8px] bg-[#e8611f] text-[#1c1915] text-[16px] font-bold hover:brightness-95 transition-[filter]"
+            >
+              <Icon name="search" size={20} strokeWidth={2} />
+              <span>キャンプ場 <span className="tabular-nums">{stats?.listed ?? backedCamp}</span>件から条件で探す</span>
+            </button>
           </div>
         </section>
 

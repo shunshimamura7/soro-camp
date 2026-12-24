@@ -103,7 +103,7 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
       {/* エリア別ページへ（5件以上のエリアだけ） */}
       <nav aria-label={`${prefFull(name)}のエリア`} className="mt-1 flex flex-wrap gap-2">
         {AREAS.filter((a) => a.pref === name && camps.filter((c) => areaKey(c.area) === a.name).length >= 5).map((a) => (
-          <Link key={a.slug} href={`/area/${a.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#1c1915] bg-transparent text-[14px] font-bold text-[#1c1915] hover:bg-[#efe7d9]">
+          <Link key={a.slug} href={`/area/${a.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-[8px] border border-[#1c1915] bg-transparent text-[14px] font-bold text-[#1c1915] hover:bg-[#efe7d9]">
             {a.name}（{camps.filter((c) => areaKey(c.area) === a.name).length}）
           </Link>
         ))}
@@ -112,7 +112,7 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
         {Object.entries(PREF_SLUG)
           .filter(([n]) => n !== name)
           .map(([n, s]) => (
-            <Link key={s} href={`/pref/${s}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
+            <Link key={s} href={`/pref/${s}`} className="inline-flex items-center min-h-[44px] px-4 rounded-[8px] border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
               {prefFull(n)}
             </Link>
           ))}

@@ -2,12 +2,27 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
-import { latestVerifiedDate } from "@/lib/camp";
+import { evidenceBackedCampgrounds, filterByType, latestVerifiedDate } from "@/lib/camp";
+import { AREAS, areaKey } from "@/lib/areas";
+import { prefFull } from "@/lib/prefs";
 import HeaderWidth from "@/components/HeaderWidth";
 import Icon from "@/components/Icon";
 
 
 const SITE_NAME = "ソロキャン羅針盤";
+/** フッターのリンク（炭の文字・薄い下線。行の高さ44px） */
+const FOOT_LINK = "inline-flex items-center min-h-[44px] text-[14px] text-[#1c1915] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#1c1915] transition-colors";
+const FOOTER_PREFS: [string, string][] = [["kanagawa", "神奈川県"], ["shizuoka", "静岡県"], ["yamanashi", "山梨県"], ["chiba", "千葉県"], ["tokyo", "東京都"]];
+/**
+ * フッターのエリア（キャンプ場の多い順に9つ）。エリアページは5件以上の所だけ作る（app/area/[area]）ので、同じ数え方で5件以上に限る
+ */
+const footerAreas = (() => {
+  const camps = filterByType(evidenceBackedCampgrounds, "campground");
+  return AREAS.map((a) => ({ ...a, n: camps.filter((c) => c.prefecture === a.pref && areaKey(c.area) === a.name).length }))
+    .filter((a) => a.n >= 5)
+    .sort((x, y) => y.n - x.n)
+    .slice(0, 9);
+})();
 /** 見出しの明朝。太さは 800 だけ（font-extrabold）。display=swap で、届くまで描画を止めない */
 const MINCHO_CSS = "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap";
 const SITE_DESCRIPTION =
@@ -100,21 +115,52 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
 
-        <footer className="border-t border-[#e2d9c8] mt-12 md:mt-[72px] py-8 px-4 text-center text-[12px] text-[#5e5246]">
-          {/* 県別ページへの静的リンク（JS なしでもクローラが辿れる入口。審査員8） */}
-          <nav aria-label="県別のキャンプ場" className="mb-4 flex flex-wrap justify-center gap-x-1 text-[14px]">
-            {[["kanagawa", "神奈川"], ["shizuoka", "静岡"], ["yamanashi", "山梨"], ["chiba", "千葉"], ["tokyo", "東京"]].map(([slug, name]) => (
-              <Link key={slug} href={`/pref/${slug}`} className="inline-flex items-center min-h-[44px] px-2.5 font-bold text-[#a8400c] underline underline-offset-2 hover:no-underline">
-                {name}のソロキャンプ場
-              </Link>
-            ))}
-            <Link href="/updates" className="inline-flex items-center min-h-[44px] px-2.5 font-bold text-[#a8400c] underline underline-offset-2 hover:no-underline">最近確認した施設</Link>
-            <Link href="/about" className="inline-flex items-center min-h-[44px] px-2.5 font-bold text-[#a8400c] underline underline-offset-2 hover:no-underline">このサイトについて</Link>
-          </nav>
-          <p className="font-mincho text-[16px] text-[#1c1915]">ソロキャン羅針盤</p>
-          <p className="mt-1">© 2026 ソロキャン羅針盤 — 情報の正確性に努めていますが、訪問前に各キャンプ場へご確認ください。</p>
-          {/* データの lastVerified の最大値。固定で書くと更新時に直し忘れる */}
-          {lastVerified && <p className="mt-1">データの最終更新: {lastVerified}（施設ごとの確認日は各詳細ページ）</p>}
+        {/*
+          フッター（2026-12-24 再審査2・9）。橙の下線リンクを7本並べていたのをやめ、印とサイト名の下に
+          「都県から探す」「エリアから探す」「このサイト」の3列（スマホは2列）。文字は炭と補足色、リンクは薄い下線で分かる程度。
+          県別・エリアページへの静的リンクはクローラの入口も兼ねる（審査員8）
+        */}
+        <footer className="border-t border-[#e2d9c8] mt-12 md:mt-[72px] pt-10 pb-[calc(40px+env(safe-area-inset-bottom))] text-[#1c1915]">
+          <div className="max-w-4xl mx-auto px-5 md:px-8">
+            <div className="flex items-center gap-2">
+              <Icon name="compass" size={20} strokeWidth={1.8} className="shrink-0 text-[#e8611f]" />
+              <p className="m-0 font-mincho text-[19px] leading-[1.4]">ソロキャン羅針盤</p>
+            </div>
+            <p className="m-0 mt-2 text-[14px] leading-[1.7] text-[#5e5246]">料金と設備は、各施設の公式サイトで確かめたものだけを載せています。</p>
+            <div className="mt-8 grid grid-cols-2 md:grid-cols-[1fr_2fr_1fr] gap-x-6 gap-y-8">
+              <nav aria-labelledby="ft-pref">
+                <h2 id="ft-pref" className="m-0 mb-1 text-[12px] font-bold text-[#5e5246]">都県から探す</h2>
+                <ul className="m-0 p-0 list-none">
+                  {FOOTER_PREFS.map(([slug, name]) => (
+                    <li key={slug}><Link href={`/pref/${slug}`} className={FOOT_LINK}>{name}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+              <nav aria-labelledby="ft-site" className="md:order-last">
+                <h2 id="ft-site" className="m-0 mb-1 text-[12px] font-bold text-[#5e5246]">このサイト</h2>
+                <ul className="m-0 p-0 list-none">
+                  <li><Link href="/search" className={FOOT_LINK}>条件で探す</Link></li>
+                  <li><Link href="/updates" className={FOOT_LINK}>最近確認した施設</Link></li>
+                  <li><Link href="/saved" className={FOOT_LINK}>保存したキャンプ場</Link></li>
+                  <li><Link href="/about" className={FOOT_LINK}>このサイトについて</Link></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="ft-area" className="col-span-2 md:col-span-1">
+                <h2 id="ft-area" className="m-0 mb-1 text-[12px] font-bold text-[#5e5246]">エリアから探す</h2>
+                <ul className="m-0 p-0 list-none grid grid-cols-2 sm:grid-cols-3 gap-x-6">
+                  {footerAreas.map((a) => (
+                    <li key={a.slug}><Link href={`/area/${a.slug}`} className={FOOT_LINK}>{a.name}<span className="ml-1 text-[12px] text-[#5e5246]">{prefFull(a.pref)}</span></Link></li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+            <div className="mt-8 pt-4 border-t border-[#e2d9c8] text-[12px] leading-[1.7] text-[#5e5246]">
+              <p className="m-0">情報の正確性に努めていますが、出かける前に各キャンプ場の公式サイトで確かめてください。</p>
+              {/* データの lastVerified の最大値。固定で書くと更新時に直し忘れる */}
+              {lastVerified && <p className="m-0">データの最終更新 {lastVerified}（施設ごとの確認日は各詳細ページ）</p>}
+              <p className="m-0">© 2026 ソロキャン羅針盤</p>
+            </div>
+          </div>
         </footer>
 
         {/*

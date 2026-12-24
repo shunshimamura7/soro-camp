@@ -104,7 +104,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       {others.length > 0 && (
         <nav aria-label={`${prefFull(a.pref)}のほかのエリア`} className="mt-3 mb-5 flex flex-wrap gap-2">
           {others.map((x) => (
-            <Link key={x.slug} href={`/area/${x.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
+            <Link key={x.slug} href={`/area/${x.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-[8px] border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
               {x.name}
             </Link>
           ))}

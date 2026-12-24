@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "ページが見つかりません",
@@ -18,13 +19,10 @@ export default function NotFound() {
       <p className="mt-3 text-[16px] leading-[1.8] text-[#3d342b]">
         アドレスが変わったか、掲載をやめた施設のページかもしれません。下から探し直せます。
       </p>
-      <div className="mt-6 flex flex-col gap-3">
-        <Link href="/search" className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-[#e8611f] text-[#1c1915] text-[16px] font-bold">
-          キャンプ場を探す
-        </Link>
-        <Link href="/" className="inline-flex items-center justify-center min-h-[48px] rounded-full border border-[#1c1915] bg-transparent text-[16px] font-bold text-[#1c1915]">
-          トップへ
-        </Link>
+      {/* ボタンの決まり（2026-12-24 再審査2）：主＝ember 地＋炭文字、副＝透明地＋炭の枠。角丸8px。見た目は app/error.tsx と同じ */}
+      <div className="mt-6 flex flex-col sm:flex-row gap-3">
+        <Link href="/search" className={BTN_PRIMARY}>キャンプ場を探す</Link>
+        <Link href="/" className={BTN_SECONDARY}>トップへ</Link>
       </div>
     </div>
   );

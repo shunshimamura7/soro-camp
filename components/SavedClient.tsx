@@ -7,6 +7,7 @@ import type { Campground } from "@/lib/types";
 import { useFavorites, removeFavorite } from "@/components/FavoriteButton";
 import Icon from "@/components/Icon";
 import { isConfirmedFree } from "@/lib/camp-core";
+import { BTN_PRIMARY, BTN_SECONDARY_SM } from "@/lib/ui";
 
 const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
 
@@ -67,7 +68,7 @@ function goodChips(c: Campground): string[] {
 }
 
 const segBtn = (on: boolean) =>
-  `min-h-[44px] rounded-full text-[14px] font-bold transition-colors ${on ? "bg-[#1c1915] text-white" : "text-[#1c1915] hover:bg-[#efe7d8]"}`;
+  `min-h-[44px] rounded-[6px] text-[14px] font-bold transition-colors ${on ? "bg-[#1c1915] text-white" : "text-[#1c1915] hover:bg-[#efe7d8]"}`;
 
 export default function SavedClient({ camps }: { camps: Campground[] }) {
   const favs = useFavorites();
@@ -133,28 +134,28 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
       {list.length === 0 ? (
         <div className="mt-6 rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-5">
           <p className="m-0 text-[14px] leading-relaxed">まだ保存したキャンプ場はありません。一覧のカードの右上の「保存」（しおりの印）を押すと、ここに集まります。</p>
-          <Link href="/search" className="mt-4 inline-flex items-center justify-center w-full min-h-[48px] rounded-full bg-[#1c1915] text-white text-[16px] font-bold">
+          <Link href="/search" className={`mt-4 w-full sm:w-auto ${BTN_PRIMARY}`}>
             キャンプ場を探す
           </Link>
         </div>
       ) : (
         <>
           {/* 一覧／比べる の切り替えと、地図・共有 */}
-          <div className="mt-4 grid grid-cols-2 gap-1 rounded-full border border-[#e2d9c8] bg-[#fffdf8] p-1" role="group" aria-label="表示">
+          <div className="mt-4 grid grid-cols-2 gap-1 rounded-[8px] border border-[#e2d9c8] bg-[#fffdf8] p-1" role="group" aria-label="表示">
             <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={segBtn(view === "list")}>一覧</button>
             <button type="button" aria-pressed={view === "compare"} onClick={() => setView("compare")} disabled={list.length < 2} className={`${segBtn(view === "compare")} disabled:opacity-40`}>
               比べる{list.length < 2 ? "（2件から）" : ""}
             </button>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setMapOpen(true)} className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[14px] font-bold hover:bg-[#efe7d9]">
+            <button type="button" onClick={() => setMapOpen(true)} className={BTN_SECONDARY_SM}>
               <Icon name="map" size={16} strokeWidth={1.7} />地図で見る
             </button>
-            <button type="button" onClick={share} className="min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold">
+            <button type="button" onClick={share} className={BTN_SECONDARY_SM}>
               URLをコピー
             </button>
             {shared && (
-              <button type="button" onClick={() => { setShared(null); setPicked(null); history.replaceState(null, "", "/saved"); requestAnimationFrame(() => document.getElementById("saved-h1")?.focus()); }} className="min-h-[44px] px-4 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold">
+              <button type="button" onClick={() => { setShared(null); setPicked(null); history.replaceState(null, "", "/saved"); requestAnimationFrame(() => document.getElementById("saved-h1")?.focus()); }} className={BTN_SECONDARY_SM}>
                 自分の保存を表示
               </button>
             )}
@@ -183,18 +184,18 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
                       </p>
                     )}
                     <div className="mt-3 grid grid-cols-3 gap-2">
-                      <Link href={`/camp/${c.slug}`} className="inline-flex items-center justify-center min-h-[44px] rounded-full bg-[#1c1915] text-white text-[14px] font-bold">詳しく</Link>
+                      <Link href={`/camp/${c.slug}`} className="inline-flex items-center justify-center min-h-[44px] rounded-[8px] bg-[#e8611f] text-[#1c1915] text-[14px] font-bold hover:brightness-95">詳しく</Link>
                       {primary ? (
-                        <a href={primary.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-0.5 min-h-[44px] rounded-full border border-[#1c1915] text-[14px] font-bold">
+                        <a href={primary.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-0.5 min-h-[44px] rounded-[8px] border border-[#1c1915] text-[14px] font-bold hover:bg-[#efe7d9]">
                           {primary.label}<Icon name="external" size={16} />
                         </a>
                       ) : (
-                        <span className="inline-flex items-center justify-center min-h-[44px] rounded-full border border-[#ece4d5] text-[12px] text-[#5e5246]">公式なし</span>
+                        <span className="inline-flex items-center justify-center min-h-[44px] rounded-[8px] border border-[#efe7d9] text-[12px] text-[#5e5246]">公式なし</span>
                       )}
                       {shared ? (
                         <span />
                       ) : (
-                        <button type="button" onClick={() => removeFavorite(c.slug)} aria-label={`${c.name}を保存から外す`} className="inline-flex items-center justify-center min-h-[44px] rounded-full border border-[#e2d9c8] text-[14px] font-bold text-[#5e5246]">
+                        <button type="button" onClick={() => removeFavorite(c.slug)} aria-label={`${c.name}を保存から外す`} className="inline-flex items-center justify-center min-h-[44px] rounded-[8px] border border-[#e2d9c8] text-[14px] font-bold text-[#5e5246] hover:border-[#1c1915]">
                           外す
                         </button>
                       )}
