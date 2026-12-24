@@ -109,9 +109,9 @@
 
     var labelEl = chip.querySelector('[data-restriction-label]');
     if (labelEl) {
-      labelEl.textContent = hit
-        ? meta.icon + ' ' + meta.label + '（期間制限中）'
-        : meta.icon + ' ' + meta.label;
+      // data-plain の札（詳細ページ）は絵文字を付けない（2026-12-24 詳細ページの絵文字廃止）
+      var head = chip.hasAttribute('data-plain') ? meta.label : meta.icon + ' ' + meta.label;
+      labelEl.textContent = hit ? head + '（期間制限中）' : head;
     }
 
     chip.setAttribute('data-state', state);
