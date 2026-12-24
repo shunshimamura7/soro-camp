@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { latestVerifiedDate } from "@/lib/camp";
+import HeaderWidth from "@/components/HeaderWidth";
 import Icon from "@/components/Icon";
 
 
@@ -75,10 +76,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {/*
           ヘッダー（2026-12-24 リニューアル見本 Main.dc.html）。羅針盤の線アイコン＋明朝19pxのサイト名、右に「このサイトについて」と保存。
-          左右の余白は本文（max-w-4xl px-4 md:px-8）とそろえる（1280px で左端が32pxずれていた。審査1）
+          左右の余白と幅は、ページごとの本文にそろえる（components/HeaderWidth.tsx。2026-12-24）
         */}
         <header className="border-b border-[#e2d9c8] bg-[#f5f0e6] pt-[env(safe-area-inset-top)]">
-          <div className="max-w-4xl mx-auto px-4 md:px-8 h-14 flex items-center gap-2">
+          <HeaderWidth>
             <Link href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1915] hover:text-[#a8400c] transition-colors">
               <Icon name="compass" size={20} strokeWidth={1.8} className="shrink-0 text-[#e8611f]" />
               <span className="font-mincho text-[19px] leading-[1.4] whitespace-nowrap">ソロキャン羅針盤</span>
@@ -94,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/saved" aria-label="保存したキャンプ場" className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#1c1915] hover:text-[#a8400c]">
               <Icon name="bookmark" size={20} strokeWidth={1.6} />
             </Link>
-          </div>
+          </HeaderWidth>
         </header>
 
         <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>

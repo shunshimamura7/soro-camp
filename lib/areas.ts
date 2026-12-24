@@ -31,5 +31,7 @@ export const AREAS: { slug: string; pref: string; name: string }[] = [
   { slug: "gotemba", pref: "静岡", name: "御殿場" },
   { slug: "nishiizu", pref: "静岡", name: "西伊豆町" },
   { slug: "kashiwa", pref: "千葉", name: "柏" },
+  { slug: "okutama", pref: "東京", name: "奥多摩" },
+  { slug: "akiruno", pref: "東京", name: "あきる野" },
 ];
 export const areaKey = (area: string) => area.split("・")[0];
