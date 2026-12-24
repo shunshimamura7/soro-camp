@@ -381,6 +381,35 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   }
 }
 
+// ── 利用者に見える文に作業メモを出さない（2026-12-24 審査員5・9）────────────────
+// 「ORPHAN は不在の証明ではない」「chiba-sources.js に登録すれば…」「`…`」「.md」が
+// 「行く前に知っておくこと」の枠に出ていた。URL は画面で「公式ページ↗」に置き換わるので、URL を除いた本文で見る。
+{
+  const MEMO = /ORPHAN|IN_DATA|\.js\b|\.md\b|`/;
+  const shown = (c) => [
+    c.name, c.address, c.season, c.closedDays, c.telNote, c.soloComment, c.priceNote,
+    c.closedNote, c.suspendedNote, ...(c.cautions ?? []),
+    ...Object.values(c.features ?? {}).filter((v) => typeof v === "string"),
+    ...(c.restrictions ?? []).map((r) => r.reason),
+  ].filter((t) => typeof t === "string");
+  const factsAll = require("../data/official-facts-2026-11-05.json").facts;
+  for (const c of campgrounds) {
+    const texts = shown(c);
+    for (const v of Object.values(factsAll[c.slug] ?? {})) if (v && typeof v === "object") texts.push(v.status, v.quote, v.quoteOut, v.price, v.surface, v.sites, v.in, v.out);
+    for (const t of texts) {
+      if (typeof t !== "string") continue;
+      const body = t.replace(/https?:\/\/[^\s）)」』、。，]+/g, "");
+      const m = body.match(MEMO);
+      if (m) errors.push(`${c.slug}: 画面に出る文に作業メモ（${m[0]}）がある：「${body.slice(0, 50)}…」。利用者向けでない文は apply-* スクリプトでデータから外すこと`);
+    }
+  }
+  // 表示側：RichText は URL をリンクにし、バッククォートを外すこと（データに残っても画面に出さない）
+  const richSrc = fs.readFileSync(path.join(root, "lib", "rich.tsx"), "utf8");
+  if (!/URL_RE/.test(richSrc) || !/replace\(\/`/.test(richSrc)) {
+    errors.push("lib/rich.tsx の RichText が URL のリンク化かバッククォートの除去をしていない");
+  }
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");

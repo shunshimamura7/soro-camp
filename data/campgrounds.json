@@ -1967,7 +1967,7 @@
       "閉業済み。利用できない"
     ],
     "closedReason": "closed_business",
-    "closedNote": "2020年6月開業、現在は閉業。所在地は静岡県富士宮市ではなく山梨県富士河口湖町富士ヶ嶺 https://camp-quests.com/39367/ 2026-08-12: 営業当時の料金 `priceMin: 2200` / `priceMax: 5000` / `priceNote: \"大人1,100円+テント1,100円〜\"` を削除した。捏造値ではなく実際の料金だが、閉業済みの施設に現役価格として表示されていたため。"
+    "closedNote": "2020年6月開業、現在は閉業。所在地は静岡県富士宮市ではなく山梨県富士河口湖町富士ヶ嶺 https://camp-quests.com/39367/"
   },
   {
     "id": "okooigawa-lake",
@@ -2695,8 +2695,6 @@
     "officialUrl": "https://woodsman.jp/",
     "tel": "0554-67-8131",
     "cautions": [
-      "料金は施設公式の料金表で確認（2026-08-12） https://woodsman.jp/menu 。旧データの「ソロサイト3,500円〜」は週末料金のみを指しており、平日の2,500円が反映されていなかった",
-      "2026-08-12: 正式名称を施設公式に合わせて「WOODSMAN CAMP」→「WOODSMAN CAMPGROUND」に、住所を「道志村2438」→「道志村馬場5876」に修正 https://woodsman.jp/ 。旧住所の出所は不明",
       "ハイシーズンを除き火曜・水曜が定休"
     ],
     "scoresVerified": false
@@ -3448,7 +3446,7 @@
     "soloComment": "現在この場所でのキャンプは禁止されています。やどりき水源林は神奈川県が管理する水源林で、利用上の注意に「たき火禁止」「キャンプ等禁止」と明記されています。キャンプ場として運営された記録は確認できていません。",
     "lastVerified": "2026-08-11",
     "priceVerified": false,
-    "closedNote": "キャンプ場として運営された記録が確認できないレコード。閉業ではなく誤登録。神奈川県公式（環境農政局水源環境保全課／かながわトラストみどり財団）がやどりき水源林の利用上の注意に「たき火禁止」「キャンプ等禁止」「禁煙」と明記 https://www.pref.kanagawa.jp/docs/pb5/j/suigen-shinrin/2/yadorikisuigenrin.html 松田町のキャンプ場一覧にも掲載なし https://town.matsuda.kanagawa.jp/site/kankou-sub/camp.html 。2026-05-27 fb9bddc で投入。調査の全文は scripts/yadoriki-check.md",
+    "closedNote": "キャンプ場として運営された記録が確認できない場所。閉業ではなく誤登録。神奈川県公式（環境農政局水源環境保全課／かながわトラストみどり財団）がやどりき水源林の利用上の注意に「たき火禁止」「キャンプ等禁止」「禁煙」と明記 https://www.pref.kanagawa.jp/docs/pb5/j/suigen-shinrin/2/yadorikisuigenrin.html 松田町のキャンプ場一覧にも掲載なし https://town.matsuda.kanagawa.jp/site/kankou-sub/camp.html",
     "needsVerify": true,
     "needsVerifyNote": "2026-08-07 調査。松田町公式の「やどりき水源林」ページにキャンプ場の記載なし https://town.matsuda.kanagawa.jp/site/kankou-sub/yadoriki-suigenrin.html 。寄地区のキャンプ場は寄4380-1 と蜂花苑ミロク（別レコード hachibanaen-miroku）。やどりき水源林は529haの森林で、キャンプ場としての施設名は確認できない。2026-08-07 追調査: 寄3048 は寄地区の実在施設（やどりきテラス 寄3415・松田町寄自然休養村 寄4380-1・蜂花苑ミロク 寄7138）のどの番地とも一致せず、借用元が特定できない 2026-08-11 追調査: **松田町公式が「水源林一帯での焚火やBBQなど火気の使用は禁止されています」と明記** https://town.matsuda.kanagawa.jp/site/kankou-sub/yadoriki-bbq.html 。同ページはBBQをするなら寄地区の別施設を使うよう案内している。**データは焚き火可・1,000円・4月〜11月営業のキャンプ場として掲載しており、一次情報と正面から矛盾する。**`sanogawa-camp`（自治体が公園内のキャンプ・火気を不可としている）と同型。status の扱いに判断が要る。 **⚠ 2026-08-11 unverified 化にあたっての歯止め: この1件は他の4件と性質が違う。**「実在が確認できない」だけでなく、**松田町公式で「水源林一帯での焚火やBBQなど火気の使用は禁止」が確認できている** https://town.matsuda.kanagawa.jp/site/kankou-sub/yadoriki-bbq.html 。**施設の実在が後から確認できたとしても、`bonfire: true` の通常のキャンプ場としては active に戻せない。**火気禁止は「行ってはいけない側」の情報で、`sanogawa-camp`（南部町が公園内のキャンプ・火気を不可としている）と同じ型。戻すときは必ず火気の可否を一次情報で取り直し、禁止のままなら `closed` / `closedReason: prohibited` を検討すること。 2026-08-12 決着: **神奈川県公式（管理者本人）が利用上の注意に「たき火禁止」「キャンプ等禁止」「禁煙」と明記しているのを確認** https://www.pref.kanagawa.jp/docs/pb5/j/suigen-shinrin/2/yadorikisuigenrin.html 。松田町のキャンプ場一覧の掲載は南丹沢清津峡キャンプ場のみでやどりき水源林は無い https://town.matsuda.kanagawa.jp/site/kankou-sub/camp.html 。なっぷ・じゃらんにも予約枠と料金が無い。**`closed` / `closedReason: prohibited` に確定した。**needsVerify は残す（施設の同定自体が未確定という意味は `sanogawa-camp` と同じく生きている）。調査の全文は scripts/yadoriki-check.md 2026-08-12 削除: **料金は捏造値だったので削除した。**削除前の値は `priceMin: 1000` / `priceMax: 2500` / `priceNote: \"大人500円+サイト500円〜\"`。この3つは一次情報がどこにも無く（なっぷ・じゃらん・松田町・神奈川県のいずれにも料金の記載なし）、2026-05-27 fb9bddc の投入時に他フィールドごと生成されたもの。**「内訳らしい体裁の priceNote を持つのに出典が皆無」は同型を探すときの手掛かりになる**（priceNote の書式だけ整っていて裏が無いパターン）。`types.ts` の作法どおり priceMin/priceMax は 0 に落とし、priceNote はフィールドごと削除した。"
   },
@@ -3713,9 +3711,7 @@
     "coordsGsiChecked": true,
     "priceVerified": true,
     "officialUrl": "https://camp.imagining.jp/",
-    "cautions": [
-      "料金は施設公式の料金ページで確認（2026-08-12） https://camp.imagining.jp/price2/ 。旧データの「ソロサイト5,000円〜」は施設使用料が抜けており、実際のソロ最安は7,700円で2,700円低く出ていた"
-    ],
+    "cautions": [],
     "scoresVerified": false
   },
   {
@@ -3818,9 +3814,7 @@
     "coordsGsiChecked": true,
     "priceVerified": true,
     "tel": "0537-85-2418",
-    "cautions": [
-      "住所は御前崎市池新田9122-1。旧データの「白羽3870-1」は誤り https://www.omaezaki.gr.jp/contents/detail.html?s=1090"
-    ],
+    "cautions": [],
     "scoresVerified": false,
     "officialUrl": "https://nagomi-hamaokasakyu.com/camp/"
   },
@@ -3876,9 +3870,7 @@
     "coordsGsiChecked": true,
     "priceVerified": true,
     "officialUrl": "https://fujikawa-camp.jp/",
-    "cautions": [
-      "料金は施設公式の料金ページで確認（2026-08-12） https://fujikawa-camp.jp/price/ 。サイト利用料と駐車場使用料が別建てで、旧データの「大人1,000円+サイト1,000円〜」（priceMin 2,000／priceMax 4,000）は1人あたり課金の形になっており、実際の課金体系とも金額とも違っていた"
-    ],
+    "cautions": [],
     "scoresVerified": false
   },
   {
@@ -5083,8 +5075,8 @@
     "tel": "0551-25-4451",
     "cautions": [
       "**現在の運営は PICA八ヶ岳明野（旧名: キャンピカ明野ふれあいの里）で、公営ではない。**北杜市公式の施設一覧も「明野ふれあいの里(PICA八ヶ岳明野)」として掲載し、リンク先は PICA の公式サイト https://www.city.hokuto.yamanashi.jp/life/maps/list/1368/ ／ https://www.pica-resort.jp/akeno/",
-      "料金は2026-08-12 時点で一次情報から確定できなかった。PICA は区画単位・日付変動制で、公式の料金はオンライン予約カレンダー https://booking.pica-resort.jp/v3/calendar/stay/5 でしか出ない。旧データの「大人500円+サイト1,000円〜」は1人あたり課金の形で、PICA の課金体系と合わない",
-      "season「5月〜10月」も要再確認。なっぷは通年営業、PICA公式の営業時間表は火・水定休の通年運用に見える https://www.nap-camp.com/yamanashi/11354"
+      "料金は区画単位で、日付によって変わる。公式の料金はオンライン予約カレンダー https://booking.pica-resort.jp/v3/calendar/stay/5 でしか出ない",
+      "営業期間は公式で確定できていない（PICA公式の営業時間表は、火・水が定休の通年営業に見える）。行く前に公式で確かめること"
     ],
     "priceNote": "PICA八ヶ岳明野「ソロデュオサイト」1泊1サイト1,000円〜。日付・プランにより変動するため予約画面で要確認",
     "needsPrice": false,
@@ -7806,7 +7798,6 @@
     "priceNote": "サイト単位課金＋人数課金。1サイト 平日4,400円／休前日6,600円／特別日7,700円＋入場料 大人880円・小人（4歳〜小学生）660円・ペット220円 → ソロ1名は平日5,280円。河口湖駅から無料送迎あり（事前予約制）",
     "priceVerified": true,
     "cautions": [
-      "料金・営業期間は運営の富士観光開発の公式リリースで確認（2026-08-12） https://www.fujikanko.co.jp/newsrelease/2569 ／ 施設情報 https://www.fujikanko.co.jp/business/60 。旧データの休前日5,500円は開業時（2022年）の額で、現在は6,600円",
       "2026-08-12: season を「通年」→「4月1日〜11月30日」に修正。オートキャンプ場は冬期営業していない（宿泊棟や温泉は通年）"
     ],
     "coordsVerified": true,
@@ -10334,9 +10325,8 @@
     "officialUrl": "https://www.city.kisarazu.lg.jp/soshiki/keizai/kankoshinko/1/2377.html",
     "cautions": [
       "**名称が割れている。**千葉県公式（ちば観光ナビ）と運営者のきさらづDMO は「きさらづCAMP ORGANIC FIELD in みたて」。**木更津市公式だけ旧称「きさらづCAMP in MITATE」**（更新日 2024-02-29）。2023-04-15 の DMO の告知でリニューアル改称しているので、市公式が追いついていない",
-      "**施設独立の公式サイトが無い。**運営者であるきさらづDMO のサイト内ページが実質の公式で、ちば観光ナビの外部リンクも `kisarazu-dmo.jp` を指している",
-      "**住所は金田みたて海岸潮干狩り場と同じ番地。**敷地が同じため（木更津市公式が「潮干狩り場の5,000坪の平地」と説明）。**借用ではなく、ちば観光ナビのキャンプ場自身のページに「住所」ラベルで独立して書かれている値**",
-      "登録済みソース（千葉県台帳・なっぷ・じゃらん）のどれにも載っていないため、地区スイープでは ORPHAN になる。**ORPHAN は不在の証明ではない**（§6-7）。なお**ちば観光ナビには載っている**ので、これを chiba-sources.js に登録すれば IN_DATA に変わる（層が未決・`chiba-kanko-navi-layer-2026-08-17.md`）"
+      "**施設独立の公式サイトが無い。**運営者であるきさらづDMO のサイト内ページが実質の公式",
+      "**住所は金田みたて海岸潮干狩り場と同じ番地。**敷地が同じため（木更津市公式が「潮干狩り場の5,000坪の平地」と説明）。**借用ではなく、ちば観光ナビのキャンプ場自身のページに「住所」ラベルで独立して書かれている値**"
     ],
     "needsVerify": true,
     "needsVerifyNote": "**住所は千葉県公式観光サイト「ちば観光ナビ」で確認済み**（出典: https://maruchiba.jp/spot/detail_11288.html の「住所」欄・〒292-0008 千葉県木更津市中島4416）。**料金とソロ可・グループ不可は運営者のきさらづDMO**（出典: https://kisarazu-dmo.jp/experience/kisarazu-camp-in-mitate/ ）。**電話は上記2本が同じ番号を出している。**木更津市公式（出典: https://www.city.kisarazu.lg.jp/soshiki/keizai/kankoshinko/1/2377.html ・更新日 2024-02-29）は告知ページのみで住所も料金も無く、名称も旧称のまま。**どのページにも更新日が無い**（市公式の2024-02-29 だけが唯一の日付）。未確認なのは設備（焚き火・風呂・トイレ）と営業期間と座標。**scores は全軸3の暫定値で、根拠で動かした軸は1つも無い**（`scoresVerified: false`）",

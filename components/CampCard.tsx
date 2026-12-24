@@ -147,7 +147,7 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
             </p>
             {camp.priceNote && (
               <p className="mt-0.5 text-[12px] text-[#6b5d50] line-clamp-1">
-                <RichText text={camp.priceNote} strongClassName="font-normal" />
+                <RichText text={camp.priceNote} strongClassName="font-normal" urls="strip" />
               </p>
             )}
           </>
@@ -189,7 +189,7 @@ export default function CampCard({ camp, bathFilterActive = false, headingLevel 
         <div className="mt-auto px-4 pb-4">
           {/* 余白は外側に持たせる。clamp する要素に padding があると3行目が余白に見えてしまう */}
           <p className="text-[13px] text-[#4a3f35] leading-relaxed line-clamp-2">
-            <RichText text={camp.soloComment} strongClassName="font-semibold text-[#1c1814]" />
+            <RichText text={camp.soloComment} strongClassName="font-semibold text-[#1c1814]" urls="strip" />
           </p>
         </div>
       )}

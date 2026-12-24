@@ -7,26 +7,89 @@ import { Fragment, type ReactNode } from "react";
  * 以前はそのまま出していたので「**座標が未取得。**」のように記号が画面に残り、
  * 審査（10人採点）で全員から指摘された。**データは書き換えず、表示側で解釈する。**
  * 対応するのは `**` だけ。閉じていない `**` は記号を外して文字だけ出す。
+ *
+ * 2026-12-24：文中の生の URL を「公式ページ↗」のリンクに置き換える（長いURLが枠を
+ * 1画面以上に伸ばしていた。審査員5）。カードのようにリンクの中で使う場所は urls="strip" で消す。
+ * バッククォート（調査メモの名残）は記号だけ外す。
  */
-export function RichText({ text, strongClassName = "font-bold" }: { text?: string | null; strongClassName?: string }): ReactNode {
+const URL_RE = /https?:\/\/[^\s）)」』、。，]+/g;
+
+/** 施設公式・自治体公式ではないページ（予約サイト・観光協会・まとめ）。リンク名を「参考ページ」にする */
+const THIRD_PARTY = /(^|\.)(nap-camp\.com|camp-quests\.com|jalan\.net|hinata\.me|e-sagamihara\.com|tsukui\.ne\.jp|maruchiba\.jp|navitime\.co\.jp|lake-yamanakako\.com|oshino-navi\.com|yamakita\.net|omaezaki\.gr\.jp)$/;
+
+export function linkLabel(url: string): string {
+  try {
+    return THIRD_PARTY.test(new URL(url).hostname) ? "参考ページ" : "公式ページ";
+  } catch {
+    return "公式ページ";
+  }
+}
+
+type UrlMode = "link" | "strip";
+
+function renderPlain(s: string, urls: UrlMode, keyBase: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0;
+  let i = 0;
+  for (const m of s.matchAll(URL_RE)) {
+    const idx = m.index ?? 0;
+    out.push(<Fragment key={`${keyBase}-t${i}`}>{s.slice(last, idx)}</Fragment>);
+    if (urls === "link") {
+      out.push(
+        <a
+          key={`${keyBase}-u${i}`}
+          href={m[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-0.5 font-semibold text-[#b5440e] underline hover:no-underline whitespace-nowrap"
+        >
+          {linkLabel(m[0])}<span aria-hidden="true">↗</span><span className="sr-only">（新しいタブ）</span>
+        </a>
+      );
+    }
+    last = idx + m[0].length;
+    i++;
+  }
+  out.push(<Fragment key={`${keyBase}-end`}>{s.slice(last)}</Fragment>);
+  return out;
+}
+
+/** 表示の前に、調査メモの記号（バッククォート）を外し、strip のときは URL と空になった括弧を消す */
+function preClean(text: string, urls: UrlMode): string {
+  let t = text.replace(/`([^`]*)`/g, "$1").replace(/`/g, "");
+  if (urls === "strip") {
+    t = t.replace(URL_RE, "").replace(/[（(]\s*[)）]/g, "").replace(/\s+([。、）)])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  }
+  return t;
+}
+
+export function RichText({
+  text,
+  strongClassName = "font-bold",
+  urls = "link",
+}: {
+  text?: string | null;
+  strongClassName?: string;
+  urls?: UrlMode;
+}): ReactNode {
   if (!text) return null;
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = preClean(text, urls).split(/(\*\*[^*]+\*\*)/g);
   return (
     <>
       {parts.map((p, i) =>
         /^\*\*[^*]+\*\*$/.test(p) ? (
-          <strong key={i} className={strongClassName}>{p.slice(2, -2)}</strong>
+          <strong key={i} className={strongClassName}>{renderPlain(p.slice(2, -2), urls, `s${i}`)}</strong>
         ) : (
-          <Fragment key={i}>{p.replace(/\*\*/g, "")}</Fragment>
+          <Fragment key={i}>{renderPlain(p.replace(/\*\*/g, ""), urls, `p${i}`)}</Fragment>
         )
       )}
     </>
   );
 }
 
-/** meta description・JSON-LD・title 属性など、HTML を使えない場所向けに `**` を外す */
+/** meta description・JSON-LD・title 属性など、HTML を使えない場所向けに `**`・バッククォート・URL を外す */
 export function plainText(text?: string | null): string {
-  return (text ?? "").replace(/\*\*/g, "");
+  return preClean((text ?? "").replace(/\*\*/g, ""), "strip");
 }
 
 /**

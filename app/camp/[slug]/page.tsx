@@ -108,7 +108,42 @@ function Note({ text }: { text?: string }) {
   );
 }
 
-type FacilityRow = { label: string; value: React.ReactNode; note?: string; unknown: boolean };
+type FacilityRow = { label: string; value: React.ReactNode; note?: string; extra?: React.ReactNode; unknown: boolean };
+
+/** URL を末尾の / と # 以降を除いて比べる */
+function sameUrl(a?: string, b?: string): boolean {
+  const n = (u?: string) => (u ?? "").replace(/#.*$/, "").replace(/\/+$/, "");
+  return Boolean(a && b) && n(a) === n(b);
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * 予約欄。reservationNote が「公式が案内する予約先: https://…」の形（172件）は、文にすると
+ * URL が出典リンクに抜かれて「予約先:」の後ろが空になっていた（審査員5）。
+ * この形は文を出さず、予約先へのリンク1本にする。上の「予約ページへ」と同じ URL なら重ねない。
+ */
+function reservationExtra(note: string | undefined, reservationUrl: string | undefined): { note?: string; extra?: React.ReactNode } {
+  const m = note?.match(/予約先\s*[:：]\s*(https?:\/\/[^\s）)]+)/);
+  if (!m) return { note };
+  const url = m[1];
+  if (sameUrl(url, reservationUrl)) {
+    return { extra: <span className="block text-[13px] text-[#4a3f35] mt-0.5 leading-relaxed">予約先は上の「予約ページへ」と同じです。</span> };
+  }
+  return {
+    extra: (
+      <a href={url} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center min-h-[44px] text-[13px] font-semibold text-[#b5440e] underline hover:no-underline">
+        予約先を開く（{hostOf(url)}）<span aria-hidden="true"> ↗</span><span className="sr-only">（新しいタブ）</span>
+      </a>
+    ),
+  };
+}
 
 /** 未指定は未確認。false は根拠つきのときだけ「なし」 */
 function boolRow(label: string, v: boolean | undefined, yes: string, no: string, note?: string): FacilityRow {
@@ -228,11 +263,12 @@ export default async function CampDetailPage({
     {
       label: "予約",
       value: f.reservation ?? "",
-      note: f.reservationNote,
+      ...reservationExtra(f.reservationNote, camp.reservationUrl),
       unknown: !f.reservation,
     },
     boolRow("焚き火", f.bonfire, "可", "不可", f.bonfireNote),
-    boolRow("シャワー", f.shower, "あり", "なし", f.showerNote),
+    // シャワーは公式の原文（officialFacts.shower）があればそちらを1つの結論にし、ここには出さない
+    ...(facts?.shower ? [] : [boolRow("シャワー", f.shower, "あり", "なし", f.showerNote)]),
     boolRow("風呂（場内）", f.bath, "あり", "なし", f.bathNote),
     {
       label: "トイレ",
@@ -255,7 +291,23 @@ export default async function CampDetailPage({
     },
   ];
   const known = rows.filter((r) => !r.unknown);
-  const unknown = rows.filter((r) => r.unknown).map((r) => r.label);
+  const knownLabel = (label: string) => known.some((r) => r.label === label);
+  /*
+    「シャワー あり」と「シャワーは公式ページで見つからなかった」が同じページに出ていた（審査員8・約230件）。
+    公式の原文（下の officialFacts）と施設情報（features）は別々に集めたので、片方で確認済みでも
+    もう片方の「見つからなかった」に並んでいた。項目ごとに、どちらかで確認できていれば未確認に数えない。
+  */
+  const unknown = rows
+    .filter((r) => r.unknown)
+    .map((r) => r.label)
+    .filter((l) => !(l === "トイレ" && facts?.toilet))
+    .filter((l) => !(l === "1人用の料金プラン" && facts?.solo?.status === "ソロ料金・プラン"));
+  const factCoveredByFacility = (k: OfficialFactKey) =>
+    (k === "shower" && knownLabel("シャワー")) || (k === "toilet" && knownLabel("トイレ")) || (k === "solo" && f.soloPlan === true);
+  const factsMissing = FACT_ITEMS.filter(([k]) => !facts?.[k] && !factCoveredByFacility(k)).map(([, label]) => label);
+  const hasAnyFact = FACT_ITEMS.some(([k]) => facts?.[k]);
+  // 「情報を確かめた日」（lastVerified：料金・設備）と、公式の文章を写した日（officialFacts の取得日）は別の日
+  const factsFetchedAt = hasAnyFact ? facts?.fetchedAt : undefined;
 
   // 予約先があればそれを主ボタンに、無ければ公式、どちらも無ければ地図（審査員1・5）
   const primary = camp.reservationUrl
@@ -286,19 +338,11 @@ export default async function CampDetailPage({
                 ? "この施設は営業を終了しています。現地に施設はありません。"
                 : "この場所でのキャンプ・火気の使用は禁止されています。宿泊目的で訪れないでください。"}
             </p>
-            {camp.closedNote && (() => {
-              const src = parseSource(camp.closedNote);
-              return (
-                <p className="mt-2 text-[13px] leading-relaxed text-red-900">
-                  {src.label}
-                  {src.url && (
-                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="ml-1 underline hover:no-underline [overflow-wrap:anywhere]">
-                      出典<span aria-hidden="true"> ↗</span>
-                    </a>
-                  )}
-                </p>
-              );
-            })()}
+            {camp.closedNote && (
+              <p className="mt-2 text-[13px] leading-relaxed text-red-900">
+                <RichText text={camp.closedNote} />
+              </p>
+            )}
           </div>
         )}
         {camp.status === "unverified" && (
@@ -313,19 +357,11 @@ export default async function CampDetailPage({
             <p className="text-[14px] sm:text-[15px] font-bold leading-relaxed text-sky-900">
               現在は休業中です。今は利用できませんが、再開の予定があります。
             </p>
-            {camp.suspendedNote && (() => {
-              const src = parseSource(camp.suspendedNote);
-              return (
-                <p className="mt-2 text-[13px] leading-relaxed text-sky-900">
-                  {src.label}
-                  {src.url && (
-                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="ml-1 underline hover:no-underline [overflow-wrap:anywhere]">
-                      出典<span aria-hidden="true"> ↗</span>
-                    </a>
-                  )}
-                </p>
-              );
-            })()}
+            {camp.suspendedNote && (
+              <p className="mt-2 text-[13px] leading-relaxed text-sky-900">
+                <RichText text={camp.suspendedNote} />
+              </p>
+            )}
           </div>
         )}
 
@@ -437,7 +473,11 @@ export default async function CampDetailPage({
           {camp.telNote && !camp.tel && <p className="mt-2 text-[12px] text-[#6b5d50]">{camp.telNote}</p>}
 
           <p className="mt-3 text-[12px] text-[#6b5d50]">
-            {isUnverified ? "確認した日は記録していません" : `🗓 情報を確かめた日：${camp.lastVerified}`}
+            {isUnverified
+              ? "確認した日は記録していません"
+              : factsFetchedAt && factsFetchedAt !== camp.lastVerified
+                ? `🗓 料金・設備を確かめた日：${camp.lastVerified}／公式の文章を写した日：${factsFetchedAt}`
+                : `🗓 情報を確かめた日：${camp.lastVerified}`}
             {staleMonths >= 3 && (
               <span className="block mt-0.5 font-semibold text-[#7a4a10]">
                 確かめてから{staleMonths}か月たってるので、料金と営業期間は行く前に公式でもう一度見てね。
@@ -510,7 +550,11 @@ export default async function CampDetailPage({
             {!isWild && (
               <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e9e2d8]">
                 <h2 className="text-[15px] font-bold text-[#1c1814] mb-1">📄 公式ページに書いてあること</h2>
-                <p className="text-[12px] text-[#6b5d50] mb-2">公式サイトの文章をそのまま引用しています（{facts?.fetchedAt ?? "2026-11-05"} に取得）。</p>
+                <p className="text-[12px] text-[#6b5d50] mb-2">
+                  {factsFetchedAt
+                    ? `公式サイトの文章をそのまま引用しています（公式の文章を写した日：${factsFetchedAt}）。`
+                    : "公式サイトの文章から引用できた項目は、まだありません。"}
+                </p>
                 <dl>
                   {FACT_ITEMS.filter(([k]) => facts?.[k]).map(([k, label]) => {
                     const x = facts![k]!;
@@ -538,10 +582,10 @@ export default async function CampDetailPage({
                     );
                   })}
                 </dl>
-                {FACT_ITEMS.some(([k]) => !facts?.[k]) && (
+                {factsMissing.length > 0 && (
                   <p className="mt-2 rounded-xl bg-[#faf7f2] px-3 py-2.5 text-[13px] leading-relaxed text-[#4a3f35]">
                     <b>公式ページで見つからなかった項目：</b>
-                    {FACT_ITEMS.filter(([k]) => !facts?.[k]).map(([, label]) => label).join("・")}。
+                    {factsMissing.join("・")}。
                     書いていないだけで「不可」や「なし」ではありません。
                   </p>
                 )}
@@ -598,6 +642,7 @@ export default async function CampDetailPage({
                             </span>
                           ))}
                       <Note text={r.note} />
+                      {r.extra}
                     </dd>
                   </div>
                 ))}
@@ -650,7 +695,7 @@ export default async function CampDetailPage({
                 <h2 className="text-[13px] font-bold text-[#4a3f35] mb-1">このページのデータの状況</h2>
                 <ul className="text-[13px] leading-relaxed text-[#4a3f35] list-disc pl-5 space-y-1">
                   {siteStatus.map((c) => (
-                    <li key={c}>{plainText(c)}</li>
+                    <li key={c}><RichText text={c} strongClassName="font-normal" /></li>
                   ))}
                   {!hasVerifiedScores(camp) && (
                     <li>静けさ・景観などの5軸の点数は、根拠がそろうまで公開していません（推測の高評価を付けないため）。</li>

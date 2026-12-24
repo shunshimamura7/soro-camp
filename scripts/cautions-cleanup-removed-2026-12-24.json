@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-24",
+  "note": "利用者向けの欄から外した作業メモの原文（捨てずに残す）",
+  "items": [
+    {
+      "slug": "woodsman-camp",
+      "field": "cautions",
+      "removed": "料金は施設公式の料金表で確認（2026-08-12） https://woodsman.jp/menu 。旧データの「ソロサイト3,500円〜」は週末料金のみを指しており、平日の2,500円が反映されていなかった",
+      "now": null,
+      "why": "旧データを直した経緯。料金は priceNote に出ている"
+    },
+    {
+      "slug": "woodsman-camp",
+      "field": "cautions",
+      "removed": "2026-08-12: 正式名称を施設公式に合わせて「WOODSMAN CAMP」→「WOODSMAN CAMPGROUND」に、住所を「道志村2438」→「道志村馬場5876」に修正 https://woodsman.jp/ 。旧住所の出所は不明",
+      "now": null,
+      "why": "名称・住所を直した作業記録"
+    },
+    {
+      "slug": "minamiizu-camping-terrace",
+      "field": "cautions",
+      "removed": "料金は施設公式の料金ページで確認（2026-08-12） https://camp.imagining.jp/price2/ 。旧データの「ソロサイト5,000円〜」は施設使用料が抜けており、実際のソロ最安は7,700円で2,700円低く出ていた",
+      "now": null,
+      "why": "旧データを直した経緯。料金は priceNote に出ている"
+    },
+    {
+      "slug": "hamaoka-sakyuu-camp",
+      "field": "cautions",
+      "removed": "住所は御前崎市池新田9122-1。旧データの「白羽3870-1」は誤り https://www.omaezaki.gr.jp/contents/detail.html?s=1090",
+      "now": null,
+      "why": "住所を直した作業記録。住所は場所欄に出ている"
+    },
+    {
+      "slug": "fujikawa-camp",
+      "field": "cautions",
+      "removed": "料金は施設公式の料金ページで確認（2026-08-12） https://fujikawa-camp.jp/price/ 。サイト利用料と駐車場使用料が別建てで、旧データの「大人1,000円+サイト1,000円〜」（priceMin 2,000／priceMax 4,000）は1人あたり課金の形になっており、実際の課金体系とも金額とも違っていた",
+      "now": null,
+      "why": "旧データを直した経緯。別建ての料金は priceNote に出ている"
+    },
+    {
+      "slug": "fuji-midori-kyuka-auto",
+      "field": "cautions",
+      "removed": "料金・営業期間は運営の富士観光開発の公式リリースで確認（2026-08-12） https://www.fujikanko.co.jp/newsrelease/2569 ／ 施設情報 https://www.fujikanko.co.jp/business/60 。旧データの休前日5,500円は開業時（2022年）の額で、現在は6,600円",
+      "now": null,
+      "why": "旧データを直した経緯。料金は priceNote に出ている"
+    },
+    {
+      "slug": "akeno-fureai-camp",
+      "field": "cautions",
+      "removed": "料金は2026-08-12 時点で一次情報から確定できなかった。PICA は区画単位・日付変動制で、公式の料金はオンライン予約カレンダー https://booking.pica-resort.jp/v3/calendar/stay/5 でしか出ない。旧データの「大人500円+サイト1,000円〜」は1人あたり課金の形で、PICA の課金体系と合わない",
+      "now": "料金は区画単位で、日付によって変わる。公式の料金はオンライン予約カレンダー https://booking.pica-resort.jp/v3/calendar/stay/5 でしか出ない",
+      "why": "旧データの経緯を削り、料金の出る場所だけ残す"
+    },
+    {
+      "slug": "akeno-fureai-camp",
+      "field": "cautions",
+      "removed": "season「5月〜10月」も要再確認。なっぷは通年営業、PICA公式の営業時間表は火・水定休の通年運用に見える https://www.nap-camp.com/yamanashi/11354",
+      "now": "営業期間は公式で確定できていない（PICA公式の営業時間表は、火・水が定休の通年営業に見える）。行く前に公式で確かめること",
+      "why": "フィールド名（season）と予約サイトの話を削り、営業期間が未確定という注意だけ残す"
+    },
+    {
+      "slug": "kisarazu-camp-organic",
+      "field": "cautions",
+      "removed": "**施設独立の公式サイトが無い。**運営者であるきさらづDMO のサイト内ページが実質の公式で、ちば観光ナビの外部リンクも `kisarazu-dmo.jp` を指している",
+      "now": "**施設独立の公式サイトが無い。**運営者であるきさらづDMO のサイト内ページが実質の公式",
+      "why": "バッククォートつきのドメイン（調査メモ）を削る"
+    },
+    {
+      "slug": "kisarazu-camp-organic",
+      "field": "cautions",
+      "removed": "登録済みソース（千葉県台帳・なっぷ・じゃらん）のどれにも載っていないため、地区スイープでは ORPHAN になる。**ORPHAN は不在の証明ではない**（§6-7）。なお**ちば観光ナビには載っている**ので、これを chiba-sources.js に登録すれば IN_DATA に変わる（層が未決・`chiba-kanko-navi-layer-2026-08-17.md`）",
+      "now": null,
+      "why": "掲載漏れ検査の内部メモ（ORPHAN・chiba-sources.js・.md）"
+    },
+    {
+      "slug": "fujigane-kogen",
+      "field": "closedNote",
+      "removed": "2020年6月開業、現在は閉業。所在地は静岡県富士宮市ではなく山梨県富士河口湖町富士ヶ嶺 https://camp-quests.com/39367/ 2026-08-12: 営業当時の料金 `priceMin: 2200` / `priceMax: 5000` / `priceNote: \"大人1,100円+テント1,100円〜\"` を削除した。捏造値ではなく実際の料金だが、閉業済みの施設に現役価格として表示されていたため。",
+      "now": "2020年6月開業、現在は閉業。所在地は静岡県富士宮市ではなく山梨県富士河口湖町富士ヶ嶺 https://camp-quests.com/39367/",
+      "why": "料金フィールドを消した作業記録を削る"
+    },
+    {
+      "slug": "yadoriki-camp",
+      "field": "closedNote",
+      "removed": "キャンプ場として運営された記録が確認できないレコード。閉業ではなく誤登録。神奈川県公式（環境農政局水源環境保全課／かながわトラストみどり財団）がやどりき水源林の利用上の注意に「たき火禁止」「キャンプ等禁止」「禁煙」と明記 https://www.pref.kanagawa.jp/docs/pb5/j/suigen-shinrin/2/yadorikisuigenrin.html 松田町のキャンプ場一覧にも掲載なし https://town.matsuda.kanagawa.jp/site/kankou-sub/camp.html 。2026-05-27 fb9bddc で投入。調査の全文は scripts/yadoriki-check.md",
+      "now": "キャンプ場として運営された記録が確認できない場所。閉業ではなく誤登録。神奈川県公式（環境農政局水源環境保全課／かながわトラストみどり財団）がやどりき水源林の利用上の注意に「たき火禁止」「キャンプ等禁止」「禁煙」と明記 https://www.pref.kanagawa.jp/docs/pb5/j/suigen-shinrin/2/yadorikisuigenrin.html 松田町のキャンプ場一覧にも掲載なし https://town.matsuda.kanagawa.jp/site/kankou-sub/camp.html",
+      "why": "コミット番号と .md への参照（作業メモ）を削る。「レコード」も利用者向けの言葉に"
+    }
+  ]
+}
