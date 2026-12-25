@@ -45,6 +45,9 @@
 .mm-bar-text { flex: 1; min-width: 0; }
 .mm-bar-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mm-bar-sub { margin: 0; font-size: 12px; line-height: 1.4; color: #5e5246; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 3行（見出し・位置が分かる件数・条件）になる時も 64px に収める */
+.mm-bar-title:not(:last-child) { line-height: 1.25; }
+.mm-bar-pinned { font-variant-numeric: tabular-nums; }
 .mm-filter-btn {
   flex: none;
   height: 44px;
@@ -107,8 +110,11 @@
   cursor: pointer;
   font-family: inherit;
 }
-/* 当たりを指の大きさまで広げる（見た目は小さいまま） */
-.mm-pin::before { content: ""; position: absolute; inset: -8px; }
+/*
+ * 当たりは見た目と同じ大きさにする（2026-12-25 審査6）。以前は透明の当たりを 8px 広げていて、
+ * 隣の札の中心の上に乗り、中心を押しても別の施設になっていた。指の太さぶんは、地図側が
+ * 「押した位置にいちばん近い札」を選んで受ける（lib/map-cluster.ts の tapAt）
+ */
 .mm-pin.has-price span {
   height: 28px;
   padding: 0 10px;
@@ -123,11 +129,13 @@
   align-items: center;
   white-space: nowrap;
 }
-.mm-pin.is-dot { width: 28px; height: 28px; }
+.mm-pin.is-dot { width: 18px; height: 18px; }
+.mm-pin.is-dot.is-selected { width: 28px; height: 28px; }
 .mm-pin.is-dot::after {
   content: "";
-  width: 14px;
-  height: 14px;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
   border-radius: 9999px;
   background: #e8611f;
   border: 2px solid #fff;
@@ -142,8 +150,8 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 .mm-pin.is-dot.is-selected::after {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border: 3px solid #fff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
@@ -235,6 +243,61 @@
   font-family: inherit;
 }
 .mm-card-save[aria-pressed="true"] { color: #a8400c; border-color: #a8400c; }
+.mm-card-route {
+  flex: none;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid #1c1915;
+  color: #1c1915;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mm-card-route:hover, .mm-card-save:hover { background: #efe7d9; }
+.mm-card-grip { display: none; }
+.mm-card-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: -12px 0 0 -8px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #a8400c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+/* 「この付近の3件」：名前・料金の行（56px） */
+.mm-group-lead { margin-top: 4px; padding-right: 0; font-size: 12px; }
+.mm-group-rows { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid #efe7d9; }
+.mm-group-row {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid #efe7d9;
+  background: transparent;
+  color: #1c1915;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mm-group-row:hover { background: #f5f0e6; }
+.mm-group-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.mm-list-price { flex: none; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mm-list-price.is-none { font-size: 12px; font-weight: 400; color: #5e5246; }
 
 @media (min-width: 768px) {
   .mm-card {
@@ -249,6 +312,14 @@
 @media (max-width: 767px) {
   /* カードを開いている間は、下のボタンをカードの裏に残さない */
   .mm-root.card-open .mm-fabs { display: none; }
+  /* 説明が切れないよう、ボタンを少し細く */
+  .mm-filter-btn { padding: 0 12px; }
+  /* 下へなでて閉じる（つまみ） */
+  .mm-card { padding-top: 20px; transition: transform 0.18s ease-out; touch-action: pan-y; }
+  .mm-card-grip { display: block; position: absolute; top: 8px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 9999px; background: #e2d9c8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-card { transition: none; }
 }
 
 /* 読み込み中・読み込めなかった時 */
@@ -297,16 +368,54 @@
 .mm-root .maplibregl-ctrl-bottom-right { display: none; }
 
 /* 重なる料金札は点にする（2026-12-24 審査6。lib/map-cluster.ts の declutter）。料金が分かっている点は白地に炭の縁で、料金未確認の点（ember）と見分ける */
-.mm-pin.has-price.is-squeezed { width: 28px; height: 28px; }
+.mm-pin.has-price.is-squeezed { width: 18px; height: 18px; }
 .mm-pin.has-price.is-squeezed span { display: none; }
 .mm-pin.has-price.is-squeezed::after {
   content: "";
-  width: 12px;
-  height: 12px;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
   border-radius: 9999px;
   background: #fffdf8;
   border: 2px solid #1c1915;
+  box-shadow: 0 0 0 1px rgba(255, 253, 248, 0.9);
 }
+/* 選んだピンが札のまま置けない時（隣にかかる）は、大きな ember の点にする */
+.mm-pin.has-price.is-squeezed.is-selected { width: 28px; height: 28px; }
+.mm-pin.has-price.is-squeezed.is-selected::after {
+  width: 28px;
+  height: 28px;
+  background: #e8611f;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+/* 「N件」の丸に入ったピンは出さない */
+.mm-pin.is-grouped { display: none; }
+/* PC の一覧で行にカーソルを置いた時 */
+.mm-pin.has-price.is-hover:not(.is-squeezed) span { background: #e8611f; }
+.mm-pin.is-hover.is-dot::after, .mm-pin.is-hover.is-squeezed::after { background: #e8611f; border-color: #1c1915; }
+.mm-group.is-hover { background: #e8611f; }
+
+/* 近すぎるピンをまとめた「3件」の丸（白地・炭の縁）。押すと下のカードに一覧 */
+.mm-group {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  background: #fffdf8;
+  color: #1c1915;
+  border: 2px solid #1c1915;
+  font: 700 12px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mm-group.is-selected { background: #e8611f; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.mm-group:focus-visible { outline: 3px solid #e8611f; outline-offset: 2px; }
 .mm-root.is-dark .mm-pin.has-price.is-squeezed::after { background: #1c1915; border-color: #fffdf8; }
 
 /* 読み込み中は下端の真ん中に小さく（ピンは先に出るので、地図の真ん中を隠さない） */
@@ -330,4 +439,118 @@
 }
 @media (max-width: 767px) {
   .mm-toast { left: 12px; right: 68px; transform: none; max-width: none; border-radius: 8px; }
+}
+
+/* 条件を変えて戻ったら結果が画面の外にあった時の案内（地図の上・中央） */
+.mm-outside {
+  position: absolute;
+  top: calc(65px + 12px + env(safe-area-inset-top, 0px));
+  left: calc(var(--mm-left, 0px) + (100% - var(--mm-left, 0px)) / 2);
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 0;
+  background: #1c1915;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(14, 13, 11, 0.3);
+  cursor: pointer;
+  font-family: inherit;
+  z-index: 14;
+}
+
+/* 0件：地図の真ん中で言う */
+.mm-empty {
+  position: absolute;
+  top: calc(50% + 32px);
+  left: calc(var(--mm-left, 0px) + (100% - var(--mm-left, 0px)) / 2);
+  transform: translate(-50%, -50%);
+  width: 280px;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 20px 16px 16px;
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: 0 4px 18px rgba(14, 13, 11, 0.18);
+  text-align: center;
+  z-index: 14;
+}
+.mm-empty-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.5; color: #1c1915; }
+.mm-empty-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #5e5246; }
+.mm-empty-btn {
+  width: 100%;
+  height: 44px;
+  margin-top: 12px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mm-empty-btn.is-dark { background: #1c1915; color: #fff; border: 0; }
+.mm-empty-btn.is-line { background: transparent; color: #1c1915; border: 1px solid #1c1915; margin-top: 8px; }
+
+/* 1280px 以上：左に「この範囲の◯件」の一覧（幅320px）。スマホ・タブレットには出さない */
+.mm-list { display: none; }
+@media (min-width: 1280px) {
+  .mm-root.has-list { --mm-left: 320px; }
+  .mm-root.has-list .mm-canvas, .mm-root.has-list .mm-status { left: 320px; }
+  .mm-root.has-list .mm-list {
+    display: block;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fffdf8;
+    border-right: 1px solid #e2d9c8;
+    z-index: 16;
+  }
+  .mm-list-head {
+    position: sticky;
+    top: 0;
+    margin: 0;
+    padding: 12px 16px;
+    background: #fffdf8;
+    border-bottom: 1px solid #e2d9c8;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1c1915;
+    z-index: 1;
+  }
+  .mm-list-head-sub { margin-left: 4px; font-size: 12px; font-weight: 400; color: #5e5246; }
+  .mm-list-rows { list-style: none; margin: 0; padding: 0; }
+  .mm-list-row {
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    border-bottom: 1px solid #efe7d9;
+    background: transparent;
+    color: #1c1915;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mm-list-row:hover { background: #f5f0e6; }
+  .mm-list-row:focus-visible { outline: 3px solid #e8611f; outline-offset: -3px; }
+  .mm-list-row[aria-current="true"] { background: #fbeee2; box-shadow: inset 4px 0 0 #e8611f; }
+  .mm-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .mm-list-name { font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .mm-list-area { font-size: 12px; color: #5e5246; line-height: 1.4; }
+  .mm-list-empty, .mm-list-note { margin: 0; padding: 12px 16px; font-size: 12px; line-height: 1.6; color: #5e5246; }
+  .mm-root.has-list .mm-toast { left: calc(320px + (100% - 320px) / 2); }
+}
+@media (max-width: 767px) {
+  /* 出典（左上）に重ねない */
+  .mm-outside { top: calc(65px + 52px + env(safe-area-inset-top, 0px)); }
 }
