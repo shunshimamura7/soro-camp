@@ -1,5 +1,6 @@
 import type { Campground } from "./types";
 import { hasEvidence, isToleratedWildSite, hasUsableCoord } from "./camp-core";
+import { cardComment } from "./card-comment";
 
 /**
  * トップ（一覧・地図）に渡す軽い版のレコード（2026-11-05）。
@@ -57,7 +58,8 @@ export function toLite(c: Campground): Campground {
     season: c.season,
     scores: c.scores,
     scoresVerified: c.scoresVerified,
-    soloComment: cut(c.soloComment, 90),
+    // カードに出す1〜2文だけ（選び方は lib/card-comment.ts。90字で切ると、出したい文が切れて届かなかった。2026-12-25）
+    soloComment: cardComment(c.soloComment),
     restrictions: c.restrictions,
     eligibility: c.eligibility,
     needsVerify: c.needsVerify,

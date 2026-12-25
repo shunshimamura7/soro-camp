@@ -5,7 +5,12 @@ import { evidenceBackedCampgrounds, filterByType } from "@/lib/camp";
 import { PREF_SLUG, prefFull } from "@/lib/prefs";
 import { AREAS, areaKey } from "@/lib/areas";
 import { SITE_URL } from "@/lib/site";
-import CampCard from "@/components/CampCard";
+import CampList from "@/components/CampList";
+import ListMapButton from "@/components/ListMapButton";
+import PageToTop from "@/components/PageToTop";
+import Icon from "@/components/Icon";
+import { toLite } from "@/lib/lite";
+import { BTN_DARK_SM, CHIP_LINK } from "@/lib/ui";
 import type { Campground } from "@/lib/types";
 
 /**
@@ -80,50 +85,63 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
     },
   ];
 
+  // 冒頭の数字は、1件以上あるものだけ（2026-12-25 審査4・8：「直火OK 0件・バイク0件」は、未確認が多いだけなのに「できない地域」に読めた）
+  const facts = (
+    [
+      ["場内に風呂", n((c) => c.features.bath === true)],
+      ["直火OK（一部を含む）", n((c) => ["可", "一部可"].includes(c.officialFacts?.jikabi?.status ?? ""))],
+      ["バイクで入れる", n((c) => c.officialFacts?.bike?.status === "可")],
+    ] as [string, number][]
+  ).filter(([, v]) => v > 0);
+
   return (
-    <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-4 sm:pt-8">
+    <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-1 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] mb-2 flex gap-1 items-center">
+      <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] flex gap-1 items-center">
         <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#a8400c]">トップ</Link>
         <span aria-hidden="true">›</span>
         <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] px-1 hover:text-[#a8400c]">{prefFull(a.pref)}</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{a.name}</span>
       </nav>
-      <h1 className="font-mincho text-[24px] md:text-[28px] leading-[1.4] text-[#1c1915]">
-        {a.name}のソロキャンプ場 {a.camps.length}件
+      <h1 tabIndex={-1} className="font-mincho text-[24px] md:text-[28px] leading-[1.4] text-[#1c1915] outline-none">
+        {a.name}のソロキャンプ場
+        <span className="ml-2 font-sans text-[16px] font-bold text-[#5e5246] tabular-nums whitespace-nowrap">{a.camps.length}件</span>
       </h1>
-      <p className="mt-3 max-w-[680px] text-[16px] leading-[1.8] text-[#3d342b]">
-        {prefFull(a.pref)}・{a.name}。料金を公式で確認できたのは{priced.length}件
-        {min !== null && <>（ソロ1名1泊の最安 <b className="text-[#1c1915] tabular-nums">{min.toLocaleString()}円〜</b>）</>}。
-        場内に風呂{n((c) => c.features.bath === true)}件・
-        チェックイン時刻が公式にある{n((c) => Boolean(c.officialFacts?.checkin))}件・
-        直火OK（一部含む）{n((c) => ["可", "一部可"].includes(c.officialFacts?.jikabi?.status ?? ""))}件・
-        バイクで利用可{n((c) => c.officialFacts?.bike?.status === "可")}件。
+      <p className="mt-1 max-w-[680px] text-[14px] leading-[1.7] text-[#3d342b]">
+        料金を公式サイトで確かめたのは{priced.length}件。
+        {min !== null && <>ひとり1泊の最安は<b className="text-[#1c1915] tabular-nums">{min.toLocaleString()}円</b>から。</>}
+        {facts.length > 0 && <>{facts.map(([label, v]) => `${label} ${v}件`).join("、")}。</>}
       </p>
-      {others.length > 0 && (
-        <nav aria-label={`${prefFull(a.pref)}のほかのエリア`} className="mt-3 mb-5 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link href={`/search?pref=${prefSlug}&open=1`} className={BTN_DARK_SM}>
+          <Icon name="filter" size={16} />{prefFull(a.pref)}を絞り込んで探す
+        </Link>
+        <ListMapButton camps={a.camps.map(toLite)} label={a.name} />
+      </div>
+
+      <section aria-labelledby="area-list" className="mt-4">
+        <h2 id="area-list" className="sr-only">{a.name}のキャンプ場（料金の安い順）</h2>
+        <p className="m-0 mb-2 text-[12px] leading-[1.6] text-[#5e5246]">
+          料金の安い順。料金はすべて、公式で確かめたひとり1泊の総額です。公式に料金がない施設は後ろに並びます。
+        </p>
+        <CampList camps={a.camps} />
+      </section>
+
+      <nav aria-labelledby="near-areas" className="mt-12 md:mt-[72px]">
+        <h2 id="near-areas" className="font-mincho text-[19px] leading-[1.4] text-[#1c1915] mb-3">{prefFull(a.pref)}のほかのエリア</h2>
+        <div className="flex flex-wrap gap-2">
           {others.map((x) => (
-            <Link key={x.slug} href={`/area/${x.slug}`} className="inline-flex items-center min-h-[44px] px-4 rounded-[8px] border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#3d342b] hover:border-[#1c1915]">
+            <Link key={x.slug} href={`/area/${x.slug}`} className={CHIP_LINK}>
               {x.name}
             </Link>
           ))}
-        </nav>
-      )}
-      <section aria-labelledby="area-list">
-        <h2 id="area-list" className="font-mincho text-[19px] md:text-[24px] leading-[1.4] text-[#1c1915] mb-1">料金の安い順</h2>
-        <p className="m-0 mb-3 text-[12px] text-[#5e5246]">料金はすべて、公式で確かめたひとり1泊の総額</p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-          {a.camps.map((c) => (
-            <CampCard key={c.id} camp={c} headingLevel={3} />
-          ))}
+          <Link href={`/pref/${prefSlug}`} className={CHIP_LINK}>
+            {prefFull(a.pref)}のすべて
+          </Link>
         </div>
-      </section>
-      <p className="mt-8">
-        <Link href={`/pref/${prefSlug}`} className="inline-flex items-center min-h-[44px] text-[14px] font-bold text-[#a8400c] underline hover:no-underline">
-          {prefFull(a.pref)}のソロキャンプ場をすべて見る
-        </Link>
-      </p>
+      </nav>
+      <PageToTop />
     </div>
   );
 }
