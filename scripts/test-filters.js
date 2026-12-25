@@ -560,6 +560,25 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   if (/>\s*\{camp\.telNote\}\s*</.test(detailSrc)) errors.push("詳細ページが telNote を記号を外さずにそのまま出している（** が画面に出る）");
 }
 
+// ── 2026-12-25 地図（審査6）：押しても寄らない・中心を押すと別の施設、を戻さない ─────────
+{
+  const clusterSrc = fs.readFileSync(path.join(root, "lib", "map-cluster.ts"), "utf8");
+  const mapCss = fs.readFileSync(path.join(root, "components", "map-modal.css"), "utf8");
+  const mapModalSrc = fs.readFileSync(path.join(root, "components", "MapModal.tsx"), "utf8");
+  if (!/getClusterLeaves\(/.test(clusterSrc) || /getClusterExpansionZoom\(/.test(clusterSrc.replace(/\/\*[\s\S]*?\*\//g, ""))) {
+    errors.push("lib/map-cluster.ts：まとまりを押した時は、中身の範囲（getClusterLeaves）へ寄ること。getClusterExpansionZoom だけだとほとんど寄らない（7.98→8.00）");
+  }
+  if (!/const tapAt\b/.test(clusterSrc) || !/GROUP_DIST\b/.test(clusterSrc)) {
+    errors.push("lib/map-cluster.ts：近すぎるピンをまとめる処理（GROUP_DIST）と、いちばん近い札を選ぶ処理（tapAt）が無い。中心を押して別の施設になる");
+  }
+  if (/\.mm-pin::before\s*\{[^}]*inset:\s*-/.test(mapCss)) {
+    errors.push("components/map-modal.css：.mm-pin::before で当たりを広げない（隣の札の中心に乗って、押すと別の施設になる）。指の太さぶんは tapAt が受ける");
+  }
+  if (!/mm-outside/.test(mapModalSrc) || !/mm-empty/.test(mapModalSrc) || !/maps\/dir\/\?api=1/.test(mapModalSrc)) {
+    errors.push("components/MapModal.tsx：「画面の外に◯件」・0件の案内・経路ボタンのどれかが無い");
+  }
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");
