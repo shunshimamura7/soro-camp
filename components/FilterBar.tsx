@@ -10,6 +10,7 @@ import {
   DEFAULT_FILTERS,
   BUDGET_LIMIT,
   BUDGET_STEP,
+  queryTerms,
 } from "@/lib/camp-core";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { useOverlayHistory, overlaysInHistory } from "@/lib/useOverlayHistory";
@@ -150,6 +151,8 @@ const GROUP_NOTES: Record<string, string> = {
 
 /** 「選択中」のチップと「すべて解除」で使う、全条件の平坦なリスト */
 const ALL_FEATURES: FeatureFilter[] = FEATURE_GROUPS.flatMap((g) => g.items);
+/** 条件の表示名（0件のときの「◯◯ を外す」で一覧側も使う） */
+export const FEATURE_LABELS = Object.fromEntries(ALL_FEATURES.map((f) => [f.key, f.label])) as Partial<Record<FeatureFilterKey, string>>;
 
 /**
  * ── 背景（2026-10-30）────────────────────────────────────────────────
@@ -180,6 +183,21 @@ const pillInactive = "bg-[#fffcf5] text-[#24201b] border-[#e2d9c8] hover:border-
 /** バーの下の「選択中」チップ（明るい地）。押すとその条件だけ外れる */
 const chipBase =
   "inline-flex items-center gap-1 min-h-[44px] px-4 rounded-full bg-[#1c1915] text-white text-[14px] font-bold";
+/**
+ * 予算の目安（2026-12-25 審査3）。スライダーは500円刻みで、3,000円にするのに右端から14段かかっていた。
+ * 押すとスライダーも同じ額に動く。金額はスライダーの刻みに乗る値だけ（新しい料金は作らない）
+ */
+const BUDGET_PRESETS: { value: number | null; label: string }[] = [
+  { value: 2000, label: "〜2,000円" },
+  { value: 3000, label: "〜3,000円" },
+  { value: 5000, label: "〜5,000円" },
+  { value: null, label: "上限なし" },
+];
+/** 予算の表示。0円は「無料のみ」（「〜0円」とは書かない） */
+export function budgetText(v: number | null): string {
+  return v === null ? "上限なし" : v === 0 ? "無料のみ" : `〜${v.toLocaleString()}円`;
+}
+
 /** 押しても0件になる条件。消さずに、押せない状態で件数だけ見せる。 */
 const pillEmpty = "bg-[#f5f0e6] text-[#776d61] border-[#ece4d5] cursor-not-allowed";
 
@@ -263,6 +281,31 @@ export default function FilterBar({
 
   const set = <K extends keyof Filters>(key: K, val: Filters[K]) =>
     onFiltersChange({ ...filters, [key]: val });
+
+  /**
+   * 名前・地名の検索欄（2026-12-25 審査3）。入力欄の文字はここで持ち、条件（filters.q）へは打つたびに渡す。
+   * 条件の更新は一覧の描き直しを待つ（startTransition）ので、入力欄を条件に直結すると日本語の変換中に文字が飛ぶ。
+   * 外から条件が変わったとき（「すべて解除」・チップの×・URL の復元）だけ、入力欄を合わせ直す
+   */
+  const [qText, setQText] = useState(filters.q);
+  const qSentRef = useRef(filters.q);
+  useEffect(() => {
+    if (filters.q === qSentRef.current) return;
+    qSentRef.current = filters.q;
+    setQText(filters.q);
+  }, [filters.q]);
+  const onQuery = (v: string) => {
+    setQText(v);
+    qSentRef.current = v;
+    onFiltersChange({ ...filters, q: v });
+  };
+  const hasQuery = queryTerms(filters.q).length > 0;
+  /**
+   * 予算のスライダーの上から指でシートを送ったとき、額が変わらないようにする（2026-12-25）。
+   * スライダーは触れた瞬間にその位置の額になるので、シートを送るつもりの縦なでで予算が勝手に入っていた。
+   * 指が縦に動いたら触れる前の額へ戻し、その指を離すまで変更を受けない（横に動かせば今までどおり動く）
+   */
+  const sliderTouchRef = useRef<{ x: number; y: number; start: number | null; vertical: boolean | null } | null>(null);
   const toggleFeature = (key: FeatureFilterKey) =>
     onFiltersChange({ ...filters, [key]: !filters[key] });
   const reset = () => onFiltersChange(DEFAULT_FILTERS);
@@ -280,7 +323,8 @@ export default function FilterBar({
   const activeConditionCount =
     selectedFeatures.length +
     (filters.prefecture !== DEFAULT_FILTERS.prefecture ? 1 : 0) +
-    (filters.budgetMax !== null ? 1 : 0);
+    (filters.budgetMax !== null ? 1 : 0) +
+    (hasQuery ? 1 : 0);
 
   // PC 幅ではシートを出さない（PC はパネルで見せる）。幅が変わったらシートは消え、ロックも外れる
   const showSheet = sheetOpen && !isDesktop;
@@ -373,7 +417,8 @@ export default function FilterBar({
   const showPanel = panelOpen && isDesktop;
   useEffect(() => {
     if (!showPanel) return;
-    const first = panelRef.current?.querySelector<HTMLElement>('button:not([disabled]):not([tabindex="-1"]), input');
+    // 検索欄には入れない（タブレットで開くたびにキーボードが出てしまう）。最初のボタンへ
+    const first = panelRef.current?.querySelector<HTMLElement>('button:not([disabled]):not([tabindex="-1"])');
     first?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -421,6 +466,17 @@ export default function FilterBar({
     return () => window.removeEventListener("soro:open-filter", onOpen);
   }, []);
 
+  /** PC のパネルの「◯件を表示」：閉じて、一覧の頭（バーが上に貼りついた位置）より下にいたらそこまで戻す */
+  const closePanelToList = () => {
+    setPanelOpen(false);
+    const a = listAnchorRef.current;
+    if (a) {
+      const top = a.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+    }
+    triggerRef.current?.focus({ preventScroll: true });
+  };
+
   const onFilterButton = () => {
     if (isDesktop) {
       // PC：閉じていれば開いてパネルまで戻る。開いていて画面内なら閉じる
@@ -442,8 +498,7 @@ export default function FilterBar({
 
   // 予算スライダー。null（条件なし）は右端に置く。
   const budgetValue = filters.budgetMax ?? BUDGET_LIMIT;
-  const budgetLabel =
-    filters.budgetMax === null ? "上限なし" : `〜${filters.budgetMax.toLocaleString()}円`;
+  const budgetLabel = budgetText(filters.budgetMax);
   const budgetCount = countWith({ budgetMax: filters.budgetMax });
   // 予算で絞ると、料金を確認できていない施設は候補から外れる。
   // 黙って減らすと「なぜ減ったのか」が分からないので、件数を出して理由を書く。
@@ -476,9 +531,47 @@ export default function FilterBar({
 
   /** パネルの中身。PC のパネルとスマホのシートで同じものを使う */
   const panelBody = (
-    <div className="flex flex-col gap-4 text-[#24201b]">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[12px] text-[#6a6156]">数字は、その条件を足したときの件数です</p>
+    <div className="flex flex-col gap-4 md:gap-3 text-[#24201b]">
+      {/*
+        一番上は名前・地名の検索欄（2026-12-25）。細い1行。施設名・エリア名・市町村の部分一致で、打つたびに下の件数が変わる。
+        野営地は条件を使わないので出さない
+      */}
+      <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
+      {!isWild && (
+        <div data-section="q" className="relative md:w-[400px] md:shrink-0">
+          <Icon name="search" size={16} strokeWidth={1.8} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#5e5246]" />
+          <input
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            data-testid="filter-q"
+            value={qText}
+            onChange={(e) => onQuery(e.target.value)}
+            onKeyDown={(e) => {
+              // 決定キーでキーボードを閉じる（変換の確定の Enter では閉じない）
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur();
+            }}
+            placeholder="キャンプ場名・地名で探す"
+            aria-label="キャンプ場名・地名で探す（施設名・市町村・エリア名の一部）"
+            className="w-full h-11 pl-10 pr-11 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[16px] text-[#1c1915] placeholder:text-[#5e5246] hover:border-[#1c1915]"
+          />
+          {qText !== "" && (
+            <button
+              type="button"
+              onClick={() => onQuery("")}
+              aria-label="検索の文字を消す"
+              className="absolute right-0 top-0 inline-flex items-center justify-center w-11 h-11 rounded-full text-[#1c1915] hover:bg-[#efe7d8]"
+            >
+              <Icon name="close" size={16} strokeWidth={1.8} />
+            </button>
+          )}
+        </div>
+      )}
+      <div className="flex items-center justify-between gap-3 md:flex-1 md:min-w-0">
+        <p className="text-[12px] text-[#6a6156]">数字は、条件を足したときの件数</p>
         <p className="sr-only" aria-live="polite">{resultCount}件に絞り込みました</p>
         {/* 条件が無いときも場所だけは取っておく（出たり消えたりすると、下の段がずれて押し間違える。2026-12-17 しゅん「選択するごとに画面がブレる」） */}
         <button
@@ -490,6 +583,7 @@ export default function FilterBar({
         >
           条件をリセット
         </button>
+      </div>
       </div>
 
       {/* 並び順の切り替えは置かない（2026-12-17 しゅん「これいらん」）。一覧は既定の「ソロ専用が先」で並ぶ */}
@@ -549,33 +643,80 @@ export default function FilterBar({
       </div>
 
       {!isWild && (<>
-      <div data-section="budget" className="lg:flex lg:items-center lg:gap-6">
-        <div className="flex items-baseline gap-2 lg:w-[280px] lg:shrink-0">
+      {/*
+        予算（2026-12-25）：目安のボタン4つ（件数つき）＋スライダー。ボタンを押すとスライダーも同じ額に動く。
+        1280px 以上は「ボタン4つ｜スライダー」を1段に並べてパネルを低くする
+      */}
+      <div data-section="budget">
+        <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-[12px] font-bold text-[#5e5246]">予算（ひとり1泊の総額）</span>
           <span className="text-[14px] font-semibold text-[#24201b]">
             {budgetLabel}
             <span data-count className="ml-1.5 tabular-nums font-normal text-[#6a6156]">{budgetCount}件</span>
           </span>
         </div>
-        <input
-          type="range"
-          min={0}
-          max={BUDGET_LIMIT}
-          step={BUDGET_STEP}
-          value={budgetValue}
-          onChange={(e) => {
-            const v = Number(e.target.value);
-            // 右端は金額ではなく「制限しない」。額として扱うと、
-            // 将来 10,000円を超える施設が入ったとき右端まで振っても出てこなくなる。
-            set("budgetMax", v >= BUDGET_LIMIT ? null : v);
-          }}
-          aria-label="予算の上限（ソロ1名1泊の総額）"
-          aria-valuetext={`${filters.budgetMax === null ? "上限なし" : `${filters.budgetMax.toLocaleString()}円以下`}・${budgetCount}件`}
-          className="mt-1 lg:mt-0 w-full h-11 cursor-pointer accent-[#24201b] bg-transparent"
-        />
-        <div className="flex justify-between text-[12px] text-[#5e5246] -mt-1 lg:hidden">
-          <span>0円</span>
-          <span>上限なし</span>
+        <div className="mt-2 xl:flex xl:items-center xl:gap-6">
+          <div role="group" aria-label="予算の目安" className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 xl:w-[620px] xl:shrink-0">
+            {BUDGET_PRESETS.map(({ value, label }) => {
+              const selected = filters.budgetMax === value;
+              const n = countWith({ budgetMax: value });
+              const disabled = !selected && n === 0;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  data-budget={value === null ? "none" : value}
+                  aria-pressed={selected}
+                  aria-label={`${value === null ? "予算の上限なし" : `${value.toLocaleString()}円以下`} ${n}件`}
+                  disabled={disabled}
+                  onClick={() => set("budgetMax", value)}
+                  className={`${pillBase.replace("px-4", "px-2")} ${selected ? pillActive : disabled ? pillEmpty : pillInactive}`}
+                >
+                  <span>{label}</span>
+                  <Count n={n} selected={selected} disabled={disabled} />
+                </button>
+              );
+            })}
+          </div>
+          <div className="xl:flex-1 xl:min-w-0">
+            <input
+              type="range"
+              min={0}
+              max={BUDGET_LIMIT}
+              step={BUDGET_STEP}
+              value={budgetValue}
+              onTouchStart={(e) => {
+                const t = e.touches[0];
+                sliderTouchRef.current = { x: t.clientX, y: t.clientY, start: filters.budgetMax, vertical: null };
+              }}
+              onTouchMove={(e) => {
+                const g = sliderTouchRef.current;
+                if (!g || g.vertical !== null) return;
+                const t = e.touches[0];
+                const dx = Math.abs(t.clientX - g.x), dy = Math.abs(t.clientY - g.y);
+                if (dx < 8 && dy < 8) return;
+                g.vertical = dy > dx;
+                // 縦になでた＝シートを送ろうとした。触れた瞬間に動いた額を元へ戻す
+                if (g.vertical && filters.budgetMax !== g.start) set("budgetMax", g.start);
+              }}
+              onTouchEnd={() => { sliderTouchRef.current = null; }}
+              onTouchCancel={() => { sliderTouchRef.current = null; }}
+              onChange={(e) => {
+                if (sliderTouchRef.current?.vertical) return;
+                const v = Number(e.target.value);
+                // 右端は金額ではなく「制限しない」。額として扱うと、
+                // 将来 10,000円を超える施設が入ったとき右端まで振っても出てこなくなる。
+                set("budgetMax", v >= BUDGET_LIMIT ? null : v);
+              }}
+              aria-label="予算の上限（ソロ1名1泊の総額）"
+              aria-valuetext={`${filters.budgetMax === null ? "上限なし" : filters.budgetMax === 0 ? "無料のみ" : `${filters.budgetMax.toLocaleString()}円以下`}・${budgetCount}件`}
+              className="mt-1 xl:mt-0 block w-full h-11 cursor-pointer accent-[#24201b] bg-transparent [touch-action:pan-y]"
+            />
+            <div className="flex justify-between text-[12px] text-[#5e5246] -mt-1 xl:hidden">
+              <span>0円（無料のみ）</span>
+              <span>上限なし</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -590,7 +731,7 @@ export default function FilterBar({
       {/*
         PC（1024px 以上）はグループを6列の格子に並べ、小さいグループ（設備3・買える1・料金1）を1段にまとめる（審査1：パネルが高く、最初のカードが画面外）
       */}
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-6 lg:gap-x-2 lg:gap-y-4">
+      <div className="flex flex-col gap-4 md:gap-3 lg:grid lg:grid-cols-6 lg:gap-x-2 lg:gap-y-3">
       {FEATURE_GROUPS.map((group, gi) => (
         <div key={group.title} className={LG_SPAN[group.items.length] ?? "lg:col-span-6"} {...(gi === 0 ? { "data-section": "features" } : {})}>
           <div className="flex items-baseline gap-1 mb-1.5">
@@ -635,14 +776,21 @@ export default function FilterBar({
         hidden={hideBar}
         className={`sticky top-0 z-30 h-14 ${BAR_BG} border-b border-[#e2d9c8]`}
       >
-        <div className="max-w-4xl lg:max-w-6xl mx-auto h-full px-4 md:px-8 flex items-center gap-2">
+        {/*
+          スマホで横にはみ出さない並び（2026-12-25 審査1・2・3）。保存が1件でもあると「しおりN」が増えて
+          390px で 397〜423px、360px で 398px に広がり、件数が切れていた。
+          - 保存の件数は md 未満ではバーに出さない（ヘッダーのしおりに件数の印が付く。components/SavedBadge.tsx）
+          - 380px 未満は「地図で見る」を「地図」に縮め、ボタンの左右の余白を詰める
+          - 件数は縮めない（shrink-0）。ボタン側が min-w-0 で譲る
+        */}
+        <div className="max-w-4xl lg:max-w-6xl mx-auto h-full min-w-0 px-4 md:px-8 flex items-center gap-2">
           <button
             ref={triggerRef}
             data-testid="filter-open"
             onClick={onFilterButton}
             aria-expanded={isDesktop ? panelOpen : showSheet}
             aria-controls={isDesktop ? "filter-panel" : "filter-sheet"}
-            className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-[#1c1915] bg-[#1c1915] text-white text-[14px] font-bold hover:bg-[#3d342b] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 max-[379px]:px-3 rounded-full border border-[#1c1915] bg-[#1c1915] text-white text-[14px] font-bold whitespace-nowrap hover:bg-[#3d342b] transition-colors"
           >
             <Icon name="filter" size={16} strokeWidth={1.8} />
             <span>絞り込み</span>
@@ -660,20 +808,22 @@ export default function FilterBar({
               onClick={onMapOpen}
               onPointerEnter={() => void import("@/components/MapModal")}
               onFocus={() => void import("@/components/MapModal")}
-              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[14px] font-bold hover:bg-[#efe7d9] transition-colors"
+              aria-label="地図で見る"
+              className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 max-[379px]:px-3 rounded-full border border-[#1c1915] bg-transparent text-[#1c1915] text-[14px] font-bold whitespace-nowrap hover:bg-[#efe7d9] transition-colors"
             >
               <Icon name="map" size={16} strokeWidth={1.7} />
-              <span>地図で見る</span>
+              <span className="max-[379px]:hidden">地図で見る</span>
+              <span className="min-[380px]:hidden">地図</span>
             </button>
           )}
           {savedCount > 0 && (
-            <Link href="/saved" aria-label={`保存した${savedCount}件を見る`} className="shrink-0 inline-flex items-center gap-1 h-11 px-3 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#1c1915] tabular-nums">
+            <Link href="/saved" aria-label={`保存した${savedCount}件を見る`} data-testid="bar-saved" className="hidden md:inline-flex shrink-0 items-center gap-1 h-11 px-3 rounded-full border border-[#e2d9c8] bg-[#fffdf8] text-[14px] font-bold text-[#1c1915] tabular-nums">
               <Icon name="bookmark" size={16} strokeWidth={1.7} />{savedCount}
             </Link>
           )}
           <span
             data-testid="result-count"
-            className="ml-auto shrink-0 min-w-[64px] text-right text-[16px] font-bold text-[#1c1915] tabular-nums whitespace-nowrap"
+            className="ml-auto shrink-0 min-w-[56px] text-right text-[16px] font-bold text-[#1c1915] tabular-nums whitespace-nowrap"
           >
             {isWild ? "野営地 " : ""}{total}件
           </span>
@@ -684,7 +834,8 @@ export default function FilterBar({
         選んでいる条件を**バーのすぐ下に並べ、1つずつ×で外せる**ようにする（2026-12-17）。
         パネルやシートを開かなくても、いま何で絞っているかが分かる。折り返して横スクロールさせない
       */}
-      {!hideBar && activeConditionCount > 0 && (
+      {/* PC でパネルを開いている間は出さない（選ぶたびにこの段が出て、押そうとしたボタンが下へずれる。選んだ条件はパネルの黒いボタンで分かる） */}
+      {!hideBar && activeConditionCount > 0 && !showPanel && (
         <div data-testid="active-conditions" className="bg-[#f5f0e6] border-b border-[#e2d9c8]">
           <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center gap-1.5">
             {filters.prefecture !== DEFAULT_FILTERS.prefecture && (
@@ -692,9 +843,14 @@ export default function FilterBar({
                 {filters.prefecture}<span aria-hidden="true">×</span>
               </button>
             )}
+            {hasQuery && (
+              <button type="button" onClick={() => onQuery("")} aria-label={`検索「${filters.q.trim()}」を外す`} className={`${chipBase} max-w-full`}>
+                <span className="min-w-0 truncate">「{filters.q.trim()}」</span><span aria-hidden="true">×</span>
+              </button>
+            )}
             {filters.budgetMax !== null && (
-              <button type="button" onClick={() => set("budgetMax", null)} aria-label={`予算 ${filters.budgetMax.toLocaleString()}円以下 を外す`} className={chipBase}>
-                〜{filters.budgetMax.toLocaleString()}円<span aria-hidden="true">×</span>
+              <button type="button" onClick={() => set("budgetMax", null)} aria-label={`予算 ${filters.budgetMax === 0 ? "無料のみ" : `${filters.budgetMax.toLocaleString()}円以下`} を外す`} className={chipBase}>
+                {budgetText(filters.budgetMax)}<span aria-hidden="true">×</span>
               </button>
             )}
             {selectedFeatures.map(({ key, label }) => (
@@ -709,19 +865,29 @@ export default function FilterBar({
         </div>
       )}
 
-      {/* PC：バーの下に展開するパネル（sticky にしない。ページと一緒に流れる） */}
+      {/*
+        PC・タブレット：バーの下に展開するパネル（sticky にしない。ページと一緒に流れる）。
+        2026-12-25 審査1・3：1280x800 でパネルが 632px、768px 幅では 1001px あり、条件を押しても結果が画面の外だった。
+        - 高さは「画面 − 330px」まで（中身が余れば中だけ送る）。下に一覧の頭（約200px）がいつも見える
+        - 一番下の帯は送られない。いまの件数と「◯件を表示」（押すと閉じて一覧の頭へ）
+      */}
       {panelOpen && (
         <div
           id="filter-panel"
           ref={panelRef}
           data-testid="filter-panel"
-          className={`hidden md:block ${PANEL_BG} border-b border-[#e2d9c8] scroll-mt-14`}
+          className={`hidden md:flex md:flex-col ${PANEL_BG} border-b border-[#e2d9c8] scroll-mt-14 max-h-[max(320px,calc(100dvh-330px))]`}
         >
-          <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 py-4">
-            {panelBody}
-            {/* 地図から開いたときだけ：地図に戻るボタン（PC のパネルは条件を押すとすぐ一覧が変わるので、ふだんは決定ボタンが無い） */}
-            {mapReturn && onMapReturn && (
-              <div className="mt-4 flex justify-end">
+          <div data-testid="filter-panel-body" className="flex-1 min-h-0 overflow-y-auto">
+            <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-3 pb-4">{panelBody}</div>
+          </div>
+          <div className="shrink-0 border-t border-[#e2d9c8]">
+            <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-end gap-4">
+              <p className="m-0 text-[14px] text-[#3d342b]">
+                {isWild ? "野営地" : hasConditions ? "いまの条件で" : "条件なし"} <b className="text-[16px] tabular-nums text-[#1c1915]">{resultCount}件</b>
+              </p>
+              {mapReturn && onMapReturn ? (
+                /* 地図から開いたとき：地図に戻る */
                 <button
                   type="button"
                   data-testid="filter-panel-map"
@@ -729,12 +895,21 @@ export default function FilterBar({
                     setPanelOpen(false);
                     onMapReturn();
                   }}
-                  className="min-h-[48px] px-6 rounded-full bg-[#1c1915] text-white text-[16px] font-bold inline-flex items-center gap-2"
+                  className="min-h-[44px] px-6 rounded-full bg-[#1c1915] text-white text-[14px] font-bold inline-flex items-center gap-2 hover:bg-[#3d342b] transition-colors"
                 >
-                  <Icon name="map" size={20} strokeWidth={1.6} />地図で{resultCount}件を見る
+                  <Icon name="map" size={16} strokeWidth={1.7} />地図で{resultCount}件を見る
                 </button>
-              </div>
-            )}
+              ) : (
+                <button
+                  type="button"
+                  data-testid="filter-panel-apply"
+                  onClick={closePanelToList}
+                  className="min-h-[44px] px-6 rounded-full bg-[#1c1915] text-white text-[14px] font-bold tabular-nums hover:bg-[#3d342b] transition-colors"
+                >
+                  {resultCount}件を表示
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

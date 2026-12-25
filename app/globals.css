@@ -506,3 +506,22 @@ html[data-restoring] [data-testid="result-count"]::after {
   right: 0;
   color: #6a6156;
 }
+
+/* ── 本文の左端をそろえる（2026-12-25 審査2）──────────────────────────────
+   1280px でロゴ・本文の左端がページごとに 96px（一覧・県・エリア）／132px（詳細）／224px（about・更新・保存）とずれ、
+   移動のたびに横へ飛んでいた。ヘッダーとフッターは components/HeaderWidth.tsx で 6xl（左端 96px）にそろえ、
+   本文の入れ物もここで同じ左端にする（各ページのファイルは変えていない）。
+   - 読み物（about・更新・保存・404・エラー）：入れ物を 6xl に広げ、右の余白で本文の幅を今までどおり 832px に保つ
+   - 詳細（/camp）：入れ物を 6xl・左右 32px に（本文 1088px）
+   トップ（/）は section で組んであり、ここには当たらない（今の形のまま） */
+@media (min-width: 1024px) {
+  main > div.max-w-4xl:not(.lg\:max-w-6xl) {
+    max-width: 72rem;
+    padding-right: max(2rem, calc(min(100%, 72rem) - 2rem - 832px));
+  }
+  main div.max-w-\[1080px\] {
+    max-width: 72rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
