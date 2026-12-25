@@ -54,9 +54,23 @@ function renderPlain(s: string, urls: UrlMode, keyBase: string): ReactNode[] {
   return out;
 }
 
+/**
+ * 公式の原文を貼ったままの崩れを、表示の時だけ整える（2026-12-25 審査2・5）。
+ * 「バリューシーズン　　３，３００円」→「バリューシーズン 3,300円」。
+ * 全角の英数字を半角に、数字の間の全角カンマ・ピリオドを半角に、全角空白と連続する空白を空白1つにする。
+ * 言葉と記号（「」（）：）は変えない。データは書き換えない。
+ */
+export function tidy(text: string): string {
+  return text
+    .replace(/[０-９Ａ-Ｚａ-ｚ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+    .replace(/(\d)[，．](?=\d)/g, (m, d: string) => d + (m[1] === "，" ? "," : "."))
+    .replace(/[ \t\u3000]+/g, " ")
+    .replace(/ ?([「」（）]) ?/g, "$1");
+}
+
 /** 表示の前に、調査メモの記号（バッククォート）を外し、strip のときは URL と空になった括弧を消す */
 function preClean(text: string, urls: UrlMode): string {
-  let t = text.replace(/`([^`]*)`/g, "$1").replace(/`/g, "");
+  let t = tidy(text).replace(/`([^`]*)`/g, "$1").replace(/`/g, "");
   if (urls === "strip") {
     t = t.replace(URL_RE, "").replace(/[（(]\s*[)）]/g, "").replace(/\s+([。、）)])/g, "$1").replace(/\s{2,}/g, " ").trim();
   }
@@ -99,5 +113,5 @@ export function plainText(text?: string | null): string {
  * 詳細ページでは下にまとめて小さく出す（審査員2・7の指摘）。
  */
 export function isSiteStatusCaution(text: string): boolean {
-  return /座標が未取得|地図にピンを出していない|料金が公式に載っていない/.test(plainText(text));
+  return /座標が未取得|地図にピンを出していない|料金が公式に載っていない|^料金[はが][^。]{0,24}(載っていない|記載がない|記載なし)(（[^）]*）)?[。]?$/.test(plainText(text));
 }

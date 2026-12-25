@@ -560,6 +560,90 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   if (/>\s*\{camp\.telNote\}\s*</.test(detailSrc)) errors.push("詳細ページが telNote を記号を外さずにそのまま出している（** が画面に出る）");
 }
 
+// ── 休業の判定を日付で行う（2026-12-25 審査1・4・9）────────────────────────
+// 「3月中旬〜12月中旬（冬期休業 2026年12月21日〜2027年3月12日）」のロッヂ神戸岩が、12月25日に営業中として出ていた。
+// lib/season.ts の closedOn を、代表の施設と日付で固定する。誤って「休業中」と出すのが最悪なので、出さない側も固定する。
+{
+  const ts = require("typescript");
+  const src = fs.readFileSync(path.join(root, "lib", "season.ts"), "utf8");
+  const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const mod = { exports: {} };
+  new Function("module", "exports", "require", out)(mod, mod.exports, require);
+  const { closedOn, parseSeason, seasonShort } = mod.exports;
+  const day = (s) => new Date(`${s}T12:00:00`);
+  const bySlug = new Map(campgrounds.map((c) => [c.slug, c]));
+  const expectClosed = (slug, date, short) => {
+    const c = bySlug.get(slug);
+    if (!c) return; // データから外れた施設は検査しない
+    const r = closedOn(c, day(date));
+    if (!r) errors.push(`season: ${slug} が ${date} に休業中と判定されない（season「${c.season}」）`);
+    else if (short !== undefined && r.short !== short) errors.push(`season: ${slug} の ${date} の札が「${r.short}」（期待「${short}」）`);
+  };
+  const expectOpen = (slug, date) => {
+    const c = bySlug.get(slug);
+    if (c && closedOn(c, day(date))) errors.push(`season: ${slug} が ${date} に休業中と判定された（確実に読めない・営業中のはず）`);
+  };
+  // 2026-12-25 に休業中と分かる施設
+  expectClosed("lodge-kanotoiwa", "2026-12-25", "〜3/12");
+  expectClosed("ural-village-akiruno", "2026-12-25", "〜3/5");
+  expectClosed("seitouen-camp", "2026-12-25", "3月上旬に再開予定");
+  expectClosed("hyakkenjaya-camp", "2026-12-25", "〜2月末");
+  expectClosed("kawai-camp", "2026-12-25", "〜3月末");
+  expectClosed("yuyakekoyake-camp", "2026-12-25", "4月から");
+  expectClosed("kitaakigawa-kyukamura", "2026-12-25");
+  expectClosed("kofu-shinrinyoku-hiroba", "2026-12-25", "〜4/25");
+  expectClosed("jonanjima-camp", "2026-12-30", "〜1/5");
+  // 休業に入る前・明けた後・範囲の外にも営業日がある施設は出さない
+  expectOpen("lodge-kanotoiwa", "2026-12-18");
+  expectOpen("lodge-kanotoiwa", "2027-03-13");
+  expectOpen("ural-village-akiruno", "2027-03-06");
+  expectOpen("seitouen-camp", "2026-12-13");
+  expectOpen("seitouen-camp", "2027-03-05");
+  expectOpen("jonanjima-camp", "2026-12-25");
+  expectOpen("hidamari-yamakita", "2026-12-25");
+  expectOpen("motosu-lakeside", "2026-12-25");
+  expectOpen("tanzawako-lodge", "2026-12-25");
+  expectOpen("yuyakekoyake-camp", "2027-05-10");
+  // 文だけの検査（データが変わっても判定の決まりは残す）
+  const T = (season, date, cautions) => closedOn({ season, cautions }, day(date));
+  const cases = [
+    ["4月〜11月", "2026-12-25", true],
+    ["4月〜11月", "2026-11-30", false],
+    ["4月〜11月（12月〜3月は金・土・日・祝のみ営業。年末年始休業）", "2026-12-25", false],
+    ["3月〜12月（期間外は要相談）", "2027-01-15", false],
+    ["4月〜11月（持ち込みテント。7〜9月以外は金土日祝と祝前日のみ。公式）", "2027-01-15", true],
+    ["通年（冬季12月下旬〜3月初旬は年末年始を除く土日祝のみ。年末年始休業）", "2027-01-15", false],
+    ["通年（年末年始12/29〜1/3も開場）", "2026-12-30", false],
+    ["通年（12月29日〜1月3日は休館）", "2026-12-30", true],
+    ["通年（12月29日〜1月3日は休館）", "2027-01-04", false],
+    ["通年", "2027-01-15", false],
+    ["要確認（公式に営業期間の記載を確認できていない）", "2027-01-15", false],
+    ["3月上旬〜12月中旬", "2026-12-15", false],
+    ["3月上旬〜12月中旬", "2026-12-21", true],
+  ];
+  for (const [season, date, want] of cases) {
+    if (Boolean(T(season, date)) !== want) errors.push(`season: 「${season}」の ${date} の判定が ${!want}（期待 ${want}）`);
+  }
+  // cautions：施設の一部（温泉・シャワー）の休みや、但し書きつきの休業は読まない
+  if (T("要確認", "2027-01-15", ["場内の温泉は12月〜3月は休業"])) errors.push("season: 温泉の休みを施設の休業と読んでいる");
+  if (T("要確認", "2027-01-15", ["**冬季休業（11月中旬〜4月下旬）**。雪の状況で変わる"])) errors.push("season: 「雪の状況で変わる」つきの休業を確実と読んでいる");
+  if (!T("要確認", "2027-01-15", ["**休業中：令和8年12月1日〜3月末（トイレの改修工事）**（公式）"])) errors.push("season: cautions の日付つきの休業（令和8年12月1日〜3月末）を読めていない");
+  // 夏（7月15日）に休業中と出る営業中の施設は無い（年度の営業終了を告知している施設を除く）
+  for (const c of campgrounds) {
+    if (c.status !== "active" || /年度の営業は終了/.test(c.season)) continue;
+    if (closedOn(c, day("2027-07-15"))) errors.push(`season: ${c.slug} が 7月15日に休業中と判定された`);
+  }
+  // 範囲の中の条件（「のみ」）で certain が落ちない／要点マスの短い形
+  const yy = parseSeason("4月〜11月（持ち込みテント。7〜9月以外は金土日祝と祝前日のみ。公式）");
+  if (!(yy.kind === "range" && yy.certain)) errors.push("season: 範囲の中の「のみ」で certain が false になっている（夕やけ小やけ）");
+  const sh = seasonShort("3月中旬〜12月中旬（冬期休業 2026年12月21日〜2027年3月12日。公式）");
+  if (!sh || sh.main !== "3月中旬〜12月中旬") errors.push("season: 要点マスの短い形が「3月中旬〜12月中旬」になっていない");
+  // 詳細ページが帯を出していること・一覧の並びが同じ判定を使うこと
+  const detailSrc = fs.readFileSync(path.join(root, "app", "camp", "[slug]", "page.tsx"), "utf8");
+  if (!/<ClosedBand\s/.test(detailSrc)) errors.push("詳細ページに休業の帯（ClosedBand）が無い");
+  if (!/closedOn\(/.test(campSrc)) errors.push("lib/camp-core.ts の isOffSeasonNow が closedOn（日付の判定）を使っていない");
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");

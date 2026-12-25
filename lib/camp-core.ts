@@ -1,5 +1,5 @@
 import type { Campground } from "./types";
-import { parseSeason, inSeason } from "./season";
+import { closedOn } from "./season";
 
 /**
  * データ（data/campgrounds.json）を読まない判定・絞り込み・並べ替え（2026-11-05 分離）。
@@ -397,14 +397,21 @@ export function countByType(camps: Campground[]): { campground: number; wild: nu
 }
 
 /**
- * 既定の並びで後ろへ回す「今月は休業期間」の施設か（2026-12-24 審査4・8）。
- * カードの「◯月は休業期間」の札（components/OffSeasonChip.tsx）と同じ判定：月の範囲が読めて certain、かつ今月が範囲外。
- * month は閲覧時の月（1〜12）。0 や未指定なら誰も後ろへ回さない（静的書き出しの時点では月を決めない）
+ * 既定の並びで後ろへ回す「いま休業期間」の施設か（2026-12-24 審査4・8 → 2026-12-25 日付で判定）。
+ * 判定は lib/season.ts の closedOn（詳細ページの帯と同じ）：公式の休業期間・営業終了の告知・営業範囲の外・入場の期間制限。
+ * 営業中の施設（status が active）だけを見る。
+ * month は閲覧時の月（1〜12）。0 や未指定なら誰も後ろへ回さない（静的書き出しの時点では日付を決めない）。
+ * today を渡さない時：month が今の月なら今日の日付、ちがう月（検査用）ならその月の15日で判定する。
  */
-export function isOffSeasonNow(camp: Campground, month: number | undefined): boolean {
+export function isOffSeasonNow(camp: Campground, month: number | undefined, today?: Date): boolean {
   if (!month) return false;
-  const s = parseSeason(camp.season);
-  return s.kind === "range" && s.certain && !inSeason(s.from, s.to, month);
+  if (camp.status !== "active") return false;
+  let day = today;
+  if (!day) {
+    const now = new Date();
+    day = now.getMonth() + 1 === month ? now : new Date(now.getFullYear(), month - 1, 15);
+  }
+  return closedOn(camp, day) !== null;
 }
 
 export function filterAndSort(
