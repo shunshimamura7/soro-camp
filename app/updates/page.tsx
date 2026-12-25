@@ -4,7 +4,7 @@ import { evidenceBackedCampgrounds } from "@/lib/camp";
 import type { Campground, OfficialFactKey } from "@/lib/types";
 import { SITE_URL } from "@/lib/site";
 import { isConfirmedFree, isPriceInquiry } from "@/lib/camp-core";
-import PageToTop from "@/components/PageToTop";
+import ToTop from "@/components/ToTop";
 import { CHIP_LINK } from "@/lib/ui";
 
 export const metadata: Metadata = {
@@ -133,7 +133,7 @@ export default function UpdatesPage() {
         ここに無い施設も、確かめた日は各施設のページに書いています。
         <Link href="/search" className="ml-1 font-bold text-[#a8400c] underline underline-offset-4 hover:no-underline">キャンプ場を探す</Link>
       </p>
-      <PageToTop />
+      <ToTop />
     </div>
   );
 }

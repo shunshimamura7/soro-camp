@@ -6,7 +6,7 @@ import { PREF_BY_SLUG, PREF_SLUG, prefFull } from "@/lib/prefs";
 import { SITE_URL } from "@/lib/site";
 import CampList from "@/components/CampList";
 import ListMapButton from "@/components/ListMapButton";
-import PageToTop from "@/components/PageToTop";
+import ToTop from "@/components/ToTop";
 import Icon from "@/components/Icon";
 import { AREAS, areaKey } from "@/lib/areas";
 import { toLite } from "@/lib/lite";
@@ -153,7 +153,7 @@ export default async function PrefPage({ params }: { params: Promise<{ pref: str
             ))}
         </div>
       </nav>
-      <PageToTop />
+      <ToTop />
     </div>
   );
 }

@@ -707,6 +707,7 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
             setFromMap(true);
             openFilter("type");
           }}
+          onResetFilters={() => onFiltersChange({ ...DEFAULT_FILTERS, prefecture: filters.prefecture })}
         />
       )}
     </>

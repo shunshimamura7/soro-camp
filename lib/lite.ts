@@ -18,12 +18,15 @@ const cut = (s: string | undefined | null, n: number) =>
 export function toLite(c: Campground): Campground {
   const hasDirectUrl = Boolean(c.officialUrl || c.reservationUrl);
   const urlSource = hasDirectUrl ? [] : (c.source ?? []).filter((s) => /https?:\/\//.test(s)).slice(0, 1);
-  const cautions =
+  const evidenceCautions =
     c.type === "wild"
       ? c.cautions
       : hasDirectUrl || urlSource.length > 0
         ? undefined
         : (c.cautions ?? []).filter((s) => /https?:\/\//.test(s)).slice(0, 1);
+  // 休業の告知が注意書きにしか無い施設（川井など）も、一覧の札と並びで休業と分かるように渡す（2026-12-25）
+  const closureCautions = (c.cautions ?? []).filter((s) => /休業|閉鎖|営業は/.test(s) && !evidenceCautions?.includes(s));
+  const cautions = closureCautions.length > 0 ? [...(evidenceCautions ?? []), ...closureCautions] : evidenceCautions;
   // 根拠（…Note）のない false は未確認として渡す（一覧・比較で「なし」と出さない）
   const fr = c.features as unknown as Record<string, unknown>;
   const ev = (k: string) => (fr[k] === false && !fr[`${k}Note`] ? undefined : (fr[k] as boolean | undefined));

@@ -8,7 +8,7 @@ import { useFavorites, removeFavorite } from "@/components/FavoriteButton";
 import Icon from "@/components/Icon";
 import CampCard from "@/components/CampCard";
 import { isConfirmedFree, isPriceInquiry } from "@/lib/camp-core";
-import { parseSeason, inSeason } from "@/lib/season";
+import { closedOn } from "@/lib/season";
 import { groupByType, RESTRICTION_META } from "@/lib/restrictions";
 import { BTN_PRIMARY, BTN_SECONDARY_SM, LINK_TEXT, LINK_TEXT_MUTED } from "@/lib/ui";
 
@@ -41,9 +41,8 @@ function conditionText(c: Campground): string {
   const out: string[] = [];
   if (c.eligibility?.label) out.push(c.eligibility.label);
   for (const [type] of groupByType(c.restrictions ?? [])) out.push(`${RESTRICTION_META[type].label}（期間の制限あり）`);
-  const s = parseSeason(c.season);
-  const month = new Date().getMonth() + 1;
-  if (s.kind === "range" && s.certain && !inSeason(s.from, s.to, month)) out.push(`${month}月は休業期間`);
+  const closed = c.status === "active" ? closedOn(c, new Date()) : null;
+  if (closed) out.push(`休業中${closed.until ? `（${closed.until}）` : ""}`);
   return out.length > 0 ? out.join("・") : "記載なし";
 }
 const yn = (v: boolean | undefined, yes = "あり", no = "なし") => (v === true ? yes : v === false ? no : "未確認");

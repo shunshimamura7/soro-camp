@@ -7,7 +7,7 @@ import { AREAS, areaKey } from "@/lib/areas";
 import { SITE_URL } from "@/lib/site";
 import CampList from "@/components/CampList";
 import ListMapButton from "@/components/ListMapButton";
-import PageToTop from "@/components/PageToTop";
+import ToTop from "@/components/ToTop";
 import Icon from "@/components/Icon";
 import { toLite } from "@/lib/lite";
 import { BTN_DARK_SM, CHIP_LINK } from "@/lib/ui";
@@ -141,7 +141,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
           </Link>
         </div>
       </nav>
-      <PageToTop />
+      <ToTop />
     </div>
   );
 }

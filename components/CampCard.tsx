@@ -6,7 +6,7 @@ import type { FeatureFilterKey } from "@/lib/camp-core";
 import { parseSeason } from "@/lib/season";
 import { RestrictionChips, EligibilityChip } from "@/components/RestrictionChip";
 import FavoriteButton from "@/components/FavoriteButton";
-import OffSeasonChip from "@/components/OffSeasonChip";
+import { ClosedChip } from "@/components/detail/ClosedNow";
 import { cardComment } from "@/lib/card-comment";
 
 /**
@@ -108,7 +108,7 @@ export function PriceLine({ camp }: { camp: Campground }) {
   );
 }
 
-/** 営業期間の1行（2026-12-24 審査4）。読みかえは lib/season.ts、今月の休業は閲覧時に OffSeasonChip が判定 */
+/** 営業期間の1行（2026-12-24 審査4）。読みかえは lib/season.ts、休業中の札は閲覧時の日付で ClosedChip が判定（詳細ページの帯・一覧の並びと同じ判定） */
 function SeasonText({ season }: { season: string }) {
   /* 出す物が無い時は null（行ごと省くかどうかはカード側で parseSeason を見て決める） */
   const s = parseSeason(season);
@@ -119,12 +119,7 @@ function SeasonText({ season }: { season: string }) {
       // 未確認は出さない（2026-12-24 審査4・8：68%が未確認で「未確認」が並び、作りかけに見えた）。詳細ページには残る
       return null;
     case "range":
-      return (
-        <>
-          <span className="text-[14px] text-[#5e5246]">営業 {s.from}月〜{s.to}月</span>
-          {s.certain && <OffSeasonChip from={s.from} to={s.to} />}
-        </>
-      );
+      return <span className="shrink-0 text-[14px] text-[#5e5246]">営業 {s.from}月〜{s.to}月</span>;
     case "seasonal":
       return <span className="text-[14px] text-[#5e5246]">季節営業（詳細で確認）</span>;
     default:
@@ -165,7 +160,7 @@ export default function CampCard({ camp, bathFilterActive = false, activeFilters
   const isWild = camp.type === "wild";
   const seasonKind = parseSeason(camp.season).kind;
   /** ソロ区分の札も営業期間も無いカードは、その行ごと省く（空の行で高さをとらない） */
-  const showMetaRow = isWild || Boolean(solo) || seasonKind !== "unknown";
+  const showMetaRow = isWild || Boolean(solo) || seasonKind !== "unknown" || Boolean(camp.cautions?.length) || Boolean(camp.restrictions?.length);
   const noBonfire = isNoBonfire(camp.features);
   const tolerated = isToleratedWildSite(camp);
   const evidence = hasEvidence(camp);
@@ -199,13 +194,14 @@ export default function CampCard({ camp, bathFilterActive = false, activeFilters
       <PriceLine camp={camp} />
 
       {showMetaRow && (
-        <div className="flex items-center gap-2 min-h-[24px] overflow-hidden">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-h-[24px] empty:hidden">
           {isWild ? (
             <span className={`${tag} border border-[#e8611f] text-[#a8400c]`}>野営地</span>
           ) : (
             solo && <span className={`${tag} border border-[#e8611f] text-[#a8400c]`}>{solo}</span>
           )}
           <SeasonText season={camp.season} />
+          {camp.status === "active" && <ClosedChip src={{ season: camp.season, cautions: camp.cautions, restrictions: camp.restrictions }} />}
         </div>
       )}
 
