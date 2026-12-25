@@ -560,6 +560,62 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   if (/>\s*\{camp\.telNote\}\s*</.test(detailSrc)) errors.push("詳細ページが telNote を記号を外さずにそのまま出している（** が画面に出る）");
 }
 
+// ── 2026-12-25（3回目の審査 5・8・9）：利用者に見える文の戻り防止 ─────────────────────
+// scripts/apply-copy-cleanup2-2026-12-25.js で外した種類の語が、もう一度データに入ったら落とす。
+// 見る欄は画面に出るもの全部（料金メモは料金未確認の施設の分も見る。いつ画面に出すようになっても困らないように）。
+// URL とメールアドレスの中は見ない。紹介文の宣伝語は、公式の引用「…」の中は見ない。
+{
+  const NOTE_KEYS2 = ["bonfireNote", "petNote", "showerNote", "bathNote", "toiletNote", "carInNote", "soloPlanNote", "reservationNote", "shopNote", "firewoodNote", "fishingNote", "nearbyOnsen"];
+  const strip2 = (t) => t.replace(/https?:\/\/[^\s）)」』、。，]+/g, "").replace(/[\w.+-]+@[\w.-]+/g, "");
+  // 作業メモ・調査の経緯・フィールド名・ISO形式の日付（利用者向けは「2026年12月」と書く）
+  const WORK2 = /(?<![A-Za-z])DB(?![A-Za-z])|実測|同型|対照したところ|探し直|再取得|再確認。|一次情報|裏が取れ|data の|旧値|未検証|season を|確認済みとして扱|なっぷ誘導型|採用しない|静的ページ|静的記載|ドメインが引け|金額を持たせ|条件に入れていない|同一施設と判断|公式確認中|詳細を確認中|HTMLコメント|予約エンジン|予約導線|(?<![A-Za-z])API(?![A-Za-z])|本文を返さ|(?:は|が|で)\s?40[34](?![\d,円])|20\d\d-\d\d-\d\d|(?<![\d-])20\d\d-\d\d(?![\d-])|(?<![A-Za-z])(?:priceM(?:in|ax)|needs(?:Price|Coord|Verify)|priceVerified|scoresVerified|coordsVerified|soloComment|cautions|features)(?![A-Za-z])/;
+  // 紹介文の宣伝調・主観
+  const PROMO2 = /◎|激推し|コスパ|破格|稀有|唯一無二|格別|抜群|納得感|忘れられない|穴場|圧倒的|至福|ご褒美|最高水準|天国|聖地|オススメ|イチオシ|独り占め|贅沢|リーズナブル|お値打ち|秘境|快適性/;
+  // 「未確認」の言い方。料金は「料金が公式に載っていない」「料金は公式で確認できていない」の2つだけ
+  const PRICE_VARIANT2 = /料金は公式に載っていない|料金が公式(?:サイト)?に出ていない|料金は公式[^。]{0,20}記載なし|料金は未確認|料金要確認/;
+  const slugSet2 = new Set(campgrounds.map((c) => c.slug));
+  for (const c of campgrounds) {
+    const f = c.features ?? {};
+    const texts = [
+      ["soloComment", c.soloComment], ["telNote", c.telNote], ["season", c.season], ["closedDays", c.closedDays],
+      ["suspendedNote", c.suspendedNote], ["closedNote", c.closedNote], ["priceNote", c.priceNote],
+      ...(c.cautions ?? []).map((t, i) => [`cautions[${i}]`, t]),
+      ...NOTE_KEYS2.map((k) => [`features.${k}`, f[k]]),
+    ];
+    for (const [field, t] of texts) {
+      if (typeof t !== "string") continue;
+      const body = strip2(t);
+      const m = body.match(WORK2);
+      if (m) errors.push(`${c.slug} ${field}: 利用者に見える文に作業メモ・内部の言葉・ISO形式の日付（${m[0]}）がある。利用者向けの文に直すこと（scripts/apply-copy-cleanup2-2026-12-25.js の要領）`);
+      const other = (body.match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) ?? []).find((x) => slugSet2.has(x));
+      if (other) errors.push(`${c.slug} ${field}: 利用者に見える文に施設の内部名（${other}）がある。施設名で書くこと`);
+      if (field === "soloComment") {
+        const p = body.replace(/「[^」]*」/g, "").match(PROMO2);
+        if (p) errors.push(`${c.slug} soloComment: 紹介文に宣伝調・主観の言葉（${p[0]}）がある。立地・サイトの形・設備の事実で書くこと`);
+      }
+      if (field === "priceNote" || field.startsWith("cautions")) {
+        const v = body.match(PRICE_VARIANT2);
+        if (v) errors.push(`${c.slug} ${field}: 料金の未確認の言い方がそろっていない（${v[0]}）。「料金が公式に載っていない」か「料金は公式で確認できていない」にすること`);
+      }
+    }
+    // true / false なのに補足が「要確認」と言っている（根拠が無いならキーごと外して未確認に戻す。false にはしない）
+    for (const k of ["bonfire", "pet", "shower", "bath", "carIn", "soloPlan", "shop", "firewood", "fishing"]) {
+      const note = f[`${k}Note`];
+      if (typeof note !== "string") continue;
+      const body = strip2(note);
+      if (f[k] === true && /可否[^。]*要確認|^\s*要確認|未確認|不明|確認できていない|確認中/.test(body)) {
+        errors.push(`${c.slug}: features.${k} が true なのに ${k}Note が「要確認・未確認」と言っている。根拠が無いならキーを外し、あるなら補足を直すこと`);
+      }
+      if (f[k] === false && /要確認|未確認|不明|確認できていない|確認中/.test(body)) {
+        errors.push(`${c.slug}: features.${k} が false なのに ${k}Note が「要確認・未確認」と言っている（「なし・不可」の根拠が無い）。キーを外して未確認に戻すこと`);
+      }
+    }
+    if (f.reservation === "不要" && /要否は未確認|要るかは確認できていない/.test(f.reservationNote ?? "")) {
+      errors.push(`${c.slug}: 予約が「不要」なのに補足が「要否は未確認」と言っている。reservation を外すこと`);
+    }
+  }
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");
