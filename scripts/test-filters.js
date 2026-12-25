@@ -560,6 +560,25 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   if (/>\s*\{camp\.telNote\}\s*</.test(detailSrc)) errors.push("詳細ページが telNote を記号を外さずにそのまま出している（** が画面に出る）");
 }
 
+// ── 2026-12-25（3回目の直し・一覧まわり）─────────────────────────────────────
+{
+  // 予算0円（無料のみ）を URL から復元できる。`b > 0` に戻すと /search?budget=0 が全件に戻る
+  if (/if \(b > 0\) next\.budgetMax/.test(pageSrc) || !/b >= 0/.test(pageSrc)) {
+    errors.push("HomeClient の予算の復元が 0円を落としている（/search?budget=0 が再読み込みで全件に戻る）。b >= 0 で読むこと");
+  }
+  // 名前・地名の検索：かな・全角半角のゆれを吸収し、絞り込みと件数が同じ判定を通る
+  const coreSrc = fs.readFileSync(path.join(root, "lib", "camp-core.ts"), "utf8");
+  if (!/export function normalizeQuery/.test(coreSrc) || !/matchesQuery\(camp, filters\.q\)/.test(coreSrc)) {
+    errors.push("lib/camp-core.ts の matchesFilters が名前・地名の検索（filters.q）を通していない");
+  }
+  if (!/q\.set\("q"/.test(pageSrc) || !/q\.get\("q"\)/.test(pageSrc)) errors.push("HomeClient が検索語を URL の q= に残していない／復元していない");
+  // スマホのバーに保存の件数を出さない（390px で横にはみ出す）。出すのは md 以上だけ
+  const savedTag = barSrc.match(/data-testid="bar-saved"\s+className="([^"]*)"/);
+  if (!savedTag || !/\bhidden md:inline-flex\b/.test(savedTag[1])) errors.push("FilterBar のバーの保存件数（bar-saved）が md 未満でも出る。スマホで横にはみ出すので hidden md:inline-flex にすること");
+  // ページ移動で画面が流れないように
+  if (!/data-scroll-behavior="smooth"/.test(layoutSrc)) errors.push('app/layout.tsx の <html> に data-scroll-behavior="smooth" が無い（ページ移動のたびに前の位置から流れる）');
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");

@@ -5,7 +5,8 @@ import { SITE_URL } from "@/lib/site";
 import { evidenceBackedCampgrounds, filterByType, latestVerifiedDate } from "@/lib/camp";
 import { AREAS, areaKey } from "@/lib/areas";
 import { prefFull } from "@/lib/prefs";
-import HeaderWidth from "@/components/HeaderWidth";
+import HeaderWidth, { FooterWidth } from "@/components/HeaderWidth";
+import SavedBadge from "@/components/SavedBadge";
 import Icon from "@/components/Icon";
 
 
@@ -66,7 +67,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const lastVerified = latestVerifiedDate();
   return (
-    <html lang="ja">
+    /*
+      data-scroll-behavior="smooth"（2026-12-25 審査7・1）：globals.css の html { scroll-behavior: smooth } のせいで、
+      ページを移るたびに前のスクロール位置から約1秒かけて流れ、57px（ヘッダーの高さ）で止まってサイト名が隠れていた。
+      この属性があると Next がページ移動の間だけ smooth を切り、移った直後から一番上になる（ページ内リンクの smooth は残る）
+    */
+    <html lang="ja" data-scroll-behavior="smooth">
       <head>
         {/*
           フォント（2026-12-24）。本文のゴシックは端末のフォント（globals.css の body）で、外から読み込まない。
@@ -96,20 +102,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ヘッダーとフッターのリンクは先読みしない。トップ・一覧は全施設のデータ（約120KB）を持つので、どのページでも先読みで重くなっていた（2026-12-24 再審査10） */}
         <header className="border-b border-[#e2d9c8] bg-[#f5f0e6] pt-[env(safe-area-inset-top)]">
           <HeaderWidth>
-            <Link prefetch={false} href="/" className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 text-[#1c1915] hover:text-[#a8400c] transition-colors">
+            {/*
+              380px 未満（360px の端末）ではサイト名を 16px・印との間を 6px に詰める（2026-12-25 審査3・7）。
+              19px のままだとサイト名が「サイトについて」に 2px 重なり、「羅針盤サイトについて」と一続きに読めた。文字サイズは決まりの 16 / 12 を使う
+            */}
+            <Link prefetch={false} href="/" className="flex items-center gap-2 max-[379px]:gap-1.5 min-h-[44px] min-w-0 flex-1 text-[#1c1915] hover:text-[#a8400c] transition-colors">
               <Icon name="compass" size={20} strokeWidth={1.8} className="shrink-0 text-[#e8611f]" />
-              <span className="font-mincho text-[19px] leading-[1.4] whitespace-nowrap">ソロキャン羅針盤</span>
+              <span data-testid="site-name" className="font-mincho text-[19px] max-[379px]:text-[16px] leading-[1.4] whitespace-nowrap">ソロキャン羅針盤</span>
             </Link>
             <Link prefetch={false}
               href="/about"
-              className="shrink-0 inline-flex items-center min-h-[44px] px-2 text-[14px] font-bold text-[#1c1915] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#1c1915] transition-colors"
+              data-testid="header-about"
+              className="shrink-0 inline-flex max-[339px]:hidden items-center min-h-[44px] px-2 max-[379px]:px-1 text-[14px] font-bold text-[#1c1915] underline underline-offset-4 decoration-[#c9bca5] hover:decoration-[#1c1915] transition-colors"
             >
               {/* 390px で1行に収めるため、スマホは短く */}
               <span className="sm:hidden">サイトについて</span>
               <span className="hidden sm:inline">このサイトについて</span>
             </Link>
-            <Link prefetch={false} href="/saved" aria-label="保存したキャンプ場" className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#1c1915] hover:text-[#a8400c]">
+            <Link prefetch={false} href="/saved" aria-label="保存したキャンプ場" className="relative shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 text-[#1c1915] hover:text-[#a8400c]">
               <Icon name="bookmark" size={20} strokeWidth={1.6} />
+              {/* 保存した件数（1件以上のときだけ）。スマホの一覧バーには出さず、ここに出す */}
+              <SavedBadge />
             </Link>
           </HeaderWidth>
         </header>
@@ -122,7 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           県別・エリアページへの静的リンクはクローラの入口も兼ねる（審査員8）
         */}
         <footer className="border-t border-[#e2d9c8] mt-12 md:mt-[72px] pt-10 pb-[calc(40px+env(safe-area-inset-bottom))] text-[#1c1915]">
-          <div className="max-w-4xl mx-auto px-5 md:px-8">
+          <FooterWidth>
             <div className="flex items-center gap-2">
               <Icon name="compass" size={20} strokeWidth={1.8} className="shrink-0 text-[#e8611f]" />
               <p className="m-0 font-mincho text-[19px] leading-[1.4]">ソロキャン羅針盤</p>
@@ -161,7 +174,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {lastVerified && <p className="m-0">データの最終更新 {lastVerified}（施設ごとの確認日は各詳細ページ）</p>}
               <p className="m-0">© 2026 ソロキャン羅針盤</p>
             </div>
-          </div>
+          </FooterWidth>
         </footer>
 
         {/*

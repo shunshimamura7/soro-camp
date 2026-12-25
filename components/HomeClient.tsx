@@ -3,11 +3,12 @@
 import { Fragment, useState, useMemo, useEffect, useLayoutEffect, useRef, startTransition, useTransition } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { filterAndSort, filterByType, countByType, countMatching, isOffSeasonNow, DEFAULT_FILTERS, FEATURE_FILTER_KEYS } from "@/lib/camp-core";
+import { filterAndSort, filterByType, countByType, countMatching, isOffSeasonNow, queryTerms, DEFAULT_FILTERS, FEATURE_FILTER_KEYS, BUDGET_LIMIT } from "@/lib/camp-core";
 import { PREF_SLUG, PREF_BY_SLUG } from "@/lib/prefs";
 import type { Filters, SortKey, TypeTab } from "@/lib/camp-core";
 import type { Campground } from "@/lib/types";
-import FilterBar from "@/components/FilterBar";
+import FilterBar, { budgetText, FEATURE_LABELS } from "@/components/FilterBar";
+import ToTop from "@/components/ToTop";
 import CampCard from "@/components/CampCard";
 import { useFavorites } from "@/components/FavoriteButton";
 import { overlayState, overlaysInHistory } from "@/lib/useOverlayHistory";
@@ -63,6 +64,8 @@ function buildQuery(filters: Filters, sort: SortKey, typeTab: TypeTab): string {
   const on = FEATURE_FILTER_KEYS.filter((k) => filters[k]);
   if (on.length) q.set("f", on.join(","));
   if (filters.budgetMax !== null) q.set("budget", String(filters.budgetMax));
+  // 名前・地名の検索語（2026-12-25）。前後の空白は落とす
+  if (filters.q.trim()) q.set("q", filters.q.trim());
   if (sort !== "soloScore") q.set("sort", sort);
   return q.toString();
 }
@@ -173,8 +176,16 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
     const pref = q.get("pref");
     if (pref && PREF_BY_SLUG[pref]) next.prefecture = PREF_BY_SLUG[pref];
     for (const k of (q.get("f") ?? "").split(",")) if ((FEATURE_FILTER_KEYS as string[]).includes(k)) (next as Record<string, unknown>)[k] = true;
-    const b = Number(q.get("budget"));
-    if (b > 0) next.budgetMax = b;
+    /*
+      予算。0円（無料のみ）も条件（2026-12-25 審査3）。以前は `b > 0` で読んでいたため、/search?budget=0 を
+      再読み込み・共有すると条件が消えて全件に戻っていた。budget が無い・数字でない・負のときだけ条件なし。
+      スライダーの上限（BUDGET_LIMIT）以上は「上限なし」と同じ扱い
+    */
+    const rawBudget = q.get("budget");
+    const b = rawBudget === null || rawBudget.trim() === "" ? NaN : Number(rawBudget);
+    if (Number.isFinite(b) && b >= 0 && b < BUDGET_LIMIT) next.budgetMax = b;
+    const word = (q.get("q") ?? "").trim().slice(0, 40);
+    if (word) next.q = word;
     setFilters(next);
     if (q.get("sort") === "priceAsc") setSort("priceAsc");
     if (q.get("tab") === "wild") setTypeTab("wild");
@@ -351,6 +362,29 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
     if (showEvidencePending) return 0;
     return countMatching(filterByType(pending, typeTab), effectiveFilters);
   }, [showEvidencePending, typeTab, effectiveFilters, pending]);
+
+  /**
+   * 0件のときに出す「この条件を外すと◯件」（2026-12-25）。条件を1つだけ外した件数を、一覧と同じ判定で数える。
+   * 外しても0件のものは出さない。件数の多い順
+   */
+  const relaxOptions = useMemo(() => {
+    if (results.length > 0 || typeTab === "wild") return [];
+    const f = effectiveFilters;
+    const cands: { key: string; label: string; next: Filters }[] = [];
+    if (queryTerms(f.q).length > 0) cands.push({ key: "q", label: `「${f.q.trim()}」`, next: { ...f, q: "" } });
+    if (f.prefecture !== DEFAULT_FILTERS.prefecture) cands.push({ key: "pref", label: f.prefecture, next: { ...f, prefecture: DEFAULT_FILTERS.prefecture } });
+    if (f.budgetMax !== null) cands.push({ key: "budget", label: `予算 ${budgetText(f.budgetMax)}`, next: { ...f, budgetMax: null } });
+    for (const k of FEATURE_FILTER_KEYS) if (f[k]) cands.push({ key: k, label: FEATURE_LABELS[k] ?? k, next: { ...f, [k]: false } });
+    return cands
+      .map((c) => ({ ...c, count: countMatching(scopedCamps, c.next) }))
+      .filter((c) => c.count > 0)
+      .sort((a, b) => b.count - a.count);
+  }, [results.length, typeTab, effectiveFilters, scopedCamps]);
+  const activeConditionTotal =
+    FEATURE_FILTER_KEYS.filter((k) => effectiveFilters[k]).length +
+    (effectiveFilters.prefecture !== DEFAULT_FILTERS.prefecture ? 1 : 0) +
+    (effectiveFilters.budgetMax !== null ? 1 : 0) +
+    (queryTerms(effectiveFilters.q).length > 0 ? 1 : 0);
 
   const totalAll = backed.length + pending.length;
   const backedCamp = filterByType(backed, "campground").length;
@@ -556,6 +590,32 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
         {results.length === 0 ? (
           <div className="text-center py-16 text-[#4a3f35]">
             <p className="text-[16px]">{onlyFavs && favCount === 0 ? "まだ保存したキャンプ場はありません。カードの右上の「保存」で保存できます。" : `条件に合う${tabName}が見つかりませんでした。`}</p>
+            {/*
+              0件のとき（2026-12-25 審査3）：全部消す「条件をリセット」だけでなく、条件を1つ外すと何件になるかを条件ごとに出す。
+              件数は一覧と同じ判定（countMatching）。外しても0件のままの条件は出さない
+            */}
+            {relaxOptions.length > 0 && (
+              <div data-testid="zero-relax" className="mt-5 mx-auto max-w-[420px] text-left">
+                <p className="m-0 mb-2 text-[14px] font-bold text-[#1c1915]">条件を1つ外すと見つかります</p>
+                <ul className="m-0 p-0 list-none flex flex-col gap-2">
+                  {relaxOptions.map((o) => (
+                    <li key={o.key}>
+                      <button
+                        type="button"
+                        onClick={() => onFiltersChange(o.next)}
+                        className="w-full min-h-[48px] px-5 py-2 rounded-full border border-[#1c1915] bg-[#fffdf8] flex items-center justify-between gap-3 text-left text-[14px] text-[#1c1915] hover:bg-[#efe7d9] transition-colors"
+                      >
+                        <span className="min-w-0 [overflow-wrap:anywhere]"><b>{o.label}</b> を外す</span>
+                        <span className="shrink-0 font-bold tabular-nums">{o.count}件</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {relaxOptions.length === 0 && activeConditionTotal > 1 && (
+              <p className="mt-3 text-[14px] leading-relaxed">条件を1つ外しただけでは見つかりません。下のボタンですべて解除してください。</p>
+            )}
             {hiddenHits > 0 && (
               <p className="mt-3 text-[14px] leading-relaxed">
                 情報確認中の施設には{hiddenHits}件あります。
@@ -574,7 +634,7 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
               }}
               className="mt-4 min-h-[44px] px-5 rounded-full border border-[#1c1915] text-[#1c1915] text-[14px] font-bold"
             >
-              条件をリセット
+              {relaxOptions.length > 0 ? "条件をすべて解除" : "条件をリセット"}
             </button>
           </div>
         ) : (
@@ -633,6 +693,9 @@ export default function HomeClient({ backed, pending, mode = "top", stats }: Pro
       </section>
         </>
       )}
+
+      {/* 長い一覧の「上へ」（2026-12-25 審査7）。地図を開いている間は出さない（地図の現在地ボタンと同じ右下になる） */}
+      {showList && !mapOpen && <ToTop />}
 
       {mapOpen && (
         <MapModal

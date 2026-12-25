@@ -276,11 +276,17 @@ export type Filters = {
   prefecture: string;
   /** 料金確認済みの最安額だけで絞る上限。null は予算条件なし。 */
   budgetMax: BudgetMax;
+  /**
+   * 名前・地名の検索語（2026-12-25）。施設名・エリア名・住所（市町村）の部分一致。空文字は条件なし。
+   * 空白で区切ると「すべて含む」。ひらがな／カタカナ、全角／半角、大文字／小文字のゆれは normalizeQuery で吸収する
+   */
+  q: string;
 } & Record<FeatureFilterKey, boolean>;
 
 export const DEFAULT_FILTERS: Filters = {
   prefecture: "全部",
   budgetMax: null,
+  q: "",
   bath: false,
   pet: false,
   shop: false,
@@ -327,8 +333,42 @@ export function hasComparablePrice(camp: Campground): boolean {
   return camp.priceVerified === true && !isPriceInquiry(camp);
 }
 
+/**
+ * 検索語と照らす文字をそろえる（2026-12-25）。
+ * NFKC で全角英数→半角・半角カナ→全角にし、小文字にして、カタカナをひらがなに寄せる。
+ * 「ヶ・ケ・が」の書き分け（茅ヶ崎／茅ケ崎）と空白・中点・長音のゆれも落とす。漢字の読みは持っていないので、漢字はそのまま照らす
+ */
+export function normalizeQuery(s: string | undefined | null): string {
+  return (s ?? "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+    .replace(/[ゖヶ]/g, "け")
+    .replace(/[\s・･\-‐－―]/g, "");
+}
+
+/** 検索語を空白で区切った語のならび（そろえた後。空の語は捨てる） */
+export function queryTerms(q: string | undefined | null): string[] {
+  return (q ?? "").normalize("NFKC").split(/\s+/).map(normalizeQuery).filter(Boolean);
+}
+
+/** 照らす側の文字は施設ごとに1回だけ作る（件数表示で1回の操作に何十回も数えるため） */
+const HAYSTACK = new WeakMap<object, string>();
+
+/** 1件が検索語（すべての語）を含むか。施設名・エリア名・住所（市町村を含む）を見る */
+export function matchesQuery(camp: Pick<Campground, "name" | "area" | "address" | "prefecture">, q: string | undefined | null): boolean {
+  const terms = queryTerms(q);
+  if (terms.length === 0) return true;
+  let hay = HAYSTACK.get(camp);
+  if (hay === undefined) {
+    hay = normalizeQuery(`${camp.name} ${camp.area ?? ""} ${camp.address ?? ""} ${camp.prefecture ?? ""}`);
+    HAYSTACK.set(camp, hay);
+  }
+  return terms.every((t) => hay.includes(t));
+}
+
 export function hasActiveConditions(filters: Filters): boolean {
-  if (filters.prefecture !== "全部" || filters.budgetMax !== null) return true;
+  if (filters.prefecture !== "全部" || filters.budgetMax !== null || queryTerms(filters.q).length > 0) return true;
   return FEATURE_FILTER_KEYS.some((key) => filters[key]);
 }
 
@@ -348,6 +388,7 @@ export function matchesFilters(camp: Campground, filters: Filters): boolean {
     if (!hasComparablePrice(camp)) return false;
     if (camp.priceMin > filters.budgetMax) return false;
   }
+  if (filters.q && !matchesQuery(camp, filters.q)) return false;
   return FEATURE_FILTER_KEYS.every((key) => !filters[key] || FEATURE_PREDICATES[key](camp));
 }
 
