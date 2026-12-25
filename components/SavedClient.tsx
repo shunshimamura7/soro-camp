@@ -6,8 +6,11 @@ import dynamic from "next/dynamic";
 import type { Campground } from "@/lib/types";
 import { useFavorites, removeFavorite } from "@/components/FavoriteButton";
 import Icon from "@/components/Icon";
-import { isConfirmedFree } from "@/lib/camp-core";
-import { BTN_PRIMARY, BTN_SECONDARY_SM } from "@/lib/ui";
+import CampCard from "@/components/CampCard";
+import { isConfirmedFree, isPriceInquiry } from "@/lib/camp-core";
+import { parseSeason, inSeason } from "@/lib/season";
+import { groupByType, RESTRICTION_META } from "@/lib/restrictions";
+import { BTN_PRIMARY, BTN_SECONDARY_SM, LINK_TEXT, LINK_TEXT_MUTED } from "@/lib/ui";
 
 const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
 
@@ -15,7 +18,8 @@ const MapModal = dynamic(() => import("@/components/MapModal"), { ssr: false });
  * 保存した施設（2026-12-17 作り直し。しゅん「保存したものを見るの見にくい。工夫して」）。
  *
  * 以前は最大4件の横長の表だけで、スマホでは1列半しか見えず横に動かす必要があった。名前も表と一緒に流れて消えた。
- * - 「一覧」：保存したものを全部、要点だけのカードで。詳しく／予約／外す をその場で
+ * - 「一覧」：保存したものを全部、**一覧ページと同じカード**（components/CampCard）で。下に 公式・予約／保存から外す だけ足す
+ *   （2026-12-25 審査2・4：別の作りのカードだったので、甲府市 森林浴広場の「市民限定・立入制限」の札や、営業期間・ソロ札が出ていなかった）
  * - 「比べる」：選んだ施設（スマホは2件、PCは4件まで）を、画面の幅に収まる表で。名前は上に貼りつく。「違うところだけ」で絞れる
  * - 地図：保存したものだけをピンで
  * - `?ids=a,b,c` で共有できる（共有で開いたときは、自分の保存は書き換えない）
@@ -27,13 +31,27 @@ function priceText(c: Campground) {
   // 公式で無料と確かめたものは「無料」（以前は0円が全部「未確認」になっていた。2026-12-24）
   if (isConfirmedFree(c)) return "無料";
   if (c.priceVerified !== true || c.priceMin <= 0) return "未確認";
-  return c.priceMax > c.priceMin ? `¥${c.priceMin.toLocaleString()}〜¥${c.priceMax.toLocaleString()}` : `¥${c.priceMin.toLocaleString()}`;
+  if (isPriceInquiry(c)) return "要問合せ";
+  // 書き方は一覧のカードと同じ（¥3,000〜4,000）
+  return c.priceMax > c.priceMin ? `¥${c.priceMin.toLocaleString()}〜${c.priceMax.toLocaleString()}` : `¥${c.priceMin.toLocaleString()}`;
+}
+
+/** 利用の条件（比べる表の先頭）。カードの例外の札と同じ元データ：対象者の限定・期間の制限・今月が営業期間の外 */
+function conditionText(c: Campground): string {
+  const out: string[] = [];
+  if (c.eligibility?.label) out.push(c.eligibility.label);
+  for (const [type] of groupByType(c.restrictions ?? [])) out.push(`${RESTRICTION_META[type].label}（期間の制限あり）`);
+  const s = parseSeason(c.season);
+  const month = new Date().getMonth() + 1;
+  if (s.kind === "range" && s.certain && !inSeason(s.from, s.to, month)) out.push(`${month}月は休業期間`);
+  return out.length > 0 ? out.join("・") : "記載なし";
 }
 const yn = (v: boolean | undefined, yes = "あり", no = "なし") => (v === true ? yes : v === false ? no : "未確認");
 const MUTED = /^(未確認|記載なし|未記録)$/;
 
 const ROWS: [string, (c: Campground) => string][] = [
-  ["ソロ1名1泊", priceText],
+  ["利用の条件", conditionText],
+  ["ひとり1泊", priceText],
   ["チェックイン", (c) => { const x = c.officialFacts?.checkin; return x ? [x.in && `IN ${x.in}`, x.out && `OUT ${x.out}`].filter(Boolean).join(" ／ ") : "記載なし"; }],
   ["営業期間", (c) => (c.season.includes("要確認") ? "未確認" : c.season)],
   ["風呂（場内）", (c) => yn(c.features.bath)],
@@ -53,22 +71,8 @@ const ROWS: [string, (c: Campground) => string][] = [
   ["確認した日", (c) => (c.lastVerified && c.lastVerified !== "2025-01-01" ? c.lastVerified : "未記録")],
 ];
 
-/** カードに出す「あるもの」だけ（ないもの・未確認は出さない。カードを短く保つ）。2026-12-24 絵文字をやめて文字だけ */
-function goodChips(c: Campground): string[] {
-  const out: string[] = [];
-  if (c.features.bath === true) out.push("風呂");
-  if (c.features.shower === true) out.push("シャワー");
-  if (c.features.firewood === true) out.push("薪");
-  const j = c.officialFacts?.jikabi?.status;
-  if (j && /可|OK/.test(j) && !/不可/.test(j)) out.push("直火");
-  const b = c.officialFacts?.bike?.status;
-  if (b && /可/.test(b) && !/不可/.test(b)) out.push("バイク");
-  if (c.officialFacts?.solo?.status) out.push("ソロ向け");
-  return out;
-}
-
 const segBtn = (on: boolean) =>
-  `min-h-[44px] rounded-[6px] text-[14px] font-bold transition-colors ${on ? "bg-[#1c1915] text-white" : "text-[#1c1915] hover:bg-[#efe7d8]"}`;
+  `min-h-[44px] rounded-full text-[14px] font-bold transition-colors ${on ? "bg-[#1c1915] text-white" : "text-[#1c1915] hover:bg-[#efe7d9]"}`;
 
 export default function SavedClient({ camps }: { camps: Campground[] }) {
   const favs = useFavorites();
@@ -120,8 +124,8 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 md:px-8 pt-4 sm:pt-8 pb-10 text-[#1c1915]">
-      <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] mb-1 flex gap-1 items-center">
+    <div className="max-w-4xl lg:max-w-6xl mx-auto px-4 md:px-8 pt-1 sm:pt-8 pb-10 text-[#1c1915]">
+      <nav aria-label="パンくずリスト" className="text-[14px] text-[#5e5246] flex gap-1 items-center">
         <Link href="/" className="inline-flex items-center min-h-[44px] pr-1 hover:text-[#1c1915]">トップ</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">保存したキャンプ場</span>
@@ -132,8 +136,8 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
       </h1>
 
       {list.length === 0 ? (
-        <div className="mt-6 rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-5">
-          <p className="m-0 text-[14px] leading-relaxed">まだ保存したキャンプ場はありません。一覧のカードの右上の「保存」（しおりの印）を押すと、ここに集まります。</p>
+        <div className="mt-6 max-w-[680px] rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-5">
+          <p className="m-0 text-[14px] leading-[1.7]">まだ保存したキャンプ場はありません。一覧のカードの右上の「保存」（しおりの印）を押すと、ここに集まります。</p>
           <Link href="/search" className={`mt-4 w-full sm:w-auto ${BTN_PRIMARY}`}>
             キャンプ場を探す
           </Link>
@@ -141,7 +145,7 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
       ) : (
         <>
           {/* 一覧／比べる の切り替えと、地図・共有 */}
-          <div className="mt-4 grid grid-cols-2 gap-1 rounded-[8px] border border-[#e2d9c8] bg-[#fffdf8] p-1" role="group" aria-label="表示">
+          <div className="mt-4 grid max-w-[420px] grid-cols-2 gap-1 rounded-full border border-[#e2d9c8] bg-[#fffdf8] p-1" role="group" aria-label="表示">
             <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={segBtn(view === "list")}>一覧</button>
             <button type="button" aria-pressed={view === "compare"} onClick={() => setView("compare")} disabled={list.length < 2} className={`${segBtn(view === "compare")} disabled:opacity-40`}>
               比べる{list.length < 2 ? "（2件から）" : ""}
@@ -163,40 +167,26 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
           </div>
 
           {view === "list" ? (
-            <ul className="mt-4 flex flex-col gap-3 list-none p-0">
+            <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 list-none p-0">
               {list.map((c) => {
-                const chips = goodChips(c);
-                const primary = c.reservationUrl ? { href: c.reservationUrl, label: "予約ページ" } : c.officialUrl ? { href: c.officialUrl, label: "公式サイト" } : null;
-                const price = priceText(c);
+                const out = c.reservationUrl ? { href: c.reservationUrl, label: "予約ページ" } : c.officialUrl ? { href: c.officialUrl, label: "公式サイト" } : null;
                 return (
-                  <li key={c.slug} className="rounded-[4px] border border-[#e2d9c8] bg-[#fffdf8] p-4">
-                    <p className="m-0 text-[12px] text-[#5e5246]">{c.prefecture}・{c.area}</p>
-                    <h2 className="m-0 mt-0.5 font-mincho text-[19px] leading-[1.4]">
-                      <Link href={`/camp/${c.slug}`} className="hover:underline">{c.name}</Link>
-                    </h2>
-                    <p className="m-0 mt-1.5 text-[14px]">
-                      <span className="text-[12px] text-[#5e5246] mr-1.5">ひとり1泊</span>
-                      <b className={`tabular-nums ${MUTED.test(price) ? "text-[#7a4a10] text-[16px]" : "text-[24px]"}`}>{price === "未確認" ? "料金 要確認" : price}</b>
-                    </p>
-                    {chips.length > 0 && (
-                      <p className="m-0 mt-2 border-t border-[#efe7d9] pt-2 text-[14px] text-[#3d342b]">
-                        <span className="sr-only">設備：</span>{chips.join(" ・ ")}
-                      </p>
-                    )}
-                    <div className="mt-3 grid grid-cols-3 gap-2">
-                      <Link href={`/camp/${c.slug}`} className="inline-flex items-center justify-center min-h-[44px] rounded-[8px] bg-[#e8611f] text-[#1c1915] text-[14px] font-bold hover:brightness-95">詳しく</Link>
-                      {primary ? (
-                        <a href={primary.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-0.5 min-h-[44px] rounded-[8px] border border-[#1c1915] text-[14px] font-bold hover:bg-[#efe7d9]">
-                          {primary.label}<Icon name="external" size={16} />
+                  <li key={c.slug} className="flex min-w-0 flex-col">
+                    {/* カードは一覧と同じ部品（カード全体で詳細へ）。右上のしおりでも外せる */}
+                    <div className="flex flex-1 flex-col [&>article]:flex-1">
+                      <CampCard camp={c} />
+                    </div>
+                    <div className="flex items-center justify-between gap-3 px-1">
+                      {out ? (
+                        <a href={out.href} target="_blank" rel="noopener noreferrer" className={LINK_TEXT}>
+                          {out.label}<Icon name="external" size={16} /><span className="sr-only">（新しいタブ）</span>
                         </a>
                       ) : (
-                        <span className="inline-flex items-center justify-center min-h-[44px] rounded-[8px] border border-[#efe7d9] text-[12px] text-[#5e5246]">公式なし</span>
+                        <span className="inline-flex items-center min-h-[44px] text-[12px] text-[#5e5246]">公式サイトなし</span>
                       )}
-                      {shared ? (
-                        <span />
-                      ) : (
-                        <button type="button" onClick={() => removeFavorite(c.slug)} aria-label={`${c.name}を保存から外す`} className="inline-flex items-center justify-center min-h-[44px] rounded-[8px] border border-[#e2d9c8] text-[14px] font-bold text-[#5e5246] hover:border-[#1c1915]">
-                          外す
+                      {!shared && (
+                        <button type="button" onClick={() => removeFavorite(c.slug)} aria-label={`${c.name}を保存から外す`} className={LINK_TEXT_MUTED}>
+                          保存から外す
                         </button>
                       )}
                     </div>
@@ -205,7 +195,7 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
               })}
             </ul>
           ) : (
-            <>
+            <div className="max-w-4xl">
               {/* 比べる施設を選ぶ（スマホ2件・PC4件まで。超えたら古い方から入れ替わる） */}
               <p className="mt-4 mb-2 text-[12px] font-bold text-[#5e5246]">比べる施設（{max}件まで）</p>
               <div className="flex flex-wrap gap-1.5">
@@ -213,7 +203,7 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
                   const on = chosen.includes(c.slug);
                   return (
                     <button key={c.slug} type="button" aria-pressed={on} onClick={() => togglePick(c.slug)}
-                      className={`max-w-full min-h-[44px] px-4 rounded-full border text-[14px] font-bold truncate ${on ? "bg-[#1c1915] text-white border-[#1c1915]" : "bg-[#fffdf8] border-[#e2d9c8]"}`}>
+                      className={`max-w-full min-h-[44px] px-4 rounded-full border text-[14px] font-bold truncate ${on ? "bg-[#1c1915] text-white border-[#1c1915]" : "bg-[#fffdf8] border-[#e2d9c8] hover:border-[#1c1915]"}`}>
                       {c.name}
                     </button>
                   );
@@ -269,7 +259,7 @@ export default function SavedClient({ camps }: { camps: Campground[] }) {
                 </div>
               )}
               <p className="mt-2 text-[12px] leading-relaxed text-[#5e5246]">値は公式で確認できたものだけです。「記載なし」は公式ページで見つからなかった項目で、「不可」や「なし」という意味ではありません。</p>
-            </>
+            </div>
           )}
         </>
       )}

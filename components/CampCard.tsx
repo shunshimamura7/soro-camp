@@ -7,7 +7,7 @@ import { parseSeason } from "@/lib/season";
 import { RestrictionChips, EligibilityChip } from "@/components/RestrictionChip";
 import FavoriteButton from "@/components/FavoriteButton";
 import OffSeasonChip from "@/components/OffSeasonChip";
-import { RichText } from "@/lib/rich";
+import { cardComment } from "@/lib/card-comment";
 
 /**
  * カードに出す設備。**文字だけ**で、ソロで泊まるときに効くものから並べる（2026-12-24 審査2・4・8）。
@@ -73,7 +73,7 @@ const greyTag = `${tag} border border-[#e2d9c8] text-[#5e5246]`;
 const yen = (n: number) => `¥${n.toLocaleString()}`;
 
 /** 料金の1行（ひとり1泊の総額）。新しい金額は作らない。公式で確かめた priceMin / priceMax だけを出す */
-function PriceLine({ camp }: { camp: Campground }) {
+export function PriceLine({ camp }: { camp: Campground }) {
   const label = <span className="text-[12px] text-[#5e5246]">{camp.type === "wild" ? "ひとり" : "ひとり1泊"}</span>;
   let body: ReactNode;
   if (camp.type === "wild") {
@@ -86,10 +86,17 @@ function PriceLine({ camp }: { camp: Campground }) {
   } else if (isPriceInquiry(camp)) {
     body = <span className="text-[16px] font-bold text-[#7a4a10]">料金は要問合せ</span>;
   } else {
+    // 幅がある時は下限を主に（2026-12-25 審査4：上限はオートや繁忙期など別の区分の額で、下限より目立っていた）。
+    // 上限は小さく添えるだけ。数字はデータのまま
     body = (
-      <span className="text-[24px] font-bold tabular-nums">
-        {yen(camp.priceMin)}
-        {camp.priceMax > camp.priceMin && <>〜{camp.priceMax.toLocaleString()}</>}
+      <span className="tabular-nums">
+        <span className="text-[24px] font-bold">{yen(camp.priceMin)}</span>
+        {camp.priceMax > camp.priceMin && (
+          <>
+            <span className="text-[16px] font-bold">〜</span>
+            <span className="ml-0.5 text-[14px] text-[#5e5246]">{camp.priceMax.toLocaleString()}</span>
+          </>
+        )}
       </span>
     );
   }
@@ -138,7 +145,7 @@ type Props = {
  * 一覧のカード（2026-12-24 リニューアル。見本 /soro-design List.dc.html）。
  *
  * 並びは固定：地域12px → 施設名（明朝19px）→ ひとり1泊の料金24px（1行）→ ソロ区分の札と営業期間 →
- * 例外の札（行けない・情報が欠けている時だけ）→ ひとこと2行 → 設備（文字で4つ＋ほか◯）。
+ * 例外の札（行けない・情報が欠けている時だけ）→ ひとこと（2行に収まる1〜2文）→ 設備（文字で4つ＋ほか◯）。
  * - 「公式で確認」の緑バッジは各カードから外し、一覧の上に1回だけ書く（ほぼ全件に同じ札が付いていた。審査2）
  * - 料金の注記（priceNote）は途中で切れる調査メモになっていたので一覧から外し、詳細ページだけに出す（審査4・8）
  * - 設備は絵文字のチップをやめて文字だけ（審査2）。下端にそろえて、横に並ぶカードの骨格をそろえる
@@ -163,6 +170,7 @@ export default function CampCard({ camp, bathFilterActive = false, activeFilters
   const tolerated = isToleratedWildSite(camp);
   const evidence = hasEvidence(camp);
   const coord = hasUsableCoord(camp);
+  const comment = cardComment(camp.soloComment);
   const hasExceptions =
     Boolean(camp.restrictions?.length) || Boolean(camp.eligibility) || isWild || tolerated || noBonfire ||
     Boolean(camp.needsVerify) || !evidence || !coord || nightAway || Boolean(of?.nightGate);
@@ -219,10 +227,8 @@ export default function CampCard({ camp, bathFilterActive = false, activeFilters
         </div>
       )}
 
-      {/* ひとこと（2行まで）。無い時も2行分を空けて、横に並ぶカードの骨格をそろえる */}
-      <p className="m-0 min-h-[calc(2*1.7em)] text-[14px] leading-[1.7] text-[#3d342b] line-clamp-2">
-        {camp.soloComment && <RichText text={camp.soloComment} strongClassName="font-bold text-[#1c1915]" urls="strip" />}
-      </p>
+      {/* ひとこと（2行に収まる長さの1〜2文。太字にしない）。選び方は lib/card-comment.ts。無い時も2行分を空けて、横に並ぶカードの骨格をそろえる */}
+      <p className="m-0 min-h-[calc(2*1.7em)] text-[14px] leading-[1.7] text-[#3d342b] line-clamp-2 [word-break:normal]">{comment}</p>
 
       {/* 設備（文字だけ・最大4つ＋ほか◯）。カードの下端にそろえる */}
       <p className="m-0 mt-auto border-t border-[#efe7d9] pt-2 text-[14px] leading-[1.5] text-[#3d342b] truncate">
