@@ -173,6 +173,12 @@
   "min": 5500,
   "max": 9500
  },
+ "camp-satomiya": {
+  "s": "ok",
+  "at": "2026-12-27",
+  "min": 3500,
+  "max": 7000
+ },
  "camp-sauna-3set": {
   "s": "ok",
   "at": "2026-12-27",
@@ -245,6 +251,12 @@
   "min": 2500,
   "max": 6300
  },
+ "farmers-hill-izu": {
+  "s": "ok",
+  "at": "2026-12-27",
+  "min": 3000,
+  "max": 3000
+ },
  "feel-camp-susono": {
   "s": "ok",
   "at": "2026-12-27",
@@ -280,6 +292,12 @@
   "at": "2026-12-27",
   "min": 1000,
   "max": 1100
+ },
+ "fuji-subaruland-camp": {
+  "s": "ok",
+  "at": "2026-12-27",
+  "min": 4800,
+  "max": 4800
  },
  "fujikawa-camp-hill-luna": {
   "s": "ok",
@@ -1102,6 +1120,12 @@
   "at": "2026-12-27",
   "min": 3000,
   "max": 6000
+ },
+ "satoyama-camp-woodcliff": {
+  "s": "ok",
+  "at": "2026-12-27",
+  "min": 3000,
+  "max": 3500
  },
  "satsukigaoka-koen-camp": {
   "s": "ok",
