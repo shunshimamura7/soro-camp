@@ -168,7 +168,7 @@ export default function CampCard({ camp, bathFilterActive = false, activeFilters
   const comment = cardComment(camp.soloComment);
   const hasExceptions =
     Boolean(camp.restrictions?.length) || Boolean(camp.eligibility) || isWild || tolerated || noBonfire ||
-    Boolean(camp.needsVerify) || !evidence || !coord || nightAway || Boolean(of?.nightGate);
+    Boolean(camp.needsVerify) || camp.priceWatch?.s === "changed" || !evidence || !coord || nightAway || Boolean(of?.nightGate);
 
   return (
     <article
@@ -215,6 +215,7 @@ export default function CampCard({ camp, bathFilterActive = false, activeFilters
           )}
           {isWild && <span className={warnTag}>{wildToiletLabel(camp.features.toilet)}</span>}
           {noBonfire && <span className={greyTag}>焚き火不可</span>}
+          {camp.priceWatch?.s === "changed" && <span className={warnTag}>料金が変わったかも</span>}
           {!evidence && <span className={warnTag}>情報確認中</span>}
           {camp.needsVerify && <span className={warnTag}>要確認</span>}
           {!coord && <span className={greyTag}>地図の位置は準備中</span>}

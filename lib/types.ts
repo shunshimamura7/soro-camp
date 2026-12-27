@@ -385,6 +385,11 @@ export type Campground = {
    * 未確認のものは詳細ページに注意書きを出す。件数は
    * `node scripts/unverified-list.js` で洗い出せる。
    */
+  /**
+   * 無料の見張り（scripts/watch-official.js・週1回・AIなし）の結果。元データではなく lib/camp.ts で付ける。
+   * ok＝公式に同じ金額が全部載っていた／changed＝2回続けて金額が見つからなかった
+   */
+  priceWatch?: { s: "ok" | "changed"; at: string };
   lastVerified: string;
   source?: string[];
   /**

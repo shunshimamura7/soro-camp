@@ -738,6 +738,16 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
   }
 }
 
+// ── 2026-12-27 無料の見張り：読み取りと判定の自己検査、画面に出す形 ──
+{
+  const r = require("child_process").spawnSync(process.execPath, [path.join(root, "scripts", "watch-official.js"), "--selftest"], { encoding: "utf8" });
+  if (r.status !== 0) errors.push(`見張りの自己検査が落ちた: ${r.stderr.trim()}`);
+  const w = JSON.parse(fs.readFileSync(path.join(root, "data", "watch-status.json"), "utf8"));
+  for (const [slug, x] of Object.entries(w)) {
+    if (!["ok", "changed"].includes(x.s) || !/^\d{4}-\d{2}-\d{2}$/.test(x.at)) errors.push(`watch-status の形がおかしい: ${slug}`);
+  }
+}
+
 // ── 出力 ──────────────────────────────────────────────────────────────────────
 if (errors.length > 0) {
   console.error("test-filters: 失敗");

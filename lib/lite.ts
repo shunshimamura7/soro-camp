@@ -67,6 +67,7 @@ export function toLite(c: Campground): Campground {
     eligibility: c.eligibility,
     needsVerify: c.needsVerify,
     lastVerified: c.lastVerified,
+    priceWatch: c.priceWatch?.s === "changed" ? c.priceWatch : undefined,
     officialUrl: c.officialUrl,
     reservationUrl: c.reservationUrl,
     source: urlSource,

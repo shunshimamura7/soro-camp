@@ -1,0 +1,55 @@
+# 公式サイトの無料の見張り（2026-12-27）。AI は使わない。毎週水曜 04:23（日本時間）。
+# **この札は main と data-fixes-2026-08-16 の両方に同じ物を置く**（定期実行は main の札しか動かないため）。
+# 中身のスクリプト・データ・本番に出す物は、すべて data-fixes-2026-08-16 のもの。
+# 自動で本番に出るのは data/watch-status.json（「料金が変わったかも」「同じ料金を確認した日」）だけ。
+name: watch
+on:
+  schedule:
+    - cron: "23 19 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+env:
+  BRANCH: data-fixes-2026-08-16
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data-fixes-2026-08-16
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: JS で描くページ用のブラウザ（入らなくても続ける）
+        continue-on-error: true
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: 公式サイトを見る
+        run: node scripts/watch-official.js
+      - name: 結果を残す（見張りの3種類のファイルだけ）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/watch data/watch-status.json
+          git diff --cached --quiet || git commit -m "公式サイトの見張り $(TZ=Asia/Tokyo date +%F)"
+          git checkout -- . 
+          git pull --rebase origin "$BRANCH"
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build
+      - name: CARTO の参照が残っていないこと
+        run: '! grep -rlE "cart[o]cdn|cart[o]\.com" out'
+      - name: 検査を通ってから枝に入れる
+        run: git push origin "HEAD:$BRANCH"
+      - name: 本番へ
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy out --project-name soro-camp --branch main --commit-dirty=true

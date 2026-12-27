@@ -1,12 +1,22 @@
 import type { Campground, OfficialFacts } from "./types";
 import data from "../data/campgrounds.json";
 import factsDoc from "../data/official-facts-2026-11-05.json";
+import watchDoc from "../data/watch-status.json";
 
 /** 公式ページの原文から抜き出した記述を、施設に付ける（元データは書き換えない） */
 const FACTS = (factsDoc as { fetchedAt: string; facts: Record<string, OfficialFacts> });
+const WATCH = watchDoc as Record<string, { s: string; at: string; min: number; max: number }>;
+/** 見張りの結果は、その時の料金のままで、人が確かめた日より後のものだけ使う（料金を直したら自動で消える） */
+function watchOf(c: Campground): Campground["priceWatch"] {
+  const w = WATCH[c.slug];
+  if (!w || c.priceVerified !== true || w.min !== c.priceMin || w.max !== c.priceMax || c.lastVerified >= w.at) return undefined;
+  return w.s === "changed" || w.s === "ok" ? { s: w.s, at: w.at } : undefined;
+}
 export const campgrounds: Campground[] = (data as Campground[]).map((c) => {
   const f = FACTS.facts[c.slug];
-  return f ? { ...c, officialFacts: { ...f, fetchedAt: FACTS.fetchedAt } } : c;
+  const priceWatch = watchOf(c);
+  if (!f && !priceWatch) return c;
+  return { ...c, ...(f && { officialFacts: { ...f, fetchedAt: FACTS.fetchedAt } }), ...(priceWatch && { priceWatch }) };
 });
 
 export * from "./camp-core";

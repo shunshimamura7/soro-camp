@@ -741,12 +741,18 @@ export default async function CampDetailPage({
     : isWild
       ? `調べた日 ${camp.lastVerified}`
       : `公式で確認 ${camp.lastVerified}${officialHost ? `・${officialHost}` : ""}`;
+  /** 週1回の自動の見張り（lib/camp.ts の priceWatch）。見張れるのは料金だけなので、古い時の注意は営業期間について残す */
+  const watch = isWild || isClosed ? undefined : camp.priceWatch;
+  const watchLine =
+    watch?.s === "ok" ? (
+      <span className="block">公式に同じ料金が載っていることを自動で確認 {watch.at}</span>
+    ) : null;
   const staleLine =
     staleMonths >= 3 ? (
       <span className="block mt-1 font-bold text-[#7a4a10]">
         {isWild
           ? `調べてから${staleMonths}か月たっています。現地の掲示と自治体の案内をもう一度確かめてください。`
-          : `確かめてから${staleMonths}か月たっています。料金と営業期間は行く前に公式でもう一度見てください。`}
+          : `確かめてから${staleMonths}か月たっています。${watch?.s === "ok" ? "営業期間" : "料金と営業期間"}は行く前に公式でもう一度見てください。`}
       </span>
     ) : null;
 
@@ -942,6 +948,17 @@ export default async function CampDetailPage({
                 <KeyCell label={fourthCell.label} value={fourthCell.value} unknown={fourthCell.unknown} long={fourthCell.value.length > 12} num={fourthCell.label === "チェックイン"} />
               </div>
 
+              {watch?.s === "changed" && (
+                <p data-price-changed className="mt-2 flex items-start gap-2 rounded-[2px] bg-[#f6ead6] px-3 py-2.5 text-[14px] font-bold leading-[1.6] text-[#7a4a10]">
+                  <Icon name="warning" size={16} className="mt-1 shrink-0" />
+                  <span className="min-w-0">
+                    料金が変わったかもしれません。
+                    <span className="font-normal">{watch.at} の自動チェックで、この料金が公式ページに見つかりませんでした。</span>
+                    {camp.officialUrl && <a href={camp.officialUrl} target="_blank" rel="noopener noreferrer" className="ml-1 underline underline-offset-2">公式で確かめる</a>}
+                  </span>
+                </p>
+              )}
+
               {/* スマホの第一画面に裏取りの印（PC は右の欄にある）。押すと「確認した情報源」へ（再審査9） */}
               {!isWild && !isClosed && (
                 <div className="mt-2 lg:hidden">
@@ -986,6 +1003,7 @@ export default async function CampDetailPage({
                   price ? (
                     <>
                       {verifiedLine}
+                      {watchLine}
                       {staleLine}
                     </>
                   ) : undefined
@@ -1309,6 +1327,7 @@ export default async function CampDetailPage({
               <p className="mt-4 text-[12px] leading-[1.7] text-[#5e5246]">
                 {verifiedLine}
                 {factsFetchedAt && factsFetchedAt !== camp.lastVerified && <span className="block">設備の原文を取得した日 {factsFetchedAt}</span>}
+                {watchLine}
                 {staleLine}
               </p>
               <p className="mt-2 text-[12px] leading-[1.7] text-[#5e5246]">{camp.address}</p>
