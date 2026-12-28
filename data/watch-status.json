@@ -113,6 +113,12 @@
   "min": 5500,
   "max": 6050
  },
+ "back-yard-camp-shoji": {
+  "s": "ok",
+  "at": "2026-12-28",
+  "min": 3000,
+  "max": 12000
+ },
  "bamboo-grove-camp": {
   "s": "ok",
   "at": "2026-12-28",
@@ -310,6 +316,12 @@
   "at": "2026-12-28",
   "min": 4800,
   "max": 4800
+ },
+ "fuji-wild-adventure": {
+  "s": "ok",
+  "at": "2026-12-28",
+  "min": 5500,
+  "max": 11000
  },
  "fujikawa-camp-hill-luna": {
   "s": "ok",
@@ -535,7 +547,7 @@
  },
  "inagasaki-camp": {
   "s": "ok",
-  "at": "2026-12-27",
+  "at": "2026-12-28",
   "min": 1100,
   "max": 3300
  },
@@ -1108,12 +1120,6 @@
   "at": "2026-12-28",
   "min": 3300,
   "max": 3300
- },
- "saiko-jiyu": {
-  "s": "ok",
-  "at": "2026-12-28",
-  "min": 1000,
-  "max": 2500
  },
  "saiko-tsuhara-camp": {
   "s": "ok",

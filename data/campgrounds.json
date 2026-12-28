@@ -11372,15 +11372,14 @@
       "facility": 3
     },
     "scoresVerified": false,
-    "lastVerified": "2026-10-06",
+    "lastVerified": "2026-12-28",
     "id": "miyoshi-family-camp",
     "slug": "miyoshi-family-camp",
     "name": "みよしファミリーキャンプ場",
     "area": "南房総・千倉",
     "address": "千葉県南房総市千代4",
-    "needsPrice": true,
-    "priceMin": 0,
-    "priceMax": 0,
+    "priceMin": 3000,
+    "priceMax": 3000,
     "features": {
       "reservation": "要",
       "reservationNote": "電話 0470-36-1185（平日9時〜17時）またはメール miyoshi.1185@gmail.com",
@@ -11396,15 +11395,17 @@
     "officialUrl": "https://miyoshi1185.wixsite.com/miyoshi-family-camp",
     "tel": "0470-36-1185",
     "cautions": [
-      "**料金が公式に載っていない。**公式は「詳しくは事務局までお問合せください」とだけ案内している",
       "運営は地域づくり協議会「みよし」（南房総市谷向100）",
       "**営業期間が公式に書かれていない。**第三者サイトは夏季のみと書いているが、公式では確認できていない。必ず事前に確認すること"
     ],
     "source": [
-      "https://miyoshi1185.wixsite.com/miyoshi-family-camp"
+      "https://miyoshi1185.wixsite.com/miyoshi-family-camp",
+      "https://miyoshi1185.wixsite.com/miyoshi-family-camp/stay"
     ],
     "coordNote": "Googleマップの施設ピン（検索「みよしファミリーキャンプ場 南房総市」→「みよしファミリーキャンプ場」〒294-0815 千葉県南房総市千代、2026-12-18取得）。施設名と市区町村が一致",
-    "coordsGsiChecked": true
+    "coordsGsiChecked": true,
+    "priceNote": "公式 「1サイトにつき、車両1台5名様までご利用可能 利用料は1サイトあたり 3,000円」。ソロ1名の合計は サイトにつき、車両1台5名様までご利用可能 利用料は1サイトあたり 3,000円（https://miyoshi1185.wixsite.com/miyoshi-family-camp/stay）",
+    "priceVerified": true
   },
   {
     "type": "campground",
@@ -12470,15 +12471,15 @@
     },
     "scoresVerified": false,
     "priceVerified": true,
-    "lastVerified": "2026-10-06",
+    "lastVerified": "2026-12-28",
     "id": "campgarden-inzai",
     "slug": "campgarden-inzai",
     "name": "キャンプガーデン印西",
     "area": "印西",
     "address": "千葉県印西市",
     "priceMin": 4400,
-    "priceMax": 5500,
-    "priceNote": "サイト課金＋人数課金の合算。**オートサイト（全15区画・砂利敷き約100㎡）はサイト料3,300円＋利用料 大人1,100円で、ソロ1名4,400円。**金・土・日・祝前日・祝日はサイト料が＋1,100円（ソロ1名5,500円）。子ども（未就学児を除く）の利用料は550円。**ソロ用テントなら2張りまで**使える",
+    "priceMax": 10100,
+    "priceNote": "公式 「キャンプ(宿泊) サイト料(1区画/ 1泊) 3,300円」、「利用料(大人1人/1日) 1,100円」、「キャンプ(宿泊) 1D-1(約160m2) サイト料(1区画/ 1泊) 9,000円」、「利用料大人1人/1日) 1,100円」。ソロ1名の合計は キャンプ(宿泊) サイト料(1区画/ 1泊) 3,300円＋利用料(大人1人/1日) 1,100円＝4,400円、高い時は キャンプ(宿泊) 1D-1(約160m2) サイト料(1区画/ 1泊) 9,000円＋利用料大人1人/1日) 1,100円＝10,100円（https://campg-inzai.com/price/）",
     "features": {
       "carIn": true,
       "carInNote": "オートサイト。テント1張り・タープ1張り・車1台まで（ソロ用テントなら2張りまで）",
