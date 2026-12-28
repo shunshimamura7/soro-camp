@@ -264,4 +264,5 @@ async function main() {
   if (opt('out')) fs.writeFileSync(opt('out'), md); console.log(md);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `count=${n}\n`);
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { check, Ng };
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
