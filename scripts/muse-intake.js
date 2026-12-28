@@ -64,7 +64,7 @@ async function parts(read, list, hosts, what) {
     const e = await evidence(read, p, hosts, what);
     need(W.hasPrice(W.norm(e.quote), p.yen), `${what}：${yen(p.yen)} が引用の中に無い`);
     need(W.norm(e.quote).replace(/[\d,¥円\s\W_]/gu, '').length + (W.norm(e.quote).replace(/円/g, '').match(/[ぁ-んァ-ヶ一-龠]/g) || []).length >= 2, `${what}：引用が金額だけで、何の料金か分からない（名前も続けて写す）`);
-    out.push({ yen: p.yen, label: clean(p.label, 20) || '料金', ...e });
+    out.push({ yen: p.yen, label: clean(p.label, 45) || '料金', ...e });
   }
   return out;
 }
@@ -76,11 +76,11 @@ async function price(read, p, hosts) {
   need(b >= a, '高い時の合計が、安い時より小さい');
   need(a <= 12000, `1人の合計が 12,000円を超える（${yen(a)}）`);
   need(!p.notes || (Array.isArray(p.notes) && p.notes.length <= 3), '但し書きは3つまで');
-  const notes = []; for (const n of p.notes || []) notes.push(await evidence(read, n, hosts, '但し書き'));
-  const line = (l) => l.map((x) => `${x.label} ${yen(x.yen)}`).join('＋');
+  const notes = []; for (const n of p.notes || []) { const e = await evidence(read, n, hosts, '但し書き'); if (!notes.some((x) => flat(x.quote).replace(/~/g, '') === flat(e.quote).replace(/~/g, ''))) notes.push(e); }
+  const line = (l) => l.map((x) => `${x.label} ${yen(x.yen)}`).join('＋') + (l.length > 1 ? `＝${yen(sum(l))}` : '');
   const quotes = [...new Set([...min, ...max].map((x) => `「${x.quote}」`))].join('、');
   const urls = [...new Set([...min, ...max].map((x) => x.url))];
-  const note = `公式 ${quotes}。ソロ1名の合計は ${line(min)}＝${yen(a)}${b > a ? `、高い時は ${line(max)}＝${yen(b)}` : ''}${notes.length ? `。但し書き ${notes.map((n) => `「${n.quote}」`).join('')}` : ''}（${urls.join(' ')}）`;
+  const note = `公式 ${quotes}。ソロ1名の合計は ${line(min)}${b > a ? `、高い時は ${line(max)}` : ''}${notes.length ? `。但し書き ${notes.map((n) => `「${n.quote}」`).join('')}` : ''}（${urls.join(' ')}）`;
   return { a, b, note, urls };
 }
 
