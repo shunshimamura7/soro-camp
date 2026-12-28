@@ -1191,9 +1191,9 @@
     "lat": 35.5693204,
     "lng": 139.2003742,
     "coordsVerified": true,
-    "priceMin": 0,
-    "priceMax": 0,
-    "priceNote": "施設公式に料金表が無い。公式にあるのは「宿泊利用は日帰り料金の2倍」（バイク入場料 日帰り500円→宿泊1,000円）という記載のみ。入場料・駐車料・サイト使用料の3本立てなので、ソロでも3種類の合計になる。料金は公式で確認できていない。",
+    "priceMin": 3000,
+    "priceMax": 7000,
+    "priceNote": "公式 「区分 日帰り 宿泊 入場料 大人(高校生以上) 1人 500円」、「テント(中) 1張 長辺が4m未満 500円」、「※1区画は6人使用が目安です。事前予約も可能です(空きがあれば当日も利用可) 2,000円」、「区分 日帰り 宿泊 入場料 大人(高校生以上) 1人 [2列目] 1,000円」、「テント テント(大) 1張 長辺が4m以上 [2列目] 2,000円」、「[2列目] 4,000円」。ソロ1名の合計は 区分 日帰り 宿泊 入場料 大人(高校生以上) 1人 500円＋テント(中) 1張 長辺が4m未満 500円＋区画は6人使用が目安です。事前予約も可能です(空きがあれば当日も利用可) 2,000円＝3,000円、高い時は 区分 日帰り 宿泊 入場料 大人(高校生以上) 1人 2列目 1,000円＋テント テント(大) 1張 長辺が4m以上 2列目 2,000円＋列目 4,000円＝7,000円（https://www.aonohara-acl.jp/index.html）",
     "scores": {
       "quietness": 4,
       "scenery": 3,
@@ -1228,12 +1228,14 @@
     "season": "通年（冬季12月下旬〜3月初旬は年末年始を除く土日祝のみ。年末年始休業）",
     "soloComment": "道志川沿いの予約不要のオートキャンプ場（小屋付きサイトのみ要予約）。入場料・駐車料・サイト使用料の3本立てで、宿泊は日帰り料金の2倍になる。平日の朝から到着すれば川沿いの好ポジションを確保できる。冬季（12月下旬〜3月初旬）は年末年始を除く土日祝のみの営業で、水道凍結のためシャワーも使えない。夜間入場は禁止。",
     "tel": "042-787-0477",
-    "lastVerified": "2026-08-26",
+    "lastVerified": "2026-12-29",
     "coordsGsiChecked": true,
     "officialUrl": "https://www.aonohara-acl.jp/index.html",
-    "priceVerified": false,
-    "needsPrice": true,
-    "scoresVerified": false
+    "priceVerified": true,
+    "scoresVerified": false,
+    "source": [
+      "https://www.aonohara-acl.jp/index.html"
+    ]
   },
   {
     "id": "nishitanzawa-mountbridge",
@@ -7117,8 +7119,8 @@
     "lat": 35.6075544,
     "lng": 139.152171,
     "coordsVerified": true,
-    "priceMin": 0,
-    "priceMax": 0,
+    "priceMin": 2300,
+    "priceMax": 2300,
     "scores": {
       "quietness": 4,
       "scenery": 4,
@@ -7151,13 +7153,15 @@
     "reservationUrl": "",
     "season": "通年",
     "soloComment": "相模原秋山川沿いで電車＋バスで行ける。JR藤野駅から「やまなみ温泉行き」「奥牧野行き」のバスに乗り、名倉入口で下車して徒歩20分。中央道藤野ICからは約12分。相模湖上流の湖畔で、レンタルボートや釣りもできる。",
-    "lastVerified": "2026-08-26",
+    "lastVerified": "2026-12-29",
     "coordsGsiChecked": true,
     "address": "神奈川県相模原市緑区名倉25",
-    "priceNote": "区画課金＋人数課金。入場料1,100円＋清掃料60円/人＋駐車料 普通車550円＋サイト使用料1区画560円 → ソロ1名1泊2,270円（車利用時）。**この金額は MAPPLE の掲載（2026年1月時点）で、公式のものではない。**施設公式・相模原市観光協会・ぐるっと緑区ミドナビには料金が載っていない。料金は公式で確認できていない。",
-    "priceVerified": false,
-    "needsPrice": true,
-    "scoresVerified": false
+    "priceNote": "公式 「オートキャンプサイト 利用料金 (1泊) 入場料 中学生以上 1500円」、「区画料 1区画 700円」、「清掃料 1名 100円」。ソロ1名の合計は オートキャンプサイト 利用料金 (1泊) 入場料 中学生以上 1,500円＋区画料 1区画 700円＋清掃料 1名 100円＝2,300円（http://www.akikawaya.co.jp/autocamp.html）",
+    "priceVerified": true,
+    "scoresVerified": false,
+    "source": [
+      "http://www.akikawaya.co.jp/autocamp.html"
+    ]
   },
   {
     "id": "hachibanaen-miroku",
@@ -7474,7 +7478,10 @@
     "address": "静岡県富士宮市佐折631",
     "priceNote": "サイト単位課金＋入場料。テントサイト（4名まで）4,500円＋入場料 大人600円・子供400円 → ソロ1名1泊5,100円。ハイシーズンは+500円。BBQサイト（11:00〜16:00）3,000円",
     "priceVerified": true,
-    "scoresVerified": false
+    "scoresVerified": false,
+    "cautions": [
+      "**公式が営業の終了を告知している**：「【大切なお知らせ】天子の森オートキャンプ場 閉場のご案内」（2026年12月29日に確認 https://tenshinomori.net/）"
+    ]
   },
   {
     "id": "fujimangan-village",
