@@ -28049,5 +28049,44 @@
     ],
     "coordNote": "Googleマップの施設ピン（検索「TONAKA 檜原村」→「TONAKA」〒190-0222 東京都西多摩郡檜原村村人里６８５８−１８、2026-12-18取得）。施設名と市区町村が一致",
     "coordsGsiChecked": true
+  },
+  {
+    "id": "mt-fuji-paragliding-camp",
+    "slug": "mt-fuji-paragliding-camp",
+    "name": "Mt.FUJI PARAGLIDING＆CAMP（旧アサギリ高原パラグライダースクール＆キャンプ）",
+    "prefecture": "静岡",
+    "area": "富士宮",
+    "status": "active",
+    "address": "静岡県富士宮市根原282-1",
+    "type": "campground",
+    "lat": 0,
+    "lng": 0,
+    "needsCoord": true,
+    "priceMin": 1500,
+    "priceMax": 2000,
+    "priceNote": "公式 「入場料 / 1人 500円」、「※小学生未満は無料 テント / 1張 (平日) 1,000円」、「(土日祝) 1,500円」。ソロ1名の合計は 入場料 / 1人 500円＋小学生未満は無料 テント / 1張 (平日) 1,000円＝1,500円、高い時は 入場料 / 1人 500円＋(土日祝) 1,500円＝2,000円（https://www.asagiri-para.com/）",
+    "features": {},
+    "scores": {
+      "quietness": 3,
+      "scenery": 3,
+      "value": 3,
+      "access": 3,
+      "facility": 3
+    },
+    "scoresVerified": false,
+    "season": "要確認（公式に営業期間の記載を確認できていない）",
+    "soloComment": "富士宮市にあるキャンプ場。公式に「区画の決まっていないフリーサイトとなります」とあり、自分のテントで1人1泊1,500円から。",
+    "tel": null,
+    "telNote": null,
+    "lastVerified": "2026-12-28",
+    "priceVerified": true,
+    "officialUrl": "https://www.asagiri-para.com/",
+    "reservationUrl": null,
+    "cautions": [
+      "予約の要否と営業日は公式で確認"
+    ],
+    "source": [
+      "https://www.asagiri-para.com/"
+    ]
   }
 ]
