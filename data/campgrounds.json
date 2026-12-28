@@ -1017,9 +1017,9 @@
     "lat": 35.5028192,
     "lng": 138.6849314,
     "coordsVerified": true,
-    "priceMin": 1000,
-    "priceMax": 2500,
-    "priceNote": "エリアにより1,000円（Fエリア）〜2,500円（湖畔Aエリア）",
+    "priceMin": 2000,
+    "priceMax": 5000,
+    "priceNote": "公式「料金は施設使用料金＋テントサイト使用料金」。施設使用料「大人 1泊 1名 1,000 円」に、サイト料（車1台込み）「Fエリア 1区画 1泊(通常料金日) 1,000 円〜」〜「Aエリア 1区画 1泊(繁忙期料金日) 4,000 円」を足して、ソロ1名は2,000〜5,000円（https://saiko-jiyuu.camp/page/guide）",
     "scores": {
       "quietness": 4,
       "scenery": 4,
@@ -1055,12 +1055,12 @@
       "nearbyOnsen": "いずみの湯、富士眺望の湯 ゆらり（距離・所要時間の記載なし）（https://saiko-jiyuu.camp/page/nearby-info）"
     },
     "season": "3月〜12月中旬",
-    "soloComment": "西湖畔で車横付けができるキャンプ場（直火は禁止。焚き火のルールは公式で確認）。内陸のFエリアは1,000円から、湖畔のAエリアは2,500円と料金差が大きいのでエリア選びが鍵。シャワー・風呂はないが近隣に温泉あり。湖畔のAエリアは西湖越しに富士山が見える。予約はWEBのみ。",
+    "soloComment": "西湖畔で車横付けができるキャンプ場（直火は禁止。焚き火のルールは公式で確認）。1人1泊で内陸のFエリアは2,000円から、湖畔のAエリアは3,500円から（サイト料＋大人1,000円）と料金差があるのでエリア選びが鍵。シャワー・風呂はないが近隣に温泉あり。湖畔のAエリアは西湖越しに富士山が見える。予約はWEBのみ。",
     "officialUrl": "https://saiko-jiyuu.camp/",
     "reservationUrl": "https://saiko-jiyuu.camp/calendar/index",
     "tel": "0555-82-2857",
     "telNote": "電話は問い合わせのみ・予約はWEBのみ",
-    "lastVerified": "2026-08-11",
+    "lastVerified": "2026-12-28",
     "coordsGsiChecked": true,
     "priceVerified": true,
     "scoresVerified": false

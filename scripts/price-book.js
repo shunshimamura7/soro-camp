@@ -41,7 +41,7 @@ function classify(near, title = '', day = false) {
 }
 /** 本文から金額の行を取る。前の金額からこの金額までの文字を「何の料金か」とみなす */
 function lines(text, title) {
-  const t = W.norm(text).replace(/\s+/g, ' '); const out = []; let end = 0; let head = null; let col = 1;
+  const t = W.norm(text).replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' '); const out = []; let end = 0; let head = null; let col = 1;
   for (const m of t.matchAll(AMOUNT)) {
     const yen = Number((m[1] || m[2] || m[3]).replace(/[,.]/g, '')); const at = m.index; const stop = at + m[0].length;
     const near = t.slice(Math.max(end, at - 45), at); const back = t.slice(Math.max(0, at - 260), at); end = stop;
@@ -77,7 +77,7 @@ async function collect(c, read = W.read) {
     if (l.length && !pages.some((p) => p.sig === sig)) {
       const t = W.norm(r.text).replace(/\s+/g, ' ');
       /* incl：サイト料金に人数が込みと書いてある／fee：別に入場料・施設利用料がある。自動で直す時の用心（auto-price.js） */
-      pages.push({ url: u, title, lines: l, sig, incl: /(\d\s*(名|人)|[一二三四五六]名)(様)?[^。]{0,14}まで[^。]{0,60}(含|込)|(定員|\d\s*(名|人)(様)?まで)[^。]{0,12}(の料金|込み|含む)|人数(に関わらず|分込み)/.test(t), solo: /(ソロ|お?一人|1名)[^。]{0,18}(割引|割り引|無料|優待|特典|OFF|オフ)|ソロ割/.test(t), tax: /税抜|税別|消費税(別|は別)|外税|\+税/.test(t), fee: /入場料|入村料|入園料|施設利用料|施設使用料|管理費|清掃協力|環境(整備|保全|協力)/.test(t) });
+      pages.push({ url: u, title, lines: l, sig, incl: /(\d\s*(名|人)|[一二三四五六]名)(様)?[^。]{0,14}まで[^。]{0,60}(含|込)|(定員|\d\s*(名|人)(様)?まで)[^。]{0,12}(の料金|込み|含む)|人数(に関わらず|分込み)|(入園料|入場料|入村料|施設利用料|施設使用料|施設協力費|管理費)[^。]{0,30}(込|含)/.test(t), solo: /(ソロ|お?一人|1名)[^。]{0,18}(割引|割り引|無料|優待|特典|OFF|オフ)|ソロ割/.test(t), tax: /税抜|税別|消費税(別|は別)|外税|\+税/.test(t), fee: /入場料|入村料|入園料|施設利用料|施設使用料|管理費|清掃協力|環境(整備|保全|協力)/.test(t) });
     }
     for (const [s, x] of links(r.html || '', r.url || u)) queue.set(x, Math.max(s, queue.get(x) || 0));
   }

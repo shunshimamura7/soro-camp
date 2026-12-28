@@ -120,6 +120,7 @@ function doubt(d, c) {
   if (!person.length && pages.some((p) => p.fee)) return '入場料・施設利用料を足し忘れているかもしれない';
   if (d.book.pages.some((p) => p.solo)) return 'ソロだけの割引・無料がありそう';
   if (d.book.pages.some((p) => p.tax)) return '税抜の表示がある';
+  if (d.b > 12000) return '高い時の合計が 12,000円を超える';
   if (c.priceVerified && d.a < c.priceMin) return `今の登録（${c.priceMin}円〜）より安くなる。足し忘れかもしれない`;
   return null;
 }
