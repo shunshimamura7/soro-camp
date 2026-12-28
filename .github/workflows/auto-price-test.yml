@@ -1,0 +1,24 @@
+# 閉業・新規の自動判定の試し（書き込みも公開もしない）
+name: auto-price-test
+on:
+  push:
+    branches: [auto-price-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save --ignore-scripts playwright && npx playwright install --with-deps chromium
+      - name: CLOSE
+        if: always()
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: node scripts/auto-close.js
+      - name: NEW
+        if: always()
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: node scripts/auto-new.js --test=newtest.json
