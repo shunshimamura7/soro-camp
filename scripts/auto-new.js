@@ -91,7 +91,9 @@ async function consider(c, list, { ask, find, read }) {
     if (list.some((x) => host(x.officialUrl) === h && !/\.(lg|go)\.jp$|(^|\.)(city|town|vill|pref|metro)\./.test(h))) { why = '同じ公式サイトの施設がもう載っている'; continue; }
     const s = await crawl(u, read); if (s.err) { why = `公式が読めない（${s.err}）`; continue; }
     const all = s.pages.map((p) => `${p.title}\n${p.text}`).join('\n');
-    if (k.length < 2 || !flat(all).toLowerCase().replace(/[・&.'’"「」『』|\-_!！?？]/g, '').includes(k)) { why = '公式に施設名が無い'; continue; }
+    /* 名前は表記ゆれがあるので、番地まで一致していれば AI の「同じ施設か」（2つとも true）に任せる */
+    const named = k.length >= 2 && flat(all).toLowerCase().replace(/[・&.'’"「」『』|\-_!！?？]/g, '').includes(k);
+    if (!named && !(a.num.length && a.town)) { why = '公式に施設名が無い'; continue; }
     if (!hasAddr(all, a)) { why = '公式の住所と合わない'; continue; }
     const body = s.pages.map((p) => `=== ${p.url} ${p.title}\n${p.text.slice(0, p === s.pages[0] ? 5000 : 3500)}`).join('\n').slice(0, 32000);
     const [x, y] = [parse(await ask(RULE(c, body), 0)), parse(await ask(RULE(c, body), 1))]; if (!x || !y) return { no: 'AI の答えが無い', retry: true };
@@ -103,11 +105,14 @@ async function consider(c, list, { ask, find, read }) {
     if (!both((v) => v.stay === 'yes')) return { no: '泊まれると読めない' };
     if (!both((v) => v.tent === 'yes' && real(v.tentQuote) && /テント|サイト|区画|持(ち)?込/.test(v.tentQuote))) return { no: '自分のテントで泊まれると読めない' };
     if (!both((v) => v.solo !== 'no') || SOLO_NG.test(W.norm(all))) return { no: '1人では使えないかもしれない' };
+    if (/(1日|一日|1|一)組(様)?(限定|貸切|貸し切り|のみ)|(全面|完全|まるごと|丸ごと)貸し?切り|貸し?切り(専用|キャンプ場)/.test(W.norm(all))) return { no: '貸切専用かもしれない' };
     const slug = [x.slug, y.slug, c.key && `camp-${c.key.replace(/\W+/g, '-')}`].map((v) => String(v || '').toLowerCase()).find((v) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(v) && v.length <= 50 && !list.some((z) => z.slug === v || z.id === v)); if (!slug) return { no: '名前のローマ字が決まらない' };
     const tentPage = real(x.tentQuote); const three = { quietness: 3, scenery: 3, value: 3, access: 3, facility: 3 }; const official = s.pages[0].url;
     const rec = { id: slug, slug, name: esc(c.name), prefecture: a.pref, area: a.muni.replace(/(?<=.{2})[市町]$/, ''), status: 'active', address: W.norm(c.address).replace(/\s+/g, ''), type: 'campground', lat: 0, lng: 0, needsCoord: true, priceMin: 0, priceMax: 0, priceNote: '', features: {}, scores: three, scoresVerified: false,
       season: '要確認（公式に営業期間の記載を確認できていない）', soloComment: '', tel: null, telNote: null, lastVerified: today(), priceVerified: false, needsPrice: true, officialUrl: official, reservationUrl: null, cautions: ['予約の要否と営業日は公式で確認'], source: [...new Set([official, tentPage.url])] };
     const book = await P.collect(rec, read); const r = book.pages.length ? await decide({ c: rec, book }, [...list, rec], ask, read) : { hold: '料金の行が無い' };
+    const site = book.pages.flatMap((p) => p.lines).filter((l) => l.kind === 'site').map((l) => l.yen);
+    if (!r.ok && site.length && Math.min(...site) > 12000) return { no: '一番安いサイトが 12,000円を超える' };
     if (r.ok) { r.ok.apply(); rec.soloComment = `${a.muni}にあるキャンプ場。公式に「${esc(x.tentQuote)}」とあり、自分のテントで1人1泊${rec.priceMin.toLocaleString('en-US')}円から。`; } else {
       const rq = [x.reserveQuote, y.reserveQuote].find((q) => q && real(q)); if (!rq) return { no: `料金も予約方法も公式から決まらない（${r.hold}）` };
       rec.priceNote = `料金は公式で確認。予約は公式「${esc(rq)}」（${real(rq).url}）`; rec.soloComment = `${a.muni}にあるキャンプ場。公式に「${esc(x.tentQuote)}」とある。料金は公式で確認。`; rec.source = [...new Set([...rec.source, real(rq).url])];
