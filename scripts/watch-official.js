@@ -35,7 +35,7 @@ const F = {
 const UA = 'Mozilla/5.0 (compatible; soro-camp-watch/1.0; +https://soro-camp.pages.dev/about/)';
 const TIMEOUT = 25000;
 const DELAY = 1500;
-const BOOKING = /nap-camp\.com|yadosys|chillnn|select-type|jalan|rakuten|reserva\.be|airrsv|489pro|coubic|489ban|temairazu|hinata|instagram|facebook|twitter|x\.com|line\.me|google\.|youtube|goo\.gl/i;
+const BOOKING = /nap-camp\.com|yadosys|chillnn|select-type|jalan|rakuten|reserva\.be|airrsv|489pro|coubic|489ban|temairazu|hinata|instagram|facebook|twitter|\/\/(?:www\.)?x\.com|line\.me|google\.|youtube|goo\.gl/i;
 const PRICE_LINK = /料金|価格|利用案内|ご利用|施設案内|プラン|サイト案内|キャンプ場|price|charge|fee|plan|guide|camp|site/i;
 const ALERT = /閉鎖|閉業|閉園|廃業|営業(を)?終了|休業|臨時休|休園|休止|受付(を)?停止|料金(の)?改定|価格(の)?改定|値上げ|新料金/;
 
@@ -314,7 +314,14 @@ async function main() {
   fs.writeFileSync(F.status, JSON.stringify(status, null, 1) + '\n');
   /* 前の回の「やること」が埋もれないよう、告知・候補があった回は日付つきでも残す */
   fs.writeFileSync(F.report, md);
+  /* Muse に渡す一覧（make-muse-list.js）の材料。45日で消える */
+  const logFile = path.join(path.dirname(F.report), 'log.json');
+  const log = fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile, 'utf8')) : [];
+  const from = new Date(Date.now() - 45 * 86400e3).toISOString().slice(0, 10);
+  for (const kind of ['words', 'dead', 'fresh']) for (const text of report[kind]) if (!log.some((x) => x.text === text)) log.push({ at: today(), kind, text });
+  fs.writeFileSync(logFile, JSON.stringify(log.filter((x) => x.at >= from), null, 1) + '\n');
   if (report.price.length + report.words.length + report.dead.length + report.fresh.length > 0) fs.writeFileSync(path.join(path.dirname(F.report), `${today()}.md`), md);
 }
-module.exports = { priceTokens, hasPrice, judgePrice, verOf };
+const closeBrowser = async () => { if (browser) { const b = await browser; if (b) await b.close(); } };
+module.exports = { priceTokens, hasPrice, judgePrice, verOf, norm, read, closeBrowser, BOOKING };
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

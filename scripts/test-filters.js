@@ -742,6 +742,8 @@ for (const rel of ["lib/map-style.ts", "lib/maps.ts", "lib/camp-core.ts", "lib/l
 {
   const r = require("child_process").spawnSync(process.execPath, [path.join(root, "scripts", "watch-official.js"), "--selftest"], { encoding: "utf8" });
   if (r.status !== 0) errors.push(`見張りの自己検査が落ちた: ${r.stderr.trim()}`);
+  const mi = require("child_process").spawnSync(process.execPath, [path.join(root, "scripts", "muse-intake.js"), "--selftest"], { encoding: "utf8" });
+  if (mi.status !== 0) errors.push(`muse-intake.js の selftest が落ちた: ${mi.stderr}`);
   const w = JSON.parse(fs.readFileSync(path.join(root, "data", "watch-status.json"), "utf8"));
   for (const [slug, x] of Object.entries(w)) {
     if (!["ok", "changed"].includes(x.s) || !/^\d{4}-\d{2}-\d{2}$/.test(x.at)) errors.push(`watch-status の形がおかしい: ${slug}`);

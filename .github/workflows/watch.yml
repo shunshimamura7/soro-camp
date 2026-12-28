@@ -32,8 +32,8 @@ jobs:
         continue-on-error: true
         run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - name: 公式サイトを見る
-        run: node scripts/watch-official.js
-      - name: 結果を残す（見張りの3種類のファイルだけ）
+        run: node scripts/watch-official.js && node scripts/make-muse-list.js
+      - name: 結果を残す（data/watch と watch-status.json だけ）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
