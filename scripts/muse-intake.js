@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const W = require('./watch-official.js');
+const P = require('./price-book.js');
 
 const DATA = path.join(__dirname, '..', 'data', 'campgrounds.json');
 const PREFS = ['神奈川', '静岡', '山梨', '千葉', '東京'];
@@ -56,22 +57,40 @@ async function evidence(read, e, hosts, what) {
   need(flat(r.text).includes(q), `${what}：引用が公式ページに無い「${clean(e.quote, 60)}」`);
   return { url: e.url, quote: W.norm(e.quote).replace(/\s+/g, ' ').replace(/[「」]/g, '').trim(), text: r.text };
 }
-async function parts(read, list, hosts, what) {
+/** 行の後ろから、言葉の切れ目で40字ほど残す（見出しの前のよその文を落とす） */
+function short(t) {
+  const w = String(t).split(' '); let o = w.pop(); while (w.length && (o.length < 10 || `${w[w.length - 1]} ${o}`.length <= 42) && !/^(予約|PRICE|ご利用料金)$/.test(w[w.length - 1]) && !/[。!]$/.test(w[w.length - 1])) o = `${w.pop()} ${o}`; return o;
+}
+async function parts(read, list, hosts, what, book) {
   need(Array.isArray(list) && list.length >= 1 && list.length <= 6, `${what}：内訳が無い`);
   const out = [];
   for (const p of list) {
+    if (typeof p === 'string') { /* 番号で選ぶ形。文字と金額は機械が公式から取った物を使う */
+      const pg = book.pages.find((x) => x.lines.some((l) => l.id === p)); need(pg, `${what}：番号 ${clean(p, 10)} の行が、今の公式に無い`);
+      const l = pg.lines.find((x) => x.id === p);
+      const q = short(l.text); const nm = pg.title.split(/\s*[|｜〜]\s*|\s-\s/)[0];
+      const name = clean(q.replace(/\s*¥?\s*[\d,.]+\s*円?$/, '').replace(/^[^ぁ-んァ-ヶ一-龠a-z【(]+/i, '').replace(/[=:]\s*$/, ''), 40) || '料金';
+      out.push({ yen: l.yen, label: /サイト/.test(nm) && !/サイト/.test(name) && nm.length <= 20 ? `${clean(nm, 20)} ${name}` : name, url: pg.url, quote: q, text: '', day: l.kind === 'day' }); continue;
+    }
     need(Number.isInteger(p.yen) && p.yen >= 100 && p.yen <= 50000, `${what}：金額がおかしい（${clean(p.yen, 12)}）`);
     const e = await evidence(read, p, hosts, what);
-    need(W.hasPrice(W.norm(e.quote), p.yen), `${what}：${yen(p.yen)} が引用の中に無い`);
+    need(W.hasPrice(W.norm(e.quote), p.yen) || new RegExp(`(?<![\\d,.])(?:${p.yen}|${p.yen.toLocaleString('en-US')})(?![\\d,.])`).test(W.norm(e.quote)), `${what}：${yen(p.yen)} が引用の中に無い`);
     need(W.norm(e.quote).replace(/[\d,¥円\s\W_]/gu, '').length + (W.norm(e.quote).replace(/円/g, '').match(/[ぁ-んァ-ヶ一-龠]/g) || []).length >= 2, `${what}：引用が金額だけで、何の料金か分からない（名前も続けて写す）`);
     out.push({ yen: p.yen, label: clean(p.label, 45) || '料金', ...e });
   }
   return out;
 }
 const sum = (a) => a.reduce((s, p) => s + p.yen, 0);
-async function price(read, p, hosts) {
-  const min = await parts(read, p.min, hosts, '安い時の料金');
-  const max = p.max ? await parts(read, p.max, hosts, '高い時の料金') : min;
+async function price(read, p, hosts, c) {
+  const book = await P.collect(c, read);
+  const min = await parts(read, p.min, hosts, '安い時の料金', book);
+  const max = p.max ? await parts(read, p.max, hosts, '高い時の料金', book) : min;
+  /* 見落としの検査：答えより安い・高い行が公式に残っていたら、外す理由が無い限り差し戻す */
+  const all = book.pages.flatMap((x) => x.lines); const skip = Array.isArray(p.skip) ? p.skip : [];
+  for (const k of skip) need(k && all.some((l) => l.id === k.id) && clean(k.why, 40).length >= 3, `外す理由の書き方がおかしい（${clean(k && k.id, 10)}）`);
+  const m = P.missed(book, min, max, skip.map((k) => k.id)); const rest = [...m.low.map((x) => ['安い', x]), ...m.high.map((x) => ['高い', x])];
+  if (rest.length) { const e = new Ng(`答えより安い・高い料金が公式に ${rest.length} 行ある。使うか、外す理由（skip）を付けて出し直して`); e.rest = rest.slice(0, 25).map(([k, x]) => `${x.id} ${k}「${clean(x.text, 60)}」`); throw e; }
+  const skipped = skip.map((k) => { const l = all.find((x) => x.id === k.id); return `「${clean(l.text, 45)}」→ ${clean(k.why, 40)}`; });
   const a = sum(min); const b = sum(max);
   need(b >= a, '高い時の合計が、安い時より小さい');
   need(a <= 12000, `1人の合計が 12,000円を超える（${yen(a)}）`);
@@ -81,7 +100,7 @@ async function price(read, p, hosts) {
   const quotes = [...new Set([...min, ...max].map((x) => `「${x.quote}」`))].join('、');
   const urls = [...new Set([...min, ...max].map((x) => x.url))];
   const note = `公式 ${quotes}。ソロ1名の合計は ${line(min)}${b > a ? `、高い時は ${line(max)}` : ''}${notes.length ? `。但し書き ${notes.map((n) => `「${n.quote}」`).join('')}` : ''}（${urls.join(' ')}）`;
-  return { a, b, note, urls };
+  return { a, b, note, urls, skipped, gap: [[...min, ...max].some((x) => x.day) ? '日帰りの料金かもしれない行を選んでいる。公式を開いて確かめて' : '', book.fail.length ? `読めないページが ${book.fail.length} つある` : '', book.left ? `まだ見ていない料金ページが ${book.left} つある` : ''].filter(Boolean) };
 }
 
 /** 1件を確かめて { title, lines, warn, apply(list) } を返す。だめなら Ng を投げる */
@@ -95,22 +114,22 @@ async function check(p, list, read) {
   need(hosts.size, '公式サイトが登録されていない施設');
 
   if (p.type === 'price') {
-    const r = await price(read, p, hosts);
+    const r = await price(read, p, hosts, c);
     need(r.a !== c.priceMin || r.b !== c.priceMax || c.priceVerified !== true, '今の料金と同じ（直す所なし）');
     const keep = new Set(W.priceTokens(r.note).concat(r.a, r.b));
     const stale = W.priceTokens(`${c.priceNote}`).concat(c.priceMin, c.priceMax).filter((v) => v > 0 && !keep.has(v));
     const has = (s) => stale.some((v) => W.hasPrice(W.norm(s), v));
     const solo = String(c.soloComment || '').split(/(?<=。)/).filter((s) => !has(s)).join('');
-    const caut = (c.cautions || []).filter((s) => !has(s) && !/料金|税込|税別|税抜/.test(s));
+    const caut = (c.cautions || []).filter((s) => !has(s) && !/料金が公式に|料金の数え方|料金幅|税込・|税別の|税込みか/.test(s));
     const cut = (c.cautions || []).filter((s) => !caut.includes(s));
     need(solo.trim() || !c.soloComment, '紹介文が古い金額の文だけなので、機械では直せない');
-    const warn = [];
+    const warn = [...r.gap];
     if (c.priceMin > 0 && (r.a > c.priceMin * 2 || r.a < c.priceMin / 2)) warn.push('金額が倍以上ちがう。公式を開いて確かめて');
     if (solo !== (c.soloComment || '')) warn.push('紹介文から古い金額の文を消す');
     if (cut.length) warn.push(`注意書きから料金の行を消す：${cut.map((s) => `「${clean(s, 80)}」`).join('')}`);
     if (c.priceVerified && r.b < c.priceMax) warn.push(`今ある高い時の料金（${yen(c.priceMax)}）が下がる。土日・季節の料金が抜けていないか確かめて`);
     const before = c.priceVerified ? `${yen(c.priceMin)}〜${yen(c.priceMax)}` : '料金は未確認';
-    return { title: `${c.name}：料金を直す`, lines: [`${before} → **${yen(r.a)}〜${yen(r.b)}**`, r.note, `今の登録：${clean(c.priceNote, 200) || 'なし'}`], warn, slug: c.slug, apply() {
+    return { title: `${c.name}：料金を直す`, lines: [`${before} → **${yen(r.a)}〜${yen(r.b)}**`, r.note, `今の登録：${clean(c.priceNote, 200) || 'なし'}`, ...(r.skipped.length ? [`外した料金：${r.skipped.join(' ／ ')}`] : [])], warn, slug: c.slug, apply() {
       Object.assign(c, { priceMin: r.a, priceMax: r.b, priceNote: r.note, priceVerified: true, lastVerified: today(), soloComment: solo });
       if (c.cautions) c.cautions = caut;
       delete c.needsPrice;
@@ -150,10 +169,10 @@ async function checkNew(p, list, read) {
   need(flat(ad.quote).includes(flat(m[2])) && tail && flat(ad.quote).includes(tail), '住所が公式の引用と合わない');
   const tent = await evidence(read, p.tentEvidence, hosts, 'テント泊');
   need(/テント|フリーサイト|オートサイト|区画サイト|持(ち)?込/.test(tent.quote), '自分のテントで泊まれることが引用から分からない');
-  const r = await price(read, p, hosts);
+  const r = await price(read, p, hosts, { officialUrl: p.officialUrl, source: [ad.url, tent.url] });
   const ng = [top.text, ad.text, tent.text].map((t) => W.norm(t).match(SOLO_NG)).find(Boolean);
   need(!list.some((c) => host(c.officialUrl) === h) || p.sameSite === true, 'この公式サイトの施設はもう載っている');
-  const warn = ['地図の位置は未確認のまま載る（ピンは出ない）'];
+  const warn = ['地図の位置は未確認のまま載る（ピンは出ない）', ...r.gap];
   if (ng) warn.push(`1人で泊まれないかもしれない文がある「${clean(ng[0], 40)}」。公式を開いて確かめて`);
   return { title: `【新しく載せる】${name}（${p.prefecture}）`, lines: [address, `${yen(r.a)}〜${yen(r.b)}`, r.note, `テント「${tent.quote}」`, p.officialUrl], warn, slug: p.slug, apply() {
     const three = { quietness: 3, scenery: 3, value: 3, access: 3, facility: 3 };
@@ -175,7 +194,7 @@ async function run(body, list, read, pick) {
       used.add(r.slug); ok.push({ n, ...r });
     } catch (e) {
       if (!(e instanceof Ng) && !(e instanceof TypeError)) throw e;
-      const it = items[i] || {}; ng.push({ n, title: clean(it.name || it.slug || '?', 50), why: e instanceof Ng ? e.message : '提案の形がおかしい' });
+      const it = items[i] || {}; ng.push({ n, title: clean(it.name || it.slug || '?', 50), why: e instanceof Ng ? e.message : '提案の形がおかしい', slug: clean(it.slug, 50), rest: e.rest });
     }
   }
   return { ok, ng };
@@ -186,6 +205,8 @@ function reply({ ok, ng }, applied) {
   else s.push(`### 確かめられた提案：${ok.length}件\n`);
   for (const r of ok) s.push(`**${r.n}. ${r.title}**\n${r.lines.map((l) => `- ${l}`).join('\n')}${r.warn.length ? `\n${r.warn.map((w) => `- ⚠️ ${w}`).join('\n')}` : ''}\n`);
   if (ng.length) s.push(`### 使わない：${ng.length}件\n\n${ng.map((x) => `- ${x.n}. ${x.title}：${x.why}`).join('\n')}\n`);
+  const back = ng.filter((x) => x.rest);
+  if (back.length && !applied) s.push(`### Muse に差し戻す文（コピーして貼る）\n\n\`\`\`\n【差し戻し】次の施設は見落としがあるかもしれない。行を確かめて、使うなら min / max を直し、使わないなら skip に {"id":"番号","why":"理由"} を足して、この施設だけ JSON で出し直して。${back.map((x) => `■ ${x.slug}：${x.rest.join('、')}`).join(' ')}\n\`\`\`\n`);
   if (!applied) s.push(ok.length ? '---\n**本番に出すなら `OK` と返信。** 選ぶなら `OK 1,3` のように番号を付ける。出さないなら、この Issue を閉じるだけ。' : '本番に出すものは無い。この Issue は閉じていい。');
   return s.join('\n').replace(/@/g, '＠') + '\n';
 }
@@ -198,7 +219,14 @@ async function selftest() {
   const camp = () => [{ id: 'a', slug: 'a', name: '甲', status: 'active', address: '山梨県甲府市1', officialUrl: U, source: [U], priceMin: 1000, priceMax: 1000, priceNote: '「大人 1,000円」', priceVerified: true, soloComment: '川の横。1人1,000円。', cautions: [], season: '通年' }];
   const A = { label: '大人', yen: 1200, quote: '大人 1,200円', url: U }; const B = { label: 'テント', yen: 2000, quote: 'テント持込 1張 2,000円', url: U };
   const one = async (p, l = camp()) => { const r = await run(JSON.stringify([p]), l, read); r.ok.forEach((x) => x.apply()); return { ...r, l }; };
-  let r = await one({ type: 'price', slug: 'a', min: [A, B] });
+  const bk = (await P.collect(camp()[0], read)).pages[0].lines; const no = (y) => bk.find((x) => x.yen === y).id;
+  const MAX = [A, { label: '繁忙期', yen: 3000, quote: '繁忙期 テント 3,000円', url: U }];
+  ok((await one({ type: 'price', slug: 'a', min: [A, B] })).ng[0].rest.length === 1, '高い時の料金の見落としを差し戻す');
+  ok((await one({ type: 'price', slug: 'a', min: MAX, max: MAX })).ng[0].rest[0].includes('安い'), '安い料金の見落としを差し戻す');
+  ok((await one({ type: 'price', slug: 'a', min: [A, B], skip: [{ id: no(3000), why: '別の施設の料金' }] })).ok.length === 1, '理由を付ければ通る');
+  ok((await one({ type: 'price', slug: 'a', min: [no(1200), no(2000)], max: [no(1200), no(3000)] })).l[0].priceMax === 4200, '番号で選べる');
+  ok((await one({ type: 'price', slug: 'a', min: ['zzzzz'] })).ng.length === 1, '無い番号を落とす');
+  let r = await one({ type: 'price', slug: 'a', min: [A, B], max: MAX });
   ok(r.ok.length === 1 && r.l[0].priceMin === 3200 && r.l[0].soloComment === '川の横。', '合計は台本が足し、古い金額の文を消す');
   ok((await one({ type: 'price', slug: 'a', min: [{ ...A, quote: '大人 1,500円', yen: 1500 }] })).ng.length === 1, '公式に無い引用を落とす');
   ok((await one({ type: 'price', slug: 'a', min: [{ ...A, quote: '1,200円' }] })).ng.length === 1, '金額だけの引用を落とす');
@@ -208,7 +236,7 @@ async function selftest() {
   ok((await one({ type: 'price', slug: 'zzz', min: [A] })).ng.length === 1 && (await one(null)).ng.length === 1, '知らない施設・壊れた形を落とす');
   r = await one({ type: 'closed', slug: 'a', quote: '当キャンプ場は2026年11月で閉業しました', url: U }); ok(r.l[0].status === 'closed', '閉業');
   ok((await one({ type: 'closed', slug: 'a', quote: '冬季休業のお知らせ', url: U })).ng.length === 1, '休業は閉業にしない');
-  const N = { type: 'new', slug: 'test-yama', name: 'テスト山キャンプ場', prefecture: '山梨', address: '山梨県南都留郡道志村1234番地', officialUrl: U, addressEvidence: { quote: '山梨県南都留郡道志村1234番地', url: U }, tentEvidence: { quote: 'テント持込 1張', url: U }, min: [A, B] };
+  const N = { type: 'new', slug: 'test-yama', name: 'テスト山キャンプ場', prefecture: '山梨', address: '山梨県南都留郡道志村1234番地', officialUrl: U, addressEvidence: { quote: '山梨県南都留郡道志村1234番地', url: U }, tentEvidence: { quote: 'テント持込 1張', url: U }, min: [A, B], max: MAX };
   const other = () => [{ ...camp()[0], officialUrl: 'https://z.example/' }];
   r = await one(N, other()); ok(r.l.length === 2 && r.l[1].needsCoord && r.l[1].area === '道志村', `新規 ${JSON.stringify(r.ng)}`);
   ok((await one({ ...N, address: '東京都八丈町1', prefecture: '東京' }, other())).ng.length === 1, '島は落とす');
