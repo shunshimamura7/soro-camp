@@ -136,7 +136,7 @@ async function consider(c, list, { ask, find, read }) {
     }
     return { add: rec, price: r.ok ? `${rec.priceMin}〜${rec.priceMax}円` : `料金は未確認（${r.hold}）` };
   }
-  return { no: why };
+  return { no: why, ...(/読めない/.test(why) ? { retry: true } : {}) };
 }
 
 /** 公式の URL を AI の検索で探す。null＝検索が動かない */
