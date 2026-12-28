@@ -1,7 +1,7 @@
-# 公式サイトの無料の見張り（2026-12-27）。料金の直しだけ Gemini の無料枠を使う。毎週水曜 04:23（日本時間）。
+# 公式サイトの無料の見張り（2026-12-27）。料金・閉業・新規の判断だけ Gemini の無料枠を使う。毎週水曜 04:23（日本時間）。
 # **この札は main と data-fixes-2026-08-16 の両方に同じ物を置く**（定期実行は main の札しか動かないため）。
 # 中身のスクリプト・データ・本番に出す物は、すべて data-fixes-2026-08-16 のもの。
-# 自動で本番に出るのは data/watch-status.json と、AI の2回の答えが一致して検査を全部通った料金（12-28 しゅん「完全自動で」）。
+# 自動で本番に出るのは data/watch-status.json と、2つの AI が一致して検査を全部通った 料金・閉業・新規（12-28 しゅん「完全自動で」「やって」）。
 name: watch
 on:
   schedule:
@@ -17,7 +17,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,15 +33,25 @@ jobs:
         run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - name: 公式サイトを見る
         run: node scripts/watch-official.js
-      - name: 料金の直し（無料の AI。鍵が無い・止まった・検査に落ちた時は、料金を触らずに続ける）
+      # ここから3つは無料の AI（Gemini）。どれも、止まった・検査に落ちた時はその分だけ元に戻して続ける
+      - name: 閉業した施設を外す（2回続けて確かめた物だけ）
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash scripts/auto-step.sh auto-close.js
+      - name: 新しい施設を足す
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash scripts/auto-step.sh auto-new.js
+      - name: 料金の直し
         continue-on-error: true
         timeout-minutes: 60
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if node scripts/auto-price.js --write && npm run validate && npm test; then exit 0; fi
-          git checkout -- data/campgrounds.json
-          exit 1
+        run: bash scripts/auto-step.sh auto-price.js
       - name: 結果を残す（data/watch と watch-status.json と、検査を通った料金）
         run: |
           git config user.name "github-actions[bot]"
