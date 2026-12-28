@@ -20,6 +20,7 @@ const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
 const flat = (s) => W.norm(s).replace(/\s+/g, '');
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400e3;
 const MAX = 3;
+const ja = (d) => d.replace(/-0?(\d+)-0?(\d+)$/, '年$1月$2日');
 
 const prompt = (c, text, now) => `あなたはキャンプ場の営業状況を確かめる係です。今日は ${now}。次の公式ページの文を読み、JSON だけを返してください。
 施設: ${c.name}（${c.address}）
@@ -63,7 +64,7 @@ async function run(list, state, pend, ask, read = W.read, now = today()) {
     const past = p && p.last && p.last < now; const r = l.length ? await judge(c, l, ask, read, now) : { no: '閉業の文がもう無い' };
     if (r.soon) {
       next[c.slug] = { first: (p && p.first) || now, last: r.soon.last, quote: r.soon.quote };
-      if (!(c.cautions || []).some((x) => /営業終了|営業を終了|閉園|閉場|閉業/.test(x))) { c.cautions = [`**公式が営業の終了を告知している**：「${r.soon.quote}」（${now.replace(/-0?(\d+)-0?(\d+)$/, '年$1月$2日')}に確認 ${c.officialUrl}）`, ...(c.cautions || [])]; told.push([c, r.soon]); }
+      if (!(c.cautions || []).some((x) => /営業終了|営業を終|営業の終了|閉園|閉場|閉業/.test(x))) { c.cautions = [`**${ja(r.soon.last)}で営業を終える**と公式が告知している：「${r.soon.quote}」（${ja(now)}に確認 ${c.officialUrl}）`, ...(c.cautions || [])]; told.push([c, r.soon]); }
       wait.push([c, r.no]); continue;
     }
     if (!r.yes) {
@@ -89,7 +90,7 @@ async function selftest() {
   let c = camp(); let r = await run([c], st, {}, ask(Y), read, N); ok(c.status === 'active' && r.next.a.first === N, '1回目は控えるだけ');
   c = camp(); r = await run([c], st, { a: { first: '2026-12-23' } }, ask(Y), read, N); ok(c.status === 'closed' && !r.next.a, '2回目で外す');
   for (const [x, m] of [[{ ...Y, whole: false }, '一部の話'], [{ ...Y, permanent: false }, '一時的'], [{ ...Y, last: '2027-01-10' }, '予告'], [{ ...Y, quote: '無い文をつくった' }, '無い引用']]) { c = camp(); await run([c], st, { a: { first: '2026-12-01' } }, ask(Y, x), read, N); ok(c.status === 'active', m); }
-  c = camp(); r = await run([c], st, {}, ask({ ...Y, ended: false, last: '2027-01-10' }), read, N); ok(c.status === 'active' && /営業の終了/.test(c.cautions[0]) && r.next.a.last === '2027-01-10', '予告は注意書きに足して控える');
+  c = camp(); r = await run([c], st, {}, ask({ ...Y, ended: false, last: '2027-01-10' }), read, N); ok(c.status === 'active' && /2027年1月10日で営業を終える/.test(c.cautions[0]) && r.next.a.last === '2027-01-10', '予告は注意書きに足して控える');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-13'); ok(c.status === 'closed', '予告の日を過ぎて公式が消えたら外す');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), read, '2027-01-13'); ok(c.status === 'active', '公式が残って文だけ消えたら外さない');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-06'); ok(c.status === 'active', '予告の日より前は外さない');

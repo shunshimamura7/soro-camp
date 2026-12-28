@@ -118,6 +118,9 @@ function doubt(d, c) {
   const all = [...d.min, ...d.max]; const pages = d.book.pages.filter((p) => all.some((x) => x.url === p.url));
   const person = all.filter((x) => x.kind === 'person' || /大人|1名|1人|一般/.test(x.quote)); const site = all.filter((x) => !person.includes(x));
   if (all.some((x) => /追加|増員|以降|超え|超過|割増|割引|会員|町民|市民|村民|県民|キャンペーン|特別価格/.test(x.full))) return '追加・割引・会員などの料金を使っている';
+  if (pages.some((p) => p.cols)) return '日帰りと宿泊が並んだ表がある（列の取り違えかもしれない）'; /* 12-29 青野原で日帰りの列を選んで本番に出した */
+  if (all.some((x) => /列目\]/.test(x.full))) return '表の2列目以降を使っている（何の列か機械では分からない）';
+  if (all.some((x) => /小屋|キャビン|コテージ|バンガロー|多目的|常設|手ぶら|レンタル/.test(x.full.slice(-60)))) return '小屋や貸し出しの料金を使っているかもしれない';
   if (person.length && site.length && d.book.pages.some((p) => p.incl)) return 'サイト料金に人数が込みかもしれないのに、大人の料金を足している';
   if (!person.length && pages.some((p) => p.fee)) return '入場料・施設利用料を足し忘れているかもしれない';
   if (d.book.pages.some((p) => p.solo)) return 'ソロだけの割引・無料がありそう';
@@ -133,6 +136,7 @@ function choose(list) {
   const act = list.filter((c) => c.status === 'active' && c.type !== 'wild' && c.officialUrl && !W.BOOKING.test(c.officialUrl));
   const changed = act.filter((c) => (status[c.slug] || {}).s === 'changed');
   const pool = act.filter((c) => !((st[c.slug] || {}).price || {}).full && !changed.includes(c)).sort((a, b) => String(a.lastVerified).localeCompare(String(b.lastVerified)) || a.slug.localeCompare(b.slug));
+  const again = pool.filter((c) => json('watch/price-retry.json', []).includes(c.slug)); changed.push(...again); for (const c of again) pool.splice(pool.indexOf(c), 1);
   const n = Math.max(0, PER_WEEK - changed.length); const turn = n ? Math.floor(Date.now() / (7 * 86400e3)) % Math.max(1, Math.ceil(pool.length / n)) : 0;
   return [...changed, ...pool.slice(turn * n, turn * n + n)].slice(0, PER_WEEK);
 }
@@ -159,6 +163,8 @@ async function selftest() {
   ok((await go(A, A, camp({ priceMin: 1200, priceMax: 5000 }))).fixed.length === 0, '倍以上の変化は自動で出さない');
   ok((await go(A, A, camp({ priceMin: 2500, priceMax: 9000 }))).fixed.length === 0, '高い時の料金が下がる時は自動で出さない');
   ok((await go(A, A, camp({ priceMin: 3000, priceMax: 5000 }))).same === 1, '同じなら何もしない');
+  { const T2 = '区分 日帰り 宿泊 大人 1人 500円 1,000円 テント 1張 500円 1,000円'; const rd = async (u) => ({ kind: 'ok', text: T2, html: '<title>表</title>', url: u }); const c = camp({ priceVerified: false, priceNote: '', priceMin: 0, priceMax: 0 }); const l = (await P.collect(c, rd)).pages[0].lines; const a = { slug: 'a', min: [l[0].id, l[2].id], max: [l[1].id, l[3].id], skip: [] };
+    const q = await run([c], [c], async () => JSON.stringify([a]), rd); ok(q.fixed.length === 0, `日帰りと宿泊の表では自動で出さない ${JSON.stringify(q.held.map((h) => h[1]))}`); }
   ok((await go({ slug: 'a', unsure: '不明' }, A)).fixed.length === 0, '決められない時は出さない');
   ok((await go(A, { ...A, max: A.min, skip: [{ id: id(4000), why: '見間違い' }] }, camp(), A)).fixed.length === 1, '割れたら3つ目と一致した方');
   ok((await go(A, { ...A, max: A.min, skip: [{ id: id(4000), why: '見間違い' }] })).fixed.length === 0, '割れて3つ目も無ければ出さない');
@@ -181,6 +187,7 @@ async function main() {
   console.log(md); if (blind) { for (const [c, x] of r.fixed) { const h = blind.get(c.slug); console.log(`${x.detail.a === h[0] ? '○' : '×'}${x.detail.b === h[1] ? '○' : '△'} ${c.slug} 人 ${h} AI ${x.detail.a},${x.detail.b}`); } return; }
   if (!args.includes('--write')) return;
   r.fixed.forEach(([, x]) => x.apply()); if (r.fixed.length) fs.writeFileSync(R('campgrounds.json'), fmt(list)); fs.writeFileSync(R('watch/auto.md'), md);
+  fs.writeFileSync(R('watch/price-retry.json'), JSON.stringify(r.held.filter(([, x]) => /AI の答えが無い|時間切れ/.test(x)).map(([c]) => c.slug), null, 1) + '\n');
 }
 module.exports = { run, show, decide, models, gemini };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
