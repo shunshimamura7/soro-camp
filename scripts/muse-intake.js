@@ -75,10 +75,12 @@ async function price(read, p, hosts) {
   const a = sum(min); const b = sum(max);
   need(b >= a, '高い時の合計が、安い時より小さい');
   need(a <= 12000, `1人の合計が 12,000円を超える（${yen(a)}）`);
+  need(!p.notes || (Array.isArray(p.notes) && p.notes.length <= 3), '但し書きは3つまで');
+  const notes = []; for (const n of p.notes || []) notes.push(await evidence(read, n, hosts, '但し書き'));
   const line = (l) => l.map((x) => `${x.label} ${yen(x.yen)}`).join('＋');
   const quotes = [...new Set([...min, ...max].map((x) => `「${x.quote}」`))].join('、');
   const urls = [...new Set([...min, ...max].map((x) => x.url))];
-  const note = `公式 ${quotes}。ソロ1名の合計は ${line(min)}＝${yen(a)}${b > a ? `、高い時は ${line(max)}＝${yen(b)}` : ''}（${urls.join(' ')}）`;
+  const note = `公式 ${quotes}。ソロ1名の合計は ${line(min)}＝${yen(a)}${b > a ? `、高い時は ${line(max)}＝${yen(b)}` : ''}${notes.length ? `。但し書き ${notes.map((n) => `「${n.quote}」`).join('')}` : ''}（${urls.join(' ')}）`;
   return { a, b, note, urls };
 }
 
@@ -99,12 +101,12 @@ async function check(p, list, read) {
     const stale = W.priceTokens(`${c.priceNote}`).concat(c.priceMin, c.priceMax).filter((v) => v > 0 && !keep.has(v));
     const has = (s) => stale.some((v) => W.hasPrice(W.norm(s), v));
     const solo = String(c.soloComment || '').split(/(?<=。)/).filter((s) => !has(s)).join('');
-    const caut = (c.cautions || []).filter((s) => !has(s));
+    const caut = (c.cautions || []).filter((s) => !has(s) && !/料金が公式に載っていない/.test(s));
     need(solo.trim() || !c.soloComment, '紹介文が古い金額の文だけなので、機械では直せない');
     const warn = [];
     if (c.priceMin > 0 && (r.a > c.priceMin * 2 || r.a < c.priceMin / 2)) warn.push('金額が倍以上ちがう。公式を開いて確かめて');
     if (solo !== (c.soloComment || '')) warn.push('紹介文から古い金額の文を消す');
-    if (caut.length !== (c.cautions || []).length) warn.push('注意書きから古い金額の行を消す');
+    if (caut.length !== (c.cautions || []).length) warn.push('注意書きから、古い金額・「料金が公式に無い」の行を消す');
     if (c.priceVerified && r.b < c.priceMax) warn.push(`今ある高い時の料金（${yen(c.priceMax)}）が下がる。土日・季節の料金が抜けていないか確かめて`);
     const before = c.priceVerified ? `${yen(c.priceMin)}〜${yen(c.priceMax)}` : '料金は未確認';
     return { title: `${c.name}：料金を直す`, lines: [`${before} → **${yen(r.a)}〜${yen(r.b)}**`, r.note, `今の登録：${clean(c.priceNote, 200) || 'なし'}`], warn, slug: c.slug, apply() {
@@ -201,6 +203,7 @@ async function selftest() {
   ok((await one({ type: 'price', slug: 'a', min: [{ ...A, quote: '1,200円' }] })).ng.length === 1, '金額だけの引用を落とす');
   ok((await one({ type: 'price', slug: 'a', min: [{ ...A, yen: 1100 }] })).ng.length === 1, '引用と違う金額を落とす');
   ok((await one({ type: 'price', slug: 'a', min: [{ ...A, url: 'https://t.example.evil.com/' }] })).ng.length === 1, '公式と違うサイトを落とす');
+  ok((await one({ type: 'price', slug: 'a', min: [A], notes: [{ quote: '税別です', url: U }] })).ng.length === 1, '公式に無い但し書きを落とす');
   ok((await one({ type: 'price', slug: 'zzz', min: [A] })).ng.length === 1 && (await one(null)).ng.length === 1, '知らない施設・壊れた形を落とす');
   r = await one({ type: 'closed', slug: 'a', quote: '当キャンプ場は2026年11月で閉業しました', url: U }); ok(r.l[0].status === 'closed', '閉業');
   ok((await one({ type: 'closed', slug: 'a', quote: '冬季休業のお知らせ', url: U })).ng.length === 1, '休業は閉業にしない');
