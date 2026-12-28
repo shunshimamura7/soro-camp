@@ -180,5 +180,5 @@ async function main() {
   if (!args.includes('--write')) return;
   r.fixed.forEach(([, x]) => x.apply()); if (r.fixed.length) fs.writeFileSync(R('campgrounds.json'), fmt(list)); fs.writeFileSync(R('watch/auto.md'), md);
 }
-module.exports = { run, show };
+module.exports = { run, show, decide, models, gemini };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

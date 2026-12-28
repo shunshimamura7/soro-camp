@@ -39,6 +39,8 @@ const BOOKING = /nap-camp\.com|yadosys|chillnn|select-type|jalan|rakuten|reserva
 const PRICE_LINK = /料金|価格|利用案内|ご利用|施設案内|プラン|サイト案内|キャンプ場|price|charge|fee|plan|guide|camp|site/i;
 const ALERT = /閉鎖|閉業|閉園|廃業|営業(を)?終了|休業|臨時休|休園|休止|受付(を)?停止|料金(の)?改定|価格(の)?改定|値上げ|新料金/;
 
+/** まるごとの閉業かもしれない文（判断は auto-close.js） */
+const PERM = /閉鎖|閉業|閉園|閉場|閉館|廃業|廃止|閉店|営業(を)?終了/;
 const args = process.argv.slice(2);
 const opt = (k) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : undefined; };
 const has = (k) => args.includes(`--${k}`);
@@ -216,6 +218,7 @@ async function checkCamp(c, prev, report) {
   if (top.kind === 'ok') {
     const lines = alertLines(top.text);
     if (prev && prev.words) for (const l of lines) if (!prev.words.includes(h8(l))) report.words.push(`${c.name}（${c.prefecture}）: 「${l.slice(0, 80)}」 … ${c.officialUrl}`);
+    s.close = lines.filter((l) => PERM.test(l)).slice(0, 5).map((l) => l.slice(0, 160)); if (!s.close.length) delete s.close;
     s.words = [...new Set([...((prev && prev.words) || []), ...lines.map(h8)])].slice(-60);
   }
   return s;
