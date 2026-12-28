@@ -76,6 +76,11 @@ function gemini(key, { lite, big }) {
   }, { stat });
 }
 
+/** 今の登録の金額が全部まだ公式に載っているなら、触らない（幅の広げ方の好みで書き換えない） */
+function still(c, book) {
+  const want = W.priceTokens(c.priceNote); const have = new Set(book.pages.flatMap((p) => p.lines.map((l) => l.yen)));
+  return c.priceVerified === true && want.length > 0 && want.every((v) => have.has(v));
+}
 /** 1つの答えを検査に通す。{ ok | same | hold, again } */
 async function judge(f, x, list, read) {
   if (!x) return { hold: 'AI の答えが無い' };
@@ -113,6 +118,8 @@ function doubt(d, c) {
   if (all.some((x) => /追加|増員|以降|超え|超過|割増|割引|会員|町民|市民|村民|県民|キャンペーン|特別価格/.test(x.full))) return '追加・割引・会員などの料金を使っている';
   if (person.length && site.length && d.book.pages.some((p) => p.incl)) return 'サイト料金に人数が込みかもしれないのに、大人の料金を足している';
   if (!person.length && pages.some((p) => p.fee)) return '入場料・施設利用料を足し忘れているかもしれない';
+  if (d.book.pages.some((p) => p.solo)) return 'ソロだけの割引・無料がありそう';
+  if (d.book.pages.some((p) => p.tax)) return '税抜の表示がある';
   if (c.priceVerified && d.a < c.priceMin) return `今の登録（${c.priceMin}円〜）より安くなる。足し忘れかもしれない`;
   return null;
 }
@@ -129,7 +136,7 @@ function choose(list) {
 
 async function run(targets, list, ask, read = W.read) {
   const fixed = []; const held = []; let same = 0; const fs2 = [];
-  let i = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (i < targets.length) { const c = targets[i++]; const book = await P.collect(c, read); if (book.pages.some((p) => p.lines.some((l) => l.kind !== 'other' && l.kind !== 'day'))) fs2.push({ c, book }); else held.push([c, '公式に読める料金の行が無い（画像・PDF か、書いていない）']); } }));
+  let i = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (i < targets.length) { const c = targets[i++]; const book = await P.collect(c, read); if (still(c, book)) { same++; continue; } if (book.pages.some((p) => p.lines.some((l) => l.kind !== 'other' && l.kind !== 'day'))) fs2.push({ c, book }); else held.push([c, '公式に読める料金の行が無い（画像・PDF か、書いていない）']); } }));
   const stop = Date.now() + 40 * 60e3;
   for (const f of fs2) { if (Date.now() > stop) { held.push([f.c, '時間切れ（次の回に回す）']); continue; }
     const r = await decide(f, list, ask, read); if (r.ok) fixed.push([f.c, r.ok]); else if (r.same) same++; else held.push([f.c, r.hold]); }
@@ -162,10 +169,14 @@ async function main() {
   const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
   const m = await models(key); console.log(`モデル: 軽い ${m.lite.join(', ')} ／ 賢い ${m.big.join(', ')}`); if (m.lite.length < 2) throw new Error('軽いモデルが2つ無い');
   const ask = gemini(key, m);
+  /* --blind：今の料金を隠して当てさせる試し（書き込まない） */
+  const blind = args.includes('--blind') ? new Map(list.map((c) => [c.slug, [c.priceMin, c.priceMax]])) : null;
+  if (blind) for (const c of list) if (only.includes(c.slug)) { c.priceVerified = false; c.priceNote = ''; }
   const r = await run(only.length ? list.filter((c) => only.includes(c.slug)) : choose(list), list, ask); await W.closeBrowser(); console.log(JSON.stringify(ask.stat));
   const s = (t, a) => `## ${t}：${a.length}件\n\n${a.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${typeof x === 'string' ? x : x.lines.slice(0, 2).join(' ')}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
   const md = `# 料金の自動の直し ${today()}\n\n今のままで合っていた ${r.same}件\n\n${s('直した', r.fixed)}\n${s('直さなかった（今の表示のまま）', r.held)}`;
-  console.log(md); if (!args.includes('--write')) return;
+  console.log(md); if (blind) { for (const [c, x] of r.fixed) { const h = blind.get(c.slug); console.log(`${x.detail.a === h[0] ? '○' : '×'}${x.detail.b === h[1] ? '○' : '△'} ${c.slug} 人 ${h} AI ${x.detail.a},${x.detail.b}`); } return; }
+  if (!args.includes('--write')) return;
   r.fixed.forEach(([, x]) => x.apply()); if (r.fixed.length) fs.writeFileSync(R('campgrounds.json'), fmt(list)); fs.writeFileSync(R('watch/auto.md'), md);
 }
 module.exports = { run, show };
