@@ -17,7 +17,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +35,7 @@ jobs:
         run: node scripts/watch-official.js
       - name: 料金の直し（無料の AI。鍵が無い・止まった・検査に落ちた時は、料金を触らずに続ける）
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 60
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
