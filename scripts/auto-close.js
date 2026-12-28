@@ -63,7 +63,7 @@ async function run(list, state, pend, ask, read = W.read, now = today()) {
     const past = p && p.last && p.last < now; const r = l.length ? await judge(c, l, ask, read, now) : { no: '閉業の文がもう無い' };
     if (r.soon) {
       next[c.slug] = { first: (p && p.first) || now, last: r.soon.last, quote: r.soon.quote };
-      if (!(c.cautions || []).some((x) => /営業終了|営業を終了|閉園|閉場|閉業/.test(x))) { c.cautions = [`**公式が営業の終了を告知している**：「${r.soon.quote}」（${now} に確認 ${c.officialUrl}）`, ...(c.cautions || [])]; told.push([c, r.soon]); }
+      if (!(c.cautions || []).some((x) => /営業終了|営業を終了|閉園|閉場|閉業/.test(x))) { c.cautions = [`**公式が営業の終了を告知している**：「${r.soon.quote}」（${now.replace(/-0?(\d+)-0?(\d+)$/, '年$1月$2日')}に確認 ${c.officialUrl}）`, ...(c.cautions || [])]; told.push([c, r.soon]); }
       wait.push([c, r.no]); continue;
     }
     if (!r.yes) {
@@ -76,7 +76,9 @@ async function run(list, state, pend, ask, read = W.read, now = today()) {
     if (days(first, now) >= 6) done.push([c, r]); else wait.push([c, `閉業と判定。次の回も同じなら外す「${r.quote.slice(0, 60)}」`]);
   }
   if (done.length > MAX) return { done: [], told, wait: [...wait, ...done.map(([c]) => [c, `1回に ${done.length} 件は多すぎるので止めた`])], next: { ...pend, ...next } };
-  for (const [c, r] of done) { Object.assign(c, { status: 'closed', closedReason: 'closed_business', closedNote: `公式「${r.quote}」（${c.officialUrl}）`, season: `閉業（旧: ${c.season || '不明'}）`, lastVerified: now }); delete c.needsCoord; delete next[c.slug]; }
+  for (const [c, r] of done) { Object.assign(c, { status: 'closed', closedReason: 'closed_business', closedNote: `公式「${r.quote}」（${c.officialUrl}）`, season: `閉業（旧: ${c.season || '不明'}）`, lastVerified: now }); delete c.needsCoord; delete next[c.slug];
+    /* 閉業した施設に「使える」設備を残さない（validate-data.js の決まり） */
+    for (const k of Object.keys(c.features || {})) if (c.features[k] === true) { delete c.features[k]; delete c.features[`${k}Note`]; } }
   return { done, wait, next, told };
 }
 async function selftest() {
@@ -105,4 +107,5 @@ async function main() {
   if (r.done.length || r.told.length) fs.writeFileSync(R('campgrounds.json'), JSON.stringify(list, null, 2) + '\n');
   fs.writeFileSync(R('watch/closing.json'), JSON.stringify(r.next, null, 1) + '\n'); fs.writeFileSync(R('watch/auto-close.md'), md);
 }
+module.exports = { run };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
