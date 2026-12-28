@@ -101,12 +101,13 @@ async function check(p, list, read) {
     const stale = W.priceTokens(`${c.priceNote}`).concat(c.priceMin, c.priceMax).filter((v) => v > 0 && !keep.has(v));
     const has = (s) => stale.some((v) => W.hasPrice(W.norm(s), v));
     const solo = String(c.soloComment || '').split(/(?<=。)/).filter((s) => !has(s)).join('');
-    const caut = (c.cautions || []).filter((s) => !has(s) && !/料金が公式に載っていない/.test(s));
+    const caut = (c.cautions || []).filter((s) => !has(s) && !/料金|税込|税別|税抜/.test(s));
+    const cut = (c.cautions || []).filter((s) => !caut.includes(s));
     need(solo.trim() || !c.soloComment, '紹介文が古い金額の文だけなので、機械では直せない');
     const warn = [];
     if (c.priceMin > 0 && (r.a > c.priceMin * 2 || r.a < c.priceMin / 2)) warn.push('金額が倍以上ちがう。公式を開いて確かめて');
     if (solo !== (c.soloComment || '')) warn.push('紹介文から古い金額の文を消す');
-    if (caut.length !== (c.cautions || []).length) warn.push('注意書きから、古い金額・「料金が公式に無い」の行を消す');
+    if (cut.length) warn.push(`注意書きから料金の行を消す：${cut.map((s) => `「${clean(s, 80)}」`).join('')}`);
     if (c.priceVerified && r.b < c.priceMax) warn.push(`今ある高い時の料金（${yen(c.priceMax)}）が下がる。土日・季節の料金が抜けていないか確かめて`);
     const before = c.priceVerified ? `${yen(c.priceMin)}〜${yen(c.priceMax)}` : '料金は未確認';
     return { title: `${c.name}：料金を直す`, lines: [`${before} → **${yen(r.a)}〜${yen(r.b)}**`, r.note, `今の登録：${clean(c.priceNote, 200) || 'なし'}`], warn, slug: c.slug, apply() {
