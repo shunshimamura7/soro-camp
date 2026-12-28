@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const W = require('./watch-official.js');
-const { models, gemini } = require('./auto-price.js');
+const { models, gemini, health } = require('./auto-price.js');
 const R = (f) => path.join(__dirname, '..', 'data', f);
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const flat = (s) => W.norm(s).replace(/\s+/g, '');
@@ -99,14 +99,14 @@ async function selftest() {
 }
 async function main() {
   const args = process.argv.slice(2); await selftest(); if (args.includes('--selftest')) return;
-  const key = process.env.GEMINI_API_KEY; if (!key) { console.log('GEMINI_API_KEY が無いので休み'); return; }
+  const key = process.env.GEMINI_API_KEY; if (!key) { throw new Error('GEMINI_API_KEY が無い'); }
   const json = (f, d) => (fs.existsSync(R(f)) ? JSON.parse(fs.readFileSync(R(f), 'utf8')) : d); const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
   const list = json('campgrounds.json'); const m = await models(key); const ask = gemini(key, m);
   const r = await run(only.length ? list.filter((c) => only.includes(c.slug)) : list, json('watch/state.json', {}), json('watch/closing.json', {}), ask); await W.closeBrowser();
   const md = `# 閉業の自動の判定 ${today()}\n\n## 一覧から外した：${r.done.length}件\n\n${r.done.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.quote}`).join('\n') || 'なし'}\n\n## 終了の予告を注意書きに足した：${r.told.length}件\n\n${r.told.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.last} 「${x.quote}」`).join('\n') || 'なし'}\n\n## 外さなかった：${r.wait.length}件\n\n${r.wait.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
-  console.log(JSON.stringify(ask.stat)); console.log(md); if (!args.includes('--write')) return;
+  console.log(JSON.stringify(ask.stat)); console.log(md); if (!args.includes('--write')) return; { const none = r.wait.filter(([, x]) => /AI の答えが無い/.test(x)).length; health('close', none < 8, `答え無し ${none}件`); }
   if (r.done.length || r.told.length) fs.writeFileSync(R('campgrounds.json'), JSON.stringify(list, null, 2) + '\n');
   fs.writeFileSync(R('watch/closing.json'), JSON.stringify(r.next, null, 1) + '\n'); fs.writeFileSync(R('watch/auto-close.md'), md);
 }
 module.exports = { run };
-if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e.message); if (process.argv.includes('--write')) health('close', false, e.message); process.exit(1); });

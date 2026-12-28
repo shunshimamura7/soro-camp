@@ -7,7 +7,7 @@
  * 1. 見る施設を選ぶ（料金が変わったかも＋機械で見張れない施設を週ごとに回す）
  * 2. price-book.js が公式の料金の行を番号つきで集める
  * 3. 別々の2モデル（無料枠が1日500回の Flash Lite）に、1施設ずつ番号で選ばせる。検査で落ちたら理由を付けて1回だけやり直させる
- * 4. muse-intake.js の検査（公式に今ある・見落としが無い）を2回とも通り、金額が一致した時だけ直す。割れたら賢いモデル（1日20回）に聞き、どちらかと一致したらそれにする
+ * 4. muse-intake.js の検査（公式に今ある・見落としが無い）を通り、系統の違う3つ目も同じ金額を答えた時だけ直す（3つ全部の一致）
  * 5. 少しでも怪しい物は直さず、data/watch/held.md に理由を書く（画面は今のまま）
  *
  *   node scripts/auto-price.js --selftest ／ [--only=slug,slug] [--write]
@@ -19,7 +19,7 @@ const P = require('./price-book.js');
 const { check, Ng } = require('./muse-intake.js');
 const R = (f) => path.join(__dirname, '..', 'data', f);
 const API = 'https://generativelanguage.googleapis.com/v1beta';
-const PER_WEEK = 60; const TIE_CALLS = 15;
+const PER_WEEK = 60; const TIE_CALLS = 40;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 /** 自動で出してよい注意（古い文を片付けるだけ）。ほかの注意が1つでも付いたら出さない */
@@ -51,22 +51,26 @@ async function models(key) {
   if (!r.ok) throw new Error(`鍵が使えない（${r.status}）`);
   const ver = (n) => Number((n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1] || 0);
   const all = ((await r.json()).models || []).filter((m) => (m.supportedGenerationMethods || []).includes('generateContent')).map((m) => m.name.replace('models/', '')).sort((a, b) => ver(b) - ver(a));
-  return { lite: all.filter((n) => /^gemini-[\d.]+-flash-lite$/.test(n)), big: all.filter((n) => /^gemini-[\d.]+-flash$/.test(n)) };
+  /* 名前の付け方が変わっても動くように、合う物が2つ無ければ条件をゆるめる。文章を書けない種類（画像・音声など）は外す */
+  const text = all.filter((n) => !/image|tts|live|audio|embed|vision|robot|computer|transcribe|translate|video|lyria|imagen|veo|preview-\d\d-\d\d.*tts/i.test(n));
+  let lite = text.filter((n) => /^gemini-[\d.]+-flash-lite$/.test(n)); if (lite.length < 2) lite = [...new Set([...lite, ...text.filter((n) => /lite|mini|nano|small/i.test(n)), ...text.filter((n) => /flash/i.test(n))])];
+  const big = text.filter((n) => /^gemini-[\d.]+-flash$/.test(n)); const open = text.filter((n) => /^gemma-/.test(n)).sort((x, y) => Number((y.match(/(\d+)b/) || [])[1] || 0) - Number((x.match(/(\d+)b/) || [])[1] || 0));
+  return { lite, big, third: [...open.slice(0, 2), ...big] };
 }
-/** kind: 0・1 は別々の軽いモデル、2 は割れた時の賢いモデル。だめなら null */
-function gemini(key, { lite, big }) {
+/** kind: 0・1 は別々の軽いモデル、2 は最後の確認をする3つ目（系統の違う Gemma、だめなら賢い Flash）。だめなら null */
+function gemini(key, { lite, big, third = big }) {
   const bad = new Map(); const rest = new Map(); /* 混雑で4回続けて失敗したら10分休ませて、また使う */ const last = new Map(); let ties = 0; let waits = 0; const stat = {};
   return Object.assign(async (text, kind) => {
     if (kind === 2 && ties++ >= TIE_CALLS) return null;
     for (let t = 0; t < (kind === 2 ? 3 : 4); t++) {
-      const pool = kind === 2 ? big : lite; for (const m of pool) if ((bad.get(m) || 0) >= 4 && (bad.get(m) || 0) < 100) { if (!rest.has(m)) rest.set(m, Date.now() + 600e3); else if (Date.now() > rest.get(m)) { bad.set(m, 2); rest.delete(m); } }
+      const pool = kind === 2 ? third : lite; for (const m of pool) if ((bad.get(m) || 0) >= 4 && (bad.get(m) || 0) < 100) { if (!rest.has(m)) rest.set(m, Date.now() + 600e3); else if (Date.now() > rest.get(m)) { bad.set(m, 2); rest.delete(m); } }
       let live = pool.filter((m) => (bad.get(m) || 0) < 4);
       if (kind !== 2 && live.length < 2) { const w = pool.filter((m) => rest.has(m)).map((m) => rest.get(m)).sort()[0]; if (w && t === 0 && waits < 3) { waits++; await sleep(Math.max(0, w - Date.now()) + 500); t = -1; continue; } } if (!live.length || (kind === 1 && live.length < 2)) return null;
       const m = live[kind === 1 ? 1 : 0];
-      const wait = (last.get(m) || 0) + (kind === 2 ? 13000 : 4600) - Date.now(); if (wait > 0) await sleep(wait); last.set(m, Date.now());
+      const wait = (last.get(m) || 0) + (kind !== 2 ? 4600 : /^gemma/.test(m) ? 40000 : 13000) - Date.now(); if (wait > 0) await sleep(wait); last.set(m, Date.now());
       const note = (x) => { stat[`${m} ${x}`] = (stat[`${m} ${x}`] || 0) + 1; };
       try {
-        const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(60000) });
+        const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(kind === 2 ? 150000 : 60000) });
         note(r.status);
         if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 100 : 1)); await sleep(r.status === 429 ? 30000 : 8000); continue; }
         bad.set(m, 0);
@@ -104,15 +108,21 @@ async function answer(f, kind, list, ask, read) {
 const sig = (r) => (r.same ? 'same' : r.ok ? r.ok.lines[0] : null);
 async function decide(f, list, ask, read) {
   const [a, b] = await Promise.all([answer(f, 0, list, ask, read), answer(f, 1, list, ask, read)]);
-  let r = sig(a) && sig(a) === sig(b) ? a : null;
-  if (!r && (sig(a) || sig(b))) { const c = await answer(f, 2, list, ask, read); r = sig(c) ? [a, b].find((x) => sig(x) === sig(c)) : null; }
-  if (!r) return { hold: sig(a) && sig(b) ? '答えが割れた' : `${a.hold || b.hold}` };
-  if (r.same) return r;
+  if (!sig(a) || sig(a) !== sig(b)) return { hold: sig(a) && sig(b) ? '答えが割れた' : `${a.hold || b.hold}` };
+  const r = a; if (r.same) return r;
   const bad = r.ok.warn.find((w) => !SAFE_WARN.test(w));
   const why = bad || doubt(r.ok.detail, f.c);
-  return why ? { hold: `${r.ok.lines[0].replace(/\*/g, '')} … ${why}` } : r;
+  if (why) return { hold: `${r.ok.lines[0].replace(/\*/g, '')} … ${why}` };
+  /* 人が見ない前提なので、最後に系統の違う3つ目にも別に答えさせ、同じ金額の時だけ出す（12-29 しゅん「なんもしない」） */
+  const c = await answer(f, 2, list, ask, read); if (sig(c) !== sig(a)) return { hold: /AI の答えが無い/.test(c.hold || '') ? '3つ目の AI の答えが無い' : `3つ目の AI と合わない（${r.ok.lines[0].replace(/\*/g, '')}）` };
+  return r;
 }
 
+/** AI が働いたかを data/watch/health.json に残す。heartbeat.yml が見て、だめなら次の日にやり直す */
+function health(step, ok, note) {
+  const f = R('watch/health.json'); const h = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; const p = h[step] || {};
+  h[step] = { at: new Date().toISOString().slice(0, 16) + 'Z', ok, fails: ok ? 0 : (p.fails || 0) + 1, lastOk: ok ? today() : p.lastOk || null, note: String(note || '').slice(0, 120) }; fs.writeFileSync(f, JSON.stringify(h, null, 1) + '\n');
+}
 /** 2つの AI が同じ勘違いをしやすい所を、機械で止める（12-28 の試しで、5名込みのサイトに「追加の大人」を足した） */
 function doubt(d, c) {
   const all = [...d.min, ...d.max]; const pages = d.book.pages.filter((p) => all.some((x) => x.url === p.url));
@@ -156,7 +166,7 @@ async function selftest() {
   const read = async (u) => (/t\.example/.test(u) ? { kind: 'ok', text: T, html: '<title>テスト</title>', url: u } : { kind: 'error', why: 'x' });
   const camp = (o) => ({ id: 'a', slug: 'a', name: '甲', status: 'active', address: 'x', officialUrl: U, source: [U], priceMin: 2500, priceMax: 4500, priceNote: '「大人 500円」', priceVerified: true, soloComment: '川の横。', cautions: [], season: '通年', ...o });
   const L = (await P.collect(camp(), read)).pages[0].lines; const id = (y) => L.find((l) => l.yen === y).id;
-  const A = { slug: 'a', min: [id(1000), id(2000)], max: [id(1000), id(4000)], skip: [] }; const go = async (x, y, c = camp(), z = null) => { const r = await run([c], [c], async (q, k) => JSON.stringify([[x, y, z][k]]), read); r.fixed.forEach(([, q]) => q.apply()); return { ...r, c }; };
+  const A = { slug: 'a', min: [id(1000), id(2000)], max: [id(1000), id(4000)], skip: [] }; const go = async (x, y, c = camp(), z = x) => { const r = await run([c], [c], async (q, k) => JSON.stringify([[x, y, z][k]]), read); r.fixed.forEach(([, q]) => q.apply()); return { ...r, c }; };
   let r = await go(A, A); ok(r.fixed.length === 1 && r.c.priceMin === 3000 && r.c.priceMax === 5000, `一致したら直す ${JSON.stringify(r.held.map((h) => h[1]))}`);
   ok((await go(A, { ...A, max: A.min })).fixed.length === 0, '一致しなければ直さない');
   ok((await go({ ...A, min: A.max }, { ...A, min: A.max })).fixed.length === 0, '2回とも同じ見落としでも、機械が止める');
@@ -166,14 +176,14 @@ async function selftest() {
   { const T2 = '区分 日帰り 宿泊 大人 1人 500円 1,000円 テント 1張 500円 1,000円'; const rd = async (u) => ({ kind: 'ok', text: T2, html: '<title>表</title>', url: u }); const c = camp({ priceVerified: false, priceNote: '', priceMin: 0, priceMax: 0 }); const l = (await P.collect(c, rd)).pages[0].lines; const a = { slug: 'a', min: [l[0].id, l[2].id], max: [l[1].id, l[3].id], skip: [] };
     const q = await run([c], [c], async () => JSON.stringify([a]), rd); ok(q.fixed.length === 0, `日帰りと宿泊の表では自動で出さない ${JSON.stringify(q.held.map((h) => h[1]))}`); }
   ok((await go({ slug: 'a', unsure: '不明' }, A)).fixed.length === 0, '決められない時は出さない');
-  ok((await go(A, { ...A, max: A.min, skip: [{ id: id(4000), why: '見間違い' }] }, camp(), A)).fixed.length === 1, '割れたら3つ目と一致した方');
-  ok((await go(A, { ...A, max: A.min, skip: [{ id: id(4000), why: '見間違い' }] })).fixed.length === 0, '割れて3つ目も無ければ出さない');
+  ok((await go(A, A, camp(), { ...A, max: A.min, skip: [{ id: id(4000), why: '見間違い' }] })).fixed.length === 0, '3つ目と合わなければ出さない');
+  ok((await go(A, A, camp(), null)).fixed.length === 0, '3つ目が答えなければ出さない');
   r = await run([camp()], [camp()], async (q, k) => (k ? null : 'こわれた'), read); ok(r.fixed.length === 0 && r.held.length === 1, 'AI が壊れていても止まらない');
   console.log('auto-price selftest OK');
 }
 async function main() {
   const args = process.argv.slice(2); await selftest(); if (args.includes('--selftest')) return;
-  const key = process.env.GEMINI_API_KEY; if (!key) { console.log('GEMINI_API_KEY が無いので、自動の直しは休み'); return; }
+  const key = process.env.GEMINI_API_KEY; if (!key) { throw new Error('GEMINI_API_KEY が無い'); }
   const raw = fs.readFileSync(R('campgrounds.json'), 'utf8'); const list = JSON.parse(raw); const fmt = (a) => JSON.stringify(a, null, 2) + '\n'; if (fmt(list) !== raw) throw new Error('campgrounds.json の書式が想定と違う');
   const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
   const m = await models(key); console.log(`モデル: 軽い ${m.lite.join(', ')} ／ 賢い ${m.big.join(', ')}`); if (m.lite.length < 2) throw new Error('軽いモデルが2つ無い');
@@ -185,9 +195,9 @@ async function main() {
   const s = (t, a) => `## ${t}：${a.length}件\n\n${a.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${typeof x === 'string' ? x : x.lines.slice(0, 2).join(' ')}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
   const md = `# 料金の自動の直し ${today()}\n\n今のままで合っていた ${r.same}件\n\n${s('直した', r.fixed)}\n${s('直さなかった（今の表示のまま）', r.held)}`;
   console.log(md); if (blind) { for (const [c, x] of r.fixed) { const h = blind.get(c.slug); console.log(`${x.detail.a === h[0] ? '○' : '×'}${x.detail.b === h[1] ? '○' : '△'} ${c.slug} 人 ${h} AI ${x.detail.a},${x.detail.b}`); } return; }
-  if (!args.includes('--write')) return;
+  if (!args.includes('--write')) return; const none = r.held.filter(([, x]) => /AI の答えが無い|時間切れ/.test(x)).length; health('price', none < 8, `答え無し ${none}件`);
   r.fixed.forEach(([, x]) => x.apply()); if (r.fixed.length) fs.writeFileSync(R('campgrounds.json'), fmt(list)); fs.writeFileSync(R('watch/auto.md'), md);
   fs.writeFileSync(R('watch/price-retry.json'), JSON.stringify(r.held.filter(([, x]) => /AI の答えが無い|時間切れ/.test(x)).map(([c]) => c.slug), null, 1) + '\n');
 }
-module.exports = { run, show, decide, models, gemini };
-if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+module.exports = { run, show, decide, models, gemini, health };
+if (require.main === module) main().catch((e) => { console.error(e.message); if (process.argv.includes('--write')) health('price', false, e.message); process.exit(1); });

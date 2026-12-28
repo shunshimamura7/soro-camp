@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const W = require('./watch-official.js');
 const P = require('./price-book.js');
-const { decide, models, gemini } = require('./auto-price.js');
+const { decide, models, gemini, health } = require('./auto-price.js');
 const R = (f) => path.join(__dirname, '..', 'data', f);
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -191,7 +191,7 @@ async function selftest() {
   console.log('auto-new selftest OK');
 }
 async function main() {
-  const args = process.argv.slice(2); await selftest(); if (args.includes('--selftest')) return; const key = process.env.GEMINI_API_KEY; if (!key) { console.log('GEMINI_API_KEY が無いので休み'); return; }
+  const args = process.argv.slice(2); await selftest(); if (args.includes('--selftest')) return; const key = process.env.GEMINI_API_KEY; if (!key) { throw new Error('GEMINI_API_KEY が無い'); }
   const json = (f, d) => (fs.existsSync(R(f)) ? JSON.parse(fs.readFileSync(R(f), 'utf8')) : d); const list = json('campgrounds.json'); const m = await models(key); const ask = gemini(key, m); const find = finder(key, m, ask); const deps = { ask, find, read: W.read };
   const test = (args.find((a) => a.startsWith('--test=')) || '').slice(7);
   if (test) { /* 台帳の答えと比べる試し。載っている施設は一覧から抜いてから判定させる（書き込まない） */
@@ -201,8 +201,8 @@ async function main() {
   const tried = json('watch/new-tried.json', {}); const c = await candidates(json('watch/log.json', []), tried, W.read); const add = []; const no = [];
   for (const x of c) { const r = x.skip ? { no: x.skip, retry: x.retry } : await consider(x, list, deps); tried[x.src] = { at: today(), n: ((tried[x.src] || {}).n || 0) + 1, r: r.add ? `載せた ${r.add.slug}` : r.no, ...(r.retry ? { retry: true } : {}) }; if (r.add) { list.push(r.add); add.push([x, r]); } else no.push([x, r]); }
   await W.closeBrowser(); const md = `# 新しい施設の自動の追加 ${today()}\n\n## 載せた：${add.length}件\n\n${add.map(([x, r]) => `- ${x.name}（${r.add.prefecture}）：${r.price} … ${r.add.officialUrl}`).join('\n') || 'なし'}\n\n## 載せなかった：${no.length}件\n\n${no.map(([x, r]) => `- ${x.name || x.src}：${r.no}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
-  console.log(JSON.stringify(ask.stat), JSON.stringify(find.stat)); console.log(md); if (!args.includes('--write')) return;
+  console.log(JSON.stringify(ask.stat), JSON.stringify(find.stat)); console.log(md); if (!args.includes('--write')) return; { const none = no.filter(([, x]) => /AI の答えが無い/.test(x.no)).length; health('new', none < 8, `答え無し ${none}件`); }
   if (add.length) fs.writeFileSync(R('campgrounds.json'), JSON.stringify(list, null, 2) + '\n'); fs.writeFileSync(R('watch/new-tried.json'), JSON.stringify(tried, null, 1) + '\n'); fs.writeFileSync(R('watch/auto-new.md'), md);
 }
 module.exports = { consider, addr, hasAddr };
-if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e.message); if (process.argv.includes('--write')) health('new', false, e.message); process.exit(1); });
