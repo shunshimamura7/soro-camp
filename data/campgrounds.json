@@ -21923,9 +21923,9 @@
     "type": "campground",
     "lat": 35.33039,
     "lng": 138.616597,
-    "priceMin": 2500,
-    "priceMax": 3400,
-    "priceNote": "区画+人数（基本料金＋大人1名）。公式「完全フリーサイト【スタンダードプラン】テント泊 基本料金＝1,500円／日 ※車1台含む 大人（高校生以上）＝1,000円／日」→2,500円、「【ゆっくりプラン】基本料金＝2,000円／日 … 大人＝1,400円／日」→3,400円。富士見サイト（「¥4,500円～」）は課金単位不明のため含めない。税込/税別の記載なし",
+    "priceMin": 5500,
+    "priceMax": 11000,
+    "priceNote": "公式 「完全フリーサイト【ゆっくりプラン】テント泊 基本料金= 3,300円」、「/日 ※車1台含む 大人(高校生以上)= 2,200円」、「富士見サイト【ゆっくりプラン】17:00 チェックアウト 基本料金= 8,800円」。ソロ1名の合計は 完全フリーサイト【ゆっくりプラン】テント泊 基本料金 3,300円＋日 ※車1台含む 大人(高校生以上) 2,200円＝5,500円、高い時は 富士見サイト【ゆっくりプラン】17:00 チェックアウト 基本料金 8,800円＋日 ※車1台含む 大人(高校生以上) 2,200円＝11,000円。但し書き 「※消費税別途※シーズンにより料金が変動します(~2倍)」（http://fwa.kp-hd.com/）",
     "features": {
       "reservation": "要",
       "pet": true,
@@ -21940,18 +21940,16 @@
     },
     "scoresVerified": false,
     "season": "要確認（公式に営業期間の記載を確認できていない）",
-    "soloComment": "富士山麓・上井出のアウトドアパーク。完全フリーサイトは基本料金1,500円＋大人1,000円で、**ソロなら1泊2,500円**（チェックアウトが遅いゆっくりプランは3,400円）。公式は「一人でも、カップルでも」と案内している。",
+    "soloComment": "富士山麓・上井出のアウトドアパーク。公式は「一人でも、カップルでも」と案内している。",
     "tel": null,
     "telNote": null,
-    "lastVerified": "2026-11-05",
+    "lastVerified": "2026-12-28",
     "priceVerified": true,
     "officialUrl": "http://fwa.kp-hd.com/",
     "reservationUrl": null,
     "cautions": [
       "**車両の乗り入れ不可**。荷物は運んで入る",
-      "AC電源なし",
-      "富士見サイトは料金の数え方が公式で読み切れないので、この料金幅に入れていない",
-      "税込・税別の表記が公式に無い。予約時に確認する"
+      "AC電源なし"
     ],
     "source": [
       "http://fwa.kp-hd.com/"
@@ -22439,8 +22437,8 @@
     "lat": 34.6820027,
     "lng": 137.5868035,
     "priceMin": 3080,
-    "priceMax": 4880,
-    "priceNote": "区画+人数（フリーサイト＋施設利用料）。公式「表示料金は全て税込み」「施設利用料 … 一般 880」＋「フリーサイト 2,200 3,300 4,000」→1名1泊 3,080〜4,880円",
+    "priceMax": 11880,
+    "priceNote": "公式 「土日祝・各前日 ハイシーズン(GW・11月の土日祝前日) フリーサイト 2,200」、「一般 880」、「オートサイト [3列目] 11,000」。ソロ1名の合計は 土日祝・各前日 ハイシーズン(GW・11月の土日祝前日) フリーサイト 2,200円＋施設利用料(一般) 880円＝3,080円、高い時は オートサイト 3列目 11,000円＋施設利用料(一般) 880円＝11,880円。但し書き 「表示料金は全て税込み・円表記です。」（https://hamanako-p-v.com/camp/）",
     "features": {
       "reservation": "要",
       "shower": true,
@@ -22457,10 +22455,10 @@
     },
     "scoresVerified": false,
     "season": "要確認（公式に営業期間の記載を確認できていない）",
-    "soloComment": "浜名湖西岸・新居の公園内キャンプパーク。フリーサイト2,200円（土日祝3,300円）＋施設利用料880円で、**ソロは1泊3,080〜4,880円**（税込）。コインシャワーと温水洗浄便座のトイレがあり、薪も買える。",
+    "soloComment": "浜名湖西岸・新居の公園内キャンプパーク。コインシャワーと温水洗浄便座のトイレがあり、薪も買える。",
     "tel": null,
     "telNote": null,
-    "lastVerified": "2026-11-05",
+    "lastVerified": "2026-12-28",
     "priceVerified": true,
     "officialUrl": "https://hamanako-p-v.com/camp/",
     "reservationUrl": null,
@@ -23252,9 +23250,9 @@
     "type": "campground",
     "lat": 35.4922066,
     "lng": 138.6033655,
-    "priceMin": 0,
-    "priceMax": 0,
-    "priceNote": "料金が公式に載っていない。公式は料金と予約をなっぷに案内している。",
+    "priceMin": 3000,
+    "priceMax": 12000,
+    "priceNote": "公式 「オフシーズン ¥3,000」、「ハイシーズン ¥12,000」。ソロ1名の合計は ハーバルオートサイト オフシーズン 3,000円、高い時は 富士ビューサイト ハイシーズン 12,000円（https://backyard-camp.com/campingfield/herbal-autosite/ https://backyard-camp.com/campingfield/fujiview-private-site/）",
     "features": {
       "reservation": "要",
       "reservationNote": "公式が案内する予約先: https://www.nap-camp.com/yamanashi/14396"
@@ -23271,18 +23269,18 @@
     "soloComment": "精進湖畔のキャンプ場（精進マウントホテルの裏手）。",
     "tel": null,
     "telNote": null,
-    "lastVerified": "2026-11-05",
-    "priceVerified": false,
-    "needsPrice": true,
+    "lastVerified": "2026-12-28",
+    "priceVerified": true,
     "officialUrl": "https://backyard-camp.com/",
     "reservationUrl": "https://www.nap-camp.com/yamanashi/14396",
     "cautions": [
-      "**料金が公式に載っていない。**公式は料金・予約をなっぷに案内している。予約時になっぷで確認する",
       "強風・豪雨で臨時に閉鎖することがある（公式のお知らせで確認）"
     ],
     "source": [
       "https://backyard-camp.com/",
-      "https://www.nap-camp.com/yamanashi/14396"
+      "https://www.nap-camp.com/yamanashi/14396",
+      "https://backyard-camp.com/campingfield/herbal-autosite/",
+      "https://backyard-camp.com/campingfield/fujiview-private-site/"
     ],
     "coordNote": "Googleマップの施設ピン（検索「Back Yard Camp 富士河口湖町」→「Back Yard Camp」〒401-0336 山梨県南都留郡富士河口湖町精進３０１、2026-12-18取得）。施設名と市区町村が一致",
     "coordsGsiChecked": true
