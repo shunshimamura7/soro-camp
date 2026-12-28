@@ -55,18 +55,20 @@ async function models(key) {
 }
 /** kind: 0・1 は別々の軽いモデル、2 は割れた時の賢いモデル。だめなら null */
 function gemini(key, { lite, big }) {
-  const bad = new Map(); const last = new Map(); let ties = 0; const stat = {};
+  const bad = new Map(); const rest = new Map(); /* 混雑で4回続けて失敗したら10分休ませて、また使う */ const last = new Map(); let ties = 0; let waits = 0; const stat = {};
   return Object.assign(async (text, kind) => {
     if (kind === 2 && ties++ >= TIE_CALLS) return null;
     for (let t = 0; t < (kind === 2 ? 3 : 4); t++) {
-      const live = (kind === 2 ? big : lite).filter((m) => (bad.get(m) || 0) < 4); if (!live.length || (kind === 1 && live.length < 2)) return null;
+      const pool = kind === 2 ? big : lite; for (const m of pool) if ((bad.get(m) || 0) >= 4 && (bad.get(m) || 0) < 100) { if (!rest.has(m)) rest.set(m, Date.now() + 600e3); else if (Date.now() > rest.get(m)) { bad.set(m, 2); rest.delete(m); } }
+      let live = pool.filter((m) => (bad.get(m) || 0) < 4);
+      if (kind !== 2 && live.length < 2) { const w = pool.filter((m) => rest.has(m)).map((m) => rest.get(m)).sort()[0]; if (w && t === 0 && waits < 3) { waits++; await sleep(Math.max(0, w - Date.now()) + 500); t = -1; continue; } } if (!live.length || (kind === 1 && live.length < 2)) return null;
       const m = live[kind === 1 ? 1 : 0];
       const wait = (last.get(m) || 0) + (kind === 2 ? 13000 : 4600) - Date.now(); if (wait > 0) await sleep(wait); last.set(m, Date.now());
       const note = (x) => { stat[`${m} ${x}`] = (stat[`${m} ${x}`] || 0) + 1; };
       try {
         const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(60000) });
         note(r.status);
-        if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 4 : 1)); await sleep(r.status === 429 ? 30000 : 8000); continue; }
+        if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 100 : 1)); await sleep(r.status === 429 ? 30000 : 8000); continue; }
         bad.set(m, 0);
         const j = await r.json(); const out = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
         if (out) return out; note('空');

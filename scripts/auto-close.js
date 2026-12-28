@@ -7,6 +7,7 @@
  *   1. 公式に閉業・閉鎖の文が今もある
  *   2. 別々の2モデルが「施設まるごと・恒久的・もう終わった」で一致する
  *   3. 6日以上あけた次の回にも同じ判定になる（1回目は data/watch/closing.json に控えるだけ）
+ *   予告（これから閉まる）は外さず、公式の文を注意書きに足して控える。最後の営業日を過ぎたら外す（公式サイトが先に消えていても、控えで外す）
  *   4. 1回に外すのは3件まで（それより多い時はこちらの故障とみなして1件も外さない）
  *   node scripts/auto-close.js --selftest ／ [--only=slug] [--write]
  */
@@ -46,24 +47,37 @@ async function judge(c, lines, ask, read, now) {
   }
   const text = `${t.slice(0, 500)}\n…\n${cut.slice(0, 4).join('\n…\n')}`; const q = prompt(c, text, now);
   const a = parse(await ask(q, 0)); const b = parse(await ask(q, 1)); if (!a || !b) return { no: 'AI の答えが無い' };
-  for (const x of [a, b]) {
-    if (!(x.whole === true && x.permanent === true)) return { no: '施設まるごとの閉業ではない' };
-    if (x.ended !== true || (x.last && x.last >= now)) return { no: `閉業の予告（最後の営業日 ${x.last || '不明'}）。終わってから外す` };
-    if (!x.quote || !flat(text).includes(flat(x.quote)) || flat(x.quote).length < 6) return { no: '引用が公式に無い' };
+  const real = (x) => x.quote && flat(x.quote).length >= 6 && flat(x.quote).length <= 200 && flat(text).includes(flat(x.quote)); const q1 = String(a.quote || '').replace(/[<>`「」*]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+  for (const x of [a, b]) if (!(x.whole === true && x.permanent === true)) return { no: '施設まるごとの閉業ではない' };
+  if (![a, b].every(real)) return { no: '引用が公式に無い' };
+  if ([a, b].some((x) => x.ended !== true || (x.last && x.last >= now))) {
+    const d = [a.last, b.last].filter((x) => /^20\d\d-\d\d-\d\d$/.test(x || '')).sort(); const last = d.length === 2 ? d[1] : null;
+    return { no: `閉業の予告（最後の営業日 ${last || '不明'}）。終わってから外す`, soon: last && last >= now ? { last, quote: q1 } : null };
   }
-  return { yes: true, quote: String(a.quote).replace(/[<>`]/g, '').slice(0, 160), last: a.last || b.last || null };
+  return { yes: true, quote: q1 };
 }
 async function run(list, state, pend, ask, read = W.read, now = today()) {
-  const done = []; const wait = []; const next = {};
+  const done = []; const wait = []; const next = {}; const told = [];
   for (const c of list.filter((x) => x.status === 'active' && x.officialUrl)) {
-    const l = ((state.camps || {})[c.slug] || {}).close; if (!l || !l.length) continue;
-    const r = await judge(c, l, ask, read, now); if (!r.yes) { wait.push([c, r.no]); continue; }
-    const first = (pend[c.slug] || {}).first || now; next[c.slug] = { first, quote: r.quote };
+    const l = ((state.camps || {})[c.slug] || {}).close || []; const p = pend[c.slug]; if (!l.length && !p) continue;
+    const past = p && p.last && p.last < now; const r = l.length ? await judge(c, l, ask, read, now) : { no: '閉業の文がもう無い' };
+    if (r.soon) {
+      next[c.slug] = { first: (p && p.first) || now, last: r.soon.last, quote: r.soon.quote };
+      if (!(c.cautions || []).some((x) => /営業終了|営業を終了|閉園|閉場|閉業/.test(x))) { c.cautions = [`**公式が営業の終了を告知している**：「${r.soon.quote}」（${now} に確認 ${c.officialUrl}）`, ...(c.cautions || [])]; told.push([c, r.soon]); }
+      wait.push([c, r.no]); continue;
+    }
+    if (!r.yes) {
+      if (past && days(p.first, now) >= 6) { /* 予告の日を過ぎた。公式が読めない・文が消えた時も、控えた予告で外す。ただし営業を続けると読める文に変わっていたら外さない */
+        if (/読めない|もう無い/.test(r.no) && (await read(c.officialUrl)).kind !== 'ok') { done.push([c, { quote: p.quote }]); continue; }
+      }
+      if (p && p.last && /読めない|AI の答えが無い/.test(r.no)) next[c.slug] = p; wait.push([c, r.no]); continue;
+    }
+    const first = (p && p.first) || now; next[c.slug] = { ...(p || {}), first, quote: r.quote };
     if (days(first, now) >= 6) done.push([c, r]); else wait.push([c, `閉業と判定。次の回も同じなら外す「${r.quote.slice(0, 60)}」`]);
   }
-  if (done.length > MAX) return { done: [], wait: [...wait, ...done.map(([c]) => [c, `1回に ${done.length} 件は多すぎるので止めた`])], next };
+  if (done.length > MAX) return { done: [], told, wait: [...wait, ...done.map(([c]) => [c, `1回に ${done.length} 件は多すぎるので止めた`])], next: { ...pend, ...next } };
   for (const [c, r] of done) { Object.assign(c, { status: 'closed', closedReason: 'closed_business', closedNote: `公式「${r.quote}」（${c.officialUrl}）`, season: `閉業（旧: ${c.season || '不明'}）`, lastVerified: now }); delete c.needsCoord; delete next[c.slug]; }
-  return { done, wait, next };
+  return { done, wait, next, told };
 }
 async function selftest() {
   const ok = (c, m) => { if (!c) { console.error(`selftest 失敗: ${m}`); process.exit(1); } };
@@ -73,6 +87,10 @@ async function selftest() {
   let c = camp(); let r = await run([c], st, {}, ask(Y), read, N); ok(c.status === 'active' && r.next.a.first === N, '1回目は控えるだけ');
   c = camp(); r = await run([c], st, { a: { first: '2026-12-23' } }, ask(Y), read, N); ok(c.status === 'closed' && !r.next.a, '2回目で外す');
   for (const [x, m] of [[{ ...Y, whole: false }, '一部の話'], [{ ...Y, permanent: false }, '一時的'], [{ ...Y, last: '2027-01-10' }, '予告'], [{ ...Y, quote: '無い文をつくった' }, '無い引用']]) { c = camp(); await run([c], st, { a: { first: '2026-12-01' } }, ask(Y, x), read, N); ok(c.status === 'active', m); }
+  c = camp(); r = await run([c], st, {}, ask({ ...Y, ended: false, last: '2027-01-10' }), read, N); ok(c.status === 'active' && /営業の終了/.test(c.cautions[0]) && r.next.a.last === '2027-01-10', '予告は注意書きに足して控える');
+  c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-13'); ok(c.status === 'closed', '予告の日を過ぎて公式が消えたら外す');
+  c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), read, '2027-01-13'); ok(c.status === 'active', '公式が残って文だけ消えたら外さない');
+  c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-06'); ok(c.status === 'active', '予告の日より前は外さない');
   const many = ['a', 'b', 'c', 'd'].map((s) => ({ ...camp(), slug: s })); await run(many, { camps: Object.fromEntries(many.map((x) => [x.slug, { close: [L] }])) }, Object.fromEntries(many.map((x) => [x.slug, { first: '2026-12-01' }])), ask(Y), read, N); ok(many.every((x) => x.status === 'active'), '多すぎる時は止める');
   console.log('auto-close selftest OK');
 }
@@ -82,9 +100,9 @@ async function main() {
   const json = (f, d) => (fs.existsSync(R(f)) ? JSON.parse(fs.readFileSync(R(f), 'utf8')) : d); const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
   const list = json('campgrounds.json'); const m = await models(key); const ask = gemini(key, m);
   const r = await run(only.length ? list.filter((c) => only.includes(c.slug)) : list, json('watch/state.json', {}), json('watch/closing.json', {}), ask); await W.closeBrowser();
-  const md = `# 閉業の自動の判定 ${today()}\n\n## 一覧から外した：${r.done.length}件\n\n${r.done.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.quote}`).join('\n') || 'なし'}\n\n## 外さなかった：${r.wait.length}件\n\n${r.wait.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
+  const md = `# 閉業の自動の判定 ${today()}\n\n## 一覧から外した：${r.done.length}件\n\n${r.done.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.quote}`).join('\n') || 'なし'}\n\n## 終了の予告を注意書きに足した：${r.told.length}件\n\n${r.told.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.last} 「${x.quote}」`).join('\n') || 'なし'}\n\n## 外さなかった：${r.wait.length}件\n\n${r.wait.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
   console.log(JSON.stringify(ask.stat)); console.log(md); if (!args.includes('--write')) return;
-  if (r.done.length) fs.writeFileSync(R('campgrounds.json'), JSON.stringify(list, null, 2) + '\n');
+  if (r.done.length || r.told.length) fs.writeFileSync(R('campgrounds.json'), JSON.stringify(list, null, 2) + '\n');
   fs.writeFileSync(R('watch/closing.json'), JSON.stringify(r.next, null, 1) + '\n'); fs.writeFileSync(R('watch/auto-close.md'), md);
 }
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

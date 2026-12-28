@@ -5,7 +5,7 @@
  * 候補は watch-official.js が log.json に残す fresh（なっぷに増えた施設・市町村の一覧に増えた名前）。
  *
  * 1. なっぷのページから施設名と住所だけもらう（料金・説明は使わない。根拠にもしない）
- * 2. 公式サイトの URL を AI の検索で探す（見つけた物は信用せず、下の検査に通す）
+ * 2. 公式サイトの URL は、なっぷのページにある機械向けのデータ（schema.org の sameAs）から取る。無ければ AI が知っている物を挙げさせる（無料の鍵では検索が使えない・12-29）。どちらも信用せず、下の検査に通す
  * 3. 機械：公式の中を回って、施設名と住所（番地まで）が載っていることを確かめる。予約サイト・SNS は不可
  * 4. 別々の2モデルが、公式の文だけを読んで掲載の門（持ち主・テント泊・1人可・宿泊可・営業中）を判定。引用は公式に実在すること
  * 5. 料金は auto-price.js と同じ検査。決まらなければ「料金は未確認」で載せる（予約方法の引用がある時だけ）
@@ -160,16 +160,18 @@ function finder(key, m, ask) {
   return Object.assign(f, { stat });
 }
 /** log.json の fresh を候補にする。なっぷは名前と住所だけもらう（robots の Crawl-delay 30秒を守る） */
+/** なっぷのページから公式サイトの URL だけ取る */
+const sameAs = (html) => [...String(html || '').matchAll(/\\?"sameAs\\?"\s*:\s*\\?"(https?:[^"\\]+)/g)].map((m) => m[1]).filter((u) => !/nap-camp|rproject/.test(u) && !W.BOOKING.test(u)).slice(0, 2);
 async function candidates(log, tried, read) {
   const out = [];
   for (const x of log.filter((l) => l.kind === 'fresh')) {
     if (out.length >= PER_RUN) break; const t = tried[x.text]; if (t && (!t.retry || t.n >= MAX_TRY)) continue; const u = (x.text.match(/^なっぷ: (\S+)/) || [])[1];
     if (!u) { out.push({ src: x.text, skip: '市町村の一覧の名前だけ（住所が無い）' }); continue; }
     const r = await read(u); await sleep(process.env.FAST ? 0 : 30000); if (r.kind !== 'ok') { out.push({ src: x.text, skip: `なっぷが読めない（${r.why}）`, retry: true }); continue; }
-    const s = W.norm(r.text).replace(/\s+/g, ' '); const name = ((r.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/の口コミ[\s\S]*/, '').trim(); const ad = (s.match(/住所 ?((?:神奈川県|静岡県|山梨県|千葉県|東京都)[^ ]{3,40})/) || [])[1]; const type = (s.match(/施設タイプ ?(.{0,80}?) ?サイトの地面/) || [])[1] || '';
+    const s = W.norm(r.text).replace(/\s+/g, ' '); const name = ((r.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/の口コミ[\s\S]*/, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").trim(); const ad = (s.match(/住所 ?((?:神奈川県|静岡県|山梨県|千葉県|東京都)[^ ]{3,40})/) || [])[1]; const type = (s.match(/施設タイプ ?(.{0,80}?) ?サイトの地面/) || [])[1] || '';
     if (!name || !ad) { out.push({ src: x.text, skip: 'なっぷに名前か住所が無い' }); continue; }
     if (type && !/サイト|テント|オート|フリー|区画/.test(type)) { out.push({ src: x.text, name, skip: `テントサイトが無い（${type}）` }); continue; }
-    out.push({ src: x.text, key: `nap-${u.split('/').pop()}`, name: W.norm(name), address: ad });
+    out.push({ src: x.text, key: `nap-${u.split('/').pop()}`, name: W.norm(name), address: ad, ...(sameAs(r.html).length ? { urls: sameAs(r.html) } : {}) });
   }
   return out;
 }
@@ -177,6 +179,7 @@ async function candidates(log, tried, read) {
 async function selftest() {
   const ok = (c, m) => { if (!c) { console.error(`selftest 失敗: ${m}`); process.exit(1); } };
   const a = addr('山梨県南都留郡道志村大字馬場1234番地の5'); ok(a.pref === '山梨' && a.muni === '道志村' && a.town === '馬場' && a.num[0] === '1234', `住所 ${JSON.stringify(a)}`);
+  ok(sameAs('x\\"sameAs\\":\\"https://a.example/\\",')[0] === 'https://a.example/' && sameAs('"sameAs":"https://b.example/"')[0] === 'https://b.example/', 'なっぷの公式 URL');
   ok(hasAddr('〒402-0200 山梨県南都留郡道志村馬場1234-5', a) && !hasAddr('道志村馬場12345', a) && !hasAddr('道志村馬場99', a), '住所の照合');
   const U = 'https://yama.example/'; const T = 'テスト山キャンプ場 山梨県南都留郡道志村馬場1234-5\nフリーサイト テント持込 1張 2,000円\nご予約はお電話でお願いします'; const read = async (u) => (/yama\.example/.test(u) ? { kind: 'ok', text: T, html: '<title>テスト山キャンプ場</title>', url: u } : { kind: 'error', why: 'x' });
   const V = { same: true, owner: 'facility', tent: 'yes', tentQuote: 'フリーサイト テント持込', solo: 'yes', stay: 'yes', closed: false, reserveQuote: 'ご予約はお電話でお願いします', slug: 'test-yama', kind: 'camp' };
@@ -192,7 +195,8 @@ async function main() {
   const json = (f, d) => (fs.existsSync(R(f)) ? JSON.parse(fs.readFileSync(R(f), 'utf8')) : d); const list = json('campgrounds.json'); const m = await models(key); const ask = gemini(key, m); const find = finder(key, m, ask); const deps = { ask, find, read: W.read };
   const test = (args.find((a) => a.startsWith('--test=')) || '').slice(7);
   if (test) { /* 台帳の答えと比べる試し。載っている施設は一覧から抜いてから判定させる（書き込まない） */
-    for (const t of JSON.parse(fs.readFileSync(test, 'utf8'))) { const l = list.filter((c) => c.slug !== t.slug); let r; try { r = await consider(t, l, deps); } catch (e) { r = { no: `例外 ${e.message}` }; } console.log(`${t.want ? (r.add ? '○載' : '－見送') : (r.add ? '×誤載' : '○止')} ${t.name} [${t.verdict}] ${r.add ? `${r.add.slug} ${r.price} ${r.add.officialUrl}` : r.no}`); }
+    for (const t of JSON.parse(fs.readFileSync(test, 'utf8'))) { const l = list.filter((c) => c.slug !== t.slug); let r; if (t.nap) { const n = await W.read(t.nap); await sleep(30000); const u = sameAs(n.html); if (u.length) t.urls = u; }
+      try { r = await consider(t, l, deps); } catch (e) { r = { no: `例外 ${e.message}` }; } console.log(`${t.want ? (r.add ? '○載' : '－見送') : (r.add ? '×誤載' : '○止')} ${t.name} [${t.verdict}] ${r.add ? `${r.add.slug} ${r.price} ${r.add.officialUrl}` : r.no}`); }
     console.log(JSON.stringify(ask.stat), JSON.stringify(find.stat)); await W.closeBrowser(); return; }
   const tried = json('watch/new-tried.json', {}); const c = await candidates(json('watch/log.json', []), tried, W.read); const add = []; const no = [];
   for (const x of c) { const r = x.skip ? { no: x.skip, retry: x.retry } : await consider(x, list, deps); tried[x.src] = { at: today(), n: ((tried[x.src] || {}).n || 0) + 1, r: r.add ? `載せた ${r.add.slug}` : r.no, ...(r.retry ? { retry: true } : {}) }; if (r.add) { list.push(r.add); add.push([x, r]); } else no.push([x, r]); }
