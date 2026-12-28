@@ -29,6 +29,9 @@ const RULE = `あなたはキャンプ場の料金を整理する係です。各
 決め方:
 - min = 大人1人・テント1張（自分のテント）・1泊に必ずかかる物を、1人で使える一番安いサイトと時期で全部並べる。入場料や施設利用料が別に必ずかかるなら、それも並べる。車なしで泊まれるなら駐車場代は入れない。
 - max = 同じ条件で、一番高いサイトと時期で全部並べる（合計12,000円まで）。団体用・グループ用・貸しテント・コテージ・グランピング・日帰りは除く。
+- 「サイト料金に○名まで含む」と読める施設では、大人の料金を足さない。「追加」「○名以降」「超過」の料金は、1人なら絶対に足さない。
+- 入場料・施設利用料などが別に必ずかかると読めるのに、その金額が行に無い施設は unsure にする。
+- 割引・会員・町民・市民・キャンペーン・期間限定の特別料金は使わない。
 - 自分の min より安い★の行、max より高い★の行（12,000円以下）が残ったら、全部 skip に番号と短い理由を書く。
 - 「日帰り」の印は機械の推定。文字を読んで宿泊の料金なら使ってよい。
 - 1人のテント泊の合計がはっきり決められない施設は {"slug":"...","unsure":"理由"} だけを返す。推測しない。
@@ -55,13 +58,13 @@ function gemini(key, { lite, big }) {
   const bad = new Map(); const last = new Map(); let ties = 0; const stat = {};
   return Object.assign(async (text, kind) => {
     if (kind === 2 && ties++ >= TIE_CALLS) return null;
-    for (let t = 0; t < 4; t++) {
+    for (let t = 0; t < (kind === 2 ? 3 : 4); t++) {
       const live = (kind === 2 ? big : lite).filter((m) => (bad.get(m) || 0) < 4); if (!live.length || (kind === 1 && live.length < 2)) return null;
       const m = live[kind === 1 ? 1 : 0];
       const wait = (last.get(m) || 0) + (kind === 2 ? 13000 : 4600) - Date.now(); if (wait > 0) await sleep(wait); last.set(m, Date.now());
       const note = (x) => { stat[`${m} ${x}`] = (stat[`${m} ${x}`] || 0) + 1; };
       try {
-        const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(90000) });
+        const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(60000) });
         note(r.status);
         if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 4 : 1)); await sleep(r.status === 429 ? 30000 : 8000); continue; }
         bad.set(m, 0);
@@ -99,7 +102,19 @@ async function decide(f, list, ask, read) {
   if (!r) return { hold: sig(a) && sig(b) ? '答えが割れた' : `${a.hold || b.hold}` };
   if (r.same) return r;
   const bad = r.ok.warn.find((w) => !SAFE_WARN.test(w));
-  return bad ? { hold: `${r.ok.lines[0].replace(/\*/g, '')} … ${bad}` } : r;
+  const why = bad || doubt(r.ok.detail, f.c);
+  return why ? { hold: `${r.ok.lines[0].replace(/\*/g, '')} … ${why}` } : r;
+}
+
+/** 2つの AI が同じ勘違いをしやすい所を、機械で止める（12-28 の試しで、5名込みのサイトに「追加の大人」を足した） */
+function doubt(d, c) {
+  const all = [...d.min, ...d.max]; const pages = d.book.pages.filter((p) => all.some((x) => x.url === p.url));
+  const person = all.filter((x) => x.kind === 'person' || /大人|1名|1人|一般/.test(x.quote)); const site = all.filter((x) => !person.includes(x));
+  if (all.some((x) => /追加|増員|以降|超え|超過|割増|割引|会員|町民|市民|村民|県民|キャンペーン|特別価格/.test(x.full))) return '追加・割引・会員などの料金を使っている';
+  if (person.length && site.length && d.book.pages.some((p) => p.incl)) return 'サイト料金に人数が込みかもしれないのに、大人の料金を足している';
+  if (!person.length && pages.some((p) => p.fee)) return '入場料・施設利用料を足し忘れているかもしれない';
+  if (c.priceVerified && d.a < c.priceMin) return `今の登録（${c.priceMin}円〜）より安くなる。足し忘れかもしれない`;
+  return null;
 }
 
 function choose(list) {
@@ -115,7 +130,9 @@ function choose(list) {
 async function run(targets, list, ask, read = W.read) {
   const fixed = []; const held = []; let same = 0; const fs2 = [];
   let i = 0; await Promise.all(Array.from({ length: 6 }, async () => { while (i < targets.length) { const c = targets[i++]; const book = await P.collect(c, read); if (book.pages.some((p) => p.lines.some((l) => l.kind !== 'other' && l.kind !== 'day'))) fs2.push({ c, book }); else held.push([c, '公式に読める料金の行が無い（画像・PDF か、書いていない）']); } }));
-  for (const f of fs2) { const r = await decide(f, list, ask, read); if (r.ok) fixed.push([f.c, r.ok]); else if (r.same) same++; else held.push([f.c, r.hold]); }
+  const stop = Date.now() + 40 * 60e3;
+  for (const f of fs2) { if (Date.now() > stop) { held.push([f.c, '時間切れ（次の回に回す）']); continue; }
+    const r = await decide(f, list, ask, read); if (r.ok) fixed.push([f.c, r.ok]); else if (r.same) same++; else held.push([f.c, r.hold]); }
   return { fixed, held, same };
 }
 

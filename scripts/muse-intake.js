@@ -70,7 +70,7 @@ async function parts(read, list, hosts, what, book) {
       const l = pg.lines.find((x) => x.id === p);
       const q = short(l.text); const nm = pg.title.split(/\s*[|｜〜]\s*|\s-\s/)[0];
       const name = clean(q.replace(/\s*¥?\s*[\d,.]+\s*円?$/, '').replace(/^[^ぁ-んァ-ヶ一-龠a-z【(]+/i, '').replace(/[=:]\s*$/, ''), 40) || '料金';
-      out.push({ yen: l.yen, label: /サイト/.test(nm) && !/サイト/.test(name) && nm.length <= 20 ? `${clean(nm, 20)} ${name}` : name, url: pg.url, quote: q, text: '', day: l.kind === 'day' }); continue;
+      out.push({ yen: l.yen, label: /サイト/.test(nm) && !/サイト/.test(name) && nm.length <= 20 ? `${clean(nm, 20)} ${name}` : name, url: pg.url, quote: q, text: '', full: l.text, kind: l.kind, day: l.kind === 'day' }); continue;
     }
     need(Number.isInteger(p.yen) && p.yen >= 100 && p.yen <= 50000, `${what}：金額がおかしい（${clean(p.yen, 12)}）`);
     const e = await evidence(read, p, hosts, what);
@@ -100,7 +100,7 @@ async function price(read, p, hosts, c) {
   const quotes = [...new Set([...min, ...max].map((x) => `「${x.quote}」`))].join('、');
   const urls = [...new Set([...min, ...max].map((x) => x.url))];
   const note = `公式 ${quotes}。ソロ1名の合計は ${line(min)}${b > a ? `、高い時は ${line(max)}` : ''}${notes.length ? `。但し書き ${notes.map((n) => `「${n.quote}」`).join('')}` : ''}（${urls.join(' ')}）`;
-  return { a, b, note, urls, skipped, gap: [[...min, ...max].some((x) => x.day) ? '日帰りの料金かもしれない行を選んでいる。公式を開いて確かめて' : '', book.fail.length ? `読めないページが ${book.fail.length} つある` : '', book.left ? `まだ見ていない料金ページが ${book.left} つある` : ''].filter(Boolean) };
+  return { a, b, note, urls, skipped, min, max, book, gap: [[...min, ...max].some((x) => x.day) ? '日帰りの料金かもしれない行を選んでいる。公式を開いて確かめて' : '', book.fail.length ? `読めないページが ${book.fail.length} つある` : '', book.left ? `まだ見ていない料金ページが ${book.left} つある` : ''].filter(Boolean) };
 }
 
 /** 1件を確かめて { title, lines, warn, apply(list) } を返す。だめなら Ng を投げる */
@@ -129,7 +129,7 @@ async function check(p, list, read) {
     if (cut.length) warn.push(`注意書きから料金の行を消す：${cut.map((s) => `「${clean(s, 80)}」`).join('')}`);
     if (c.priceVerified && r.b < c.priceMax) warn.push(`今ある高い時の料金（${yen(c.priceMax)}）が下がる。土日・季節の料金が抜けていないか確かめて`);
     const before = c.priceVerified ? `${yen(c.priceMin)}〜${yen(c.priceMax)}` : '料金は未確認';
-    return { title: `${c.name}：料金を直す`, lines: [`${before} → **${yen(r.a)}〜${yen(r.b)}**`, r.note, `今の登録：${clean(c.priceNote, 200) || 'なし'}`, ...(r.skipped.length ? [`外した料金：${r.skipped.join(' ／ ')}`] : [])], warn, slug: c.slug, apply() {
+    return { detail: r, title: `${c.name}：料金を直す`, lines: [`${before} → **${yen(r.a)}〜${yen(r.b)}**`, r.note, `今の登録：${clean(c.priceNote, 200) || 'なし'}`, ...(r.skipped.length ? [`外した料金：${r.skipped.join(' ／ ')}`] : [])], warn, slug: c.slug, apply() {
       Object.assign(c, { priceMin: r.a, priceMax: r.b, priceNote: r.note, priceVerified: true, lastVerified: today(), soloComment: solo });
       if (c.cautions) c.cautions = caut;
       delete c.needsPrice;

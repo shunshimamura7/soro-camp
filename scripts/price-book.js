@@ -74,7 +74,11 @@ async function collect(c, read = W.read) {
     const once = new Set();
     const l = lines(r.text, title).map((x) => ({ ...x, id: idOf(title, x) })).filter((x) => !once.has(x.id) && once.add(x.id));
     const sig = title + l.map((x) => x.id).join();
-    if (l.length && !pages.some((p) => p.sig === sig)) pages.push({ url: u, title, lines: l, sig });
+    if (l.length && !pages.some((p) => p.sig === sig)) {
+      const t = W.norm(r.text).replace(/\s+/g, ' ');
+      /* incl：サイト料金に人数が込みと書いてある／fee：別に入場料・施設利用料がある。自動で直す時の用心（auto-price.js） */
+      pages.push({ url: u, title, lines: l, sig, incl: /(\d\s*(名|人)|[一二三四五六]名)(様)?[^。]{0,14}まで[^。]{0,60}(含|込)|(定員|\d\s*(名|人)(様)?まで)[^。]{0,12}(の料金|込み|含む)|人数(に関わらず|分込み)/.test(t), fee: /入場料|入村料|入園料|施設利用料|施設使用料|管理費|清掃協力|環境(整備|保全|協力)/.test(t) });
+    }
     for (const [s, x] of links(r.html || '', r.url || u)) queue.set(x, Math.max(s, queue.get(x) || 0));
   }
   const left = [...queue].filter(([u, s]) => !seen.has(key(u)) && s >= 5).length;
