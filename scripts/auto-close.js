@@ -57,10 +57,12 @@ async function judge(c, lines, ask, read, now) {
   }
   return { yes: true, quote: q1 };
 }
-async function run(list, state, pend, ask, read = W.read, now = today()) {
+async function run(list, state, pend, ask, read = W.read, now = today(), seen = {}) {
   const done = []; const wait = []; const next = {}; const told = [];
   for (const c of list.filter((x) => x.status === 'active' && x.officialUrl)) {
     const l = ((state.camps || {})[c.slug] || {}).close || []; const p = pend[c.slug]; if (!l.length && !p) continue;
+    /* 前に「施設まるごとの閉業ではない」と分かった文だけなら、聞き直さない（無料枠の節約）。文が1つでも変わったら聞く */
+    const mark = l.map(flat).sort().join('|'); if (!p && seen[c.slug] === mark) continue;
     const past = p && p.last && p.last < now; const r = l.length ? await judge(c, l, ask, read, now) : { no: '閉業の文がもう無い' };
     if (r.soon) {
       next[c.slug] = { first: (p && p.first) || now, last: r.soon.last, quote: r.soon.quote };
@@ -68,6 +70,7 @@ async function run(list, state, pend, ask, read = W.read, now = today()) {
       wait.push([c, r.no]); continue;
     }
     if (!r.yes) {
+      if (/まるごとの閉業ではない/.test(r.no)) seen[c.slug] = mark; else delete seen[c.slug];
       if (past && days(p.first, now) >= 6) { /* 予告の日を過ぎた。公式が読めない・文が消えた時も、控えた予告で外す。ただし営業を続けると読める文に変わっていたら外さない */
         if (/読めない|もう無い/.test(r.no) && (await read(c.officialUrl)).kind !== 'ok') { done.push([c, { quote: p.quote }]); continue; }
       }
@@ -94,6 +97,7 @@ async function selftest() {
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-13'); ok(c.status === 'closed', '予告の日を過ぎて公式が消えたら外す');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), read, '2027-01-13'); ok(c.status === 'active', '公式が残って文だけ消えたら外さない');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-06'); ok(c.status === 'active', '予告の日より前は外さない');
+  { const sn = {}; let n = 0; const cnt = async (q, k) => { n++; return JSON.stringify({ ...Y, whole: false }); }; await run([camp()], st, {}, cnt, read, N, sn); const n1 = n; await run([camp()], st, {}, cnt, read, N, sn); ok(n1 === 2 && n === 2, '同じ文は聞き直さない'); await run([camp()], { camps: { a: { close: [`${L}。`, '別の閉鎖の文です'] } } }, {}, cnt, read, N, sn); ok(n === 4, '文が変わったら聞く'); }
   const many = ['a', 'b', 'c', 'd'].map((s) => ({ ...camp(), slug: s })); await run(many, { camps: Object.fromEntries(many.map((x) => [x.slug, { close: [L] }])) }, Object.fromEntries(many.map((x) => [x.slug, { first: '2026-12-01' }])), ask(Y), read, N); ok(many.every((x) => x.status === 'active'), '多すぎる時は止める');
   console.log('auto-close selftest OK');
 }
@@ -101,12 +105,12 @@ async function main() {
   const args = process.argv.slice(2); await selftest(); if (args.includes('--selftest')) return;
   const key = process.env.GEMINI_API_KEY; if (!key) { throw new Error('GEMINI_API_KEY が無い'); }
   const json = (f, d) => (fs.existsSync(R(f)) ? JSON.parse(fs.readFileSync(R(f), 'utf8')) : d); const only = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
-  const list = json('campgrounds.json'); const m = await models(key); const ask = gemini(key, m);
-  const r = await run(only.length ? list.filter((c) => only.includes(c.slug)) : list, json('watch/state.json', {}), json('watch/closing.json', {}), ask); await W.closeBrowser();
+  const list = json('campgrounds.json'); const seen = json('watch/closing-seen.json', {}); const m = await models(key); const ask = gemini(key, m);
+  const r = await run(only.length ? list.filter((c) => only.includes(c.slug)) : list, json('watch/state.json', {}), json('watch/closing.json', {}), ask, W.read, today(), seen); await W.closeBrowser();
   const md = `# 閉業の自動の判定 ${today()}\n\n## 一覧から外した：${r.done.length}件\n\n${r.done.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.quote}`).join('\n') || 'なし'}\n\n## 終了の予告を注意書きに足した：${r.told.length}件\n\n${r.told.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x.last} 「${x.quote}」`).join('\n') || 'なし'}\n\n## 外さなかった：${r.wait.length}件\n\n${r.wait.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${x}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
   console.log(JSON.stringify(ask.stat)); console.log(md); if (!args.includes('--write')) return; { const none = r.wait.filter(([, x]) => /AI の答えが無い/.test(x)).length; health('close', none < 8, `答え無し ${none}件`); }
   if (r.done.length || r.told.length) fs.writeFileSync(R('campgrounds.json'), JSON.stringify(list, null, 2) + '\n');
-  fs.writeFileSync(R('watch/closing.json'), JSON.stringify(r.next, null, 1) + '\n'); fs.writeFileSync(R('watch/auto-close.md'), md);
+  fs.writeFileSync(R('watch/closing-seen.json'), JSON.stringify(seen, null, 1) + '\n'); fs.writeFileSync(R('watch/closing.json'), JSON.stringify(r.next, null, 1) + '\n'); fs.writeFileSync(R('watch/auto-close.md'), md);
 }
 module.exports = { run };
 if (require.main === module) main().catch((e) => { console.error(e.message); if (process.argv.includes('--write')) health('close', false, e.message); process.exit(1); });

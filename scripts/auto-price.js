@@ -72,6 +72,7 @@ function gemini(key, { lite, big, third = big }) {
       try {
         const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(kind === 2 ? 150000 : 60000) });
         note(r.status);
+        if (r.status === 429 && /PerDay|per day/i.test(await r.text().catch(() => ''))) { note('1日の枠切れ'); bad.set(m, 100); continue; } /* その日はもう使えない。待たずにやめ、翌日の見回り役に任せる */
         if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 100 : 1)); await sleep(r.status === 429 ? 30000 : 8000); continue; }
         bad.set(m, 0);
         const j = await r.json(); const out = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
