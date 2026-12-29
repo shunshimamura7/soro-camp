@@ -209,6 +209,12 @@
   "min": 3300,
   "max": 7700
  },
+ "campgarden-inzai": {
+  "s": "ok",
+  "at": "2026-12-29",
+  "min": 4400,
+  "max": 10100
+ },
  "camping-hills-kamogawa": {
   "s": "ok",
   "at": "2026-12-29",
@@ -547,7 +553,7 @@
  },
  "inagasaki-camp": {
   "s": "ok",
-  "at": "2026-12-28",
+  "at": "2026-12-29",
   "min": 1100,
   "max": 3300
  },
@@ -845,6 +851,12 @@
   "min": 5000,
   "max": 5000
  },
+ "miyoshi-family-camp": {
+  "s": "ok",
+  "at": "2026-12-29",
+  "min": 3000,
+  "max": 3000
+ },
  "mizuoka-base-grandma": {
   "s": "ok",
   "at": "2026-12-29",
@@ -868,6 +880,12 @@
   "at": "2026-12-29",
   "min": 3850,
   "max": 3850
+ },
+ "mt-fuji-paragliding-camp": {
+  "s": "ok",
+  "at": "2026-12-29",
+  "min": 1500,
+  "max": 2000
  },
  "nagisaen-hamamatsu": {
   "s": "ok",
