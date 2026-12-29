@@ -17,7 +17,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v5
         with:
@@ -36,22 +36,22 @@ jobs:
       # ここから3つは無料の AI（Gemini）。どれも、止まった・検査に落ちた時はその分だけ元に戻して続ける
       - name: 閉業した施設を外す（2回続けて確かめた物だけ）
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 32
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: bash scripts/auto-step.sh auto-close.js
+        run: bash scripts/auto-step.sh auto-close.js 25
       - name: 新しい施設を足す
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 42
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: bash scripts/auto-step.sh auto-new.js
+        run: bash scripts/auto-step.sh auto-new.js 35
       - name: 料金の直し
         continue-on-error: true
-        timeout-minutes: 60
+        timeout-minutes: 78
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: bash scripts/auto-step.sh auto-price.js
+        run: bash scripts/auto-step.sh auto-price.js 70
       - name: 結果を残す（data/watch と watch-status.json と、検査を通った料金）
         run: |
           git config user.name "github-actions[bot]"
