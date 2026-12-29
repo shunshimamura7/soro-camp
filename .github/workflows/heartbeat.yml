@@ -1,0 +1,37 @@
+# 見回り役（2026-12-29。しゅん「なんもしないから、それでも回り続ける仕組みを」）。毎日1回。AI は使わない。
+# **main に置く**（定期実行は main の札しか動かない）。作業ブランチにも同じ物を置いて控えにする。
+# 見張り（watch）の成功が8日以上無い、または AI の自動の直しが失敗していたら、見張りをもう一度回す。
+# やり直しは1日1回まで。AI の失敗が4回続いたら、毎週の回だけに戻して無駄に回さない。
+# **しゅんが手で止めた時は動かさない**：watch が無効になっていたら、何もしないで終わる（自分から有効に戻すことはしない）。
+# 止め方：GitHub の Actions → watch（または heartbeat）→ 右上の「…」→ Disable workflow
+name: heartbeat
+on:
+  schedule:
+    - cron: "41 21 * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - name: 止まっていたら回し直す
+        run: |
+          state=$(gh api "repos/$R/actions/workflows/watch.yml" -q .state)
+          if [ "$state" != active ]; then echo "watch は止められている（$state）。何もしない"; exit 0; fi
+          now=$(date +%s)
+          runs="repos/$R/actions/workflows/watch.yml/runs"
+          busy=$(gh api "$runs?per_page=5" -q '[.workflow_runs[]|select(.status!="completed")]|length')
+          last=$(gh api "$runs?per_page=1" -q '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
+          good=$(gh api "$runs?status=success&per_page=1" -q '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
+          since_last=$(( (now - $(date -d "$last" +%s)) / 3600 )); since_good=$(( (now - $(date -d "$good" +%s)) / 3600 ))
+          health=$(gh api -H "Accept: application/vnd.github.raw" "repos/$R/contents/data/watch/health.json?ref=data-fixes-2026-08-16" 2>/dev/null || echo '{}')
+          ai=$(echo "$health" | jq '[.[]|select(.ok==false and .fails<4)]|length' 2>/dev/null || echo 0)
+          echo "動いている $busy ／ 前の回 ${since_last}時間前 ／ 前の成功 ${since_good}時間前 ／ AI の失敗 $ai"
+          if [ "$busy" != 0 ] || [ "$since_last" -lt 20 ]; then echo "今は何もしない"; exit 0; fi
+          if [ "$since_good" -ge 192 ] || [ "$ai" != 0 ]; then gh api -X POST "repos/$R/actions/workflows/watch.yml/dispatches" -f ref=main && echo "回し直した"; else echo "異常なし"; fi
