@@ -1,23 +1,23 @@
 {
  "new": {
-  "at": "2026-12-29T00:36Z",
+  "at": "2026-12-30T01:02Z",
   "ok": true,
   "fails": 0,
-  "lastOk": "2026-12-29",
+  "lastOk": "2026-12-30",
   "note": "答え無し 0件"
  },
  "close": {
-  "at": "2026-12-29T01:00Z",
-  "ok": false,
-  "fails": 1,
-  "lastOk": null,
-  "note": "答え無し 35件"
+  "at": "2026-12-30T01:02Z",
+  "ok": true,
+  "fails": 0,
+  "lastOk": "2026-12-30",
+  "note": "答え無し 0件"
  },
  "price": {
-  "at": "2026-12-29T01:04Z",
-  "ok": false,
-  "fails": 1,
-  "lastOk": null,
-  "note": "答え無し 33件"
+  "at": "2026-12-30T01:21Z",
+  "ok": true,
+  "fails": 0,
+  "lastOk": "2026-12-30",
+  "note": "答え無し 3件"
  }
 }

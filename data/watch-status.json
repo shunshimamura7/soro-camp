@@ -1,199 +1,211 @@
 {
  "abiko-fureai-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2400,
   "max": 3000
  },
  "adventure-family-kawazu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 4500
  },
  "aerbin-sports-park": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 6000
  },
  "akeno-fureai-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 1000
  },
  "akiha-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2000
  },
+ "akiyamagawa-camp": {
+  "s": "ok",
+  "at": "2026-12-30",
+  "min": 2300,
+  "max": 2300
+ },
  "amagi-furusato-hiroba-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 2200
  },
  "amagi-skyline-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "amariyama-kumonoue-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 2500
  },
  "andgreen-fuji": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 3500
  },
+ "aonohara-auto": {
+  "s": "ok",
+  "at": "2026-12-30",
+  "min": 2000,
+  "max": 4000
+ },
  "arkforest-yachiyo": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 5000
  },
  "asagiri-eichinomori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 7500,
   "max": 25000
  },
  "asagiri-foodpark": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2400,
   "max": 4400
  },
  "asagiri-jamboree": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2650,
   "max": 4500
  },
  "asagiri-sorairo": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4950,
   "max": 8000
  },
  "autocamp-fujichu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 6000
  },
  "autocamp-ginga": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5280,
   "max": 5280
  },
  "autocamp-hanazawa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 3000
  },
  "autocamp-mujina": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1900,
   "max": 2900
  },
  "autocamp-suzuran": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 6050
  },
  "back-yard-camp-shoji": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 12000
  },
  "bamboo-grove-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 9000,
   "max": 9000
  },
  "basecamp-kisarazu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2700,
   "max": 2700
  },
  "bee-camp-field": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3800,
   "max": 4800
  },
  "berrypark-fishon-sisidome": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 6000
  },
  "bikuishi-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2800,
   "max": 5300
  },
  "biotopia-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4500,
   "max": 4500
  },
  "bocchi-no-mori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 7000
  },
  "bonfirebase-futtsu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "camp-bancho-riders-base99": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 3300
  },
  "camp-bean-izu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2000
  },
  "camp-fantasea": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 9500
  },
  "camp-satomiya": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 7000
  },
  "camp-sauna-3set": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 4400
  },
@@ -205,91 +217,91 @@
  },
  "campfield-marc-west": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 7700
  },
  "campgarden-inzai": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 10100
  },
  "camping-hills-kamogawa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 6000
  },
  "campsite-torami": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 2200
  },
  "cappadocia-family": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 7810,
   "max": 11110
  },
  "chiba-ushino-hiroba": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3080,
   "max": 4000
  },
  "cima-tateyama": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 3300
  },
  "daito-onsen-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 6900
  },
  "dog-field-gasshukoku": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 4400
  },
  "dogrun-camp-fukujuso": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6600,
   "max": 8800
  },
  "doshi-kubo-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 6300
  },
  "farmers-hill-izu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "feel-camp-susono": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3050,
   "max": 3600
  },
  "friendpark-mukawa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 8800
  },
  "fruits-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 6000
  },
@@ -301,253 +313,253 @@
  },
  "fuji-ecopark-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1760,
   "max": 4400
  },
  "fuji-milkland-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 5000
  },
  "fuji-saiko-hamanoya": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 1100
  },
  "fuji-subaruland-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4800,
   "max": 4800
  },
  "fuji-wild-adventure": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 11000
  },
  "fujikawa-camp-hill-luna": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 5000
  },
  "fujimangan-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4070,
   "max": 7590
  },
  "fujimi-no-oka-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 5000
  },
  "fujimiso-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 4500
  },
  "fujino-art-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "fujisan-genshijin": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 7700,
   "max": 7700
  },
  "fujisan-kodomo-no-kuni": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1630,
   "max": 4980
  },
  "fujiyama-izumi-no-mori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 7000
  },
  "fukushigawa-seishonen": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 4400
  },
  "futtsu-kanaya-hills": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 7700
  },
  "futtsu-shiminnomori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1650,
   "max": 1650
  },
  "garage-secret-base": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 5500
  },
  "geo-garden-hills": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 6500
  },
  "gold-mountain-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 4300
  },
  "granpapa-solo-bocchi": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4500
  },
  "green-village-kawane": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3500
  },
  "grove-camping-hill": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 3000
  },
  "hakamadaki-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 5500
  },
  "hakone-no-sato-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 200,
   "max": 200
  },
  "hakushu-terrace-villars": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 7500
  },
  "hamamatsu-fruitpark-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5900,
   "max": 10850
  },
  "hamanako-canal-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 3850
  },
  "hamaoka-sakyuu-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4000
  },
  "hanabusa-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "hanahana-no-sato": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 3850
  },
  "haruno-kawaoto-no-sato": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5400,
   "max": 5400
  },
  "hidamari-yamakita": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 9000
  },
  "hikawa-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4900
  },
  "hirabayashi-camping": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "hirasu-camp21": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 3000
  },
  "hirizohama-seaside": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6500,
   "max": 8500
  },
  "horenbo-no-mori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 4400
  },
  "hottarakashi-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 8000
  },
  "hyakkenjaya-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3100,
   "max": 3100
  },
  "ichibanboshi-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4500
  },
  "ichihara-quad-forest": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1230,
   "max": 1230
  },
  "ichikawa-koen-mtb": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 4000
  },
@@ -559,415 +571,415 @@
  },
  "inbanuma-sunset-hills": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4180,
   "max": 4180
  },
  "ishigami-no-sato": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 7000
  },
  "isumi-paddle-club": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 4000
  },
  "izu-camfarm": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 9000
  },
  "izu-shizenmura-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2000
  },
  "izumi-resort-izu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6600,
   "max": 8100
  },
  "izunokuni-yagai-katsudo-center": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 240,
   "max": 240
  },
  "jurigi-fuji-dog": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 4400
  },
  "kabutoyama-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 4000
  },
  "kamioshima-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2000
  },
  "kanayama-sanso-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 1000
  },
  "kanchi-camp-doshi": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 3200
  },
  "kannogawa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3080,
   "max": 3080
  },
  "karasawa-miyagase": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4500
  },
  "kashiwa-shonan-yumefarm": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6600,
   "max": 11000
  },
  "katsura-no-mori-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 5500
  },
  "katsuura-tsuruntsurun": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 7000
  },
  "kawanoeki-izu-joyama": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 5000
  },
  "kawazu-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 5500
  },
  "kawazu-bluemoon-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 3500
  },
  "kazusa-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 5500
  },
  "kenmin-no-mori-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 700,
   "max": 700
  },
  "kidachi-camp-kannami": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1400,
   "max": 1400
  },
  "kinpusanso-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1500,
   "max": 1500
  },
  "kitaakigawa-kyukamura": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 6700
  },
  "kiyosato-auberge-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 9000
  },
  "kotogawa-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 5000
  },
  "koyodai-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "kujukuri-herb-garden": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 4400
  },
  "kujukuri-seaside-camp2": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 6000
  },
  "kurhaus-yamagoya": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2200
  },
  "lakeside-kameyama": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4500,
   "max": 4500
  },
  "laqlaq-garden": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "liberty-camp-fujikawa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 8800
  },
  "life-outdoor-garden": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2000
  },
  "little-north-camping": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6600,
   "max": 11000
  },
  "lowkeys-farm": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 5000
  },
  "magonote-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4620
  },
  "manten-hoshi-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 10000,
   "max": 10000
  },
  "marubi-green-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 1000
  },
  "maruta-no-mori-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4840,
   "max": 4840
  },
  "megumiso-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6600,
   "max": 9500
  },
  "minami-alps-yacho-koen": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1300,
   "max": 1300
  },
  "minamiizu-camping-terrace": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 7700,
   "max": 11000
  },
  "minna-no-satoyama": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "misakaji-sakura-koen": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "mitsutoge-green-center": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 4000
  },
  "miyahara-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 5000
  },
  "miyakoda-bbq-field": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 5000
  },
  "miyoshi-family-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "mizuoka-base-grandma": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2500
  },
  "mochi-benten-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2000
  },
  "mochikoshi-rakuho": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4370,
   "max": 4370
  },
  "motosuko-ikoinomori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3850,
   "max": 3850
  },
  "mt-fuji-paragliding-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1500,
   "max": 2000
  },
  "nagisaen-hamamatsu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 410,
   "max": 810
  },
  "nakachaya-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4300
  },
  "nanso-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 4500
  },
  "narakoko": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1500,
   "max": 4000
  },
  "natural-cafe-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 8800,
   "max": 8800
  },
  "nature-factory-machida": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 410,
   "max": 410
  },
  "neo-bandit-base": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 5500
  },
  "nightvista-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 7000
  },
  "nine-ten-nine-notehama": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 6000
  },
  "ninomaru-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 3300
  },
  "nishitanzawa-mountbridge": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 10000
  },
  "norolodge": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4500
  },
  "odaiba-kaihin-teien": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4000
  },
  "ogawa-camp-field": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 2500
  },
@@ -979,7 +991,7 @@
  },
  "ogayanagawa-keikoku": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1800,
   "max": 3800
  },
@@ -991,349 +1003,349 @@
  },
  "ohara-sotobou": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 7000
  },
  "okitsugawa-auto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "okuaki-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2090,
   "max": 2750
  },
  "okubo-camp-fujieda": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1830,
   "max": 1830
  },
  "okugome-kimura-nouen": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 3000
  },
  "okura-kogen-tentsite": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 500,
   "max": 500
  },
  "okuyoro-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 6000
  },
  "omotefuji-camping": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 5500
  },
  "onefrit-hamanako": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3080,
   "max": 3080
  },
  "onoji-family": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2750,
   "max": 6000
  },
  "ootake-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 3300
  },
  "orange-mura-auto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 3500
  },
  "oregonomi-camper": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 11000
  },
  "osawa-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "ose-tent-mura": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 800,
   "max": 2400
  },
  "otaki-kenminnomori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 630,
   "max": 630
  },
  "oto-camp-hiroba": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 2500
  },
  "otome-forest-camp2": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 6000
  },
  "outdoor-hill-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1500,
   "max": 7000
  },
  "outland2": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "pengin-mura-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 6300
  },
  "pgf-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6600,
   "max": 6600
  },
  "ready-to-flight-narita": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 5500
  },
  "rewild-greenfield": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2750,
   "max": 3850
  },
  "s-eagle-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 3300
  },
  "saiko-jiyu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 5000
  },
  "saiko-tsuhara-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1500,
   "max": 1500
  },
  "sankeien-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 8800
  },
  "sankoso-auto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3100,
   "max": 3100
  },
  "sanuki-farm-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 6000
  },
  "satoyama-camp-woodcliff": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3500
  },
  "satsukigaoka-koen-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 330,
   "max": 330
  },
  "seitouen-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "seiwa-kenminnomori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 600,
   "max": 900
  },
  "sengokudai-auto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 5000
  },
  "sensan-no-niwa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 8000
  },
  "shelter-base": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 5000
  },
  "shindo": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 3000
  },
  "shiraishi-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4000,
   "max": 7000
  },
  "shojiko-camping": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 4000
  },
  "shosenkyo-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5000,
   "max": 8000
  },
  "skyvalley-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "solace-no-oka": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 6000
  },
  "sosaku-no-mori-obina": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1220,
   "max": 1220
  },
  "south-bird-inn": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 8000
  },
  "sumiyaki-no-mori-akegashima": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4500,
   "max": 5500
  },
  "sunnyside-auto-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 4400
  },
  "superwild-rc-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "suzuyama-kyuyorin-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 520,
   "max": 520
  },
  "tachibana-fureai-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 4000
  },
  "taibusamisaki-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 630,
   "max": 630
  },
  "takeda-no-mori-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 220,
   "max": 220
  },
  "takizawaso": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2600,
   "max": 2600
  },
  "tako-no-hoshi": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 5000
  },
  "tateyama-southern-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2750,
   "max": 4400
  },
  "tatsuyama-himitsumura": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 2200
  },
  "teishi-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 3500
  },
  "tetsukyo-no-mori-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2800,
   "max": 3300
  },
@@ -1345,133 +1357,133 @@
  },
  "tonaka-hinohara": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 7150,
   "max": 9460
  },
  "tsubakiso-auto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2000,
   "max": 4500
  },
  "uchiurayama-kenminnomori": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 630,
   "max": 940
  },
  "ugusu-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 5500
  },
  "ujack-mutsuzawa": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1000,
   "max": 3000
  },
  "umegashima-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 670,
   "max": 670
  },
  "urakawa-camp-mura": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 3500
  },
  "village-hakushu": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3500,
   "max": 3500
  },
  "volcano-shiraito-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6500,
   "max": 7500
  },
  "washizawa-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3300,
   "max": 3300
  },
  "wonderful-nature-village": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6500,
   "max": 15000
  },
  "woodpecker-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2900,
   "max": 4400
  },
  "yamaboushi-autocamp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2500,
   "max": 7000
  },
  "yamanakako-minami-auto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 4400,
   "max": 4400
  },
  "yamanakako-misaki": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 6000,
   "max": 12000
  },
  "yamanofurusato-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 200,
   "max": 200
  },
  "yanagishima": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3200,
   "max": 3700
  },
  "yasokyo-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 3000,
   "max": 3000
  },
  "yoshikawa-kawasemi": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 2200,
   "max": 2200
  },
  "yubou-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 5500
  },
  "yuyakekoyake-camp": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 1700,
   "max": 1700
  },
  "zerosite-hokuto": {
   "s": "ok",
-  "at": "2026-12-29",
+  "at": "2026-12-30",
   "min": 5500,
   "max": 5500
  }
