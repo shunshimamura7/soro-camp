@@ -61,8 +61,8 @@ async function run(list, state, pend, ask, read = W.read, now = today(), seen = 
   const done = []; const wait = []; const next = {}; const told = [];
   for (const c of list.filter((x) => x.status === 'active' && x.officialUrl)) {
     const l = ((state.camps || {})[c.slug] || {}).close || []; const p = pend[c.slug]; if (!l.length && !p) continue;
-    /* 前に「施設まるごとの閉業ではない」と分かった文だけなら、聞き直さない（無料枠の節約）。文が1つでも変わったら聞く */
-    const mark = l.map(flat).sort().join('|'); if (!p && seen[c.slug] === mark) continue;
+    /* 前に「施設まるごとの閉業ではない」と分かった文だけなら、60日は聞き直さない（無料枠の節約）。文が1つでも変わったら聞く */
+    const mark = l.map(flat).sort().join('|'); const sn = seen[c.slug]; if (!p && sn && sn.mark === mark && days(sn.at, now) < 60) continue;
     const past = p && p.last && p.last < now; const r = l.length ? await judge(c, l, ask, read, now) : { no: '閉業の文がもう無い' };
     if (r.soon) {
       next[c.slug] = { first: (p && p.first) || now, last: r.soon.last, quote: r.soon.quote };
@@ -70,7 +70,7 @@ async function run(list, state, pend, ask, read = W.read, now = today(), seen = 
       wait.push([c, r.no]); continue;
     }
     if (!r.yes) {
-      if (/まるごとの閉業ではない/.test(r.no)) seen[c.slug] = mark; else delete seen[c.slug];
+      if (/まるごとの閉業ではない/.test(r.no)) seen[c.slug] = { mark, at: now }; else delete seen[c.slug];
       if (past && days(p.first, now) >= 6) { /* 予告の日を過ぎた。公式が読めない・文が消えた時も、控えた予告で外す。ただし営業を続けると読める文に変わっていたら外さない */
         if (/読めない|もう無い/.test(r.no) && (await read(c.officialUrl)).kind !== 'ok') { done.push([c, { quote: p.quote }]); continue; }
       }
@@ -97,7 +97,7 @@ async function selftest() {
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-13'); ok(c.status === 'closed', '予告の日を過ぎて公式が消えたら外す');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), read, '2027-01-13'); ok(c.status === 'active', '公式が残って文だけ消えたら外さない');
   c = camp(); await run([c], { camps: {} }, { a: { first: N, last: '2027-01-10', quote: L } }, ask(Y), async () => ({ kind: 'dead', why: '404' }), '2027-01-06'); ok(c.status === 'active', '予告の日より前は外さない');
-  { const sn = {}; let n = 0; const cnt = async (q, k) => { n++; return JSON.stringify({ ...Y, whole: false }); }; await run([camp()], st, {}, cnt, read, N, sn); const n1 = n; await run([camp()], st, {}, cnt, read, N, sn); ok(n1 === 2 && n === 2, '同じ文は聞き直さない'); await run([camp()], { camps: { a: { close: [`${L}。`, '別の閉鎖の文です'] } } }, {}, cnt, read, N, sn); ok(n === 4, '文が変わったら聞く'); }
+  { const sn = {}; let n = 0; const cnt = async (q, k) => { n++; return JSON.stringify({ ...Y, whole: false }); }; await run([camp()], st, {}, cnt, read, N, sn); const n1 = n; await run([camp()], st, {}, cnt, read, N, sn); ok(n1 === 2 && n === 2, '同じ文は聞き直さない'); await run([camp()], { camps: { a: { close: [`${L}。`, '別の閉鎖の文です'] } } }, {}, cnt, read, N, sn); ok(n === 4, '文が変わったら聞く'); await run([camp()], { camps: { a: { close: [`${L}。`, '別の閉鎖の文です'] } } }, {}, cnt, read, '2027-03-15', sn); ok(n === 6, '60日たったら聞き直す'); }
   const many = ['a', 'b', 'c', 'd'].map((s) => ({ ...camp(), slug: s })); await run(many, { camps: Object.fromEntries(many.map((x) => [x.slug, { close: [L] }])) }, Object.fromEntries(many.map((x) => [x.slug, { first: '2026-12-01' }])), ask(Y), read, N); ok(many.every((x) => x.status === 'active'), '多すぎる時は止める');
   console.log('auto-close selftest OK');
 }

@@ -55,25 +55,26 @@ async function models(key) {
   const text = all.filter((n) => !/image|tts|live|audio|embed|vision|robot|computer|transcribe|translate|video|lyria|imagen|veo|preview-\d\d-\d\d.*tts/i.test(n));
   let lite = text.filter((n) => /^gemini-[\d.]+-flash-lite$/.test(n)); if (lite.length < 2) lite = [...new Set([...lite, ...text.filter((n) => /lite|mini|nano|small/i.test(n)), ...text.filter((n) => /flash/i.test(n))])];
   const big = text.filter((n) => /^gemini-[\d.]+-flash$/.test(n)); const open = text.filter((n) => /^gemma-/.test(n)).sort((x, y) => Number((y.match(/(\d+)b/) || [])[1] || 0) - Number((x.match(/(\d+)b/) || [])[1] || 0));
-  return { lite, big, third: [...open.slice(0, 2), ...big] };
+  return { lite, big, third: [...open.slice(0, 1), ...big, ...open.slice(1, 2)] };
 }
 /** kind: 0・1 は別々の軽いモデル、2 は最後の確認をする3つ目（系統の違う Gemma、だめなら賢い Flash）。だめなら null */
 function gemini(key, { lite, big, third = big }) {
   const bad = new Map(); const rest = new Map(); /* 混雑で4回続けて失敗したら10分休ませて、また使う */ const last = new Map(); let ties = 0; let waits = 0; const stat = {};
   return Object.assign(async (text, kind) => {
     if (kind === 2 && ties++ >= TIE_CALLS) return null;
-    for (let t = 0; t < (kind === 2 ? 3 : 4); t++) {
+    const used = new Set(); /* 3つ目は、断られたら同じ物に聞き直さず別のモデルに替わる（12-30 に混んだ Gemma へ聞き続けて1件も答えが無かった） */
+    for (let t = 0; t < (kind === 2 ? 6 : 4); t++) {
       const pool = kind === 2 ? third : lite; for (const m of pool) if ((bad.get(m) || 0) >= 4 && (bad.get(m) || 0) < 100) { if (!rest.has(m)) rest.set(m, Date.now() + 600e3); else if (Date.now() > rest.get(m)) { bad.set(m, 2); rest.delete(m); } }
-      let live = pool.filter((m) => (bad.get(m) || 0) < 4);
+      let live = pool.filter((m) => (bad.get(m) || 0) < 4 && !used.has(m));
       if (kind !== 2 && live.length < 2) { const w = pool.filter((m) => rest.has(m)).map((m) => rest.get(m)).sort()[0]; if (w && t === 0 && waits < 3) { waits++; await sleep(Math.max(0, w - Date.now()) + 500); t = -1; continue; } } if (!live.length || (kind === 1 && live.length < 2)) return null;
-      const m = live[kind === 1 ? 1 : 0];
+      const m = live[kind === 1 ? 1 : 0]; if (kind === 2) used.add(m);
       const wait = (last.get(m) || 0) + (kind !== 2 ? 4600 : /^gemma/.test(m) ? 40000 : 13000) - Date.now(); if (wait > 0) await sleep(wait); last.set(m, Date.now());
       const note = (x) => { stat[`${m} ${x}`] = (stat[`${m} ${x}`] || 0) + 1; };
       try {
-        const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(kind === 2 ? 150000 : 60000) });
+        const r = await fetch(`${API}/models/${m}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text }] }] }), signal: AbortSignal.timeout(kind === 2 ? 100000 : 60000) });
         note(r.status);
         if (r.status === 429 && /PerDay|per day/i.test(await r.text().catch(() => ''))) { note('1日の枠切れ'); bad.set(m, 100); continue; } /* その日はもう使えない。待たずにやめ、翌日の見回り役に任せる */
-        if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 100 : 1)); await sleep(r.status === 429 ? 30000 : 8000); continue; }
+        if (!r.ok) { bad.set(m, (bad.get(m) || 0) + (r.status === 404 || r.status === 400 ? 100 : 1)); if (kind !== 2) await sleep(r.status === 429 ? 30000 : 8000); continue; }
         bad.set(m, 0);
         const j = await r.json(); const out = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
         if (out) return out; note('空');
@@ -196,7 +197,7 @@ async function main() {
   const s = (t, a) => `## ${t}：${a.length}件\n\n${a.map(([c, x]) => `- ${c.name}（${c.prefecture}）：${typeof x === 'string' ? x : x.lines.slice(0, 2).join(' ')}`).join('\n') || 'なし'}\n`.replace(/@/g, '＠');
   const md = `# 料金の自動の直し ${today()}\n\n今のままで合っていた ${r.same}件\n\n${s('直した', r.fixed)}\n${s('直さなかった（今の表示のまま）', r.held)}`;
   console.log(md); if (blind) { for (const [c, x] of r.fixed) { const h = blind.get(c.slug); console.log(`${x.detail.a === h[0] ? '○' : '×'}${x.detail.b === h[1] ? '○' : '△'} ${c.slug} 人 ${h} AI ${x.detail.a},${x.detail.b}`); } return; }
-  if (!args.includes('--write')) return; const none = r.held.filter(([, x]) => /AI の答えが無い|時間切れ/.test(x)).length; health('price', none < 8, `答え無し ${none}件`);
+  if (!args.includes('--write')) return; const none = r.held.filter(([, x]) => /AI の答えが無い|時間切れ/.test(x)).length; const t3 = r.held.filter(([, x]) => /3つ目の AI の答えが無い/.test(x)).length; health('price', none < 8 && t3 < 3, `答え無し ${none}件（うち3つ目 ${t3}件）`);
   r.fixed.forEach(([, x]) => x.apply()); if (r.fixed.length) fs.writeFileSync(R('campgrounds.json'), fmt(list)); fs.writeFileSync(R('watch/auto.md'), md);
   fs.writeFileSync(R('watch/price-retry.json'), JSON.stringify(r.held.filter(([, x]) => /AI の答えが無い|時間切れ/.test(x)).map(([c]) => c.slug), null, 1) + '\n');
 }
